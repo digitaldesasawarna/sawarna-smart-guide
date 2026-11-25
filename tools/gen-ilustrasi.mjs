@@ -501,25 +501,26 @@ for (const ujung of [laut.at(-2)]) for (let i = 0; i < 6; i++) {
 }
 
 // ================================================================ tulis: satu SVG per arah pandang
-// ---------- luar kawasan dibuat polos (gaya peta taman wisata)
+// ---------- luar kawasan: hijau alami (sawah, perbukitan hutan, kampung)
 const diKawasan = (o) => inside([o.x, o.y], batas);
 const luar = [];
-const cLuar = `M0 0H${f1(W)}V${f1(H)}H0Z ${dz(batas)}`;
 luar.push(`<clipPath id="cLuarDarat"><path d="${daratD}"/></clipPath>`);
-luar.push(`<g clip-path="url(#cLuarDarat)"><path d="${cLuar}" fill-rule="evenodd" fill="#F3E5CE"/>`);
-luar.push(`<clipPath id="cLuar"><path d="${cLuar}" clip-rule="evenodd"/></clipPath><g clip-path="url(#cLuar)">`);
-luar.push(`<path d="${smooth(hutan, true)}" fill="#CFE3B5"/><path d="${smooth(hutan, true)}" fill="url(#pPolosHutan)"/>`);
-for (const sw of [sawah, sawahU, lapangan]) luar.push(`<path d="${smooth(sw, true)}" fill="#E4EDC9"/><path d="${smooth(sw, true)}" fill="url(#pPolosSawah)"/>`);
-for (const poly of [pasirSpit, pasirSelatan]) luar.push(`<path d="${dz(poly)}" fill="#F7EBD3"/>`);
-// petak rumah sederhana
-for (const o of sprite) if (!diKawasan(o) && /^(r|h|s)\d|^pondok$/.test(o.id)) luar.push(`<rect x="${f1(o.x - 11)}" y="${f1(o.y - 8)}" width="22" height="16" rx="2" fill="#E8D3B5" stroke="#D6BC98" stroke-width="1.2"/>`);
-for (const j of jalanDesa) luar.push(`<path d="${smooth(j)}" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
-luar.push(`<path d="${smooth(sungai)}" stroke="#FFFFFF" stroke-width="${LS + 8}" fill="none" stroke-linecap="round"/><path d="${smooth(sungai)}" stroke="#9FD0EE" stroke-width="${LS - 2}" fill="none" stroke-linecap="round"/>`);
-luar.push(`</g></g>`);
 // bingkai kawasan: jalan setapak lebar bertepi putih (hanya di darat)
 luar.push(`<g clip-path="url(#cLuarDarat)"><path d="${dz(batas)}" fill="none" stroke="#152638" stroke-width="26" opacity=".14" filter="url(#b4)" transform="translate(3 4)"/>
   <path d="${dz(batas)}" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/><path d="${dz(batas)}" fill="none" stroke="#CFE6B8" stroke-width="14" stroke-linejoin="round"/></g>`);
-const spriteDalam = sprite.filter(diKawasan);
+const spriteDalam = sprite; // semua objek (dalam & luar kawasan) ditampilkan
+
+// perbukitan: gundukan terang-gelap lembut di kawasan hutan (relief bukit)
+const bukit = [];
+bukit.push(`<radialGradient id="gBukit" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".8" stop-color="#0E3B22" stop-opacity=".16"/><stop offset="1" stop-color="#0E3B22" stop-opacity=".26"/></radialGradient>`);
+bukit.push(`<clipPath id="cBukit"><path d="${smooth(hutan, true)}"/></clipPath><g clip-path="url(#cBukit)" filter="url(#b20)">`);
+for (const p of poisson(hutan, 230, () => true)) {
+  const rx = rr(170, 300), ry = rx * rr(0.6, 0.85);
+  bukit.push(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#gBukit)" transform="rotate(${f1(rr(-25, 25))} ${f1(p[0])} ${f1(p[1])})"/>`);
+}
+bukit.push(`</g>`);
+// punggung bukit di tepi hutan (garis kontur lembut)
+for (const d of [40, 110, 190]) bukit.push(`<path d="${smooth(offset(densify(hutan.concat([hutan[0]]), 40), d), true)}" fill="none" stroke="#0E3B22" stroke-opacity=".08" stroke-width="18" clip-path="url(#cBukit)" filter="url(#b8)"/>`);
 
 const ARAH = process.argv[2] ? [Number(process.argv[2])] : [0, 45, 90, 135, 180, 225, 270, 315];
 const DIR = path.join(ROOT, "assets/ilustrasi");
@@ -537,6 +538,7 @@ ${dasar}
 <g>${urut(spriteLaut)}</g>
 ${luar.join("\n")}
 <g>${urut(spriteDalam)}</g>
+${bukit.join("\n")}
 </svg>`;
   fs.writeFileSync(path.join(DIR, `peta-${a}.svg`), svg);
   console.log(`assets/ilustrasi/peta-${a}.svg  ${(svg.length / 1024).toFixed(0)} KB`);
