@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import * as S from "./ilustrasi/simbol.mjs";
 import * as SP from "./ilustrasi/sprite.mjs";
 import * as ISO from "./ilustrasi/isometrik.mjs";
+import * as PG from "./ilustrasi/pohon-gambar.mjs";
 import { defsPulau, lapisPulau } from "./ilustrasi/pulau.mjs";
 
 const { f1 } = S;
@@ -118,9 +119,10 @@ const defs = [S.defsUmum(), defsPulau(), `
   <linearGradient id="gLaut" x1="0" y1="1" x2=".8" y2="0"><stop offset="0" stop-color="#2A6FAE"/><stop offset=".5" stop-color="#3A82C2"/><stop offset="1" stop-color="#5FA3D6"/></linearGradient>
   <pattern id="pPetak" width="70" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><rect width="70" height="46" fill="#CFC59C"/><rect x="3" y="3" width="64" height="40" fill="#D6CEA6"/><path d="M0 0H70M0 0V46" stroke="#EFE8CC" stroke-width="5"/></pattern>`];
 const ids = { pohon: [], kelapa: [], rumah: [] };
-S.DAUN.forEach((c, i) => { defs.push(SP.pohon(`p${i}`, c, R, 13)); ids.pohon.push(`p${i}`); });
-[["#3E8A4E", "#58A563", "#9BD77F"], ["#4A9450", "#62AE62", "#A9DC86"]].forEach((c, i) => { defs.push(SP.kelapa(`c${i}`, c, R, 30)); ids.kelapa.push(`c${i}`); });
-["terakota", "genteng", "merah", "seng", "cokelat"].forEach((a, i) => { defs.push(SP.rumah(`r${i}`, { w: 30, dd: 13, atap: S.ATAP[a], dinding: pick(S.DINDING), dindingSamping: "#D6CABB" })); ids.rumah.push(`r${i}`); });
+defs.push(PG.defsGambar()); // pohon, kelapa, rumah bergambar (gambar dari pengguna)
+[0, 1, 2].forEach((i) => { defs.push(PG.sprite(`p${i}`, PG.POHON[i], 36)); ids.pohon.push(`p${i}`); });
+[0, 1].forEach((i) => { defs.push(PG.sprite(`c${i}`, PG.KELAPA[i], 40)); ids.kelapa.push(`c${i}`); });
+["terakota", "genteng", "merah", "seng", "cokelat"].forEach((a, i) => { defs.push(PG.sprite(`r${i}`, ["rumah-kecil", "rumah-gudang", "rumah-panjang", "rumah-kecil", "rumah-besar"][i], [24, 26, 22, 24, 26][i])); ids.rumah.push(`r${i}`); });
 defs.push(SP.kapal("kapal"), SP.perahu("perahu"), SP.peselancar("selancar"));
 
 // ---------------------------------------------------------------- lapisan tanah (unit peta)

@@ -177,13 +177,17 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 | Aspek | Ketentuan |
 |---|---|
 | Gaya | **Isometrik** (dimetrik 2:1, ala Rod Hunt / Icograms): bangunan diekstrusi dari jejak OSM (dinding berbayang, jendela, atap pelana/limas, garis tepi tipis); pohon, orang, kendaraan, payung sebagai objek tegak |
+| Pohon & semak | **Gambar dari pengguna** (30 Nov 2026): tiga pohon rindang berbatang meliuk, pinus (cemara), dan tiga semak (bulat, kotak, cemara rimbun), alas rumputnya dibuang dan diberi bayangan lembut (`tools/ilustrasi/gambar/`, `pohon-gambar.mjs`); dipakai juga di peta besar. **Kelapa** = dua pohon kelapa cat air dari pengguna; pisang tetap vektor |
+| Rumah | **Gambar rumah dari pengguna** (rumah kecil beratap biru, rumah beratap cokelat tua, rumah panjang, rumah besar berteras) di atas jejak OSM: dipilih dari bentuk & luas jejak, lebar mengikuti jejak, bayangan jejak di bawahnya. Indomaret, minimarket, rumah kayu, dan penginapan tetap diekstrusi. Gambar vektor lama (rumah, pohon, kelapa, semak, masjid) **dihapus dari kode**, bukan ditimpa |
 | Wilayah | Hanya batas wilayah wisata (`pulau`), dibentuk sebagai **pulau di atas awan**: tebing tanah berlapis dengan akar & tepi rumput di sisi darat, **air terjun** di sisi laut/muara, awan di sekeliling & bawah, langit biru muda (CSS) di luar pulau |
 | Laut | Pita laut ±95 m dari garis pantai, ombak & buih, peselancar, kapal & perahu nelayan, banana boat |
 | Tutupan lahan | Hutan, kebun, sawah, lahan terbuka mengikuti **klasifikasi citra satelit** (`data/tutupan.json`); sawah berpetak persegi dengan warna sesuai citra (kering, tergenang, hijau); **tidak ada sawah di kawasan inti** |
 | Sungai | Alur Sungai Cisawarna dari OSM (±18 m), hijau toska, berpohon di tepi, **mengalir sampai muara/laut**; jembatan di setiap jalan yang melintas |
-| Jalan | Jalan OSM abu-abu (aspal/beton); jalur dari Pintu 1 (beton sempit) & Pintu 2 (aspal bermarka) dari koordinat pengguna |
+| Jalan | Jalan OSM abu-abu (aspal/beton), digambar **berlapis** (bayangan → tepi putih → isi → marka) agar simpang menyatu rapi. **Jalur ke pantai menonjol**: jalur Pintu 1 = paving krem (22 unit) **khusus motor**, jalur Pintu 2 = aspal gelap bermarka (30 unit) untuk mobil & motor. Rumah yang terlalu dekat jalur digeser menjauh (±5 m dari tepi jalur) |
+| UMKM, TIC, gazebo | **Gambar dari pengguna**: semua warung & kios titik survei = **lapak bertenda merah-putih**; bangunan kecil lain di tepi pantai = **gazebo beratap genteng** (juga gazebo di sawah); **Gedung TIC** = rumah berhalaman dengan saung. Pin titik hanya untuk TIC (titik BUMDes dihapus) |
+| Kendaraan | Mobil hanya di jalan raya Sawarna–Bayah, jalur Pintu 2, dan **dua parkir mobil** (Parkir Mobil 1 & 2 dekat lapangan, koordinat survei); jalan masuk Pintu 1 & jalan desa di kawasan hanya motor |
 | Bangunan usaha hasil survei | Di setiap titik UMKM/penginapan survei (Google Earth tim KKN) bangunannya digambar sesuai usahanya: **warung** (atap jerami keemasan), **kios** (atap tenda bergaris), **penginapan** (2 lantai, **atap hijau**); bila tidak ada jejak OSM dibuat bangunan kecil baru searah jalan, digeser dari jalur utama; pohon di sekitarnya dibuang agar terlihat |
-| Bangunan khusus | Pintu 1: dua minimarket berpapan nama bergaris, rumah kayu beratap abu, jembatan busur **biru**; masjid (kubah hijau, menara); Gedung TIC (aula beratap pelana toska); panggung bertribun (dinding keramik kuning, tugu putih); tulisan **PANTAI CIANTIR** merah di atas dinding batu |
+| Bangunan khusus | Pintu 1: **Indomaret** (papan merah-kuning-biru) di timur jalan masuk — pada tampilan bawaan 225° Indomaret di **kiri** pintu masuk dan pintu masuk di **kanannya** — lalu minimarket kedua & rumah kayu beratap abu di barat jalan masuk, jembatan busur **biru**; masjid = **gambar masjid berkubah dari pengguna** (tanpa alas rumput); Gedung TIC (gambar rumah berhalaman dari pengguna); panggung bertribun (dinding keramik kuning, tugu putih); tulisan **PANTAI CIANTIR** merah di atas dinding batu |
 | Zona | Tidak diberi warna/paving khusus; tanah mengikuti citra |
 | Arah & sudut | 8 arah (0°–315°) × 3 sudut kamera (Rendah ±22°, Sedang 30°, Tinggi ±43°); tinggi objek mengikuti sudut |
 | Penyajian | Tile WebP transparan per tampilan (`assets/tiles/{arah}[-t38|-t68]/{z}/{x}/{y}.webp`), zoom 16–19, gambar dipangkas ke pulau; zoom halus per ¼ tingkat; peta dikunci sebatas pulau |
@@ -230,6 +234,7 @@ Bahasa:        ID | EN → seluruh teks antarmuka & isi berganti seketika
 | Pop-up: foto 16:9, deskripsi 2–3 kalimat | Pop-up: **foto asli 2:1**, **deskripsi utuh**, kartu bisa digulir dengan tombol menempel di bawah |
 | Ikon terpilih bercincin riak, transisi memudar antar peta | Ikon terpilih membesar 1,1×; perpindahan peta seketika |
 | Titik UMKM contoh; homestay tanpa pin | **114 titik asli**: survei Google Earth (54 UMKM, toilet, loket, parkir, pos penjaga) + **34 penginapan** (survei & Google Maps); kategori baru **Penginapan**; bangunan usaha digambar di titiknya dan **pin dipaskan ke bangunannya** (`js/posisi-survei.js`) |
+| Pin tiap UMKM & penginapan | **Tanpa pin per usaha**: cukup marker kawasan UMKM Pantai & Homestay (tampil di semua zoom); data survei tetap dipakai untuk bangunan usaha di ilustrasi |
 
 ### Perubahan dari v0.6
 

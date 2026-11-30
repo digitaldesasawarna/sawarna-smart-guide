@@ -368,8 +368,8 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-kawasan:focus-visible .kw { outline: 2px solid var(--sw-biru-600); outline-offset: 3px; }
 /* tingkat zoom: jauh = marker kawasan, dekat = titik detail di dalam kawasan; berganti dengan memudar */
 .pin, .pin-kawasan { transition: opacity 200ms ease-out, visibility 0s linear 0s; }
-#map:not(.tingkat-detail) .pin-dalam,
-#map.tingkat-detail .pin-kawasan { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms ease-out, visibility 0s linear 200ms; }
+/* marker kawasan (UMKM, Homestay) tampil di semua zoom: usaha di dalamnya tidak punya pin sendiri */
+#map:not(.tingkat-detail) .pin-dalam { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms ease-out, visibility 0s linear 200ms; }
 
 /* ---------- Pop-up kartu (DESIGN §4.5) ---------- */
 .popup-kartu .leaflet-popup-content-wrapper {
