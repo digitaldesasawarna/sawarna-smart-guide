@@ -95,16 +95,20 @@
     const c = map.project(map.getCenter());
     const jepit = (v, uk, layar) => (uk <= layar ? uk / 2 : Math.min(uk - layar / 2, Math.max(layar / 2, v)));
     const x = jepit(c.x, w * sk, s.x), y = jepit(c.y, h * sk, s.y);
-    if (Math.abs(x - c.x) > 0.5 || Math.abs(y - c.y) > 0.5) map.panTo(map.unproject([x, y]), { animate: !kurangiGerak, duration: 0.3 });
+    if (menjagaBatas || (Math.abs(x - c.x) <= 1 && Math.abs(y - c.y) <= 1)) return;
+    // panTo tanpa animasi memicu moveend seketika → jagaBatas terpanggil lagi; penjaga mencegah rekursi tanpa akhir
+    menjagaBatas = true;
+    try { map.panTo(map.unproject([x, y]), { animate: !kurangiGerak, duration: 0.3 }); } finally { menjagaBatas = false; }
   }
+  let menjagaBatas = false;
   aturZoomMin();
   if (innerWidth < 768 && PETA.pulau) { zoomAwal = map.getMinZoom(); map.setView(pusatAwal, zoomAwal, { animate: false }); }
   map.on("resize", aturZoomMin);
   map.on("moveend", jagaBatas);
-  // ukuran marker mengikuti zoom secara bertahap (CSS --skala-*, transisi 250 ms selaras animasi zoom)
+  // ukuran marker kawasan mengikuti zoom secara bertahap (CSS --skala-kw, transisi 250 ms selaras animasi zoom)
   function aturSkala() {
     const z = map.getZoom(), el = map.getContainer();
-    el.style.setProperty("--skala-pin", Math.min(1.12, Math.max(0.8, 0.8 + (z - 16) * 0.1)).toFixed(3));
+    // pin titik tetap kecil di semua zoom: saat diperbesar jaraknya melebar, bukan ukurannya, sehingga tidak bertumpuk
     el.style.setProperty("--skala-kw", Math.min(1.12, Math.max(0.86, 0.86 + (z - 16) * 0.14)).toFixed(3));
   }
   map.on("zoom", aturSkala);
@@ -131,9 +135,10 @@
       return c.x >= 0 && c.y >= 0 && (c.x + 1) * 256 > k[0] * sk && c.x * 256 < k[2] * sk && (c.y + 1) * 256 > k[1] * sk && c.y * 256 < k[3] * sk;
     },
   });
+  // maxZoom lapisan dibulatkan ke atas: Leaflet membulatkan zoom 20,5 → tile zoom 21 dan menyembunyikan lapisan bila melebihi maxZoom
   const tileIlustrasi = [
-    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minNativeZoom: 16, maxNativeZoom: 18, maxZoom: 19 }),
-    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minZoom: 19, minNativeZoom: 19, maxNativeZoom: 19, maxZoom: 19 }),
+    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minNativeZoom: 16, maxNativeZoom: 18, maxZoom: Math.ceil(config.zoomMaks) }),
+    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minZoom: 19, minNativeZoom: 19, maxNativeZoom: 19, maxZoom: Math.ceil(config.zoomMaks) }),
   ];
   const aturBatasInti = () => {}; // batas tile kini dicek oleh TileIlustrasi._isValidTile
 
@@ -208,7 +213,7 @@
 
   // ================================================================ pin titik
   const ikonPin = (k, diKawasan) => L.divIcon({
-    className: diKawasan ? "pin pin-dalam" : "pin", iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -16],
+    className: diKawasan ? "pin pin-dalam" : "pin", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -13],
     html: `<div class="pin-bulat" style="--c:${k.warna}">${ikon(k.ikon)}</div>`,
   });
   const grupKategori = {};

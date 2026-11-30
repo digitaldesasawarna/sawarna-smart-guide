@@ -3,7 +3,7 @@
  * Koordinat [lat, lng] (WGS84). Teks dwibahasa: kolom biasa = Indonesia, akhiran _en = Inggris.
  * Titik layanan memakai kolom yang sama dengan Google Sheets pokdarwis (docs/PRD.md §7):
  *   id, kategori, nama, nama_en, lat, lng, deskripsi, deskripsi_en, whatsapp, jam, foto, aktif
- * Semua titik di bawah masih DATA CONTOH (contoh: true) sampai survei lapangan.
+ * Titik bertanda survei: true berasal dari survei tim (Google Earth); contoh: true masih DATA CONTOH.
  * whatsapp: isi HANYA dengan izin pemilik, format 62xxxxxxxxxx.
  */
 window.PETA = {
@@ -11,7 +11,7 @@ window.PETA = {
     pusat: [-6.9850, 106.3087], // tengah antara dua kawasan (UMKM & Homestay)
     zoomAwal: 17,
     zoomMin: 15, // pulau utuh muat di layar HP
-    zoomMaks: 19,
+    zoomMaks: 20.5, // di atas 19 tile zoom 19 diperbesar (±2,8×) agar pin yang rapat bisa dipisahkan
     arahAwal: 225, // menghadap pantai (Barat Daya) — PRD F9
     visitSawarna: "https://visitsawarna.com",
     pesanWhatsApp: {
@@ -23,7 +23,7 @@ window.PETA = {
   // Peta ilustrasi: tile WebP hasil tools/gen-ilustrasi.mjs + tools/render-tiles.mjs.
   // Batas HARUS sama dengan data/geografi.json → batasGambar. Zoom 19 hanya ada di kawasan inti.
   ilustrasi: {
-    tiles: "assets/tiles/{arah}/{z}/{x}/{y}.webp?v=iso14", // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
+    tiles: "assets/tiles/{arah}/{z}/{x}/{y}.webp?v=iso16", // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
     batas: [[-6.9960, 106.2960], [-6.9735, 106.3180]],
     marginInti: 0.0015,
   },
@@ -37,6 +37,7 @@ window.PETA = {
   // Kategori titik: warna (diredam, DESIGN §2) + ikon garis (js/ikon.js)
   kategori: {
     kuliner:     { label: "Kuliner & UMKM",   label_en: "Food & shops",      ikon: "toko",     warna: "#C9822B" },
+    penginapan:  { label: "Penginapan",       label_en: "Places to stay",    ikon: "rumah",    warna: "#4E9F6A" },
     sewa:        { label: "Sewa & Jasa",      label_en: "Rentals",           ikon: "selancar", warna: "#2A8FA5" },
     fasilitas:   { label: "Tiket & Parkir",   label_en: "Tickets & parking", ikon: "tiket",    warna: "#6E5AA8" },
     dasar:       { label: "Toilet & Ibadah",  label_en: "Toilets & prayer",  ikon: "toilet",   warna: "#6B7A8F" },
@@ -101,7 +102,7 @@ window.PETA = {
       nama: "Kawasan Homestay", nama_en: "Homestay area",
       warna: "#4E9F6A", ikon: "rumah",
       label: [-6.98235, 106.3088],
-      tautan: "visitSawarna", // homestay tidak punya pin; arahkan ke visitsawarna.com (PRD F2)
+      tautan: "visitSawarna", // penginapan hasil survei punya pin sendiri; homestay lain lewat visitsawarna.com
       deskripsi: "Rumah warga yang menyediakan penginapan, 5–10 menit jalan kaki ke pantai.",
       deskripsi_en: "Village homes offering stays, a 5–10 minute walk from the beach.",
       koordinat: [
@@ -171,35 +172,130 @@ window.PETA = {
     ],
   },
 
-  // Titik layanan (data contoh). Homestay tidak diberi pin — lihat zona-homestay.
+  // Titik layanan. Bagian <survei> = koordinat asli dari proyek Google Earth tim KKN; sisanya masih data contoh.
   titik: [
+    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (proyek Google Earth tim KKN, 30 Nov 2026)
+    { id: "warung", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.983786, lng: 106.309563, survei: true, aktif: true },
+    { id: "toko-baju", kategori: "kuliner", nama: "Toko Baju", nama_en: "Toko Baju", lat: -6.983839, lng: 106.309516, survei: true, aktif: true },
+    { id: "warung-bu-yuli", kategori: "kuliner", nama: "Warung Bu Yuli", nama_en: "Warung Bu Yuli", lat: -6.983825, lng: 106.309413, survei: true, aktif: true },
+    { id: "toko-nur-alam", kategori: "kuliner", nama: "Toko Nur Alam", nama_en: "Toko Nur Alam", lat: -6.984393, lng: 106.309253, survei: true, aktif: true },
+    { id: "toko-baju-2", kategori: "kuliner", nama: "Toko Baju", nama_en: "Toko Baju", lat: -6.984242, lng: 106.309421, survei: true, aktif: true },
+    { id: "toko-jual-asin-jambal", kategori: "kuliner", nama: "Toko Jual Asin Jambal", nama_en: "Toko Jual Asin Jambal", lat: -6.984304, lng: 106.309294, survei: true, aktif: true },
+    { id: "bensin-eceran", kategori: "kuliner", nama: "Bensin Eceran", nama_en: "Bensin Eceran", lat: -6.984473, lng: 106.309371, survei: true, aktif: true },
+    { id: "warung-makan-sangkuriang-ma-ue", kategori: "kuliner", nama: "Warung Makan Sangkuriang Ma UE", nama_en: "Warung Makan Sangkuriang Ma UE", lat: -6.984608, lng: 106.30931, survei: true, aktif: true },
+    { id: "bumdes-sawarna", kategori: "info", nama: "BUMDes Sawarna", nama_en: "BUMDes Sawarna (village enterprise)", lat: -6.98463, lng: 106.309066, survei: true, aktif: true },
+    { id: "warung-bakso", kategori: "kuliner", nama: "Warung Bakso", nama_en: "Warung Bakso", lat: -6.984523, lng: 106.309221, survei: true, aktif: true },
+    { id: "tempat-pembuatan-tatto", kategori: "sewa", nama: "Tempat Pembuatan Tatto", nama_en: "Tempat Pembuatan Tatto", lat: -6.984977, lng: 106.309171, survei: true, aktif: true },
+    { id: "warung-bakaran-seafood", kategori: "kuliner", nama: "Warung Bakaran Seafood", nama_en: "Warung Bakaran Seafood", lat: -6.985292, lng: 106.308861, survei: true, aktif: true },
+    { id: "warung-mainan", kategori: "kuliner", nama: "Warung Mainan", nama_en: "Warung Mainan", lat: -6.984816, lng: 106.309217, survei: true, aktif: true },
+    { id: "poskespan", kategori: "keselamatan", nama: "Poskespan", nama_en: "Village health post", lat: -6.984792, lng: 106.308671, survei: true, aktif: true },
+    { id: "masjid", kategori: "dasar", nama: "Masjid Nurul Barokah", nama_en: "Nurul Barokah Mosque", lat: -6.984607, lng: 106.308768, survei: true, aktif: true },
+    { id: "balai-warga", kategori: "info", nama: "Balai Warga", nama_en: "Community hall", lat: -6.98505, lng: 106.308753, survei: true, aktif: true },
+    { id: "warung-2", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.985244, lng: 106.308913, survei: true, perluCek: true, aktif: true },
+    { id: "toilet-umum", kategori: "dasar", nama: "Toilet Umum", nama_en: "Public toilet", lat: -6.985216, lng: 106.30894, survei: true, aktif: true },
+    { id: "bakso-azqila-az-travel", kategori: "kuliner", nama: "Bakso Azqila & Az Travel", nama_en: "Bakso Azqila & Az Travel", lat: -6.985192, lng: 106.308965, survei: true, aktif: true },
+    { id: "baso-barokah", kategori: "kuliner", nama: "Baso Barokah", nama_en: "Baso Barokah", lat: -6.985149, lng: 106.309009, survei: true, aktif: true },
+    { id: "warung-golosir-ibu-tati-dan-eceran", kategori: "kuliner", nama: "Warung Golosir Ibu Tati dan Eceran", nama_en: "Warung Golosir Ibu Tati dan Eceran", lat: -6.985099, lng: 106.309051, survei: true, aktif: true },
+    { id: "warung-kang-yanto-hokky", kategori: "kuliner", nama: "Warung Kang Yanto Hokky", nama_en: "Warung Kang Yanto Hokky", lat: -6.985543, lng: 106.308624, survei: true, aktif: true },
+    { id: "toilet", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.985433, lng: 106.308624, survei: true, aktif: true },
+    { id: "toko-baju-3", kategori: "kuliner", nama: "Toko Baju", nama_en: "Toko Baju", lat: -6.985469, lng: 106.308603, survei: true, aktif: true },
+    { id: "warung-pak-ade", kategori: "kuliner", nama: "Warung Pak Ade", nama_en: "Warung Pak Ade", lat: -6.9855, lng: 106.308563, survei: true, aktif: true },
+    { id: "bim-bim-warung", kategori: "kuliner", nama: "Bim Bim Warung", nama_en: "Bim Bim Warung", lat: -6.985579, lng: 106.308674, survei: true, aktif: true },
+    { id: "warung-pati-bungsu", kategori: "kuliner", nama: "Warung Pati Bungsu", nama_en: "Warung Pati Bungsu", lat: -6.985647, lng: 106.308741, survei: true, aktif: true },
+    { id: "warung-perindu", kategori: "kuliner", nama: "Warung Perindu", nama_en: "Warung Perindu", lat: -6.9857, lng: 106.308781, survei: true, aktif: true },
+    { id: "warung-ibu-een", kategori: "kuliner", nama: "Warung Ibu Een", nama_en: "Warung Ibu Een", lat: -6.985788, lng: 106.308857, survei: true, aktif: true },
+    { id: "warung-kakak-rika", kategori: "kuliner", nama: "Warung Kakak Rika", nama_en: "Warung Kakak Rika", lat: -6.985869, lng: 106.308953, survei: true, aktif: true },
+    { id: "warung-noni-uju", kategori: "kuliner", nama: "Warung Noni Uju", nama_en: "Warung Noni Uju", lat: -6.985985, lng: 106.309036, survei: true, aktif: true },
+    { id: "mie-ayam-baso-teh-yeyen", kategori: "kuliner", nama: "Mie Ayam Baso Teh Yeyen", nama_en: "Mie Ayam Baso Teh Yeyen", lat: -6.986065, lng: 106.309045, survei: true, aktif: true },
+    { id: "pos-balawista", kategori: "keselamatan", nama: "Pos Penjaga Pantai", nama_en: "Lifeguard post", lat: -6.985794, lng: 106.308637, survei: true, aktif: true },
+    { id: "samudra-seafood", kategori: "kuliner", nama: "Samudra Seafood", nama_en: "Samudra Seafood", lat: -6.985442, lng: 106.308514, survei: true, aktif: true },
+    { id: "toilet-2", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.985422, lng: 106.308548, survei: true, aktif: true },
+    { id: "warung-sawung-raya", kategori: "kuliner", nama: "Warung Sawung Raya", nama_en: "Warung Sawung Raya", lat: -6.985411, lng: 106.308479, survei: true, aktif: true },
+    { id: "kedai-ciantir", kategori: "kuliner", nama: "Kedai Ciantir", nama_en: "Kedai Ciantir", lat: -6.985262, lng: 106.308354, survei: true, aktif: true },
+    { id: "warung-mama-amel", kategori: "kuliner", nama: "Warung Mama Amel", nama_en: "Warung Mama Amel", lat: -6.985221, lng: 106.308308, survei: true, aktif: true },
+    { id: "warung-pasir-putih", kategori: "kuliner", nama: "Warung Pasir Putih", nama_en: "Warung Pasir Putih", lat: -6.985125, lng: 106.308218, survei: true, aktif: true },
+    { id: "toilet-3", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.985189, lng: 106.308343, survei: true, aktif: true },
+    { id: "toilet-4", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.985076, lng: 106.308271, survei: true, aktif: true },
+    { id: "warung-ibu-ria", kategori: "kuliner", nama: "Warung Ibu Ria", nama_en: "Warung Ibu Ria", lat: -6.985082, lng: 106.308176, survei: true, aktif: true },
+    { id: "warung-dan-lesehan-si-madu", kategori: "kuliner", nama: "Warung dan Lesehan Si Madu", nama_en: "Warung dan Lesehan Si Madu", lat: -6.98502, lng: 106.308136, survei: true, aktif: true },
+    { id: "toilet-5", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.985028, lng: 106.308182, survei: true, aktif: true },
+    { id: "warung-dan-penginapan-si-madu-ovik", kategori: "penginapan", nama: "Warung dan Penginapan Si Madu Ovik", nama_en: "Warung dan Penginapan Si Madu Ovik", lat: -6.984982, lng: 106.308072, survei: true, aktif: true },
+    { id: "toilet-6", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984947, lng: 106.308076, survei: true, aktif: true },
+    { id: "warung-satria", kategori: "kuliner", nama: "Warung Satria", nama_en: "Warung Satria", lat: -6.984922, lng: 106.308029, survei: true, aktif: true },
+    { id: "toilet-umum-2", kategori: "dasar", nama: "Toilet Umum", nama_en: "Public toilet", lat: -6.98476, lng: 106.307953, survei: true, aktif: true },
+    { id: "penginapan-lesehan-ibu-lilis", kategori: "penginapan", nama: "Penginapan Lesehan Ibu Lilis", nama_en: "Penginapan Lesehan Ibu Lilis", lat: -6.984794, lng: 106.307904, survei: true, aktif: true },
+    { id: "warung-mama-sani", kategori: "kuliner", nama: "Warung Mama Sani", nama_en: "Warung Mama Sani", lat: -6.984753, lng: 106.307871, survei: true, aktif: true },
+    { id: "toilet-7", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984737, lng: 106.307854, survei: true, aktif: true },
+    { id: "warung-mama-ainun", kategori: "kuliner", nama: "Warung Mama Ainun", nama_en: "Warung Mama Ainun", lat: -6.984707, lng: 106.307832, survei: true, aktif: true },
+    { id: "warung-mama-afin", kategori: "kuliner", nama: "Warung Mama Afin", nama_en: "Warung Mama Afin", lat: -6.984646, lng: 106.307775, survei: true, aktif: true },
+    { id: "toilet-8", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984609, lng: 106.30783, survei: true, aktif: true },
+    { id: "warung-mama-salim", kategori: "kuliner", nama: "Warung Mama Salim", nama_en: "Warung Mama Salim", lat: -6.984575, lng: 106.307722, survei: true, aktif: true },
+    { id: "warung-mama-nara", kategori: "kuliner", nama: "Warung Mama Nara", nama_en: "Warung Mama Nara", lat: -6.984535, lng: 106.307682, survei: true, aktif: true },
+    { id: "toilet-9", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984505, lng: 106.307722, survei: true, aktif: true },
+    { id: "warung-mama-yayah", kategori: "kuliner", nama: "Warung Mama Yayah", nama_en: "Warung Mama Yayah", lat: -6.984498, lng: 106.307648, survei: true, aktif: true },
+    { id: "warung-mama-salira", kategori: "kuliner", nama: "Warung Mama Salira", nama_en: "Warung Mama Salira", lat: -6.984618, lng: 106.307746, survei: true, aktif: true },
+    { id: "warung-pasput-mama-maura", kategori: "kuliner", nama: "Warung Pasput Mama Maura", nama_en: "Warung Pasput Mama Maura", lat: -6.984464, lng: 106.307616, survei: true, aktif: true },
+    { id: "warung-teh-susan", kategori: "kuliner", nama: "Warung Teh Susan", nama_en: "Warung Teh Susan", lat: -6.984426, lng: 106.307579, survei: true, aktif: true },
+    { id: "warung-mama-lovi", kategori: "kuliner", nama: "Warung Mama Lovi", nama_en: "Warung Mama Lovi", lat: -6.984382, lng: 106.307543, survei: true, aktif: true },
+    { id: "pecel-lele-dan-ayam-bu-leni", kategori: "kuliner", nama: "Pecel Lele dan Ayam Bu Leni", nama_en: "Pecel Lele dan Ayam Bu Leni", lat: -6.984356, lng: 106.307516, survei: true, aktif: true },
+    { id: "toilet-10", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984302, lng: 106.307571, survei: true, aktif: true },
+    { id: "seblak-ruhai", kategori: "kuliner", nama: "Seblak Ruhai", nama_en: "Seblak Ruhai", lat: -6.98432, lng: 106.307483, survei: true, aktif: true },
+    { id: "warung-mama-dhearafka", kategori: "kuliner", nama: "Warung Mama DheaRafka", nama_en: "Warung Mama DheaRafka", lat: -6.984289, lng: 106.307455, survei: true, aktif: true },
+    { id: "warung-kopi", kategori: "kuliner", nama: "Warung Kopi", nama_en: "Warung Kopi", lat: -6.984213, lng: 106.307397, survei: true, perluCek: true, aktif: true },
+    { id: "warung-oren-mama-dini", kategori: "kuliner", nama: "Warung Oren Mama Dini", nama_en: "Warung Oren Mama Dini", lat: -6.984079, lng: 106.307265, survei: true, aktif: true },
+    { id: "warung-teh-eron", kategori: "kuliner", nama: "Warung Teh Eron", nama_en: "Warung Teh Eron", lat: -6.98399, lng: 106.307148, survei: true, aktif: true },
+    { id: "warung-ibu-yuana", kategori: "kuliner", nama: "Warung Ibu Yuana", nama_en: "Warung Ibu Yuana", lat: -6.983962, lng: 106.307117, survei: true, aktif: true },
+    { id: "toilet-11", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984589, lng: 106.307779, survei: true, aktif: true },
+    { id: "toilet-12", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984489, lng: 106.307683, survei: true, aktif: true },
+    { id: "parkir-mobil-2", kategori: "fasilitas", nama: "Parkir Mobil 2", nama_en: "Car park 2", lat: -6.980528, lng: 106.306566, survei: true, aktif: true },
+    { id: "parkir-wisata", kategori: "fasilitas", nama: "Parkir Mobil 1", nama_en: "Car park 1", lat: -6.980367, lng: 106.306832, survei: true, aktif: true },
+    { id: "pintu-masuk-2", kategori: "akses", nama: "Pintu Masuk Ciantir 2", nama_en: "Ciantir Entrance 2", lat: -6.978961, lng: 106.306656, survei: true, aktif: true },
+    { id: "warkop-kencana", kategori: "kuliner", nama: "Warkop Kencana", nama_en: "Warkop Kencana", lat: -6.978953, lng: 106.306588, survei: true, aktif: true },
+    { id: "loket-tiket-pintu-masuk-2", kategori: "fasilitas", nama: "Loket Tiket Pintu Masuk 2", nama_en: "Entrance 2 ticket booth", lat: -6.980631, lng: 106.306671, survei: true, aktif: true },
+    { id: "papan-jalur-evakuasi", kategori: "keselamatan", nama: "Papan Jalur Evakuasi", nama_en: "Evacuation route sign", lat: -6.981699, lng: 106.306988, survei: true, aktif: true },
+    { id: "warung-sawarna-indah", kategori: "kuliner", nama: "Warung Sawarna Indah", nama_en: "Warung Sawarna Indah", lat: -6.980516, lng: 106.306843, survei: true, aktif: true },
+    { id: "jasa-vermak", kategori: "sewa", nama: "Jasa Vermak", nama_en: "Jasa Vermak", lat: -6.981919, lng: 106.307098, survei: true, aktif: true },
+    { id: "homestay-sawarna-hokky-2", kategori: "penginapan", nama: "Homestay Sawarna Hokky 2", nama_en: "Homestay Sawarna Hokky 2", lat: -6.984169, lng: 106.30912, survei: true, aktif: true },
+    { id: "warung-3", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.984035, lng: 106.308895, survei: true, aktif: true },
+    { id: "villa-satria", kategori: "penginapan", nama: "Villa Satria", nama_en: "Villa Satria", lat: -6.983883, lng: 106.308895, survei: true, aktif: true },
+    { id: "penginapan-tegar", kategori: "penginapan", nama: "Penginapan Tegar", nama_en: "Penginapan Tegar", lat: -6.98389, lng: 106.308653, survei: true, aktif: true },
+    { id: "warung-4", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.983815, lng: 106.30868, survei: true, aktif: true },
+    { id: "homestay-sawarna-d-senctaury", kategori: "penginapan", nama: "Homestay Sawarna D'Senctaury", nama_en: "Homestay Sawarna D'Senctaury", lat: -6.9814556, lng: 106.3098928, survei: true, aktif: true },
+    { id: "d-rimba-homestay", kategori: "penginapan", nama: "D'rimba Homestay", nama_en: "D'rimba Homestay", lat: -6.9814007, lng: 106.3099997, survei: true, aktif: true },
+    { id: "penginapan-2-putri-sawarna", kategori: "penginapan", nama: "Penginapan 2 Putri Sawarna", nama_en: "Penginapan 2 Putri Sawarna", lat: -6.981198, lng: 106.309761, survei: true, aktif: true },
+    { id: "opik-homestay-sawarna", kategori: "penginapan", nama: "Opik Homestay Sawarna", nama_en: "Opik Homestay Sawarna", lat: -6.981613, lng: 106.310088, survei: true, aktif: true },
+    { id: "andrew-homestay-sawarna", kategori: "penginapan", nama: "Andrew Homestay Sawarna", nama_en: "Andrew Homestay Sawarna", lat: -6.9800238, lng: 106.3100962, survei: true, aktif: true },
+    { id: "penginapan-cantika", kategori: "penginapan", nama: "Penginapan Cantika", nama_en: "Penginapan Cantika", lat: -6.9827299, lng: 106.3082991, survei: true, aktif: true },
+    { id: "homestay-penginapan-sawarna-indah", kategori: "penginapan", nama: "Homestay & Penginapan Sawarna Indah", nama_en: "Homestay & Penginapan Sawarna Indah", lat: -6.982405, lng: 106.3071452, survei: true, aktif: true },
+    { id: "andra-homestay", kategori: "penginapan", nama: "Andra Homestay", nama_en: "Andra Homestay", lat: -6.9806652, lng: 106.3104795, survei: true, aktif: true },
+    { id: "sawarna-batu-dua-homestay", kategori: "penginapan", nama: "Sawarna Batu Dua Homestay", nama_en: "Sawarna Batu Dua Homestay", lat: -6.9815672, lng: 106.3092695, survei: true, aktif: true },
+    { id: "saung-akinini-sawarna", kategori: "penginapan", nama: "Saung Akinini Sawarna", nama_en: "Saung Akinini Sawarna", lat: -6.978982, lng: 106.3071593, survei: true, aktif: true },
+    { id: "penginapan-villa-berkah-izzul", kategori: "penginapan", nama: "Penginapan Villa Berkah Izzul", nama_en: "Penginapan Villa Berkah Izzul", lat: -6.9787909, lng: 106.3067202, survei: true, aktif: true },
+    { id: "bintang-sawarna-1-by-arba", kategori: "penginapan", nama: "Bintang Sawarna 1 By ARBA", nama_en: "Bintang Sawarna 1 By ARBA", lat: -6.9818766, lng: 106.3060747, survei: true, aktif: true },
+    { id: "restu-home-stay", kategori: "penginapan", nama: "Restu Home Stay", nama_en: "Restu Home Stay", lat: -6.982604, lng: 106.3096386, survei: true, aktif: true },
+    { id: "sawarna-penginapan-mega-aura", kategori: "penginapan", nama: "Sawarna Penginapan Mega Aura", nama_en: "Sawarna Penginapan Mega Aura", lat: -6.9822062, lng: 106.3097911, survei: true, aktif: true },
+    { id: "villa-buk-elsa", kategori: "penginapan", nama: "Villa Buk Elsa", nama_en: "Villa Buk Elsa", lat: -6.9812832, lng: 106.3087538, survei: true, aktif: true },
+    { id: "anugrah", kategori: "penginapan", nama: "Anugrah", nama_en: "Anugrah", lat: -6.981668, lng: 106.308151, survei: true, aktif: true },
+    { id: "villa-mulan-sawarna", kategori: "penginapan", nama: "Villa Mulan Sawarna", nama_en: "Villa Mulan Sawarna", lat: -6.9825717, lng: 106.3090468, survei: true, aktif: true },
+    { id: "aliya-homestay", kategori: "penginapan", nama: "Aliya Homestay", nama_en: "Aliya Homestay", lat: -6.9831215, lng: 106.3100838, survei: true, aktif: true },
+    { id: "penginapan-amira", kategori: "penginapan", nama: "Penginapan Amira", nama_en: "Penginapan Amira", lat: -6.983456, lng: 106.3097906, survei: true, aktif: true },
+    { id: "rindu-alam-sawarna", kategori: "penginapan", nama: "Rindu Alam Sawarna", nama_en: "Rindu Alam Sawarna", lat: -6.9817538, lng: 106.3100925, survei: true, aktif: true },
+    { id: "penginapan-virgi-sawarna", kategori: "penginapan", nama: "Penginapan Virgi Sawarna", nama_en: "Penginapan Virgi Sawarna", lat: -6.9820347, lng: 106.3101789, survei: true, aktif: true },
+    { id: "homestay-aldista", kategori: "penginapan", nama: "Homestay Aldista", nama_en: "Homestay Aldista", lat: -6.9821821, lng: 106.3099433, survei: true, aktif: true },
+    { id: "vila-sawarna-the-view", kategori: "penginapan", nama: "Vila Sawarna The View", nama_en: "Vila Sawarna The View", lat: -6.9825071, lng: 106.3101049, survei: true, aktif: true },
+    { id: "homestay-widi-sawarna", kategori: "penginapan", nama: "Homestay Widi Sawarna", nama_en: "Homestay Widi Sawarna", lat: -6.983244, lng: 106.3096436, survei: true, aktif: true },
+    { id: "warung-dan-penginapan-asoy-geboy", kategori: "penginapan", nama: "Warung dan Penginapan Asoy Geboy", nama_en: "Warung dan Penginapan Asoy Geboy", lat: -6.9825528, lng: 106.3059362, survei: true, aktif: true },
+    { id: "pantai-sawarna-penginapan-asoy-geboy", kategori: "penginapan", nama: "Pantai Sawarna Penginapan Asoy Geboy", nama_en: "Pantai Sawarna Penginapan Asoy Geboy", lat: -6.9809273, lng: 106.3067286, survei: true, aktif: true },
+    { id: "andrew-batara", kategori: "penginapan", nama: "Andrew Batara", nama_en: "Andrew Batara", lat: -6.9824636, lng: 106.3095707, survei: true, aktif: true },
+    { id: "batara-2-sawarna", kategori: "penginapan", nama: "Batara 2 Sawarna", nama_en: "Batara 2 Sawarna", lat: -6.9834364, lng: 106.3093895, survei: true, aktif: true },
+    { id: "pondok-bella", kategori: "penginapan", nama: "Pondok Bella", nama_en: "Pondok Bella", lat: -6.9826772, lng: 106.3095348, survei: true, aktif: true },
+    // </survei>
     // Koordinat pintu masuk dari Google Maps (dikirim pengguna, 27 Nov 2026). Loket tiket berada di titik Pintu 1.
     { id: "pintu-masuk", kategori: "akses", nama: "Pintu Masuk Ciantir 1 & Loket Tiket", nama_en: "Ciantir Entrance 1 & ticket booth", lat: -6.979842, lng: 106.310189, jam: "24 jam",
       deskripsi: "Khusus motor, lewat jembatan biru. Bayar retribusi masuk di loket di sini.", deskripsi_en: "Motorbikes only, across the blue bridge. Pay the entrance fee at the booth here.", contoh: true, aktif: true },
-    { id: "parkir-wisata", kategori: "fasilitas", nama: "Parkir Wisata Pantai Ciantir", nama_en: "Ciantir Beach visitor parking", lat: -6.980319, lng: 106.306825, jam: "24 jam",
-      deskripsi: "Tempat parkir mobil dan motor di jalur dari Pintu Masuk Ciantir 2.", deskripsi_en: "Car and motorbike parking on the route from Ciantir Entrance 2.", contoh: true, aktif: true },
-    { id: "pintu-masuk-2", kategori: "akses", nama: "Pintu Masuk Ciantir 2", nama_en: "Ciantir Entrance 2", lat: -6.978961, lng: 106.306647, jam: "24 jam",
-      deskripsi: "Bisa dilalui mobil dan motor.", deskripsi_en: "Open to cars and motorbikes.", contoh: true, aktif: true },
-    { id: "warung-seafood", kategori: "kuliner", nama: "Warung Seafood Bu Ani", nama_en: "Bu Ani's Seafood", lat: -6.98532, lng: 106.30844, jam: "08.00–21.00", whatsapp: "",
-      deskripsi: "Ikan dan cumi bakar segar hasil tangkapan nelayan setempat.", deskripsi_en: "Fresh grilled fish and squid from local fishermen.", contoh: true, aktif: true },
-    { id: "warung-kelapa", kategori: "kuliner", // di luar wilayah Ciantir (pulau) → tidak ditampilkan
-      nama: "Kelapa Muda Pak Udin", nama_en: "Pak Udin's Coconuts", lat: -6.98719, lng: 106.30926, jam: "07.00–18.30", whatsapp: "",
-      deskripsi: "Kelapa muda dan gorengan sambil menunggu matahari terbenam.", deskripsi_en: "Young coconuts and fritters while you wait for sunset.", contoh: true, aktif: false },
-    { id: "oleh-oleh", kategori: "kuliner", nama: "Oleh-oleh Khas Sawarna", nama_en: "Sawarna Souvenirs", lat: -6.98620, lng: 106.30905, jam: "08.00–20.00", whatsapp: "",
-      deskripsi: "Keripik, ikan asin, dan kerajinan tangan warga.", deskripsi_en: "Chips, salted fish and local handicrafts.", contoh: true, aktif: true },
-    { id: "kopi-pantai", kategori: "kuliner", nama: "Kopi Pantai Ciantir", nama_en: "Ciantir Beach Coffee", lat: -6.98380, lng: 106.30700, jam: "07.00–22.00", whatsapp: "",
-      deskripsi: "Kopi tubruk dan mi rebus dengan pemandangan laut.", deskripsi_en: "Local coffee and noodles with a sea view.", contoh: true, aktif: true },
-    { id: "sewa-surfing", kategori: "sewa", nama: "Sewa Papan Selancar Ciantir", nama_en: "Ciantir Surf Rental", lat: -6.98478, lng: 106.30775, jam: "07.00–17.00", whatsapp: "",
-      deskripsi: "Papan selancar, bodyboard, dan instruktur lokal.", deskripsi_en: "Surfboards, bodyboards and local instructors.", contoh: true, aktif: true },
-    { id: "kamar-bilas", kategori: "dasar", nama: "Toilet & Kamar Bilas", nama_en: "Toilets & showers", lat: -6.98599, lng: 106.30871, jam: "06.00–19.00",
-      deskripsi: "Toilet umum dan kamar bilas air tawar.", deskripsi_en: "Public toilets and freshwater showers.", contoh: true, aktif: true },
-    // Koordinat masjid, TIC, dan Pantai Ciantir dari Google Maps (dikirim pengguna, 27 Nov 2026)
-    { id: "masjid", kategori: "dasar", nama: "Masjid", nama_en: "Mosque", lat: -6.984608, lng: 106.308764, jam: "24 jam",
-      deskripsi: "Masjid dengan tempat wudu, dekat pantai.", deskripsi_en: "Mosque with an ablution area, near the beach.", contoh: true, aktif: true },
+    // Koordinat TIC dari Google Maps (dikirim pengguna, 27 Nov 2026)
     { id: "tic", kategori: "info", nama: "Gedung TIC (Tourists International Center)", nama_en: "TIC building (Tourists International Center)", lat: -6.984636, lng: 106.309047,
       deskripsi: "Pusat informasi wisata: tanya rute, keselamatan, dan layanan di Pantai Ciantir.", deskripsi_en: "Visitor information centre: ask about routes, safety and services at Ciantir Beach.", contoh: true, aktif: true },
-    { id: "pos-balawista", kategori: "keselamatan", nama: "Pos Balawista", nama_en: "Lifeguard post", lat: -6.98505, lng: 106.30734, jam: "07.00–17.00",
-      deskripsi: "Pos penjaga pantai. Laporkan keadaan darurat di sini.", deskripsi_en: "Lifeguard post. Report emergencies here.", contoh: true, aktif: true },
     { id: "titik-kumpul", kategori: "keselamatan", nama: "Titik Kumpul Evakuasi", nama_en: "Evacuation assembly point", lat: -6.98200, lng: 106.30985,
       deskripsi: "Tujuan evakuasi saat peringatan tsunami. Tunggu di sini sampai ada pengumuman aman.", deskripsi_en: "Go here after a tsunami warning. Wait until it is declared safe.", contoh: true, aktif: true },
     { id: "spot-surfing", kategori: "spot", nama: "Spot Selancar Ciantir", nama_en: "Ciantir Surf Break", lat: -6.98532, lng: 106.30584, jam: "Pagi, April–Oktober",
@@ -209,5 +305,5 @@ window.PETA = {
   ],
 
   // Kode titik QR (?dari=...) → id titik tempat QR dipasang
-  qr: { gerbang: "pintu-masuk", loket: "pintu-masuk", gerbang2: "pintu-masuk-2", umkm: "warung-seafood", balawista: "pos-balawista" },
+  qr: { gerbang: "pintu-masuk", loket: "pintu-masuk", gerbang2: "pintu-masuk-2", umkm: "samudra-seafood", balawista: "pos-balawista" },
 };

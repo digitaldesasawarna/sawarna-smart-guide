@@ -5,7 +5,7 @@
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const { t, d } = window.I18N;
-  const KATEGORI_WA = ["kuliner", "sewa"];
+  const KATEGORI_WA = ["kuliner", "sewa", "penginapan"];
 
   function foto(tt, k) {
     const src = tt.foto || `assets/foto/${tt.id}.webp`;

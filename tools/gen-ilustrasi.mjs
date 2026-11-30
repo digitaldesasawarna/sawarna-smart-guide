@@ -693,6 +693,51 @@ for (const ujung of [laut.at(-2)]) for (let i = 0; i < 6; i++) {
   sprite.push({ x: p[0], y: p[1], id: "batu2", s: rr(1, 1.6) });
 }
 
+// ================================================================ UMKM & penginapan hasil survei (PETA.titik bertanda survei)
+const posisiSurvei = []; // { t: titik, g: bangunan yang mewakilinya } → posisi pin dipaskan ke bangunan (js/posisi-survei.js)
+// Bangunan OSM di titik survei diberi jenis sesuai usahanya (warung/kios/penginapan). Bila di titik itu tidak ada
+// jejak OSM, dibuat bangunan kecil baru searah jalan terdekat (pohon & objek yang tertimpa dibuang).
+if (NY) {
+  const JENIS = { kuliner: "warung", sewa: "kios", penginapan: "penginapan" };
+  const UKURAN = { warung: [12, 9], kios: [10, 8], penginapan: [20, 15] }; // unit (1 unit ≈ 0,55 m)
+  const PRIORITAS = { kios: 0, warung: 1, penginapan: 2 }; // satu bangunan memuat beberapa usaha: jenis terkuat menang
+  const pakai = (g, jenis) => {
+    if (jenis === "warung" && luasPoly(g.poly) * 0.3 < 22) jenis = "kios"; // bangunan < ±22 m² digambar sebagai kios
+    if (!g.survei || PRIORITAS[jenis] > PRIORITAS[g.jenis]) g.jenis = jenis;
+    g.survei = true;
+  };
+  let cocok = 0, baru = 0; const lewat = [], log = [];
+  // pohon & objek berdiri di dalam/sekitar bangunan dibuang agar bangunan usaha terlihat (tajuk pohon tidak menutupinya)
+  const bersihkan = (poly, c) => { const luas = poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.6, c[1] + (y - c[1]) * 1.6]);
+    for (let i = sprite.length - 1; i >= 0; i--) { const q = [sprite[i].x, sprite[i].y]; if (inside(q, luas) || distLine(q, [...poly, poly[0]]) < 14) sprite.splice(i, 1); } };
+  for (const t of PETA.titik.filter((x) => x.survei && JENIS[x.kategori])) {
+    let c = P([t.lat, t.lng]); const jenis = JENIS[t.kategori];
+    let g = daftarGedung.find((b) => inside(c, b.poly)), m = 10;
+    if (!g) for (const b of daftarGedung) { const dd = Math.hypot(b.c[0] - c[0], b.c[1] - c[1]); if (dd < m) { m = dd; g = b; } }
+    if (g) { pakai(g, jenis); bersihkan(g.poly, g.c); posisiSurvei.push({ t, g }); log.push(`${t.nama}: OSM ${g.osm} → ${g.jenis}`); cocok++; continue; }
+    let sudut = 0, dMin = Infinity;
+    for (const j of [...jalanNyata.map((x) => x.garis), jalur, ...(jalur2 ? [jalur2] : [])])
+      for (let i = 1; i < j.length; i++) { const dd = distSeg(c, j[i - 1], j[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(j[i][1] - j[i - 1][1], j[i][0] - j[i - 1][0]); } }
+    const [pj, lb] = UKURAN[jenis], ca = Math.cos(sudut), sa = Math.sin(sudut);
+    const kotak = (c) => [[-pj / 2, -lb / 2], [pj / 2, -lb / 2], [pj / 2, lb / 2], [-pj / 2, lb / 2]].map(([x, y]) => [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca]);
+    const kenaJalur = (q) => [jalur, ...(jalur2 ? [jalur2] : [])].some((j) => q.some((v) => distLine(v, j) < 5));
+    let poly = kotak(c);
+    // titik survei di atas jalur utama: bangunan digeser tegak lurus jalan ke sisi titik itu (warung menghadap jalan)
+    for (let geser = 4; kenaJalur(poly) && geser <= 16; geser += 4) {
+      for (const sisi of [1, -1]) { const q = [c[0] - sa * geser * sisi, c[1] + ca * geser * sisi]; if (!kenaJalur(kotak(q))) { c = q; poly = kotak(q); break; } }
+    }
+    const tumpang = daftarGedung.find((b) => poly.some((q) => inside(q, b.poly)) || b.poly.some((q) => inside(q, poly)));
+    if (tumpang) { pakai(tumpang, jenis); bersihkan(tumpang.poly, tumpang.c); posisiSurvei.push({ t, g: tumpang }); log.push(`${t.nama}: menempel OSM ${tumpang.osm} → ${tumpang.jenis}`); cocok++; continue; } // menempel bangunan lain: pakai bangunan itu
+    if (kenaJalur(poly)) { lewat.push(t.nama); continue; } // jangan menutup jalur utama
+    const gb = { id: daftarGedung.length + 20000, osm: t.id, poly, c, jenis, atap: "terakota", survei: true };
+    daftarGedung.push(gb); posisiSurvei.push({ t, g: gb });
+    bersihkan(poly, c); log.push(`${t.nama}: baru ${jenis}`);
+    baru++;
+  }
+  if (process.env.LOG_SURVEI) console.log(log.join(" · "));
+  console.log(`titik survei UMKM/penginapan: ${cocok} memakai bangunan OSM, ${baru} bangunan baru`, lewat.length ? `· di atas jalur (tanpa bangunan): ${lewat.join(", ")}` : "");
+}
+
 // ================================================================ bangunan khusus di titik data (koordinat Google Maps)
 // masjid (kubah & menara) dan Gedung TIC (aula besar): jejak persegi panjang searah jalan terdekat;
 // rumah OSM & objek berdiri yang tertimpa jejak baru dibuang
@@ -720,6 +765,35 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid",
     return Math.hypot((u[0] + v[0]) / 2 - pt[0], (u[1] + v[1]) / 2 - pt[1]) < Math.hypot((w[0] + z[0]) / 2 - pt[0], (w[1] + z[1]) / 2 - pt[1]) ? i : m; }, 0);
   daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang });
   L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
+}
+
+// ================================================================ posisi pin UMKM & penginapan = di atas bangunannya
+// Titik survei yang sudah di dalam jejak bangunannya tetap; yang di luar (bangunan OSM terdekat, bangunan yang digeser dari
+// jalur) dipindah ke titik terdekat di dalam jejak itu (sedikit masuk dari tepi), sehingga beberapa usaha dalam satu
+// bangunan tetap terpisah. Hasil: js/posisi-survei.js (dimuat setelah js/data.js, mengganti lat/lng titiknya).
+{
+  const keLL = ([x, y]) => [+((2 * Math.atan(Math.exp(merc(B.utara) - y / KY)) - Math.PI / 2) * 180 / Math.PI).toFixed(7), +(x / U + B.barat).toFixed(7)];
+  const terdekatDi = (p, poly) => { let best = poly[0], m = Infinity;
+    for (let i = 0; i < poly.length; i++) { const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+      const k = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l)), q = [ax + dx * k, ay + dy * k], dd = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (dd < m) { m = dd; best = q; } }
+    return best; };
+  const hasil = {};
+  let pindah = 0;
+  for (const { t, g } of posisiSurvei) {
+    if (!daftarGedung.includes(g)) continue; // bangunan tertimpa bangunan khusus (masjid, TIC, …): pin tetap di titik survei
+    const c0 = P([t.lat, t.lng]), dalam = g.poly.map(([x, y]) => [g.c[0] + (x - g.c[0]) * 0.7, g.c[1] + (y - g.c[1]) * 0.7]);
+    if (inside(c0, dalam)) continue;
+    hasil[t.id] = keLL(terdekatDi(c0, dalam)); pindah++;
+  }
+  fs.writeFileSync(path.join(ROOT, "js/posisi-survei.js"), `/* Dibuat oleh tools/gen-ilustrasi.mjs — posisi pin UMKM & penginapan dipaskan ke bangunannya di ilustrasi.
+ * Hanya titik yang titik surveinya jatuh di luar jejak bangunannya. Jangan disunting; ubah data/survei-earth.json lalu buat ulang. */
+(function () {
+  const POSISI = ${JSON.stringify(hasil)};
+  for (const t of window.PETA.titik) if (POSISI[t.id]) { t.latSurvei = t.lat; t.lngSurvei = t.lng; [t.lat, t.lng] = POSISI[t.id]; }
+})();
+`);
+  console.log(`pin UMKM/penginapan dipaskan ke bangunan: ${pindah} dipindah, ${posisiSurvei.length - pindah} sudah di dalam bangunan`);
 }
 
 // ================================================================ tulis: satu SVG per arah pandang

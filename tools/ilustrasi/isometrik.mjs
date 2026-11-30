@@ -48,7 +48,7 @@ const bayangBidang = (warna, nx, ny) => {
 
 /*
  * Bangunan isometrik dari jejak OSM.
- * g: { poly (unit peta), c, jenis: rumah|rumah2|kios|warung|seng, atap, id }, P: proyektor
+ * g: { poly (unit peta), c, jenis: rumah|rumah2|kios|warung|penginapan|seng, atap, id }, P: proyektor
  */
 export function gedung(g, P, TENDA, kt = 1) {
   if (g.jenis === "panggung") return panggung(g, P, kt);
@@ -58,8 +58,8 @@ export function gedung(g, P, TENDA, kt = 1) {
   const n = base.length;
   const c = base.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
   const toko = MINIMARKET[g.jenis];
-  const h = (toko ? 14 : { rumah2: 19, kios: 7, warung: 8, seng: 9, rumahKayu: 10, masjid: 15, aula: 18 }[g.jenis] ?? 11) * kt;
-  const dinding = g.jenis === "masjid" ? "#F8F5EC" : g.jenis === "aula" ? "#F2ECDD" : toko ? "#F6F4EF" : g.jenis === "rumahKayu" ? "#94704F" : g.jenis === "kios" ? "#F3E1C2" : g.jenis === "warung" ? "#E9CFA4" : DINDING[Math.floor(r * DINDING.length)];
+  const h = (toko ? 14 : { rumah2: 19, penginapan: 19, kios: 7, warung: 8, seng: 9, rumahKayu: 10, masjid: 15, aula: 18 }[g.jenis] ?? 11) * kt;
+  const dinding = g.jenis === "masjid" ? "#F8F5EC" : g.jenis === "aula" ? "#F2ECDD" : toko ? "#F6F4EF" : g.jenis === "rumahKayu" ? "#94704F" : g.jenis === "kios" ? "#F3E1C2" : g.jenis === "warung" ? "#E9CFA4" : g.jenis === "penginapan" ? "#F7F1E4" : DINDING[Math.floor(r * DINDING.length)];
   const tenda = TENDA[Math.floor(r * TENDA.length)];
   const atap = g.jenis === "masjid" ? ["#E9E4D6", "#D6CFBD", "#BDB4A0"]
     : g.jenis === "aula" ? ["#3F8F84", "#33766D", "#285E57"]
@@ -67,6 +67,7 @@ export function gedung(g, P, TENDA, kt = 1) {
     : g.jenis === "rumahKayu" ? ["#737B84", "#5E656D", "#4A5057"]
     : g.jenis === "kios" ? [tenda[0], terang(tenda[0], -0.12), terang(tenda[0], -0.25)]
     : g.jenis === "warung" ? ["#D9B470", "#B48B45", "#9C7638"]
+    : g.jenis === "penginapan" ? ["#5FA97A", "#4E8F66", "#3E7553"] // atap hijau: penginapan hasil survei
     : ATAP[g.jenis === "seng" ? "seng" : g.atap] || ATAP.terakota;
   let s = `<path d="${d(base.map(([x, y]) => [x + 5, y + 2.5]))}" fill="#152638" opacity=".2"/>`;
   // menara masjid di sudut paling belakang (digambar lebih dulu agar badan masjid menutup bagian bawahnya)
@@ -138,7 +139,7 @@ export function gedung(g, P, TENDA, kt = 1) {
     }
     // jendela & pintu (bangunan kecil cukup satu deret)
     if (pj < 7 || g.jenis === "kios") continue;
-    const lantai = g.jenis === "rumah2" ? 2 : 1, jml = Math.max(1, Math.floor(pj / 9));
+    const lantai = g.jenis === "rumah2" || g.jenis === "penginapan" ? 2 : 1, jml = Math.max(1, Math.floor(pj / 9));
     for (let L = 0; L < lantai; L++) {
       const y0 = h * (L + 0.32) / lantai, y1 = h * (L + 0.72) / lantai;
       for (let j = 0; j < jml; j++) {

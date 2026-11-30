@@ -76,6 +76,8 @@ node tools/render-tiles.mjs sawarna      # 2. tile WebP assets/tiles/sawarna/ (n
 
 ## Menambah data
 
+**Titik survei (Google Earth).** Tim menandai UMKM, penginapan, dan fasilitas di proyek Google Earth "Ciantir map project". Setelah proyek diperbarui: ekspor KML (File → Export as KML file), salin nama & koordinatnya ke `data/survei-earth.json`, lalu jalankan `python tools/titik-survei.py` (menulis ulang bagian `// <survei>` di `js/data.js`; penginapan tambahan dari Google Maps ada di `data/penginapan-gmaps.json`) dan buat ulang ilustrasi: bangunan usahanya ikut tergambar dan `js/posisi-survei.js` memaskan pin tepat di atas bangunannya.
+
 Edit `js/data.js`. Gunakan tombol 📍 di peta untuk menyalin koordinat `[lat, lng]`.
 Titik bertanda `contoh: true` masih **data contoh** dan perlu diganti dengan hasil survei.
 Isi `kontak.wa` / `kontak.telp` hanya dengan izin pemilik usaha.

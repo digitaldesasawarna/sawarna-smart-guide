@@ -59,8 +59,12 @@
     const sk = crs.scale(map.getZoom()), s = map.getSize(), c = map.project(map.getCenter());
     const jepit = (v, uk, layar) => (uk <= layar ? uk / 2 : Math.min(uk - layar / 2, Math.max(layar / 2, v)));
     const x = jepit(c.x, IS.w * sk, s.x), y = jepit(c.y, IS.h * sk, s.y);
-    if (Math.abs(x - c.x) > 0.5 || Math.abs(y - c.y) > 0.5) map.panTo(map.unproject([x, y]), { animate: !kurangiGerak, duration: 0.3 });
+    if (menjagaBatas || (Math.abs(x - c.x) <= 1 && Math.abs(y - c.y) <= 1)) return;
+    // panTo tanpa animasi memicu moveend seketika → jagaBatas terpanggil lagi; penjaga mencegah rekursi tanpa akhir
+    menjagaBatas = true;
+    try { map.panTo(map.unproject([x, y]), { animate: !kurangiGerak, duration: 0.3 }); } finally { menjagaBatas = false; }
   }
+  let menjagaBatas = false;
   map.on("moveend", jagaBatas);
   // ikon wisata mengecil saat jauh agar tidak saling menutupi, membesar bertahap saat didekati
   const aturSkalaIkon = () => map.getContainer().style.setProperty("--skala-iw", Math.min(1.15, Math.max(0.45, 0.45 + (map.getZoom() - 13.5) * 0.26)).toFixed(3));

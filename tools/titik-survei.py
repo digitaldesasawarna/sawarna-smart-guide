@@ -1,0 +1,92 @@
+"""
+Titik survei Google Earth (data/survei-earth.json) + penginapan Google Maps (data/penginapan-gmaps.json)
+-> js/data.js (bagian titik).
+
+    python tools/titik-survei.py
+
+Hanya titik di dalam wilayah Ciantir (PETA.pulau). Titik UMKM & penginapan selalu diambil; fasilitas dasar,
+akses, dan keselamatan yang punya padanan asli menggantikan data contoh. Hasil ditulis di antara penanda
+"// <survei>" dan "// </survei>" di js/data.js, jadi aman dijalankan ulang setelah proyek Earth diperbarui.
+Nama bertanda "?" di Earth ditulis tanpa tanda tanya dan diberi `perluCek: true`.
+"""
+import json, re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "js" / "data.js"
+src = DATA.read_text(encoding="utf-8")
+
+blok = re.search(r"pulau: \[(.*?)\n  \],", src, re.S).group(1)
+pulau = [tuple(map(float, m)) for m in re.findall(r"\[(-?[\d.]+), (-?[\d.]+)\]", blok)]
+
+def di_dalam(lat, lng, poly=pulau):
+    hasil = False
+    for i in range(len(poly)):
+        (ya, xa), (yb, xb) = poly[i], poly[i - 1]
+        if (ya > lat) != (yb > lat) and lng < (xb - xa) * (lat - ya) / (yb - ya) + xa:
+            hasil = not hasil
+    return hasil
+
+# nama (huruf kecil, tepat) -> (kategori, nama tampil, nama_en) untuk titik non-UMKM yang dipakai
+KHUSUS = {
+    "toilet": ("dasar", "Toilet", "Toilet"), "toiltet": ("dasar", "Toilet", "Toilet"),
+    "toilet umum": ("dasar", "Toilet Umum", "Public toilet"), "wc umum": ("dasar", "Toilet Umum", "Public toilet"),
+    "masjid nurul barokah": ("dasar", "Masjid Nurul Barokah", "Nurul Barokah Mosque"),
+    "pos penjaga pantai": ("keselamatan", "Pos Penjaga Pantai", "Lifeguard post"),
+    "poskespan": ("keselamatan", "Poskespan", "Village health post"),
+    "plang jalur evakuasi ke arah keluar parkiran": ("keselamatan", "Papan Jalur Evakuasi", "Evacuation route sign"),
+    "balai warga": ("info", "Balai Warga", "Community hall"),
+    "bumdes sawarna": ("info", "BUMDes Sawarna", "BUMDes Sawarna (village enterprise)"),
+    "gerbang 2 pantai ciantir": ("akses", "Pintu Masuk Ciantir 2", "Ciantir Entrance 2"),
+    "loket tiket masuk gerbang 2 pantai ciantir": ("fasilitas", "Loket Tiket Pintu Masuk 2", "Entrance 2 ticket booth"),
+    "parkir mobil 1": ("fasilitas", "Parkir Mobil 1", "Car park 1"),
+    "parkir mobil 2": ("fasilitas", "Parkir Mobil 2", "Car park 2"),
+}
+# id tetap untuk titik yang dirujuk kode lain (QR, gambar ilustrasi)
+ID_TETAP = {"Pintu Masuk Ciantir 2": "pintu-masuk-2", "Parkir Mobil 1": "parkir-wisata", "Masjid Nurul Barokah": "masjid",
+            "Pos Penjaga Pantai": "pos-balawista"}
+LEWATI = ("bendera", "tempat organik", "masuk pantai")  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
+JASA = ("tatto", "vermak")
+
+def kategori(nama):
+    n = nama.lower().rstrip("?").strip()
+    if n in KHUSUS: return KHUSUS[n]
+    if any(n.startswith(x) for x in LEWATI): return None
+    if any(k in n for k in ("penginapan", "homestay", "home stay", "villa", "vila", "resort", "pondok", "saung akinini", "batara", "rindu alam", "anugrah")): return ("penginapan", None, None)
+    if any(x in n for x in JASA): return ("sewa", None, None)
+    return ("kuliner", None, None)  # warung, toko, bakso, kedai, seafood, bensin eceran, dll.
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+survei = json.loads((ROOT / "data" / "survei-earth.json").read_text(encoding="utf-8"))["titik"]
+# penginapan tambahan dari Google Maps (data/penginapan-gmaps.json); nama yang sudah ada di survei dilewati
+sudah = {" ".join(n.lower().split()) for n, _, _ in survei}
+for nama, lat, lng in json.loads((ROOT / "data" / "penginapan-gmaps.json").read_text(encoding="utf-8"))["titik"]:
+    if " ".join(nama.lower().split()) in sudah: continue
+    survei.append(["Penginapan: " + nama if not any(k in nama.lower() for k in ("penginapan", "homestay", "home stay", "villa", "vila", "resort", "pondok", "saung")) else nama, lat, lng])
+dipakai, baris, hitung = {}, [], {}
+for nama, lat, lng in survei:
+    if not di_dalam(lat, lng): continue
+    k = kategori(nama)
+    if not k: continue
+    kat, tampil, tampil_en = k
+    perlu_cek = nama.endswith("?")
+    tampil = tampil or " ".join(nama.rstrip("?").split()).removeprefix("Penginapan: ")
+    tampil_en = tampil_en or tampil
+    dasar = ID_TETAP.get(tampil) or slug(tampil)
+    n = dipakai.get(dasar, 0) + 1
+    dipakai[dasar] = n
+    tid = dasar if n == 1 else f"{dasar}-{n}"
+    hitung[kat] = hitung.get(kat, 0) + 1
+    ekstra = ', perluCek: true' if perlu_cek else ''
+    baris.append(f'    {{ id: "{tid}", kategori: "{kat}", nama: {json.dumps(tampil, ensure_ascii=False)}, nama_en: {json.dumps(tampil_en, ensure_ascii=False)}, '
+                 f'lat: {lat}, lng: {lng}, survei: true{ekstra}, aktif: true }},')
+
+isi = "\n".join(["    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (proyek Google Earth tim KKN, 30 Nov 2026)", *baris, "    // </survei>"])
+pola = re.compile(r"    // <survei>.*?// </survei>", re.S)
+if pola.search(src):
+    src = pola.sub(lambda m: isi, src)
+else:
+    src = src.replace("  titik: [\n", "  titik: [\n" + isi + "\n", 1)
+DATA.write_text(src, encoding="utf-8", newline="")
+print("titik survei:", len(baris), hitung)
