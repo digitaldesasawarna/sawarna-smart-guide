@@ -48,8 +48,8 @@ const bayangBidang = (warna, nx, ny) => {
 
 /*
  * Bangunan isometrik dari jejak OSM.
- * g: { poly (unit peta), c, jenis: penginapan|minimarket|rumahKayu|panggung|papanNama, atap, id }, P: proyektor
- * (rumah, masjid, TIC, warung/kios, gazebo kini bergambar: tools/ilustrasi/pohon-gambar.mjs)
+ * g: { poly (unit peta), c, jenis: aula|klinik|penginapan|minimarket|rumahKayu|panggung|papanNama, atap, id }, P: proyektor
+ * (rumah, masjid, warung/kios, gazebo kini bergambar: tools/ilustrasi/pohon-gambar.mjs)
  */
 export function gedung(g, P, TENDA, kt = 1) {
   if (g.jenis === "panggung") return panggung(g, P, kt);
@@ -59,10 +59,12 @@ export function gedung(g, P, TENDA, kt = 1) {
   const n = base.length;
   const c = base.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
   const toko = MINIMARKET[g.jenis];
-  const h = (toko ? 14 : { rumah2: 19, penginapan: 19, seng: 9, rumahKayu: 10 }[g.jenis] ?? 11) * kt;
-  const dinding = toko ? "#F6F4EF" : g.jenis === "rumahKayu" ? "#94704F" : g.jenis === "penginapan" ? "#F7F1E4" : DINDING[Math.floor(r * DINDING.length)];
+  const h = (toko ? 14 : { rumah2: 19, penginapan: 19, seng: 9, rumahKayu: 10, aula: 18, klinik: 12 }[g.jenis] ?? 11) * kt;
+  const dinding = g.jenis === "aula" ? "#F2ECDD" : g.jenis === "klinik" ? "#FBFBF8" : toko ? "#F6F4EF" : g.jenis === "rumahKayu" ? "#94704F" : g.jenis === "penginapan" ? "#F7F1E4" : DINDING[Math.floor(r * DINDING.length)];
   const tenda = TENDA[Math.floor(r * TENDA.length)];
-  const atap = toko ? ["#E3E6E9", "#CDD2D7", "#B4BBC2"]
+  const atap = g.jenis === "aula" ? ["#3F8F84", "#33766D", "#285E57"] // Gedung TIC: atap pelana toska
+    : g.jenis === "klinik" ? ["#E6EBEF", "#CDD5DC", "#AEB8C1"] // pos kesehatan: atap abu terang
+    : toko ? ["#E3E6E9", "#CDD2D7", "#B4BBC2"]
     : g.jenis === "rumahKayu" ? ["#737B84", "#5E656D", "#4A5057"]
     : g.jenis === "penginapan" ? ["#5FA97A", "#4E8F66", "#3E7553"] // atap hijau: penginapan hasil survei
     : ATAP[g.jenis === "seng" ? "seng" : g.atap] || ATAP.terakota;
@@ -103,6 +105,23 @@ export function gedung(g, P, TENDA, kt = 1) {
       if (pj >= 9) s += `<path d="${bidang(0.38, 0.62, 0, h * 0.75)}" fill="#3F4A55" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`;
       continue;
     }
+    if (g.jenis === "klinik" && pj >= 6) { // pos kesehatan: palang merah di tengah dinding + pintu
+      const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ux = (q[0] - p[0]) / pj, uy = (q[1] - p[1]) / pj, k = Math.min(3.2, pj * 0.18), yc = h * 0.62;
+      const titik = (a, b) => `${f1(m[0] + ux * a)} ${f1(m[1] + uy * a - yc - b)}`;
+      s += `<path d="M${titik(-k * 0.35, k)}L${titik(k * 0.35, k)}L${titik(k * 0.35, k * 0.35)}L${titik(k, k * 0.35)}L${titik(k, -k * 0.35)}L${titik(k * 0.35, -k * 0.35)}L${titik(k * 0.35, -k)}L${titik(-k * 0.35, -k)}L${titik(-k * 0.35, -k * 0.35)}L${titik(-k, -k * 0.35)}L${titik(-k, k * 0.35)}L${titik(-k * 0.35, k * 0.35)}Z" fill="#D9353B"/>`;
+      continue;
+    }
+    if (g.jenis === "aula" && pj >= 7) { // aula: jendela kaca tinggi + pintu lebar di sisi depan
+      const jml = Math.max(2, Math.floor(pj / 8));
+      for (let j = 0; j < jml; j++) {
+        const t0 = (j + 0.22) / jml, t1 = (j + 0.78) / jml;
+        const pintu = j === Math.floor(jml / 2) && w.nx * w.nx < w.ny * w.ny * 4;
+        const a0 = [p[0] + (q[0] - p[0]) * t0, p[1] + (q[1] - p[1]) * t0], a1 = [p[0] + (q[0] - p[0]) * t1, p[1] + (q[1] - p[1]) * t1];
+        const ya = pintu ? 0 : h * 0.2, yb = h * 0.78;
+        s += `<path d="${d([[a0[0], a0[1] - ya], [a1[0], a1[1] - ya], [a1[0], a1[1] - yb], [a0[0], a0[1] - yb]])}" fill="${pintu ? "#5B7F95" : "#8DB6D3"}" stroke="#fff" stroke-opacity=".7" stroke-width=".6"/>`;
+      }
+      continue;
+    }
     // jendela & pintu (bangunan kecil cukup satu deret)
     if (pj < 7) continue;
     const lantai = g.jenis === "rumah2" || g.jenis === "penginapan" ? 2 : 1, jml = Math.max(1, Math.floor(pj / 9));
@@ -133,7 +152,7 @@ export function gedung(g, P, TENDA, kt = 1) {
     const naik = (pendek * 0.42 + 3) * kt;
     const mid = (u, v) => [(top[u][0] + top[v][0]) / 2, (top[u][1] + top[v][1]) / 2 - naik];
     let R1 = mid(i1, i2), R2 = mid(i3, i0);
-    if (g.jenis !== "rumah2") { // limas: bubungan dipendekkan
+    if (g.jenis !== "rumah2" && g.jenis !== "aula") { // limas: bubungan dipendekkan
       const kt = 0.28; const a = R1, b = R2;
       R1 = [a[0] + (b[0] - a[0]) * kt, a[1] + (b[1] - a[1]) * kt];
       R2 = [b[0] + (a[0] - b[0]) * kt, b[1] + (a[1] - b[1]) * kt];

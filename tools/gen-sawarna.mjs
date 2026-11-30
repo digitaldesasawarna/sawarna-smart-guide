@@ -123,7 +123,7 @@ defs.push(PG.defsGambar()); // pohon, kelapa, rumah bergambar (gambar dari pengg
 [0, 1, 2].forEach((i) => { defs.push(PG.sprite(`p${i}`, PG.POHON[i], 36)); ids.pohon.push(`p${i}`); });
 [0, 1].forEach((i) => { defs.push(PG.sprite(`c${i}`, PG.KELAPA[i], 40)); ids.kelapa.push(`c${i}`); });
 ["terakota", "genteng", "merah", "seng", "cokelat"].forEach((a, i) => { defs.push(PG.sprite(`r${i}`, ["rumah-kecil", "rumah-gudang", "rumah-panjang", "rumah-kecil", "rumah-besar"][i], [24, 26, 22, 24, 26][i])); ids.rumah.push(`r${i}`); });
-defs.push(SP.kapal("kapal"), SP.perahu("perahu"), SP.peselancar("selancar"));
+defs.push(PG.sprite("kapal", "kapal-biru", 34), PG.sprite("perahu", "kapal-kayu", 26), PG.sprite("selancar", "peselancar", 17)); // gambar dari pengguna
 
 // ---------------------------------------------------------------- lapisan tanah (unit peta)
 const L = [];

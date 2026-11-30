@@ -23,7 +23,7 @@ window.PETA = {
   // Peta ilustrasi: tile WebP hasil tools/gen-ilustrasi.mjs + tools/render-tiles.mjs.
   // Batas HARUS sama dengan data/geografi.json → batasGambar. Zoom 19 hanya ada di kawasan inti.
   ilustrasi: {
-    tiles: "assets/tiles/{arah}/{z}/{x}/{y}.webp?v=iso19", // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
+    tiles: "assets/tiles/{arah}/{z}/{x}/{y}.webp?v=iso21", // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
     batas: [[-6.9960, 106.2960], [-6.9735, 106.3180]],
     marginInti: 0.0015,
   },
@@ -187,7 +187,7 @@ window.PETA = {
     { id: "tempat-pembuatan-tatto", kategori: "sewa", nama: "Tempat Pembuatan Tatto", nama_en: "Tempat Pembuatan Tatto", lat: -6.984977, lng: 106.309171, survei: true, aktif: false },
     { id: "warung-bakaran-seafood", kategori: "kuliner", nama: "Warung Bakaran Seafood", nama_en: "Warung Bakaran Seafood", lat: -6.985292, lng: 106.308861, survei: true, aktif: false },
     { id: "warung-mainan", kategori: "kuliner", nama: "Warung Mainan", nama_en: "Warung Mainan", lat: -6.984816, lng: 106.309217, survei: true, aktif: false },
-    { id: "poskespan", kategori: "keselamatan", nama: "Poskespan", nama_en: "Village health post", lat: -6.984792, lng: 106.308671, survei: true, aktif: true },
+    { id: "poskespan", kategori: "keselamatan", nama: "Poskespan (Pos Kesehatan Pantai)", nama_en: "Beach health post", lat: -6.984792, lng: 106.308671, survei: true, ikon: "kesehatan", aktif: true },
     { id: "masjid", kategori: "dasar", nama: "Masjid Nurul Barokah", nama_en: "Nurul Barokah Mosque", lat: -6.984607, lng: 106.308768, survei: true, aktif: true },
     { id: "balai-warga", kategori: "info", nama: "Balai Warga", nama_en: "Community hall", lat: -6.98505, lng: 106.308753, survei: true, aktif: true },
     { id: "warung-2", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.985244, lng: 106.308913, survei: true, perluCek: true, aktif: false },

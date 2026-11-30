@@ -89,21 +89,10 @@ export function orang(id, baju, celana = "#2D3A4A", kulit = "#C98A5A", rambut = 
 export function perenang(id, warna) {
   return `<g id="${id}"><ellipse cx="0" cy="0" rx="4" ry="1.4" fill="none" stroke="#fff" stroke-width=".8" opacity=".9"/><circle cx="0" cy="-1" r="1.5" fill="#C98A5A"/><path d="M-1.5 -1.4a1.5 1.5 0 0 1 3 0Z" fill="${warna}"/></g>`;
 }
-export const peselancar = (id) => `<g id="${id}"><path d="M-9 1Q0 -2 9 1Q0 3 -9 1Z" fill="#F2C14E" stroke="#fff" stroke-width=".7"/><path d="M-12 3q6 -4 12 0t12 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".9"/>
-  <path d="M-1 0l-1.5 -4M1.5 0l1 -4" stroke="#2D3A4A" stroke-width="1.2" stroke-linecap="round"/><rect x="-1.8" y="-8.4" width="3.6" height="4.6" rx="1.2" fill="#E0674F" transform="rotate(-12 0 -6)"/>
-  <path d="M-2 -7l-4 1.5M2 -7.2l4 -1.6" stroke="#C98A5A" stroke-width=".9" stroke-linecap="round"/><circle cx="-.6" cy="-10" r="1.6" fill="#C98A5A"/></g>`;
 export const bananaBoat = (id) => `<g id="${id}"><ellipse cx="0" cy="2" rx="16" ry="3" fill="#fff" opacity=".6"/>
   <path d="M-14 0Q-15 -4 -10 -4H10Q15 -4 14 0Q0 3 -14 0Z" fill="#F2C14E" stroke="#C99A1E" stroke-width=".6"/>
   ${[-8, -2, 4].map((x, i) => `<rect x="${x - 1.4}" y="-9" width="2.8" height="4.6" rx="1" fill="${["#E0674F", "#4677B4", "#D35B9A"][i]}"/><circle cx="${x}" cy="-10.4" r="1.4" fill="#C98A5A"/>`).join("")}
   <path d="M14 -1L30 -2" stroke="#fff" stroke-width=".6"/></g>`;
-export const kapal = (id) => `<g id="${id}"><ellipse cx="2" cy="2" rx="22" ry="3.4" fill="#0E2A46" opacity=".25" filter="url(#b2)"/>
-  <path d="M-20 -4H20L15 3H-15Z" fill="#8C4A2F"/><path d="M-20 -4H20L19 -2H-19Z" fill="#E7EEF4"/>
-  <rect x="-7" y="-12" width="12" height="8" fill="#F7F1E3" stroke="#8C4A2F" stroke-width=".6"/><rect x="-5" y="-10.5" width="3" height="3" fill="#7FA9CC"/><rect x="0" y="-10.5" width="3" height="3" fill="#7FA9CC"/>
-  <path d="M10 -4V-22M10 -22L-14 -4" stroke="#5A3E22" stroke-width=".8"/><path d="M-24 -4H24" stroke="#fff" stroke-width=".5" opacity=".7"/>
-  <path d="M-30 -2L30 -2" stroke="#7A5A2C" stroke-width="1" opacity=".6"/></g>`;
-export const perahu = (id) => `<g id="${id}"><ellipse cx="2" cy="1.5" rx="16" ry="2.5" fill="#152638" opacity=".25" filter="url(#b2)"/>
-  <path d="M-15 -3Q0 -5 15 -3L11 2H-11Z" fill="#FFFFFF" stroke="#3A6699" stroke-width=".8"/><path d="M-13 -1.4H13" stroke="#E0674F" stroke-width="1.4"/>
-  <path d="M-20 0H20" stroke="#7A5A2C" stroke-width=".9"/></g>`;
 export const camar = (id) => `<g id="${id}"><path d="M-4 0q2 -2.5 4 0q2 -2.5 4 0" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/></g>`;
 
 export function pisang(id, rng) {

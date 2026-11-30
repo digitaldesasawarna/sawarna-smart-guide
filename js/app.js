@@ -212,9 +212,9 @@
   aturTingkat();
 
   // ================================================================ pin titik
-  const ikonPin = (k, diKawasan) => L.divIcon({
+  const ikonPin = (k, diKawasan, ikonKhusus) => L.divIcon({
     className: diKawasan ? "pin pin-dalam" : "pin", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -13],
-    html: `<div class="pin-bulat" style="--c:${k.warna}">${ikon(k.ikon)}</div>`,
+    html: `<div class="pin-bulat" style="--c:${k.warna}">${ikon(ikonKhusus || k.ikon)}</div>`, // ikonKhusus = tt.ikon (mis. pos kesehatan)
   });
   const grupKategori = {};
   Object.keys(kategori).forEach((id) => (grupKategori[id] = L.layerGroup().addTo(map)));
@@ -224,7 +224,7 @@
     titik.forEach((tt) => {
       const k = kategori[tt.kategori];
       if (!k) return console.warn("Kategori tidak dikenal:", tt.kategori);
-      const mk = bisaKeyboard(L.marker([tt.lat, tt.lng], { icon: ikonPin(k, !!kawasanDari(tt)), title: d(tt, "nama"), alt: d(tt, "nama"), riseOnHover: true }))
+      const mk = bisaKeyboard(L.marker([tt.lat, tt.lng], { icon: ikonPin(k, !!kawasanDari(tt), tt.ikon), title: d(tt, "nama"), alt: d(tt, "nama"), riseOnHover: true }))
         .bindPopup(() => buatPopupTitik(tt, k), opsiPopup)
         .on("popupopen", () => mk.getElement()?.classList.add("dipilih"))
         .on("popupclose", () => mk.getElement()?.classList.remove("dipilih"))
@@ -580,10 +580,25 @@
   const elPembuka = $("pembuka");
   const mulai = performance.now();
   let pembukaSelesai = false;
+  // Membuka peta Ciantir: mulai dari seluruh pulau lalu animasi zoom ke Pintu Masuk Ciantir 1 (gerbang utama).
+  // Tautan QR (?dari=…) tidak dianimasikan: peta langsung berpusat di titik QR. "Kurangi gerakan": langsung tanpa animasi.
+  function sorotPintuMasuk() {
+    const tp = PETA.titik.find((x) => x.id === "pintu-masuk");
+    if (!tp || params.has("dari")) return;
+    const z = Math.min(config.zoomMaks, 18.75);
+    // pintu masuk di tepi pulau: pusatkan sedikit ke arah pantai agar pintu tampak di bagian bawah layar dan
+    // jalan masuknya terlihat, bukan tebing di bawah pulau
+    const titikPusat = () => { const p = map.project([tp.lat, tp.lng], z), pantai = map.project(pusatAwal, z), v = pantai.subtract(p);
+      return map.unproject(p.add(v.multiplyBy(Math.min(1, (map.getSize().y * 0.22) / (v.distanceTo(L.point(0, 0)) || 1)))), z); };
+    if (kurangiGerak) return map.setView(titikPusat(), z, { animate: false });
+    map.setView(pusatAwal, map.getMinZoom(), { animate: false });
+    setTimeout(() => map.flyTo(titikPusat(), z, { duration: 1.8, easeLinearity: 0.2 }), 350);
+  }
   function tutupPembuka() {
     if (pembukaSelesai) return;
     pembukaSelesai = true;
     elPembuka.classList.add("selesai");
+    if (params.has("peta") && document.body.dataset.mode === "detail") sorotPintuMasuk();
     setTimeout(() => elPembuka.remove(), 350);
   }
   elPembuka.addEventListener("pointerdown", tutupPembuka);
@@ -593,5 +608,5 @@
   setTimeout(tutupPembuka, 2200); // batas atas bila tile lambat (sinyal lemah)
 
   // dipakai js/sawarna.js saat berpindah dari peta besar ke peta detail
-  window.petaDetail = { map, tampil() { map.invalidateSize(); aturZoomMin(); jagaBatas(); } };
+  window.petaDetail = { map, tampil() { map.invalidateSize(); aturZoomMin(); jagaBatas(); }, sorot: sorotPintuMasuk };
 })();

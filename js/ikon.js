@@ -21,6 +21,7 @@
     lokasi: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',
     lapisan: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    kesehatan: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
     minus: '<path d="M5 12h14"/>',
     tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
     arah: '<path d="M12 3l7 18-7-4-7 4z"/>',

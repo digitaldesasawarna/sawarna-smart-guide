@@ -20,9 +20,10 @@ export const GAMBAR = {
   "rumah-gudang": { w: 126, h: 140, dasar: 0.513 }, "rumah-panjang": { w: 176, h: 140, dasar: 0.378 },
   "rumah-besar": { w: 215, h: 140, dasar: 0.639 }, "rumah-kecil": { w: 166, h: 140, dasar: 0.391 },
   masjid: { w: 176, h: 180, dasar: 0.52 }, // masjid berkubah (gambar dari pengguna, 30 Nov 2026)
-  tic: { w: 266, h: 150, dasar: 0.545 },     // Gedung TIC beserta halamannya
   lapak1: { w: 94, h: 110, dasar: 0.428 }, lapak2: { w: 94, h: 110, dasar: 0.437 }, // lapak UMKM bertenda merah-putih
   gazebo: { w: 146, h: 140, dasar: 0.454 },  // gazebo (saung) beratap genteng
+  "kapal-kayu": { w: 179, h: 120, dasar: 0.507 }, "kapal-biru": { w: 162, h: 120, dasar: 0.727 }, // kapal nelayan
+  peselancar: { w: 127, h: 90, dasar: 0.841 },
 };
 
 // <defs>: satu <image> per gambar
