@@ -1,7 +1,7 @@
 # Sawarna Smart Guide — Peta Interaktif Pantai Ciantir
 
 ## Acuan wajib
-- Baca `docs/PRD.md` (apa & mengapa) dan `docs/DESIGN.md` (bagaimana tampil) sebelum merencanakan atau membangun fitur. Folder `docs/` hanya ada lokal (tidak di-commit).
+- Baca `docs/PRD.md` (apa & mengapa) dan `docs/DESIGN.md` (bagaimana tampil) sebelum merencanakan atau membangun fitur. Folder `docs/` di-commit dan **berbeda per branch** (eksperimen-1: peta isometrik 2.5D; eksperimen-2: peta 2D); perbarui dokumen di branch yang sedang dikerjakan.
 - Target rilis 6 Desember 2026. Teks antarmuka berbahasa Indonesia (dengan versi Inggris), mobile-first.
 - Pesan commit dan deskripsi PR tanpa baris atribusi Claude.
 
