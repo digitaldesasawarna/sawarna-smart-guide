@@ -572,7 +572,8 @@
   // ================================================================ dibuka dari QR (?dari=gerbang)
   const dari = params.get("dari");
   const idQr = dari && (PETA.qr[dari] || dari);
-  const titikQr = idQr && titik.find((x) => x.id === idQr);
+  // cari di semua titik (juga yang tanpa pin, mis. warung tempat QR UMKM dipasang)
+  const titikQr = idQr && PETA.titik.find((x) => x.id === idQr);
   if (titikQr) {
     map.setView([titikQr.lat, titikQr.lng], 18, { animate: false });
     L.marker([titikQr.lat, titikQr.lng], { icon: ikonSaya(`${t("andaDiSini")} · ${d(titikQr, "nama")}`), zIndexOffset: 900, keyboard: false, interactive: false }).addTo(map);
