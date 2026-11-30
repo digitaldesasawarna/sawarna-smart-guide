@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import * as S from "./ilustrasi/simbol.mjs";
 import * as SP from "./ilustrasi/sprite.mjs";
 import * as ISO from "./ilustrasi/isometrik.mjs";
+import * as DT from "./ilustrasi/datar.mjs";
 
 const { f1 } = S;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -833,11 +834,13 @@ const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kaw
 // ================================================================ tulis: peta isometrik per arah pandang
 // node tools/gen-ilustrasi.mjs [arah] [--miring rendah|sedang|tinggi]   (bawaan: semua arah, sudut kamera "sedang")
 const argumen = process.argv.slice(2);
+// eksperimen-2: peta 2D tampak atas (utara di atas) adalah bawaan; --iso membuat peta isometrik 2.5D lama
+const DUA_D = !argumen.includes("--iso");
 const iMiring = argumen.indexOf("--miring");
-const pilihMiring = iMiring >= 0 ? ISO.MIRING.find((m) => m.id === argumen[iMiring + 1]) : ISO.MIRING.find((m) => m.k === ISO.ISO_K);
+const pilihMiring = DUA_D ? { id: "datar", k: 1 } : iMiring >= 0 ? ISO.MIRING.find((m) => m.id === argumen[iMiring + 1]) : ISO.MIRING.find((m) => m.k === ISO.ISO_K);
 if (!pilihMiring) { console.error("--miring harus salah satu dari:", ISO.MIRING.map((m) => m.id).join(", ")); process.exit(1); }
 const argArah = argumen.filter((v, i) => /^\d+$/.test(v) && (iMiring < 0 || i !== iMiring + 1)); // jangan buang argumen pertama bila tanpa --miring
-const ARAH = argArah.length ? argArah.map(Number) : [0, 45, 90, 135, 180, 225, 270, 315];
+const ARAH = DUA_D ? ["2d"] : argArah.length ? argArah.map(Number) : [0, 45, 90, 135, 180, 225, 270, 315];
 const DIR = path.join(ROOT, "assets/ilustrasi");
 fs.mkdirSync(DIR, { recursive: true });
 const dasar = L.join("\n") + "\n" + luar.join("\n");
@@ -876,8 +879,9 @@ const MARGIN = { kiri: 280, kanan: 280, atas: 240, bawah: 280 }; // ruang untuk 
 // matriks semua tampilan (8 arah × tiap sudut kamera) → js/iso.js; kunci "225" (bawaan) atau "225-t38".
 // Gambar dipangkas ke pulau (+ awan di sekeliling) agar tile sedikit.
 const semuaArah = {};
-for (const { k } of ISO.MIRING) for (const a of [0, 45, 90, 135, 180, 225, 270, 315]) {
-  const kunci = ISO.kunciTampilan(a, k);
+const TAMPILAN = DUA_D ? [{ kunci: "2d", a: 0, k: 1 }] // 2D: arah 0° tanpa tekanan vertikal = tampak atas, utara di atas
+  : ISO.MIRING.flatMap(({ k }) => [0, 45, 90, 135, 180, 225, 270, 315].map((a) => ({ kunci: ISO.kunciTampilan(a, k), a, k })));
+for (const { kunci, a, k } of TAMPILAN) {
   const t = ISO.matriks(a, W, H, k);
   if (pulau) {
     const Pa = ISO.proyektor(t.m), pp = pulau.map(([x, y]) => Pa(x, y)), dt = KEDALAMAN_TEBING * ISO.faktorTinggi(k);
@@ -988,7 +992,48 @@ function lapisPulau(P) {
   return hasil;
 }
 
-for (const a of ARAH) {
+// ---------------------------------------------------------------- peta 2D tampak atas
+// pulau datar di atas langit: bayangan lembut ke tenggara, tepi putih tipis, awan di sekeliling (tanpa tebing)
+function tulis2D() {
+  const kunci = "2d", { m, w, h, inti } = semuaArah[kunci], P = ISO.proyektor(m);
+  const pp = pulau.map(([x, y]) => P(x, y)), n = pp.length, cp = [pp.reduce((t, q) => t + q[0], 0) / n, pp.reduce((t, q) => t + q[1], 0) / n];
+  const acak = (i, s) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const garis = smooth(pp, true);
+  let awan = "";
+  for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 30))) {
+    const [x, y] = pp[i], vx = x - cp[0], vy = y - cp[1], l = Math.hypot(vx, vy) || 1, jauh = 60 + 110 * acak(i, 7), sk = 0.9 + 0.8 * acak(i, 8);
+    awan += `<use href="#awan${i % 3}" transform="translate(${f1(x + (vx / l) * jauh)} ${f1(y + (vy / l) * jauh)}) scale(${f1(sk)})"/>`;
+  }
+  const gedung = daftarGedung.filter((g) => diPulau(g.c)).map((g) => DT.gedungDatar(g, P));
+  const jemb = [];
+  if (jembatan && diPulau(jembatan.a)) jemb.push(DT.jembatanDatar(jembatan.a, jembatan.b, P, { lebar: 20 }));
+  for (const jk of jembatanKecil) if (diPulau([(jk.a[0] + jk.b[0]) / 2, (jk.a[1] + jk.b[1]) / 2])) jemb.push(DT.jembatanDatar(jk.a, jk.b, P, { lebar: jk.lebar, warna: ["#7D8792", "#5E6670"] }));
+  const objek = [];
+  for (const o of [...spriteLaut, ...sprite]) {
+    const id = DT.idDatar(o.id);
+    if (!id || !diPulau([o.x, o.y])) continue;
+    const [X, Y] = P(o.x, o.y);
+    objek.push([Y, `<use href="#${id}" transform="translate(${f1(X)} ${f1(Y)})${o.s === 1 ? "" : ` scale(${Math.round(o.s * 100) / 100})`}"/>`]);
+  }
+  objek.sort((u, v) => u[0] - v[0]);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+<!-- Dibuat oleh tools/gen-ilustrasi.mjs (2D tampak atas), jangan edit manual. -->
+<defs>${defs.join("\n")}${DT.defsDatar()}${defsAwan}<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath></defs>
+<g>${awan}</g>
+<path d="${garis}" transform="translate(14 18)" fill="#2C5F86" opacity=".22" filter="url(#b20)"/>
+<g transform="matrix(${m.join(" ")})" clip-path="url(#cPulau)">${dasar}</g>
+<g>${jemb.join("")}</g>
+<g>${gedung.join("")}</g>
+<g>${objek.map((o) => o[1]).join("")}</g>
+<path d="${garis}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity=".9" stroke-linejoin="round"/>
+</svg>`;
+  fs.writeFileSync(path.join(DIR, `peta-${kunci}.svg`), svg);
+  fs.writeFileSync(path.join(DIR, `peta-${kunci}.json`), JSON.stringify({ arah: 0, miring: "datar", m, w, h, inti }));
+  console.log(`assets/ilustrasi/peta-${kunci}.svg  ${w}×${h}  ${(svg.length / 1024).toFixed(0)} KB · ${gedung.length} bangunan, ${objek.length} objek`);
+}
+if (DUA_D) tulis2D();
+
+for (const a of DUA_D ? [] : ARAH) {
   const kunci = ISO.kunciTampilan(a, pilihMiring.k);
   const { m, w, h } = semuaArah[kunci];
   const P = ISO.proyektor(m);
@@ -1025,7 +1070,8 @@ ${pulau ? lapisPulau(P).depan : ""}
 // parameter proyeksi untuk aplikasi (Leaflet CRS khusus) — selalu lengkap 8 arah
 fs.writeFileSync(path.join(ROOT, "js/iso.js"), `/* Dibuat oleh tools/gen-ilustrasi.mjs — parameter proyeksi isometrik per arah pandang. */
 window.ISO = ${JSON.stringify({ U, KY, barat: B.barat, mercN: merc(B.utara), S0: ISO.S0,
-  miring: ISO.MIRING.map(({ id, k }) => ({ id, akhiran: ISO.akhiranMiring(k) })), miringAwal: ISO.MIRING.find((m) => m.k === ISO.ISO_K).id,
+  ...(DUA_D ? { duaD: true, miring: [{ id: "datar", akhiran: "" }], miringAwal: "datar" }
+    : { miring: ISO.MIRING.map(({ id, k }) => ({ id, akhiran: ISO.akhiranMiring(k) })), miringAwal: ISO.MIRING.find((m) => m.k === ISO.ISO_K).id }),
   arah: semuaArah })};
 `);
 console.log(`${sprite.length + spriteLaut.length} objek berdiri, ${daftarGedung.length} bangunan isometrik`);

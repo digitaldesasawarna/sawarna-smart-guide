@@ -87,3 +87,22 @@ export function lapisPulau(pulau, P, { D, air, skala = 1 }) {
     <g fill="#FFFFFF" opacity=".85" filter="url(#b4)">${kabut}</g></g>`;
   return { belakang: `<g>${belakang}${latarTanah}</g>`, tepi, depan: `<g>${depan}</g>` };
 }
+
+/*
+ * Pulau 2D tampak atas (eksperimen-2): tanpa tebing. Awan di sekeliling + bayangan lembut ke tenggara di "belakang",
+ * garis tepi putih tipis di "tepi" (digambar di atas permukaan pulau).
+ */
+export function lapisPulauDatar(pulau, P, { skala = 1, garis }) {
+  const pp = pulau.map(([x, y]) => P(x, y)), n = pp.length;
+  const cp = [pp.reduce((t, q) => t + q[0], 0) / n, pp.reduce((t, q) => t + q[1], 0) / n];
+  const acak = (i, s) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+  let awan = "";
+  for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 30))) {
+    const [x, y] = pp[i], vx = x - cp[0], vy = y - cp[1], l = Math.hypot(vx, vy) || 1, jauh = (60 + 110 * acak(i, 7)) * skala;
+    awan += `<use href="#awan${i % 3}" transform="translate(${f1(x + (vx / l) * jauh)} ${f1(y + (vy / l) * jauh)}) scale(${f1((0.9 + 0.8 * acak(i, 8)) * skala)})"/>`;
+  }
+  return {
+    belakang: `<g>${awan}</g><path d="${garis}" transform="translate(${f1(14 * skala)} ${f1(18 * skala)})" fill="#2C5F86" opacity=".22" filter="url(#b20)"/>`,
+    tepi: `<path d="${garis}" fill="none" stroke="#FFFFFF" stroke-width="${f1(5 * skala)}" stroke-opacity=".9" stroke-linejoin="round"/>`,
+  };
+}

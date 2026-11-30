@@ -20,13 +20,13 @@ lalu buka http://localhost:5173
 | `css/style.css` | Tampilan (mobile-first) |
 | `js/data.js` | **Semua data peta**: batas kawasan, zona, jalur, kategori, titik layanan |
 | `js/popup.js` | Isi pop-up per kategori layanan |
-| `js/app.js` | Logika peta (Leaflet): ilustrasi isometrik, marker kawasan bertingkat, filter, lokasi saya, mode ambil koordinat |
+| `js/app.js` | Logika peta (Leaflet): ilustrasi 2D, marker kawasan bertingkat, filter, lokasi saya, mode ambil koordinat |
 | `data/geografi.json` | Bentuk pantai, sungai, sawah, hutan (untuk ilustrasi) |
-| `tools/gen-ilustrasi.mjs` | Generator ilustrasi peta (8 arah) → `assets/ilustrasi/peta-{arah}.svg` |
+| `tools/gen-ilustrasi.mjs` | Generator ilustrasi peta 2D → `assets/ilustrasi/peta-2d.svg` (`--iso`: versi isometrik lama) |
 | `tools/render-tiles.mjs` | SVG → tile WebP `assets/tiles/{arah}/{z}/{x}/{y}.webp` |
 | `tools/ilustrasi/` | Pustaka simbol tanah & sprite 2.5D |
 | `js/rute.js` | Data "Cara ke Sawarna": rute kota asal → Desa Sawarna, dan info lokal tiap wisata (akses, parkir, tiket, waktu terbaik, sinyal). Perkiraan dari keterangan warga; perbarui `diperbarui` setiap kali diubah |
-| `js/iso.js` | Parameter proyeksi isometrik per arah (dibuat `gen-ilustrasi.mjs`) |
+| `js/iso.js` | Parameter proyeksi peta (dibuat `gen-ilustrasi.mjs`) |
 | `js/sawarna.js` | Peta besar Sawarna (halaman awal): ikon khas tiap wisata, pop-up wisata, pindah ke peta detail Ciantir dan tombol "← Sawarna" |
 | `js/ikon-wisata.js` | Ikon ilustrasi khas tiap wisata (SVG) |
 | `js/iso-sawarna.js` | Parameter proyeksi peta besar (dibuat `gen-sawarna.mjs`) |
@@ -41,30 +41,28 @@ lalu buka http://localhost:5173
 
 ## Peta ilustrasi
 
-Peta dasar bawaan adalah ilustrasi 2.5D bergaya peta taman wisata: tanah (jalan, zona, pantai, sungai, sawah) presisi sesuai koordinat asli, sedangkan bangunan, pohon, orang, dan kendaraan digambar "berdiri" menghadap penonton. Peta hanya memakai ilustrasi (tanpa pilihan satelit/peta jalan). Saat peta jauh, tiap kawasan (UMKM Pantai, Homestay) tampil sebagai satu marker berikon; setelah diperbesar ke zoom 18, marker kawasan hilang dan titik detail di dalamnya muncul.
+**Eksperimen-2: peta 2D tampak atas.** Peta dasar adalah ilustrasi datar bergaya peta wisata, dilihat dari atas dengan **utara di atas**: tanah (jalan, pantai, sungai, sawah, hutan) presisi sesuai koordinat asli, bangunan digambar sebagai atap dari jejak OSM (atap pelana dua warna, bayangan lembut ke tenggara), pohon sebagai tajuk bulat, kelapa sebagai pelepah bintang, payung pantai, perahu, dan peselancar sebagai simbol tampak atas (`tools/ilustrasi/datar.mjs`). Peta hanya memakai ilustrasi (tanpa pilihan satelit/peta jalan). Saat peta jauh, tiap kawasan (UMKM Pantai, Homestay) tampil sebagai satu marker berikon; setelah diperbesar, marker kawasan hilang dan titik detail di dalamnya muncul. Pin titik berukuran tetap 22 px; zoom masuk sampai 20,5.
 
-Peta hanya menampilkan **wilayah Ciantir** (`pulau` di `js/data.js`) sebagai pulau yang melayang di atas awan: tebing tanah di bawah tepinya, awan di sekelilingnya, dan langit dari CSS; di luar wilayah itu gambar transparan dan peta tidak bisa digeser ke sana. Ilustrasi bergaya **isometrik** (dimetrik 2:1, ala Rod Hunt / Icograms): bangunan diekstrusi dari jejak OSM asli, dibuat untuk **8 arah pandang** (0°, 45°, … 315°). Tiap arah memakai CRS Leaflet khusus dengan matriks yang sama dengan generator, sehingga pin dan GPS tetap tepat. Arah dipilih lewat tombol kompas (slider, ±45°, 8 arah mata angin). Di panel yang sama pengunjung bisa memilih **sudut kamera** (tilt): Rendah (±22°), Sedang (30°, bawaan), atau Tinggi (±43°); tiap sudut punya set tile sendiri (`assets/tiles/{arah}-t38`, `{arah}`, `{arah}-t68`) dan pilihan diingat di perangkat pengunjung.
+Peta hanya menampilkan **wilayah Ciantir** (`pulau` di `js/data.js`) sebagai pulau di atas langit: bayangan lembut, tepi putih tipis, dan awan di sekelilingnya; di luar wilayah itu gambar transparan dan peta tidak bisa digeser ke sana. Hanya ada **satu tampilan** (`assets/tiles/2d/`, ±340 tile), sehingga tombol kompas hanya penunjuk utara (diketuk = kembali ke tampilan awal). Versi isometrik 2.5D (8 arah × 3 sudut kamera, ±6.200 tile) masih bisa dibuat dengan `node tools/gen-ilustrasi.mjs --iso` dan ada di branch `eksperimen-1`.
 
-Ilustrasi disajikan sebagai **tile WebP** di `assets/tiles/{arah}/{z}/{x}/{y}.webp`; HP hanya mengunduh tile arah & tampilan yang sedang dilihat. Cara membuat ulang setelah mengubah zona/jalur di `js/data.js` atau bentuk alam di `data/geografi.json`:
+Ilustrasi disajikan sebagai **tile WebP** di `assets/tiles/2d/{z}/{x}/{y}.webp`. Cara membuat ulang setelah mengubah zona/jalur di `js/data.js` atau bentuk alam di `data/geografi.json`:
 
 ```
 python tools/siapkan-data-nyata.py  # 0. bangunan, jalan, sungai dari OpenStreetMap + warna atap dari citra (data/nyata.json)
 python tools/tutupan-lahan.py       #    hutan, sawah, lahan dari citra satelit (data/tutupan.json)
-node tools/gen-ilustrasi.mjs      # 1. gambar SVG per arah, sudut kamera bawaan (assets/ilustrasi/, tidak di-commit)
-node tools/gen-ilustrasi.mjs --miring rendah   #    sudut kamera lain: rendah | tinggi (8 arah)
-node tools/render-tiles.mjs       # 2. potong jadi tile WebP memakai Chrome/Edge headless, ±4 menit
-node tools/render-tiles.mjs 225   #    (atau satu arah saja; sudut lain: 225-t38, 225-t68)
+node tools/gen-ilustrasi.mjs        # 1. gambar SVG 2D (assets/ilustrasi/peta-2d.svg, tidak di-commit) + js/iso.js + js/posisi-survei.js
+node tools/render-tiles.mjs 2d      # 2. potong jadi tile WebP memakai Chrome/Edge headless (naikkan ?v= tile di js/data.js)
 ```
 
 Foto contoh untuk kartu info (potongan ilustrasi) dibuat dengan `python tools/foto-contoh.py` → `assets/foto/`; ganti dengan foto asli hasil survei.
 
 Hutan, sawah, dan lahan terbuka mengikuti tutupan lahan hasil `python tools/tutupan-lahan.py` (klasifikasi warna & tekstur citra satelit Esri per sel ±4 m → `data/tutupan.json`; citranya sendiri tidak disimpan). Sungai Cisawarna, bangunan, jalan, dan anak sungai di ilustrasi mengikuti data OpenStreetMap; setiap jalan yang melintasi sungai diberi jembatan (© kontributor OpenStreetMap, ODbL); warna atap disimpulkan dari citra satelit sebagai acuan saja.
 
-Simbol tanah ada di `tools/ilustrasi/simbol.mjs`, objek berdiri (rumah, kios, pohon, orang, gapura, dll.) di `tools/ilustrasi/sprite.mjs`. Label nama tempat diatur di `js/data.js` → `label`.
+Simbol tanah ada di `tools/ilustrasi/simbol.mjs`, simbol tampak atas (atap, tajuk pohon, payung, perahu) di `tools/ilustrasi/datar.mjs`; objek berdiri isometrik lama di `tools/ilustrasi/sprite.mjs`. Label nama tempat diatur di `js/data.js` → `label`.
 
 ## Peta besar Sawarna
 
-Halaman awal adalah pulau pesisir Desa Sawarna (satu arah pandang, 225°) dengan ikon khas tiap wisata dari `js/rute.js` (`tujuan` yang punya `lokasi`). Ketuk ikon untuk pop-up: deskripsi, tiket, waktu terbaik, petunjuk arah Google Maps, Cara ke Sawarna, dan "Lihat peta detail" untuk wisata yang punya `peta`. Tautan `?dari=` (QR) dan `?peta=ciantir` langsung membuka peta detail. Membuat ulang:
+Halaman awal adalah pulau pesisir Desa Sawarna (2D tampak atas, utara di atas) dengan ikon khas tiap wisata dari `js/rute.js` (`tujuan` yang punya `lokasi`). Ketuk ikon untuk pop-up: deskripsi, tiket, waktu terbaik, petunjuk arah Google Maps, Cara ke Sawarna, dan "Lihat peta detail" untuk wisata yang punya `peta`. Tautan `?dari=` (QR) dan `?peta=ciantir` langsung membuka peta detail. Membuat ulang:
 
 ```
 python tools/siapkan-sawarna.py          # 0. garis pantai, sungai, jalan, bangunan OSM (data/sawarna.json)

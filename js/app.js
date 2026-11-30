@@ -14,6 +14,8 @@
   // ================================================================ peta dasar
   // CRS isometrik per arah pandang (parameter dari js/iso.js, dibuat tools/gen-ilustrasi.mjs)
   const ISO = window.ISO;
+  // eksperimen-2: satu tampilan 2D tampak atas (utara di atas); tanpa pilihan arah & sudut kamera
+  const DUA_D = !!ISO.duaD;
   const crsCache = {};
   function crsArah(a) {
     if (crsCache[a]) return crsCache[a];
@@ -44,7 +46,7 @@
     const crs = crsArah(a), { w, h } = ISO.arah[a], k = kotak || [0, 0, w, h];
     return L.latLngBounds([[k[0], k[1]], [k[2], k[1]], [k[2], k[3]], [k[0], k[3]]].map(([x, y]) => crs.projection.unproject(L.point(x, y))));
   };
-  let arahAktif = config.arahAwal;
+  let arahAktif = DUA_D ? "2d" : config.arahAwal;
   // sudut kamera (tilt): pilihan dari js/iso.js, tiap pilihan punya set tile sendiri.
   // Bawaan = sudut saat ini ("sedang"); pilihan pengunjung diingat di perangkatnya saja.
   const MIRING = ISO.miring || [{ id: "sedang", akhiran: "" }];
@@ -351,6 +353,7 @@
     perbaruiArah();
   }
   function perbaruiArah() {
+    if (DUA_D) { btnKompas.setAttribute("aria-label", t("kompasDatar")); return; }
     const b = arahKini(), i = Math.round(b / 45) % 8;
     elRange.value = b;
     $("pa-derajat").textContent = b + "°";
@@ -366,11 +369,11 @@
     if (c) setArah(+c.dataset.derajat);
     if (st) setArah(arahKini() + +st.dataset.step);
   });
-  btnKompas.addEventListener("click", () => bukaPanel("panel-arah", $("panel-arah").hidden));
+  // 2D: kompas hanya penunjuk utara; diketuk = kembali ke tampilan awal
+  btnKompas.addEventListener("click", () => (DUA_D ? keAwal() : bukaPanel("panel-arah", $("panel-arah").hidden)));
   btnKompas.addEventListener("dblclick", () => { bukaPanel("panel-arah", false); keAwal(); });
   function keAwal() {
-    setMiring(MIRING_AWAL);
-    setArah(config.arahAwal);
+    if (!DUA_D) { setMiring(MIRING_AWAL); setArah(config.arahAwal); }
     map.flyTo(pusatAwal, zoomAwal, { duration: kurangiGerak ? 0 : .6 });
   }
 

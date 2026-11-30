@@ -1,0 +1,281 @@
+# DESIGN — Sawarna Smart Guide: Peta Wisata Interaktif Desa Sawarna
+
+| | |
+|---|---|
+| **Status** | v0.9 — **eksperimen-2: peta 2D tampak atas** (utara di atas, satu tampilan) menggantikan isometrik 2.5D |
+| **Branch** | `eksperimen-2` — peta 2D tampak atas (utara di atas, satu tampilan). Dokumen ini berbeda per branch; versi branch lain ada di branch itu. |
+| **Tanggal** | 29 November 2026 |
+| **Acuan** | [`docs/PRD.md`](PRD.md) v0.4 · brand kit [`brand/`](../brand/index.html) · token [`brand/tokens.css`](../brand/tokens.css) |
+
+Dokumen ini menjelaskan **bagaimana** produk terlihat dan terasa. **Apa** yang dibuat dan **mengapa** ada di PRD.
+
+---
+
+## 1. Prinsip desain
+
+1. **Peta adalah bintangnya.** Ilustrasi tampil penuh layar; antarmuka tipis, tenang, tidak berebut perhatian dengan peta.
+2. **Bersih & nyaman dilihat, berjiwa pesisir.** *Clean design*: banyak ruang kosong, sedikit warna, hierarki teks jelas, tanpa kesan kartun pada antarmuka; diperkaya detail halus bertema pantai (§2.1).
+3. **Nyata, bukan karangan.** Peta detail setia pada kondisi asli (OSM, citra satelit, foto & koordinat survei): yang terlihat di peta ada di lapangan, di tempat yang sama.
+4. **Dua tingkat cerita.** Peta besar Sawarna = **gambaran & pilihan** (ringan, ikonik); peta detail wisata = **orientasi di lokasi** (detail, presisi).
+5. **Sekali ketuk.** Info penting (wisata, rute, tiket, WhatsApp, keselamatan) tercapai dengan satu atau dua ketukan.
+6. **Nyaman di pantai & tahan sinyal lemah.** Kontras tinggi, tombol ≥ 44 px, satu tangan; ringan dan bisa offline.
+
+## 2. Fondasi visual
+
+Antarmuka memakai **brand kit Sawarna** (`brand/tokens.css`, variabel `--sw-*`) secara **hemat**: dasar netral, satu warna aksen, warna kategori hanya sebagai penanda kecil.
+
+| Unsur | Ketentuan |
+|---|---|
+| Permukaan | **Buih** `#F7FBFC` & putih; permukaan sekunder **Pasir Terang** `#FBF6EC`; panel mengambang 92–95% |
+| Teks | Tinta `--sw-tinta` untuk judul/isi, abu `--sw-abu-500` untuk keterangan |
+| Aksen (satu saja) | Biru Ombak `--sw-biru-600` untuk tombol utama, status aktif, tautan. Oranye Senja hanya di logo & penanda kecil |
+| Warna kategori | Kecil saja: titik di chip, lingkaran pin, lingkaran marker kawasan |
+| Garis & bayangan | Garis 1 px `--sw-abu-200`; bayangan lembut berlapis |
+| Sudut | 12 px (kartu, panel), 16–20 px (lembar), 999 px (chip, tombol bulat, pin) |
+| Jarak | Kelipatan 4/8 px; ruang dalam kartu 16 px |
+| Huruf | Plus Jakarta Sans: 400 (isi), 600 (label, tombol), 700 (judul) |
+| Ukuran huruf | Judul 17 px · isi 14 px · keterangan 12–13 px · chip/tombol 13–14 px |
+| Ikon antarmuka | Ikon garis SVG, satu warna, sudut membulat; **tanpa emoji** |
+| Tema | Terang saja; latar peta berupa **langit biru muda** |
+
+### Warna kategori (pin peta detail)
+
+| Kategori | Warna | Ikon |
+|---|---|---|
+| Kuliner & UMKM | `#C9822B` | toko |
+| Penginapan | `#4E9F6A` | rumah |
+| Sewa & Jasa | `#2A8FA5` | papan selancar |
+| Tiket & Parkir | `#6E5AA8` | tiket |
+| Toilet & Ibadah | `#6B7A8F` | toilet |
+| Keselamatan | `#C94545` | pelampung |
+| Spot Wisata | `#BF5A8C` | kamera |
+| Informasi | `#2F8F74` | i (lingkaran) |
+| Akses | `#3F6DA6` | gerbang |
+
+Marker kawasan: UMKM Pantai `#E0674F` (toko), Homestay `#4E9F6A` (rumah).
+
+### 2.1 Sentuhan tema pesisir & pantai
+
+Detail kecil yang terasa, bukan terlihat ramai: pasir, buih, air dangkal, kaca laut, tali kapal, senja. Aturan: maksimal **satu** sentuhan pesisir per komponen; tekstur ≤ 6% hanya di permukaan besar; motif berupa garis tipis; tidak mengorbankan kontras, ukuran sentuh, atau kecepatan.
+
+| Aspek | Elemen | Diterapkan di |
+|---|---|---|
+| Warna | Buih, Pasir Terang, Air Dangkal `--sw-biru-50`, Kaca Laut `#D6ECE8`, Senja (penanda kecil) | Panel, chip aktif, kotak info |
+| Bentuk | Tepi atas lembar berbentuk **ombak halus**; sudut kerikil 12–16 px | Lembar keselamatan, lembar rute |
+| Tekstur | Butiran pasir sangat halus | Lembar besar, layar pembuka |
+| Gerak | Riak saat diketuk; panel naik lembut; lokasi saya berdenyut; marker membesar halus mengikuti zoom | Tombol, panel, marker |
+| Peta | Label laut & sungai miring dengan jarak huruf lebar seperti **peta bahari**; langit & awan di sekitar pulau | Label, latar peta |
+| Bahasa | Sapaan & pesan hangat bernuansa pantai, tetap singkat | Pembuka, toast |
+
+**Yang dihindari:** ikon emoji, font huruf sambung, foto di belakang teks, animasi terus-menerus di atas peta.
+
+## 3. Tata letak
+
+### HP (utama)
+
+```
+┌──────────────────────────────┐
+│ ┌──────────────────────────┐ │  ← kartu header putih: logo · nama peta · ID|EN
+│ │ ◐ Pantai Ciantir    ID EN│ │     (peta besar: "Sawarna")
+│ └──────────────────────────┘ │
+│ (Semua)(• Kuliner)(• Sewa) → │  ← chip filter (hanya peta detail)
+│                              │
+│     ☁  pulau di atas awan ☁ ( ⛑ )│  ← keselamatan (ikon merah)
+│                         ( ⊕ )│  ← kompas & sudut kamera
+│                         ( ◎ )│  ← lokasi saya
+│ [🚌 Cara ke Sawarna]         │  ← tombol berteks, kiri bawah
+└──────────────────────────────┘
+```
+
+- Tombol mengambang kanan: **putih, ikon gelap, 44 px, jarak sama**; hanya keselamatan yang berikon merah. Zoom dengan cubit (tanpa +/− di HP).
+- **"Cara ke Sawarna"**: kapsul putih berikon bus + teks biru, kiri bawah, selalu terlihat di kedua peta.
+- Tidak ada tombol lapisan (peta hanya ilustrasi).
+- Atribusi kecil abu di kanan bawah.
+
+### Laptop / layar lebar
+- Kartu header di kiri atas (±420 px), chip di bawahnya; tombol kanan bawah + zoom +/−.
+- Lembar (keselamatan, Cara ke Sawarna) menjadi **kartu di kanan atas** (380–420 px).
+
+## 4. Komponen
+
+### 4.1 Layar pembuka
+Logo Sawarna memudar masuk ±1 detik (bisa dilewati); peta dimuat di belakang. "Kurangi gerakan": logo diam ±0,5 detik.
+
+### 4.2 Header
+Kartu putih satu baris: simbol logo 24 px, **nama peta** (600), sakelar **ID | EN**. Nama peta: **"Desa Wisata Sawarna"** di peta besar, **"Pantai Ciantir"** di peta detail. Di peta detail, tombol kapsul **← Sawarna** di awal header kembali ke peta besar (§4.15).
+
+### 4.3 Chip filter (peta detail)
+Chip putih, garis tipis, **titik warna kategori**; aktif = Air Dangkal + garis & teks biru. Ketuk pertama → fokus satu kategori; berikutnya → tambah/kurangi.
+
+### 4.4 Pin marker (peta detail)
+- **Lingkaran 32 px** warna kategori, ikon garis putih 17 px, bingkai putih 2 px, bayangan halus.
+- **Ukuran mengikuti zoom secara bertahap** (±0,8× saat jauh → ±1,1× saat dekat), transisi 250 ms selaras animasi zoom.
+- Terpilih: membesar 1,28× + cincin riak. Pin selalu tegak di semua arah & sudut kamera.
+
+### 4.5 Pop-up info tempat (peta detail)
+Kartu putih di atas pin (maks 300 px): foto 16:9 → titik warna + kategori → nama (17 px, 700) → deskripsi & jam → tombol **Petunjuk Arah** (biru penuh) dan **WhatsApp** (bergaris, ikon hijau; hanya dengan izin). Tanpa harga produk.
+
+### 4.6 Marker kawasan bertingkat
+- Saat peta jauh (zoom < ±17,75): satu **lingkaran ikon 48 px** berwarna kawasan dengan bingkai putih 3 px dan **ekor penunjuk** ke bawah; **tanpa teks** (nama di tooltip & label aksesibel).
+- Saat dekat: marker kawasan **memudar hilang**, pin di dalam kawasan **memudar muncul** (200 ms). Pin keselamatan selalu tampil.
+- UMKM: ketuk → zoom masuk ke kawasan. Homestay: ketuk → kartu dengan **"Lihat homestay di VisitSawarna"**.
+
+### 4.7 Tombol & lembar keselamatan
+Tombol putih ikon pelampung merah (teratas di tumpukan). Lembar: arti bendera, arus balik, evakuasi ("Tunjukkan jalur di peta"), nomor darurat dengan tombol telepon.
+
+### 4.8 Kompas
+- **2D (eksperimen-2):** peta selalu utara di atas. Tombol kompas putih hanya penunjuk utara (jarum merah ke atas); diketuk = kembali ke tampilan awal. Tidak ada panel arah & sudut kamera.
+- *(Isometrik, eksperimen-1: panel 8 arah ±45° dan sudut kamera Rendah · Sedang · Tinggi.)*
+
+### 4.9 Lokasi saya · 4.10 Toast · 4.11 Offline · 4.12 Alat survei
+Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "Offline" di header; tombol ambil koordinat hanya selama survei.
+
+### 4.13 Lembar "Cara ke Sawarna"
+- Dibuka dari tombol kiri bawah atau dari pop-up wisata (tujuan sudah terpilih).
+- Isi berurutan, tiap bagian dipisah garis tipis & judul kecil berhuruf kapital:
+  1. **Tujuan wisata**: chip pilihan (Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor).
+  2. **Berangkat dari**: chip kota (Jakarta, Rangkasbitung, Bogor, Bandung, Pelabuhan Ratu) + catatan kota sekitar.
+  3. **Mobil / motor pribadi** (ikon arah): jalur & **lama perjalanan** (ikon jam, angka tabular).
+  4. **Angkutan umum** (ikon bus): "Pilihan 1 · …", langkah bernomor.
+  5. **Di Sawarna: ke {wisata}**: daftar istilah (Akses, Parkir, Tiket masuk, Waktu terbaik, Keamanan, Sinyal HP).
+  6. Tombol utama penuh lebar **"Petunjuk arah dari lokasi Anda"** (ikon lokasi + ikon tautan luar), keterangan "Membuka Google Maps".
+  7. **"Hal penting di perjalanan"** (bisa dibuka-tutup).
+  8. Catatan kecil: "Waktu & ongkos perkiraan dari keterangan warga, diperbarui {tanggal}."
+- Chip terpilih: Air Dangkal + garis biru 1,5 px. Fokus tetap pada chip yang baru diketuk.
+
+### 4.14 Peta besar Sawarna & ikon khas wisata
+- **Gaya peta**: ilustrasi **ringan** pesisir Sawarna sebagai pulau di atas awan (bahasa visual sama dengan peta detail: langit, awan, tebing tanah, air terjun di tepi laut), tetapi **sederhana**: garis pantai & ombak, bukit hijau bertekstur lembut, Sungai Cisawarna, sebaran desa sebagai kelompok atap kecil, jalan utama Sawarna–Bayah. Tanpa bangunan satu per satu.
+- **Wilayah**: pesisir dari sedikit di barat **Karang Bokor** sampai sedikit di timur **Legon Pari** (2D tampak atas, utara di atas); di luar itu langit & awan. Zoom terjauh menampilkan seluruh pulau.
+- **Ikon ilustrasi khas** (bukan ikon garis): gambar kecil berwarna 92 px, berdiri tegak di lokasi wisata, dengan **kapsul nama** putih di bawahnya. Skala ikon mengikuti zoom (0,45× saat jauh → 1,15× saat dekat) agar tidak saling menutupi:
+
+  | Wisata | Ciri khas yang digambar |
+  |---|---|
+  | Pantai Ciantir | Hamparan **pasir putih** melengkung, ombak & papan selancar |
+  | Tanjung Layar | **Dua batu karang kembar** menjulang seperti layar kapal |
+  | Legon Pari | Teluk tenang, perahu nelayan, matahari terbit |
+  | Goa Langir | **Mulut gua karang** di tepi laut |
+  | Karang Bokor | Bongkah karang besar dengan ombak memecah |
+
+- Ikon membesar halus saat disorot (1,06×) dan saat terpilih (1,1×). Ikon bisa difokus dengan keyboard (Enter/Spasi membuka pop-up).
+- **Pop-up wisata** (kartu seperti §4.5, lebar 260–320 px):
+  1. **Foto asli** 2:1 di atas (ikon ilustrasi tampil sebagai cadangan bila foto gagal dimuat).
+  2. Nama (17 px, 700) → **deskripsi utuh** (tidak dipotong) → info kecil: **Tiket masuk** · **Waktu terbaik**.
+  3. Tombol: utama penuh lebar **"Petunjuk arah dari lokasi Anda"**; di bawahnya dua tombol bergaris berdampingan **"Cara ke Sawarna"** dan (bila ada) **"Lihat peta detail"**.
+  4. Tinggi kartu maks. layar − 172 px; bila isi lebih panjang, kartu **bisa digulir** dan **baris tombol tetap menempel di bawah** (latar putih + bayangan tipis di atasnya).
+  5. Saat pop-up terbuka, peta boleh bergeser keluar batas agar kartu tidak terpotong header atau tombol mengambang.
+
+### 4.15 Perpindahan peta besar ↔ peta detail
+- "Lihat peta detail" → peta detail wisata itu terbuka seketika, arah 225°, sudut terakhir yang dipilih; alamat menjadi `?peta=ciantir`.
+- Tombol **Kembali** browser/HP berpindah antara peta besar dan peta detail.
+- Tombol zoom (+/−) bekerja pada peta yang sedang tampil; filter, kompas, dan "Lokasi saya" hanya di peta detail.
+- Di peta detail, tombol **← Sawarna** di header kembali ke peta besar, berpusat di ikon wisata tadi.
+- Tautan QR (`?dari=…`) langsung membuka peta detail; tautan biasa membuka peta besar.
+
+## 5. Peta detail (ilustrasi 2D tampak atas)
+
+| Aspek | Ketentuan |
+|---|---|
+| Gaya | **2D tampak atas**, utara di atas, cahaya dari barat laut: bangunan = atap dari jejak OSM (pelana dua warna dengan bubungan terang, limas/datar bertepi), bayangan lembut ke tenggara; pohon = tajuk bulat bergelombang dengan sorot; kelapa = pelepah bintang; payung pantai bersegmen; perahu, kapal, banana boat, peselancar dari atas; pengunjung pantai sebagai titik kecil. Tiang lampu, umbul-umbul, kendaraan di jalan, dan perenang tidak digambar (tak terbaca dari atas) |
+| Wilayah | Hanya batas wilayah wisata (`pulau`), datar di atas langit: **bayangan lembut** ke tenggara, **tepi putih tipis**, awan di sekeliling; langit biru muda (CSS) di luar pulau. Tanpa tebing & air terjun |
+| Laut | Pita laut ±95 m dari garis pantai, ombak & buih, peselancar, kapal & perahu nelayan, banana boat |
+| Tutupan lahan | Hutan, kebun, sawah, lahan terbuka mengikuti **klasifikasi citra satelit** (`data/tutupan.json`); sawah berpetak persegi dengan warna sesuai citra (kering, tergenang, hijau); **tidak ada sawah di kawasan inti** |
+| Sungai | Alur Sungai Cisawarna dari OSM (±18 m), hijau toska, berpohon di tepi, **mengalir sampai muara/laut**; jembatan di setiap jalan yang melintas |
+| Jalan | Jalan OSM abu-abu (aspal/beton); jalur dari Pintu 1 (beton sempit) & Pintu 2 (aspal bermarka) dari koordinat pengguna |
+| Bangunan usaha hasil survei | Di setiap titik UMKM/penginapan survei (Google Earth tim KKN) bangunannya digambar sesuai usahanya: **warung** (atap jerami keemasan), **kios** (atap tenda bergaris), **penginapan** (2 lantai, **atap hijau**); bila tidak ada jejak OSM dibuat bangunan kecil baru searah jalan, digeser dari jalur utama; pohon di sekitarnya dibuang agar terlihat |
+| Bangunan khusus | Pintu 1: dua minimarket berpapan nama bergaris, rumah kayu beratap abu, jembatan busur **biru**; masjid (kubah hijau, menara); Gedung TIC (aula beratap pelana toska); panggung bertribun (dinding keramik kuning, tugu putih); tulisan **PANTAI CIANTIR** merah di atas dinding batu |
+| Zona | Tidak diberi warna/paving khusus; tanah mengikuti citra |
+| Arah | Satu tampilan, utara di atas (tanpa rotasi & sudut kamera) |
+| Penyajian | Tile WebP transparan satu set (`assets/tiles/2d/{z}/{x}/{y}.webp`, ±340 tile, zoom 16–19; 19–20,5 diperbesar), gambar dipangkas ke pulau; zoom halus per ¼ tingkat; peta dikunci sebatas pulau |
+| Label | Hanya label di dalam wilayah (Pantai Ciantir, Sungai Cisawarna); teks bersih dengan halo |
+
+Yang **tidak** dilakukan: menempatkan objek secara acak, membuat jalan/fasilitas yang tidak ada, menampilkan citra satelit mentah, atau menggambar area di luar wilayah.
+
+## 6. Alur utama
+
+```
+Merencanakan:  peta besar → ketuk ikon wisata → pop-up (tiket, waktu terbaik)
+               → [Cara ke Sawarna] → pilih kota → rute pribadi / angkutan umum
+               → [Petunjuk arah dari lokasi Anda] → Google Maps
+
+Di lokasi:     scan QR (?dari=gerbang) → peta detail, 225°, berpusat di QR
+               → marker kawasan UMKM → zoom masuk → pin warung → [WhatsApp]
+
+Keselamatan:   tombol pelampung → lembar → [Telepon 115] / [Tunjukkan jalur evakuasi]
+
+Bahasa:        ID | EN → seluruh teks antarmuka & isi berganti seketika
+```
+
+## 7. Konten & aset
+
+- **Gaya bahasa**: ramah, singkat, sopan, informasi praktis lebih dulu; Inggris ditulis natural.
+- **Angka rute & tiket**: rentang atau "±", selalu dengan sumber "keterangan warga" dan tanggal diperbarui.
+- **Foto wisata** (peta besar): foto asli dari tim, dipangkas 2:1 ke objek khasnya, **640×400 WebP ±20–45 KB**, di `assets/foto/wisata/{id}.webp`.
+- **Foto titik** (peta detail): **foto asli hasil survei** (16:9, ≥ 800 px, WebP ±60 KB, tanpa wajah tanpa izin); sementara foto contoh berupa potongan ilustrasi.
+- **Ikon**: ikon garis untuk antarmuka & pin (8 kategori + tombol: kompas, lokasi, keselamatan, telepon, WhatsApp, bus, jam, info, tautan luar); **ikon ilustrasi berwarna** khusus untuk wisata di peta besar.
+
+## 8. Aksesibilitas
+
+- Kontras teks ≥ 4,5:1; target sentuh ≥ 44 px.
+- Semua tombol ikon & marker kawasan punya label aksesibel dalam bahasa aktif; marker bisa dipakai dengan keyboard (Enter/Spasi).
+- Lembar memakai `<dialog>` modal: Esc & klik di luar menutup, fokus kembali ke pemicu.
+- Menghormati "kurangi gerakan"; informasi tidak hanya dibedakan lewat warna.
+
+## 9. Perubahan dari v0.8 (eksperimen-2)
+
+| v0.8 (isometrik 2.5D) | v0.9 (2D) |
+|---|---|
+| Isometrik, 8 arah × 3 sudut kamera (±6.200 tile) | **2D tampak atas**, utara di atas, satu tampilan (±340 tile) |
+| Pulau melayang: tebing tanah & air terjun | Pulau datar: bayangan lembut, tepi putih, awan |
+| Bangunan & pohon berdiri | Atap, tajuk pohon, payung, perahu dari atas |
+| Kompas membuka panel arah & sudut | Kompas = penunjuk utara, ketuk = tampilan awal |
+| Peta besar Sawarna arah 225° | Peta besar Sawarna 2D, utara di atas |
+
+### Perubahan dari v0.7
+
+| v0.7 | v0.8 |
+|---|---|
+| 5–6 wisata (Karang Taraje menunggu konfirmasi) | **5 wisata**; Karang Taraje di luar lingkup (dihapus dari peta & Cara ke Sawarna) |
+| Karang Bokor tanpa koordinat | Karang Bokor di **-6.97797, 106.27875**; pulau peta besar berakhir di Karang Bokor |
+| Pop-up: foto 16:9, deskripsi 2–3 kalimat | Pop-up: **foto asli 2:1**, **deskripsi utuh**, kartu bisa digulir dengan tombol menempel di bawah |
+| Ikon terpilih bercincin riak, transisi memudar antar peta | Ikon terpilih membesar 1,1×; perpindahan peta seketika |
+| Titik UMKM contoh; homestay tanpa pin | **114 titik asli**: survei Google Earth (54 UMKM, toilet, loket, parkir, pos penjaga) + **34 penginapan** (survei & Google Maps); kategori baru **Penginapan**; bangunan usaha digambar di titiknya dan **pin dipaskan ke bangunannya** (`js/posisi-survei.js`) |
+
+### Perubahan dari v0.6
+
+| v0.6 | v0.7 |
+|---|---|
+| Hanya Pantai Ciantir | **Peta besar Sawarna** + ikon khas wisata; Ciantir sebagai peta detail |
+| Ilustrasi 2.5D, rotasi bebas dua jari | **Isometrik**, 8 arah × **3 sudut kamera**, zoom halus |
+| Peta persegi penuh + luar kawasan hijau | **Pulau di atas awan** sesuai batas wilayah; tebing tanah, air terjun, awan, langit |
+| Pilihan Ilustrasi/Satelit/Peta jalan | Hanya ilustrasi |
+| Zona berwarna + label kapsul | **Marker kawasan bertingkat** berikon (tanpa teks), memudar ke pin detail |
+| Pin 28 px, titik saat jauh | Pin 32 px, ukuran bertahap mengikuti zoom |
+| Tanpa harga sama sekali | **Harga tiket masuk & parkir** ditampilkan (produk UMKM tetap tanpa harga) |
+| — | **Lembar Cara ke Sawarna** (rute pribadi & umum per kota, info lokal per wisata, Google Maps) |
+| — | Kategori **Informasi** (Gedung TIC) |
+
+## 10. Risiko desain
+
+| # | Risiko | Penanganan |
+|---|---|---|
+| D1 | Jumlah tile besar (±6.200 file per peta detail) | Gambar dipangkas ke pulau; WebP; rencana R2 / gabung tile (PRD §8) |
+| D2 | Citra satelit tidak terbaru | Lengkapi dengan koordinat & foto survei |
+| D3 | Ikon khas wisata terlalu "kartun" dibanding antarmuka bersih | Ikon ilustrasi hanya di peta; antarmuka tetap ikon garis; palet natural |
+| D4 | Info rute/ongkos cepat berubah | Ditandai perkiraan + tanggal; dirawat pokdarwis |
+| D5 | Lisensi citra | Citra hanya acuan klasifikasi/jiplakan; yang tampil ilustrasi buatan sendiri; atribusi OSM |
+
+## 11. Skill pendukung desain
+
+Skill antarmuka dari [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT) di `.claude/skills/` dipakai sebagai alat bantu; bila berbeda, **DESIGN.md yang diikuti**.
+
+| Bagian | Skill |
+|---|---|
+| §1, seluruh layar | `better-interface` |
+| §2, §2.1 | `better-colors` |
+| §2 huruf | `better-typography` |
+| §3 | `better-layout` |
+| §4 | `better-ui` |
+| §2.1 gerak, §4.1, §4.15 | `better-motion` |
+| §8 | `better-accessibility` |
+| §7, ID/EN | `better-writing` |
+| Pemeriksaan perubahan | `interface-review` |

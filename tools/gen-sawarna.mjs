@@ -8,7 +8,7 @@
  * Gaya RINGAN: pulau di atas awan yang sama dengan peta detail, tetapi objek besar & sederhana agar terbaca
  * pada zoom jauh (14–17): hutan sebagai pohon besar, desa sebagai kelompok rumah kecil, sungai & jalan utama,
  * pantai, dan laut dengan perahu. Ikon khas wisata TIDAK digambar di sini (marker HTML di aplikasi).
- * Satu tampilan saja: arah 225° (menghadap laut), sudut kamera bawaan.
+ * Satu tampilan saja: 2D tampak atas, utara di atas (eksperimen-2).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +17,8 @@ import { fileURLToPath } from "node:url";
 import * as S from "./ilustrasi/simbol.mjs";
 import * as SP from "./ilustrasi/sprite.mjs";
 import * as ISO from "./ilustrasi/isometrik.mjs";
-import { defsPulau, lapisPulau } from "./ilustrasi/pulau.mjs";
+import { defsPulau, lapisPulauDatar } from "./ilustrasi/pulau.mjs";
+import * as DT from "./ilustrasi/datar.mjs";
 
 const { f1 } = S;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -175,10 +176,10 @@ for (const [x, y] of along(offset(pantai, -85), 75, 10)) { const p = [x + rr(-15
 for (const [x, y] of along(offset(pantai, 230), 650, 200)) if (diPulau([x, y]) && !diDarat([x, y]) && rnd() < 0.7) tambah([x, y], rnd() < 0.5 ? "kapal" : "perahu", 2.6);
 for (const [x, y] of along(offset(pantai, 110), 180, 40)) if (diPulau([x, y]) && !diDarat([x, y]) && rnd() < 0.35) tambah([x, y], "selancar", 2.4);
 
-// ---------------------------------------------------------------- tulis (satu tampilan: 225°)
-const ARAH = 225, KEDALAMAN = 520, SKALA_PULAU = 3.4;
-const MARGIN = { kiri: 900, kanan: 900, atas: 700, bawah: 1000 };
-const t = ISO.matriks(ARAH, W, H, ISO.ISO_K);
+// ---------------------------------------------------------------- tulis (satu tampilan: 2D tampak atas, utara di atas)
+const ARAH = 0, KEDALAMAN = 0, SKALA_PULAU = 3.4;
+const MARGIN = { kiri: 900, kanan: 900, atas: 700, bawah: 900 };
+const t = ISO.matriks(ARAH, W, H, 1);
 {
   const Pa = ISO.proyektor(t.m), pp = pulau.map(([x, y]) => Pa(x, y));
   const x0 = Math.min(...pp.map((q) => q[0])) - MARGIN.kiri, x1 = Math.max(...pp.map((q) => q[0])) + MARGIN.kanan;
@@ -187,24 +188,23 @@ const t = ISO.matriks(ARAH, W, H, ISO.ISO_K);
   t.w = Math.round(x1 - x0); t.h = Math.round(y1 - y0);
 }
 const Pr = ISO.proyektor(t.m);
-const air = pulau.map((q, i) => { const r = pulau[(i + 1) % pulau.length], m = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; return !diDarat(m) || dekatSungai(m, 40); });
-const lapis = lapisPulau(pulau, Pr, { D: KEDALAMAN, air, skala: SKALA_PULAU });
-const isi = objek.filter((o) => diPulau([o.x, o.y])).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
+const lapis = lapisPulauDatar(pulau, Pr, { skala: SKALA_PULAU, garis: smooth(pulau.map(([x, y]) => Pr(x, y)), true) });
+// objek 2D tampak atas (simbol tools/ilustrasi/datar.mjs), ukuran sama dengan versi isometrik
+const isi = objek.filter((o) => diPulau([o.x, o.y]) && DT.idDatar(o.id)).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${DT.idDatar(o.id)}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}">
-<!-- Dibuat oleh tools/gen-sawarna.mjs, jangan edit manual. Peta besar Sawarna, arah 225°. -->
-<defs>${defs.join("\n")}<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath></defs>
+<!-- Dibuat oleh tools/gen-sawarna.mjs, jangan edit manual. Peta besar Sawarna, 2D tampak atas. -->
+<defs>${defs.join("\n")}${DT.defsDatar()}<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath></defs>
 ${lapis.belakang}
-${lapis.tepi}
 <g transform="matrix(${t.m.join(" ")})" clip-path="url(#cPulau)">${L.join("\n")}</g>
 <g>${isi.map((i) => i[1]).join("")}</g>
-${lapis.depan}
+${lapis.tepi}
 </svg>`;
 const DIR = path.join(ROOT, "assets/ilustrasi");
 fs.mkdirSync(DIR, { recursive: true });
 fs.writeFileSync(path.join(DIR, "peta-sawarna.svg"), svg);
 const ZOOM = [14, 15, 16, 17];
 fs.writeFileSync(path.join(DIR, "peta-sawarna.json"), JSON.stringify({ arah: ARAH, m: t.m, w: t.w, h: t.h, inti: [0, 0, t.w, t.h], zooms: ZOOM }));
-fs.writeFileSync(path.join(ROOT, "js/iso-sawarna.js"), `/* Dibuat oleh tools/gen-sawarna.mjs — proyeksi isometrik peta besar Sawarna (satu tampilan, 225°). */
+fs.writeFileSync(path.join(ROOT, "js/iso-sawarna.js"), `/* Dibuat oleh tools/gen-sawarna.mjs — proyeksi peta besar Sawarna (2D tampak atas, utara di atas). */
 window.ISO_SAWARNA = ${JSON.stringify({ U, KY, barat: B.barat, mercN: merc(B.utara), S0: ISO.S0, m: t.m, w: t.w, h: t.h, zooms: ZOOM })};
 `);
 console.log(`assets/ilustrasi/peta-sawarna.svg ${t.w}×${t.h} ${(svg.length / 1024).toFixed(0)} KB · ${isi.length} objek, ${rumahDesa.length} rumah desa`);
