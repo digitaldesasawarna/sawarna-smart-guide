@@ -444,12 +444,12 @@
       <section class="aman-bagian"><h3>${t("benderaJudul")}</h3>
         <ul class="bendera-daftar">${k.bendera.map((b) => `<li>${bendera(b.warna)}<p><b>${esc(d(b, "nama"))}</b><span>${esc(d(b, "arti"))}</span></p></li>`).join("")}</ul></section>
       <section class="aman-bagian"><h3>${t("arusJudul")}</h3><p class="aman-info">${esc(d(k, "arusBalik"))}</p></section>
-      <section class="aman-bagian"><h3>${t("evakuasiJudul")}</h3><p>${esc(d(k.evakuasi, "teks"))}</p>
-        <button type="button" class="tombol-teks" id="btn-evak">${ikon("lari")}<span>${t("tunjukkan")}</span></button></section>
+      ${k.evakuasi ? `<section class="aman-bagian"><h3>${t("evakuasiJudul")}</h3><p>${esc(d(k.evakuasi, "teks"))}</p>
+        <button type="button" class="tombol-teks" id="btn-evak">${ikon("lari")}<span>${t("tunjukkan")}</span></button></section>` : ""}
       <section class="aman-bagian"><h3>${t("nomorJudul")}</h3>
         <ul class="nomor-daftar">${k.nomor.map((n) => `<li><p class="nm"><b>${esc(d(n, "nama"))}</b><span>${n.nomor ? esc(n.nomor) : t("nomorMenyusul")}</span></p>${
           n.nomor ? `<a href="tel:${esc(n.nomor)}" aria-label="${esc(t("telepon", { x: d(n, "nama") }))}">${ikon("telepon")}</a>` : `<span class="kosong" aria-hidden="true">${ikon("telepon")}</span>`}</li>`).join("")}</ul></section>`;
-    $("btn-evak").addEventListener("click", tunjukkanEvakuasi);
+    $("btn-evak")?.addEventListener("click", tunjukkanEvakuasi);
   }
   function gambarEvakuasi() {
     lapisEvak.clearLayers();
@@ -584,7 +584,7 @@
     $("pa-rute").innerHTML = `${ikon("bus")}<span>${t("caraKeSawarna")}</span>`;
     $("pa-awal").innerHTML = `${ikon("kompas")}<span>${t("tampilanAwal")}</span>`;
     if (dlgRute.open) buatRute();
-    if (map.hasLayer(lapisEvak)) gambarEvakuasi();
+    if (map.hasLayer(lapisEvak) && keselamatan.evakuasi) gambarEvakuasi();
   }
   document.querySelector(".bahasa").addEventListener("click", (e) => {
     const b = e.target.closest("[data-bahasa]");
@@ -611,10 +611,10 @@
   // Tautan QR (?dari=…) tidak dianimasikan: peta langsung berpusat di titik QR. "Kurangi gerakan": langsung tanpa animasi.
   let sudahSorot = false; // animasi ke Pintu Masuk 1 hanya sekali per kunjungan (bolak-balik peta tidak melompat lagi)
   function sorotPintuMasuk() {
-    const tp = PETA.titik.find((x) => x.id === "pintu-masuk");
+    const tp = config.sorot ? { lat: config.sorot[0], lng: config.sorot[1] } : PETA.titik.find((x) => x.id === "pintu-masuk");
     if (!tp || params.has("dari") || sudahSorot) return;
     sudahSorot = true;
-    const z = Math.min(config.zoomMaks, 18.75);
+    const z = Math.min(config.zoomMaks, config.sorotZoom || 18.75);
     // pintu masuk di tepi pulau: pusatkan sedikit ke arah pantai agar pintu tampak di bagian bawah layar dan
     // jalan masuknya terlihat, bukan tebing di bawah pulau
     const titikPusat = () => { const p = map.project([tp.lat, tp.lng], z), pantai = map.project(pusatAwal, z), v = pantai.subtract(p);

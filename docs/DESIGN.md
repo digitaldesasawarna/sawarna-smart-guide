@@ -195,6 +195,13 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - **Pop-up unduh**: kartu kecil di bawah, **tidak modal** (peta tetap bisa dipakai). **Layar pembuka**: logo lebih kecil.
 - Mencubit tombol/kartu tidak memperbesar halaman (cubit di peta tetap memperbesar peta).
 
+### 4.18 Peta detail kedua: Tanjung Layar (2 Des 2026, branch eksperimen-1-batulayar)
+- **Satu pintu dengan Pantai Ciantir**: dari pertigaan dekat Pantai Ciantir lurus ke Ciantir, **belok kiri ke Tanjung Layar** (papan arah digambar di pertigaan, pin Akses). Wilayah peta bersambung dengan Ciantir: dari pertigaan ke selatan sampai batu layar (batas dari tangkapan Google Maps pengguna, dirujukkan ke jalan OSM).
+- Gaya sama dengan Ciantir (pulau di atas awan, gambar rumah/warung/gazebo/aktor/mobil/rumput dari pengguna). Baru: **batu layar** (ikon khas, di laut) dan **ayunan kayu** (gambar dari pengguna) di titik survei ayunan; gazebo/saung/bale = gambar gazebo Ciantir.
+- Data: 187 titik survei Google Earth (`data/survei-earth-v2.kml`) → `tools/siapkan-tanjung-layar.py` → `js/data-tanjung-layar.js`. Aturan pin sama dengan Ciantir: warung & penginapan tanpa pin (marker kawasan UMKM `#F8C111` & Penginapan `#21A58E`, pita mengikuti jalan pantai), toilet/musholla/keselamatan/parkir/spot/info = pin, ayunan/gazebo/bale/tempat duduk = ilustrasi saja; "WARUNG?" = warung.
+- Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
+- Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
+
 ## 5. Peta detail (ilustrasi isometrik)
 
 | Aspek | Ketentuan |

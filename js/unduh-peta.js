@@ -10,15 +10,16 @@
   const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "7"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "8"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";
-    const nama = detail ? "ciantir" : "sawarna";
+    const nama = detail ? (window.PETA_AKTIF_ID || "ciantir") : "sawarna";
     return {
       href: `assets/unduh/peta-${nama}-${b}.jpg?v=${VERSI}`,
-      simpan: detail ? (b === "en" ? "Ciantir-Beach-Map.jpg" : "Peta-Pantai-Ciantir.jpg") : (b === "en" ? "Sawarna-Tourist-Map.jpg" : "Peta-Wisata-Sawarna.jpg"),
-      label: t(detail ? "unduhCiantir" : "unduhSawarna"),
+      simpan: detail ? (nama === "tanjung-layar" ? (b === "en" ? "Tanjung-Layar-Map.jpg" : "Peta-Tanjung-Layar.jpg") : (b === "en" ? "Ciantir-Beach-Map.jpg" : "Peta-Pantai-Ciantir.jpg"))
+        : (b === "en" ? "Sawarna-Tourist-Map.jpg" : "Peta-Wisata-Sawarna.jpg"),
+      label: t(detail ? (nama === "tanjung-layar" ? "unduhTanjungLayar" : "unduhCiantir") : "unduhSawarna"),
     };
   }
   function perbarui() {
@@ -27,7 +28,7 @@
     btn.innerHTML = window.ikon("unduh");
     btn.setAttribute("aria-label", f.label); btn.title = f.label;
     unduhDlg.innerHTML = `${window.ikon("unduh")}<span>${t("unduhJpg")}</span>`;
-    $("unduh-teks").textContent = t(document.body.dataset.mode === "detail" ? "unduhTeksCiantir" : "unduhTeksSawarna");
+    $("unduh-teks").textContent = t(document.body.dataset.mode === "detail" ? "unduhTeksCiantir" : "unduhTeksSawarna"); // teks sama untuk semua peta detail
   }
   window.I18N.onChange(perbarui);
   new MutationObserver(perbarui).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });

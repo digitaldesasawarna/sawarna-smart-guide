@@ -129,11 +129,11 @@ window.RUTE = {
       deskripsi_en: "A wide white-sand beach with waves loved by surfers, and the hub of Sawarna's food stalls and homestays.",
       peta: "ciantir", // punya peta detail
       // akses dari tim KKN (1 Des 2026)
-      akses: "Mobil hanya lewat Pintu Masuk 2: parkir di Parkir Mobil 1 & 2 sebelum jembatan gantung (±8 menit jalan kaki ke pantai), atau lewati loket tiket 2 dan jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor bisa lewat Pintu Masuk 1 di samping Indomaret (loket tiket 1, jembatan gantung khusus motor): ±4 menit naik motor atau ±10 menit jalan kaki ke pantai; atau lewat Pintu Masuk 2.",
-      akses_en: "Cars can only enter via Entrance 2: park at Car parks 1 & 2 before the suspension bridge (about 8 minutes on foot to the beach), or pass ticket booth 2 and the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes can use Entrance 1 next to Indomaret (ticket booth 1, a motorbike-only suspension bridge): about 4 minutes by motorbike or 10 minutes on foot to the beach; or Entrance 2.",
+      akses: "Mobil hanya lewat Pintu Masuk 2: parkir di Parkir Mobil 1 & 2 sebelum jembatan gantung (±8 menit jalan kaki ke pantai). Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga. Motor bisa lewat Pintu Masuk 1 di samping Indomaret (loket tiket 1, jembatan gantung khusus motor): ±4 menit naik motor atau ±10 menit jalan kaki ke pantai; atau lewat Pintu Masuk 2.",
+      akses_en: "Cars can only enter via Entrance 2: park at Car parks 1 & 2 before the suspension bridge (about 8 minutes on foot to the beach). On Fridays, Saturdays and Sundays cars may not cross the suspension bridge: park at Car parks 1 & 2. On other days cars may enter and park in front of the stalls, on the field or at a homestay as directed by the managers or residents. Motorbikes can use Entrance 1 next to Indomaret (ticket booth 1, a motorbike-only suspension bridge): about 4 minutes by motorbike or 10 minutes on foot to the beach; or Entrance 2.",
       // tarif dari tim KKN (1 Des 2026)
-      parkir: "Mobil Rp25.000 (Parkir Mobil 1 & 2 sebelum jembatan gantung, atau di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai.",
-      parkir_en: "Cars IDR 25,000 (Car parks 1 & 2 before the suspension bridge, or in the homestay area, near the stalls, or on the open field as directed by the parking attendants). Motorbikes park free, usually right at the homestay or in front of the beach stalls.",
+      parkir: "Mobil Rp25.000 (Parkir Mobil 1 & 2; Senin–Kamis juga di depan warung, lapang, atau homestay sesuai arahan). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai.",
+      parkir_en: "Cars IDR 25,000 (Car parks 1 & 2; Monday–Thursday also in front of stalls, on the field or at a homestay as directed). Motorbikes park free, usually right at the homestay or in front of the beach stalls.",
       parkirSingkat: "Mobil Rp25.000 · motor gratis", parkirSingkat_en: "Car IDR 25,000 · motorbike free", // untuk peta unduhan (JPG)
       tiket: "Rp10.000/orang, tiket terusan desa (berlaku juga untuk Tanjung Layar dan Legon Pari), dibayar di pos gerbang utama desa.",
       tiket_en: "IDR 10,000/person, village combined ticket (also valid for Tanjung Layar and Legon Pari), paid at the main village gate.",
@@ -142,12 +142,15 @@ window.RUTE = {
     },
     {
       id: "tanjung-layar", nama: "Tanjung Layar", nama_en: "Tanjung Layar", lokasi: [-6.994269, 106.307067],
+      peta: "tanjung-layar", // punya peta detail
+      // akses, parkir & waktu tempuh dari tim KKN (2 Des 2026): satu pintu dengan Pantai Ciantir
+      akses: "Satu pintu dengan Pantai Ciantir: di pertigaan dekat Pantai Ciantir lurus ke Ciantir, belok kiri ke Tanjung Layar (ada papan arah). Dari Parkir Mobil 1 & 2 atau dari Pintu Masuk 1 (Indomaret): ±24 menit jalan kaki, ±7 menit naik motor atau ojek (tarif ojek belum diketahui). Mobil bisa sampai Tempat Parkir Tanjung Layar dan parkir di depan warung saat sepi, kecuali Jumat–Minggu: mobil tidak boleh melewati jembatan gantung dan harus parkir di Parkir Mobil 1 & 2.",
+      akses_en: "Same entrance as Ciantir Beach: at the junction near Ciantir Beach go straight for Ciantir, turn left for Tanjung Layar (there is a sign). From Car parks 1 & 2 or from Entrance 1 (Indomaret): about 24 minutes on foot, 7 minutes by motorbike or ojek (ojek fare not yet known). Cars can reach the Tanjung Layar parking and park in front of the stalls when it is quiet, except Friday–Sunday: cars may not cross the suspension bridge and must park at Car parks 1 & 2.",
+      parkir: "Mobil Rp25.000 (sama dengan Ciantir). Motor tidak dikenai biaya parkir.", parkir_en: "Cars IDR 25,000 (same as Ciantir). Motorbikes park free.",
+      parkirSingkat: "Mobil Rp25.000 · motor gratis", parkirSingkat_en: "Car IDR 25,000 · motorbike free",
       deskripsi: "Dua batu karang raksasa menjulang seperti layar kapal, ikon Sawarna. Paling indah dan aman didekati saat air surut di sore hari.",
       deskripsi_en: "Two giant rocks rising like ship sails, Sawarna's icon. Best and safest to approach at low tide in the late afternoon.",
-      akses: "Mobil tidak bisa masuk (jembatan gantung desa sempit); motor bisa sampai dekat pantai. Jalan kaki dari parkir mobil ±15–20 menit.",
-      akses_en: "Cars cannot enter (narrow village suspension bridge); motorbikes can get close. About 15–20 minutes on foot from the car park.",
-      parkir: "Parkir utama desa · motor Rp5.000 · mobil Rp20.000–25.000 per malam.", parkir_en: "Main village car park · motorbike IDR 5,000 · car IDR 20,000–25,000 per night.",
-      tiket: "Rp10.000/orang, tiket terusan desa, dibayar di pos gerbang utama desa.", tiket_en: "IDR 10,000/person, village combined ticket, paid at the main village gate.",
+      tiket: "Rp10.000/orang, sama dengan Pantai Ciantir (satu pintu), dibayar di loket Pintu Masuk 1 atau 2.", tiket_en: "IDR 10,000/person, same ticket as Ciantir Beach (one entrance), paid at the Entrance 1 or 2 ticket booth.",
       waktu: "Sore hari saat air laut surut: bisa berjalan mendekati batu karang 'layar' dengan aman. Jangan datang saat air pasang karena jalurnya terendam ombak besar.",
       waktu_en: "Late afternoon at low tide, when you can safely walk up to the 'sail' rocks. Avoid high tide: the path is flooded by big waves.",
       keamanan: "", sinyal: "Sinyal cukup baik untuk beberapa operator besar.", sinyal_en: "Signal is fairly good for the major operators.",

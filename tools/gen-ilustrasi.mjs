@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /*
- * Generator ilustrasi peta Pantai Ciantir → assets/ilustrasi/peta-{arah}.svg (8 arah pandang)
+ * Generator ilustrasi peta detail → assets/ilustrasi/peta-{arah}.svg (Pantai Ciantir) atau
+ * assets/ilustrasi/peta-{peta}-{arah}.svg (peta lain, mis. Tanjung Layar), 8 arah pandang
  *
- *   node tools/gen-ilustrasi.mjs        (lalu: node tools/render-tiles.mjs)
+ *   node tools/gen-ilustrasi.mjs                          (Pantai Ciantir; lalu: node tools/render-tiles.mjs)
+ *   node tools/gen-ilustrasi.mjs --peta tanjung-layar     (data js/data-tanjung-layar.js; lalu render-tiles --peta …)
  *
  * Input : js/data.js (zona, jalur, batas) + data/geografi.json (pantai, sungai, sawah, hutan)
  * Output: SVG presisi Web Mercator dengan batas = geografi.batasGambar. SVG ini hanya bahan;
@@ -24,8 +26,19 @@ const { f1 } = S;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data.js"), "utf8"), ctx);
-const PETA = ctx.window.PETA;
+// --peta <id>: peta detail selain Ciantir (data js/data-<id>.js → window.PETA_<ID>), keluaran berawalan peta-<id>-
+const ID_PETA = (() => { const i = process.argv.indexOf("--peta"); return i >= 0 ? process.argv[i + 1] : "ciantir"; })();
+const VAR_PETA = "PETA_" + ID_PETA.toUpperCase().replace(/-/g, "_");
+if (ID_PETA !== "ciantir") vm.runInNewContext(fs.readFileSync(path.join(ROOT, `js/data-${ID_PETA}.js`), "utf8"), ctx);
+const PETA = ID_PETA === "ciantir" ? ctx.window.PETA : ctx.window[VAR_PETA];
+const AWALAN = ID_PETA === "ciantir" ? "peta-" : `peta-${ID_PETA}-`;
 const GEO = JSON.parse(fs.readFileSync(path.join(ROOT, "data/geografi.json"), "utf8"));
+// geografi khusus peta (mis. garis pantai Tanjung Layar dari citra pengguna; batas gambar diperpanjang ke selatan)
+if (PETA.geografi) {
+  const { selatan, ...ganti } = PETA.geografi;
+  Object.assign(GEO, ganti);
+  if (selatan) GEO.batasGambar = { ...GEO.batasGambar, selatan };
+}
 
 // ================================================================ proyeksi
 const B = GEO.batasGambar;
@@ -264,6 +277,7 @@ const ids = { rumah: ["r0", "r1", "r2"], rumah2: ["h0"], seng: ["s0"], pondok: [
 defs.push(PG.sprite("r0", "rumah-kecil", 26), PG.sprite("r1", "rumah-gudang", 28), PG.sprite("r2", "rumah-panjang", 24), PG.sprite("h0", "rumah-besar", 30), PG.sprite("s0", "rumah-gudang", 22));
 defs.push(`<g id="papanKesehatan"><ellipse cx="1" cy=".6" rx="4" ry="1.2" fill="#152638" opacity=".25"/><rect x="-.6" y="-14" width="1.2" height="14" fill="#7D8792"/><rect x="-6" y="-24" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#AEB8C1" stroke-width=".6"/><path d="M-1.3 -22h2.6v3.2h3.2v2.6h-3.2v3.2h-2.6v-3.2h-3.2v-2.6h3.2z" fill="#D9353B"/></g>`); // papan pos kesehatan
 defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gazebo", "gazebo", 26), SP.tiangReklame("reklame"), SP.spanduk("spanduk"), SP.papan("papan"));
+defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110)); // pertigaan, ayunan, batu layar
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
 [0, 1, 2].forEach((i) => [28, 34, 40].forEach((t, j) => { defs.push(PG.sprite(`p${i}_${j}`, PG.POHON[i], t)); ids.pohon.push(`p${i}_${j}`); }));
@@ -874,11 +888,11 @@ for (const g of daftarGedung.filter((x) => OSM_PINTU.includes(x.osm))) {
     if (inside(c0, dalam)) continue;
     hasil[t.id] = keLL(terdekatDi(c0, dalam)); pindah++;
   }
-  fs.writeFileSync(path.join(ROOT, "js/posisi-survei.js"), `/* Dibuat oleh tools/gen-ilustrasi.mjs — posisi pin UMKM & penginapan dipaskan ke bangunannya di ilustrasi.
+  fs.writeFileSync(path.join(ROOT, ID_PETA === "ciantir" ? "js/posisi-survei.js" : `js/posisi-survei-${ID_PETA}.js`), `/* Dibuat oleh tools/gen-ilustrasi.mjs — posisi pin UMKM & penginapan dipaskan ke bangunannya di ilustrasi.
  * Hanya titik yang titik surveinya jatuh di luar jejak bangunannya. Jangan disunting; ubah data/survei-earth.json lalu buat ulang. */
 (function () {
   const POSISI = ${JSON.stringify(hasil)};
-  for (const t of window.PETA.titik) if (POSISI[t.id]) { t.latSurvei = t.lat; t.lngSurvei = t.lng; [t.lat, t.lng] = POSISI[t.id]; }
+  for (const t of window.${ID_PETA === "ciantir" ? "PETA" : VAR_PETA}.titik) if (POSISI[t.id]) { t.latSurvei = t.lat; t.lngSurvei = t.lng; [t.lat, t.lng] = POSISI[t.id]; }
 })();
 `);
   console.log(`pin UMKM/penginapan dipaskan ke bangunan: ${pindah} dipindah, ${posisiSurvei.length - pindah} sudah di dalam bangunan`);
@@ -916,6 +930,22 @@ for (const [x, y] of pusatBukit) {
   bukit += `<ellipse cx="${f1(x - rx * 0.12)}" cy="${f1(y - ry * 0.18)}" rx="${f1(rx * 0.72)}" ry="${f1(ry * 0.62)}" fill="#D6F2B5" opacity=".34"/>`;
 }
 luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g>`);
+// dekorasi dari data peta (titik survei ayunan/gazebo/bale, papan arah di pertigaan) & landmark (batu layar di laut):
+// pohon & objek lain di sekitarnya dibuang agar dekorasi terlihat
+{
+  const ID_DEK = { ayunan: "ayunan", gazebo: "gazebo", duduk: "gazebo", "papan-arah": "papanArah" };
+  for (const k of PETA.dekorasi || []) {
+    const p = P([k.lat, k.lng]), id = ID_DEK[k.jenis];
+    if (!id) continue;
+    for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < (id === "gazebo" ? 16 : 10)) sprite.splice(i, 1);
+    sprite.push({ x: p[0], y: p[1], id, s: k.jenis === "duduk" ? 0.7 : 1 });
+  }
+  for (const k of PETA.landmark || []) {
+    const p = P([k.lat, k.lng]);
+    for (let i = spriteLaut.length - 1; i >= 0; i--) if (Math.hypot(spriteLaut[i].x - p[0], spriteLaut[i].y - p[1]) < 60) spriteLaut.splice(i, 1);
+    if (k.jenis === "batu-layar") spriteLaut.push({ x: p[0], y: p[1], id: "batulayar", s: 1 });
+  }
+}
 const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kawasan)
 
 // ================================================================ tulis: peta isometrik per arah pandang
@@ -924,7 +954,7 @@ const argumen = process.argv.slice(2);
 const iMiring = argumen.indexOf("--miring");
 const pilihMiring = iMiring >= 0 ? ISO.MIRING.find((m) => m.id === argumen[iMiring + 1]) : ISO.MIRING.find((m) => m.k === ISO.ISO_K);
 if (!pilihMiring) { console.error("--miring harus salah satu dari:", ISO.MIRING.map((m) => m.id).join(", ")); process.exit(1); }
-const argArah = argumen.filter((v, i) => /^\d+$/.test(v) && (iMiring < 0 || i !== iMiring + 1)); // jangan buang argumen pertama bila tanpa --miring
+const argArah = argumen.filter((v, i) => /^\d+$/.test(v) && (iMiring < 0 || i !== iMiring + 1)); // jangan buang argumen pertama bila tanpa --miring (nilai --peta bukan angka)
 const ARAH = argArah.length ? argArah.map(Number) : [0, 45, 90, 135, 180, 225, 270, 315];
 const DIR = path.join(ROOT, "assets/ilustrasi");
 fs.mkdirSync(DIR, { recursive: true });
@@ -1113,15 +1143,17 @@ ${pulau ? lapisPulau(P).tepi : ""}
 <g>${isi.map((i) => i[1]).join("")}</g>
 ${pulau ? lapisPulau(P).depan : ""}
 </svg>`;
-  fs.writeFileSync(path.join(DIR, `peta-${kunci}.svg`), svg);
-  fs.writeFileSync(path.join(DIR, `peta-${kunci}.json`), JSON.stringify({ arah: a, miring: pilihMiring.id, m, w, h, inti }));
-  console.log(`assets/ilustrasi/peta-${kunci}.svg  ${w}×${h}  ${(svg.length / 1024).toFixed(0)} KB`);
+  fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}.svg`), svg);
+  fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}.json`), JSON.stringify({ arah: a, miring: pilihMiring.id, m, w, h, inti, peta: ID_PETA }));
+  console.log(`assets/ilustrasi/${AWALAN}${kunci}.svg  ${w}×${h}  ${(svg.length / 1024).toFixed(0)} KB`);
 }
 
 // parameter proyeksi untuk aplikasi (Leaflet CRS khusus) — selalu lengkap 8 arah
-fs.writeFileSync(path.join(ROOT, "js/iso.js"), `/* Dibuat oleh tools/gen-ilustrasi.mjs — parameter proyeksi isometrik per arah pandang. */
-window.ISO = ${JSON.stringify({ U, KY, barat: B.barat, mercN: merc(B.utara), S0: ISO.S0,
-  miring: ISO.MIRING.map(({ id, k }) => ({ id, akhiran: ISO.akhiranMiring(k) })), miringAwal: ISO.MIRING.find((m) => m.k === ISO.ISO_K).id,
-  arah: semuaArah })};
+// Peta selain Ciantir: js/iso-<id>.js (window.ISO_<ID>); pilihan sudut kamera hanya yang SVG-nya sudah dibuat
+const miringAda = ISO.MIRING.filter(({ k }) => ID_PETA === "ciantir" || fs.existsSync(path.join(DIR, `${AWALAN}${ISO.kunciTampilan(225, k)}.svg`)));
+fs.writeFileSync(path.join(ROOT, ID_PETA === "ciantir" ? "js/iso.js" : `js/iso-${ID_PETA}.js`), `/* Dibuat oleh tools/gen-ilustrasi.mjs — parameter proyeksi isometrik per arah pandang. */
+window.${ID_PETA === "ciantir" ? "ISO" : "ISO_" + ID_PETA.toUpperCase().replace(/-/g, "_")} = ${JSON.stringify({ U, KY, barat: B.barat, mercN: merc(B.utara), S0: ISO.S0,
+  miring: miringAda.map(({ id, k }) => ({ id, akhiran: ISO.akhiranMiring(k) })), miringAwal: ISO.MIRING.find((m) => m.k === ISO.ISO_K).id,
+  arah: Object.fromEntries(Object.entries(semuaArah).filter(([kunci]) => miringAda.some(({ k }) => kunci.endsWith(ISO.akhiranMiring(k) || "") && (ISO.akhiranMiring(k) ? true : !/-t\d+$/.test(kunci))))) })};
 `);
 console.log(`${sprite.length + spriteLaut.length} objek berdiri, ${daftarGedung.length} bangunan isometrik`);

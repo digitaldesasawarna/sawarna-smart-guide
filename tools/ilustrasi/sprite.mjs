@@ -126,6 +126,12 @@ export const papan = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="8" ry="1
   <path d="M-6 0V-12M6 0V-12" stroke="#5C6773" stroke-width="1.2"/>
   <rect x="-9" y="-21" width="18" height="10" fill="#F7F8F9" stroke="#5C6773" stroke-width=".8"/>
   <path d="M-6.5 -18H6.5M-6.5 -15.6H4M-6.5 -13.4H5.2" stroke="#3F6DA6" stroke-width=".9"/></g>`;
+// papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah
+export const papanArah = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="6" ry="1.5" fill="#152638" opacity=".28"/>
+  <path d="M0 0V-24" stroke="#7A5634" stroke-width="1.6"/>
+  <path d="M-1 -23H10L13 -20.5L10 -18H-1Z" fill="#2E7D5B" stroke="#F7F8F9" stroke-width=".7"/>
+  <path d="M1 -16.5H-10L-13 -14L-10 -11.5H1Z" fill="#3F6DA6" stroke="#F7F8F9" stroke-width=".7"/>
+  <path d="M1.5 -20.5H8.5M-1.5 -14H-8.5" stroke="#F7F8F9" stroke-width=".8"/></g>`;
 export function gapura(id, teks = "PANTAI CIANTIR") {
   let s = bayangTanah(34, 6, 10);
   const tiang = (x) => `<rect x="${x - 4}" y="-26" width="8" height="26" fill="#B85C3A"/><rect x="${x + 4}" y="-28" width="3" height="28" fill="#8E4429"/>

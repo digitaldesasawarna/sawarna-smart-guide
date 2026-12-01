@@ -36,6 +36,8 @@ export const GAMBAR = {
   renang1: { w: 224, h: 120, dasar: 0.5, pangkal: 0.5, riak: true }, renang2: { w: 436, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
   renang3: { w: 241, h: 120, dasar: 0.5, pangkal: 0.5, riak: true }, renang4: { w: 177, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
   renang5: { w: 547, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
+  // peta Tanjung Layar (gambar dari pengguna, 2 Des 2026): batu layar (ikon khas) & ayunan kayu
+  "batu-layar": { w: 105, h: 120, dasar: 0.5, pangkal: 0.12 }, ayunan: { w: 72, h: 120, dasar: 0.5 },
 };
 
 // <defs>: satu <image> per gambar

@@ -46,13 +46,13 @@ ID_TETAP = {"Poskespan (Pos Kesehatan Pantai)": "poskespan", "Pintu Masuk Cianti
 LEWATI = ("bendera", "tempat organik", "masuk pantai", "bumdes")  # BUMDes: cukup titik Gedung TIC  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
 JASA = ("tatto", "vermak")
 # deskripsi tetap untuk titik tertentu (tarif dari tim KKN, 1 Des 2026)
-PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung; ±8 menit jalan kaki ke pantai. Mobil juga bisa melewati jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor tidak dikenai biaya parkir.",
-                "Car parking IDR 25,000, before the suspension bridge; about 8 minutes on foot to the beach. Cars can also cross the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes park free.")
+PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung; ±8 menit jalan kaki ke Pantai Ciantir, ±24 menit ke Tanjung Layar. Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga. Motor tidak dikenai biaya parkir.",
+                "Car parking IDR 25,000, before the suspension bridge; about 8 minutes on foot to Ciantir Beach, 24 minutes to Tanjung Layar. On Fridays, Saturdays and Sundays cars may not cross the suspension bridge: park at Car parks 1 & 2. On other days cars may enter and park in front of the stalls, on the field or at a homestay as directed by the managers or residents. Motorbikes park free.")
 DESKRIPSI = {
     "parkir-wisata": PARKIR_MOBIL, "parkir-mobil-2": PARKIR_MOBIL,
     "loket-tiket-pintu-masuk-2": ("Tiket masuk Pantai Ciantir Rp10.000/orang.", "Ciantir Beach entrance ticket IDR 10,000/person."),
-    "pintu-masuk-2": ("Satu-satunya jalan masuk mobil (motor juga bisa). Tiket masuk Rp10.000/orang. Parkir mobil Rp25.000 sebelum jembatan gantung, atau lewati loket dan jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir.",
-                      "The only entrance for cars (motorbikes too). Entrance ticket IDR 10,000/person. Car parking IDR 25,000 before the suspension bridge, or pass the ticket booth and the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants."),
+    "pintu-masuk-2": ("Satu-satunya jalan masuk mobil (motor juga bisa). Tiket masuk Rp10.000/orang (Ciantir & Tanjung Layar). Parkir mobil Rp25.000. Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga.",
+                      "The only entrance for cars (motorbikes too). Entrance ticket IDR 10,000/person (Ciantir & Tanjung Layar). Car parking IDR 25,000. On Fridays, Saturdays and Sundays cars may not cross the suspension bridge: park at Car parks 1 & 2. On other days cars may enter and park in front of the stalls, on the field or at a homestay as directed by the managers or residents."),
 }
 TANPA_PIN = {"kuliner", "sewa", "penginapan"}
 

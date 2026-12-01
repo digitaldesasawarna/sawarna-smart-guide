@@ -96,6 +96,7 @@
   const diawasi = () => [lembar, $("panel-arah"), ...document.querySelectorAll("dialog")].filter(Boolean);
   const sebelum = new Map();
   function periksa() {
+    if (window.PINDAH_HALAMAN) return; // sedang pindah ke peta detail lain: riwayat tidak diutak-atik
     for (const el of diawasi()) {
       const kini = terbuka(el), lalu = sebelum.get(el) || false;
       if (kini === lalu) continue;

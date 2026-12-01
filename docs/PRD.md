@@ -124,6 +124,10 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 - Karena fitur offline belum bisa diandalkan, pengunjung bisa mengunduh **gambar peta** (Peta Besar Sawarna & Peta Detail Pantai Ciantir, versi ID & EN) bergaya peta kawasan bernomor: daftar tempat per kawasan, keterangan ikon, nomor darurat, QR ke website, kompas, skala, tanggal pembaruan.
 - Pop-up tawaran unduh muncul sekali per perangkat saat pertama membuka website; tombol unduh selalu ada di header. Peta wisata lain menyusul setelah datanya dikumpulkan.
 
+### F10c — Peta detail Tanjung Layar *(sedang dikerjakan, target rilis 6 Des)*
+- Konsep sama dengan Pantai Ciantir, wilayah bersambung (satu pintu; di pertigaan Ciantir lurus, Tanjung Layar belok kiri). Titik dari survei Google Earth tim KKN.
+- Tiket & parkir sama dengan Ciantir (Rp10.000/orang; mobil Rp25.000, motor gratis). **Jumat–Minggu mobil tidak boleh melewati jembatan gantung** (parkir di Parkir Mobil 1 & 2); hari lain boleh parkir di depan warung/lapang/homestay sesuai arahan. Dari parkir mobil atau Pintu Masuk 1: ±24 menit jalan kaki, ±7 menit motor/ojek (tarif ojek belum diketahui).
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 
