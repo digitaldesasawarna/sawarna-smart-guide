@@ -257,7 +257,7 @@ const dekatJalan = (p, m) => jalanDesa.some((j) => distLine(p, j) < m) || distLi
 const defs = [S.defsUmum(), S.lainLain()];
 // rumah, pohon, kelapa, semak = gambar dari pengguna (tools/ilustrasi/pohon-gambar.mjs); sprite vektor lamanya dihapus.
 // Rumah dari jejak OSM digambar oleh PG.rumahGambar; id sprite rumah di bawah hanya untuk mode tanpa data OSM.
-defs.push(PG.defsGambar());
+defs.push(PG.defsGambar(), PG.polaRumput());
 const ids = { rumah: ["r0", "r1", "r2"], rumah2: ["h0"], seng: ["s0"], pondok: ["pondok"], kios: [], pohon: [], kelapa: [], semak: [], orang: [], mobil: [], payung: [] };
 defs.push(PG.sprite("r0", "rumah-kecil", 26), PG.sprite("r1", "rumah-gudang", 28), PG.sprite("r2", "rumah-panjang", 24), PG.sprite("h0", "rumah-besar", 30), PG.sprite("s0", "rumah-gudang", 22));
 defs.push(`<g id="papanKesehatan"><ellipse cx="1" cy=".6" rx="4" ry="1.2" fill="#152638" opacity=".25"/><rect x="-.6" y="-14" width="1.2" height="14" fill="#7D8792"/><rect x="-6" y="-24" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#AEB8C1" stroke-width=".6"/><path d="M-1.3 -22h2.6v3.2h3.2v2.6h-3.2v3.2h-2.6v-3.2h-3.2v-2.6h3.2z" fill="#D9353B"/></g>`); // papan pos kesehatan
@@ -290,13 +290,6 @@ defs.push(`
   </pattern>
   <pattern id="pRiak" width="60" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
     <path d="M0 8q15 -5 30 0t30 0" stroke="#D9BF8C" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
-  </pattern>
-  <pattern id="pRumput" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M6 26l2 -5l2 5M24 12l2 -5l2 5M30 34l1.6 -4l1.6 4" stroke="#8DBD68" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>
-    <circle cx="16" cy="30" r=".9" fill="#F7F3C8" opacity=".7"/>
-  </pattern>
-  <pattern id="pRumputTaman" width="28" height="28" patternUnits="userSpaceOnUse">
-    <rect width="28" height="14" fill="#fff" opacity=".07"/><path d="M5 20l1.5 -4l1.5 4M18 8l1.5 -4l1.5 4" stroke="#7DB765" stroke-width="1" fill="none" opacity=".6"/>
   </pattern>
   <pattern id="pPaving" width="12" height="8" patternUnits="userSpaceOnUse">
     <rect width="12" height="8" fill="#F5BFA6"/><path d="M0 0H12M0 4H12M6 0V4M0 4V8M12 4V8" stroke="#E4A184" stroke-width=".7"/>
@@ -331,11 +324,10 @@ L.push(`<g fill="#fff" opacity=".8">${renda}</g>`);
 // 2. daratan + variasi warna
 const daratD = dz(daratan);
 const cDarat = clip("cDarat", daratD);
-L.push(`<path d="${daratD}" fill="#BFDD96"/>`);
+L.push(`<path d="${daratD}" fill="url(#pRumputGambar)"/>`); // rumput bergambar
 let bercak = "";
-for (let i = 0; i < 260; i++) bercak += `<ellipse cx="${f1(rr(0, W))}" cy="${f1(rr(0, H))}" rx="${f1(rr(60, 220))}" ry="${f1(rr(40, 150))}" fill="${pick(["#CDE5A4", "#B2D488", "#D6E9B0", "#A9CF80"])}" opacity=".55"/>`;
+for (let i = 0; i < 260; i++) bercak += `<ellipse cx="${f1(rr(0, W))}" cy="${f1(rr(0, H))}" rx="${f1(rr(60, 220))}" ry="${f1(rr(40, 150))}" fill="${pick(["#CDE5A4", "#B2D488", "#D6E9B0", "#A9CF80"])}" opacity=".22"/>`; // variasi warna tipis di atas rumput
 L.push(`<g clip-path="${cDarat}" filter="url(#b20)">${bercak}</g>`);
-L.push(`<rect width="${f1(W)}" height="${f1(H)}" fill="url(#pRumput)" clip-path="${cDarat}"/>`);
 
 // 3. tutupan lahan (dasar): warna tanah per kelas dari citra, diperhalus saat diperbesar
 if (TP) {
@@ -388,7 +380,7 @@ function sawahPetak(poly, ang, cw, ch) {
     if (rnd() < 0.07) kanal += `<path d="${smooth(V[i].map(([x, y]) => [x - 2, y]))}" stroke="#7FB8D8" stroke-width="3.2" fill="none"/>`;
   }
   const id = "cs" + Math.floor(rnd() * 1e6);
-  return `<clipPath id="${id}"><path d="${smooth(poly, true)}"/></clipPath><g clip-path="url(#${id})"><path d="${dz(poly)}" fill="#D3DD98"/><path d="${dz(poly)}" fill="url(#pRumput)"/><g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${ang})">${s}${kanal}</g></g>`;
+  return `<clipPath id="${id}"><path d="${smooth(poly, true)}"/></clipPath><g clip-path="url(#${id})"><path d="${dz(poly)}" fill="url(#pRumputGambar)"/><g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${ang})">${s}${kanal}</g></g>`;
 }
 if (TP) { // petak sawah hanya di sel "sawah/ladang" hasil citra (masker)
   L.push(`<mask id="mSawah" maskUnits="userSpaceOnUse" x="0" y="0" width="${f1(W)}" height="${f1(H)}"><image href="${gambarKelas([[0, 0, 0, 255], [0, 0, 0, 255], [255, 255, 255, 255], [0, 0, 0, 255]])}" x="0" y="0" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none"/></mask>`);
@@ -401,7 +393,7 @@ if (TP) { // petak sawah hanya di sel "sawah/ladang" hasil citra (masker)
 
 // 5. dasar zona (dibatasi daratan, di bawah pasir). Kawasan UMKM tidak diberi warna khusus: tanahnya mengikuti citra.
 L.push(`<g clip-path="${cDarat}">
-  <path d="${smooth(zHome, true)}" fill="#9ED47C"/><path d="${smooth(zHome, true)}" fill="url(#pRumputTaman)"/>
+  <path d="${smooth(zHome, true)}" fill="url(#pRumputGambar)"/>
 </g>`);
 
 // 6. pasir & pantai
@@ -779,7 +771,23 @@ const TULISAN = [-6.985272, 106.308475];
 for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid", 28, 28, 64], ["tic", "aula", 46, 26, 28], [PANGGUNG, "panggung", 30, 18, 26], [TULISAN, "papanNama", 44, 20, 34]]) {
   const t = typeof idTitik === "string" ? PETA.titik.find((x) => x.id === idTitik) : { lat: idTitik[0], lng: idTitik[1] };
   if (!t) continue;
-  const c = P([t.lat, t.lng]);
+  let c = P([t.lat, t.lng]);
+  if (jenis === "masjid") { // geser menjauhi jalan sampai tepi gambar masjid bebas dari jalan
+    const jarak = Math.max(panjang, lebar) * 1.15 + 6; // gambar masjid ±1,45× lebar jejak di layar
+    for (let ulang = 0; ulang < 6; ulang++) {
+      let gerak = false;
+      for (const r of ruasJalan) {
+        const dd = distLine(c, r.g), perlu = r.lebar / 2 + jarak;
+        if (dd >= perlu) continue;
+        let m = Infinity, dekat = r.g[0];
+        for (let i = 1; i < r.g.length; i++) { const [ax, ay] = r.g[i - 1], [bx, by] = r.g[i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+          const k = Math.max(0, Math.min(1, ((c[0] - ax) * dx + (c[1] - ay) * dy) / l)), q = [ax + dx * k, ay + dy * k], d2 = Math.hypot(q[0] - c[0], q[1] - c[1]);
+          if (d2 < m) { m = d2; dekat = q; } }
+        c = [c[0] + ((c[0] - dekat[0]) / (m || 1)) * (perlu - dd), c[1] + ((c[1] - dekat[1]) / (m || 1)) * (perlu - dd)]; gerak = true;
+      }
+      if (!gerak) break;
+    }
+  }
   let sudut = 0, dMin = Infinity;
   for (const g of [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
     for (let i = 1; i < g.length; i++) { const dd = distSeg(c, g[i - 1], g[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(g[i][1] - g[i - 1][1], g[i][0] - g[i - 1][0]); } }
@@ -794,6 +802,7 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid",
   const pt = jenis === "papanNama" ? (() => { let m = Infinity, b = c; for (const q of garisPantai) { const dd = Math.hypot(q[0] - c[0], q[1] - c[1]); if (dd < m) { m = dd; b = q; } } return b; })() : tic ? P([tic.lat, tic.lng]) : c;
   const belakang = [0, 1, 2, 3].reduce((m, i) => { const u = poly[i], v = poly[(i + 1) % 4], w = poly[m], z = poly[(m + 1) % 4];
     return Math.hypot((u[0] + v[0]) / 2 - pt[0], (u[1] + v[1]) / 2 - pt[1]) < Math.hypot((w[0] + z[0]) / 2 - pt[0], (w[1] + z[1]) / 2 - pt[1]) ? i : m; }, 0);
+  if (jenis === "masjid") posisiSurvei.push({ t, g: { poly, c, masjid: true } }); // pin masjid ikut ke bangunannya
   daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang });
   L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
 }
@@ -852,7 +861,7 @@ for (const g of daftarGedung.filter((x) => OSM_PINTU.includes(x.osm))) {
   const hasil = {};
   let pindah = 0;
   for (const { t, g } of posisiSurvei) {
-    if (!daftarGedung.includes(g)) continue; // bangunan tertimpa bangunan khusus (masjid, TIC, …): pin tetap di titik survei
+    if (!g.masjid && !daftarGedung.includes(g)) continue; // bangunan tertimpa bangunan khusus (masjid, TIC, …): pin tetap di titik survei
     const c0 = P([t.lat, t.lng]), dalam = g.poly.map(([x, y]) => [g.c[0] + (x - g.c[0]) * 0.7, g.c[1] + (y - g.c[1]) * 0.7]);
     if (inside(c0, dalam)) continue;
     hasil[t.id] = keLL(terdekatDi(c0, dalam)); pindah++;

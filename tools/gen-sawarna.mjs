@@ -115,7 +115,7 @@ function png(w, h, rgba) {
 const gambarKelas = (warna) => { const b = Buffer.alloc(TP.w * TP.h * 4); TP.g.forEach((c, i) => warna[c].forEach((v, k) => (b[i * 4 + k] = v))); return `data:image/png;base64,${png(TP.w, TP.h, b)}`; };
 
 // ---------------------------------------------------------------- simbol
-const defs = [S.defsUmum(), defsPulau(), `
+const defs = [S.defsUmum(), defsPulau(), PG.polaRumput("pRumputGambar", 480), `
   <linearGradient id="gLaut" x1="0" y1="1" x2=".8" y2="0"><stop offset="0" stop-color="#2A6FAE"/><stop offset=".5" stop-color="#3A82C2"/><stop offset="1" stop-color="#5FA3D6"/></linearGradient>
   <pattern id="pPetak" width="70" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><rect width="70" height="46" fill="#CFC59C"/><rect x="3" y="3" width="64" height="40" fill="#D6CEA6"/><path d="M0 0H70M0 0V46" stroke="#EFE8CC" stroke-width="5"/></pattern>`];
 const ids = { pohon: [], kelapa: [], rumah: [] };
@@ -132,7 +132,7 @@ for (const [d, sw, op] of [[260, 6, 0.3], [170, 7, 0.4], [100, 9, 0.55], [50, 11
   L.push(`<path d="${smooth(offset(pantai, d))}" stroke="#fff" stroke-width="${sw}" fill="none" opacity="${op}" stroke-dasharray="${d > 120 ? "180 90" : ""}"/>`);
 L.push(`<path d="${smooth(offset(pantai, 24))}" stroke="#BFE6F5" stroke-width="40" fill="none" opacity=".8"/>`);
 L.push(`<clipPath id="cDarat"><path d="${dz(daratan)}"/></clipPath>`);
-L.push(`<path d="${dz(daratan)}" fill="#BCDB92"/>`);
+L.push(`<path d="${dz(daratan)}" fill="url(#pRumputGambar)"/>`); // rumput bergambar (diperbesar: peta dilihat jauh)
 L.push(`<image href="${gambarKelas([[0, 0, 0, 0], [86, 150, 84, 255], [210, 205, 158, 255], [216, 205, 178, 230]])}" x="0" y="0" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none" clip-path="url(#cDarat)" filter="url(#b8)"/>`);
 L.push(`<mask id="mSawah" maskUnits="userSpaceOnUse" x="0" y="0" width="${f1(W)}" height="${f1(H)}"><image href="${gambarKelas([[0, 0, 0, 255], [0, 0, 0, 255], [255, 255, 255, 255], [0, 0, 0, 255]])}" x="0" y="0" width="${f1(W)}" height="${f1(H)}" preserveAspectRatio="none"/></mask>`);
 L.push(`<rect x="0" y="0" width="${f1(W)}" height="${f1(H)}" fill="url(#pPetak)" mask="url(#mSawah)" clip-path="url(#cDarat)" opacity=".9"/>`);

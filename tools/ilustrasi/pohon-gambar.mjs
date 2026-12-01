@@ -65,3 +65,11 @@ export function rumahGambar(g, P, kt = 1, namaPaksa = null, lebar = 1.08) {
   const bayang = `<path d="${pp.map(([x, y], i) => `${i ? "L" : "M"}${f1(x + 5)} ${f1(y + 2.5)}`).join("")}Z" fill="#152638" opacity=".2"/>`;
   return `${bayang}<use href="#gb-${nama}" transform="translate(${f1(bawah[0] - gb.dasar * w)} ${f1(bawah[1] + 1 - hh)}) scale(${Math.round(k * 10000) / 10000} ${Math.round(k * kt * 10000) / 10000})"/>`;
 }
+
+// Rumput bergambar (gambar ubin rumput isometrik dari pengguna, 1 Des 2026): belah ketupatnya diluruskan jadi persegi
+// tampak atas lalu dicerminkan 2×2 agar berulang tanpa sambungan (gambar/rumput.jpg). Dipakai sebagai pola di unit
+// peta; proyeksi isometrik mengembalikannya ke bentuk ubin seperti gambar aslinya.
+export function polaRumput(id = "pRumputGambar", ukuran = 150) {
+  const b64 = fs.readFileSync(path.join(DIR, "rumput.jpg")).toString("base64");
+  return `<pattern id="${id}" width="${ukuran}" height="${ukuran}" patternUnits="userSpaceOnUse"><image href="data:image/jpeg;base64,${b64}" width="${ukuran}" height="${ukuran}"/></pattern>`;
+}
