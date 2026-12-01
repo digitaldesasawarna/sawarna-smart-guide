@@ -30,7 +30,7 @@ def di_dalam(lat, lng, poly=pulau):
 KHUSUS = {
     "toilet": ("dasar", "Toilet", "Toilet"), "toiltet": ("dasar", "Toilet", "Toilet"),
     "toilet umum": ("dasar", "Toilet Umum", "Public toilet"), "wc umum": ("dasar", "Toilet Umum", "Public toilet"),
-    "masjid nurul barokah": ("dasar", "Masjid Nurul Barokah", "Nurul Barokah Mosque"),
+    "masjid nurul barokah": ("ibadah", "Masjid Nurul Barokah", "Nurul Barokah Mosque"),
     "pos penjaga pantai": ("keselamatan", "Pos Penjaga Pantai", "Lifeguard post"),
     "poskespan": ("keselamatan", "Poskespan (Pos Kesehatan Pantai)", "Beach health post"),
     "plang jalur evakuasi ke arah keluar parkiran": ("keselamatan", "Papan Jalur Evakuasi", "Evacuation route sign"),

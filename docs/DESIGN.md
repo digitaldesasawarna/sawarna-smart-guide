@@ -46,7 +46,8 @@ Antarmuka memakai **brand kit Sawarna** (`brand/tokens.css`, variabel `--sw-*`) 
 | Penginapan | `#4E9F6A` | rumah |
 | Sewa & Jasa | `#2A8FA5` | papan selancar |
 | Tiket & Parkir | `#6E5AA8` | tiket |
-| Toilet & Ibadah | `#6B7A8F` | toilet |
+| Toilet | `#6B7A8F` | toilet |
+| Ibadah | `#7A7F22` | masjid (kubah) |
 | Keselamatan | `#C94545` | pelampung |
 | Spot Wisata | `#BF5A8C` | kamera |
 | Informasi | `#2F8F74` | i (lingkaran) |

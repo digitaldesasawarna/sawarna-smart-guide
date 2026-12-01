@@ -89,7 +89,7 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 
 ### F5 — Zona & marker (peta detail)
 - **Marker kawasan bertingkat**: saat jauh tampil satu ikon per kawasan (UMKM Pantai, Homestay); saat dekat, titik detail di dalamnya muncul. Titik keselamatan selalu tampil.
-- Kategori pin: Kuliner & UMKM, Sewa & Jasa, Tiket & Parkir, Toilet & Ibadah, Keselamatan, Spot Wisata, Informasi, Akses. Filter kategori.
+- Kategori pin: Kuliner & UMKM, Sewa & Jasa, Tiket & Parkir, Toilet, Ibadah, Keselamatan, Spot Wisata, Informasi, Akses. Filter kategori.
 - Homestay tanpa marker per unit; marker kawasan menaut ke visitsawarna.com.
 - Titik akses & fasilitas asli: Pintu Masuk Ciantir 1 (motor) + Loket Tiket, Pintu Masuk Ciantir 2 (mobil & motor), Parkir Wisata, Masjid, Gedung TIC.
 
