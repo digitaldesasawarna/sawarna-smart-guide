@@ -193,7 +193,7 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 | Bangunan khusus | Pintu 1: **Indomaret** (papan merah-kuning-biru) di timur jalan masuk — pada tampilan bawaan 225° Indomaret di **kiri** pintu masuk dan pintu masuk di **kanannya** — lalu minimarket kedua & rumah kayu beratap abu di barat jalan masuk, jembatan busur **biru**; masjid = **gambar masjid berkubah dari pengguna** (tanpa alas rumput), digeser menjauhi jalan agar gambarnya tidak menimpa jalan; pin masjid ikut ke bangunannya; Gedung TIC (aula beratap pelana toska, jendela kaca tinggi); panggung bertribun (dinding keramik kuning, tugu putih); tulisan **PANTAI CIANTIR** merah di atas dinding batu |
 | Zona | Tidak diberi warna/paving khusus; tanah mengikuti citra |
 | Arah & sudut | 8 arah (0°–315°) × 3 sudut kamera (Rendah ±22°, Sedang 30°, Tinggi ±43°); tinggi objek mengikuti sudut |
-| Penyajian | Tile WebP transparan per tampilan (`assets/tiles/{arah}[-t38|-t68]/{z}/{x}/{y}.webp`), zoom 16–19, gambar dipangkas ke pulau; zoom halus per ¼ tingkat; peta dikunci sebatas pulau |
+| Penyajian | Tile WebP transparan per tampilan (`assets/tiles/{arah}[-t38|-t68]/{z}/{x}/{y}.webp`), zoom 16–20 (zoom 20 hanya tile yang menyentuh pulau, `js/tile-pulau.js`), gambar dipangkas ke pulau; zoom halus per ¼ tingkat; peta dikunci sebatas pulau. **Ketajaman**: tile tidak pernah diregangkan di tampilan awal: lapisan zoom 19 aktif sejak zoom 18,5, layar HP (devicePixelRatio ≥ 1,5) memakai tile 20 sejak zoom 18,5, layar biasa sejak 19,5 |
 | Label | Hanya label di dalam wilayah (Pantai Ciantir, Sungai Cisawarna); teks bersih dengan halo |
 
 Yang **tidak** dilakukan: menempatkan objek secara acak, membuat jalan/fasilitas yang tidak ada, menampilkan citra satelit mentah, atau menggambar area di luar wilayah.
@@ -257,7 +257,7 @@ Bahasa:        ID | EN → seluruh teks antarmuka & isi berganti seketika
 
 | # | Risiko | Penanganan |
 |---|---|---|
-| D1 | Jumlah tile besar (±6.200 file per peta detail) | Gambar dipangkas ke pulau; WebP; rencana R2 / gabung tile (PRD §8) |
+| D1 | Jumlah tile besar (±13.500 file per peta detail sejak zoom 20) | Gambar dipangkas ke pulau; WebP; rencana R2 / gabung tile (PRD §8) |
 | D2 | Citra satelit tidak terbaru | Lengkapi dengan koordinat & foto survei |
 | D3 | Ikon khas wisata terlalu "kartun" dibanding antarmuka bersih | Ikon ilustrasi hanya di peta; antarmuka tetap ikon garis; palet natural |
 | D4 | Info rute/ongkos cepat berubah | Ditandai perkiraan + tanggal; dirawat pokdarwis |

@@ -158,7 +158,7 @@ Kolom titik: `id`, `kategori`, `nama`/`nama_en`, `lat`, `lng`, `deskripsi`/`desk
 | Privasi | Tanpa akun & cookie pelacak; nomor WA hanya dengan izin |
 | Brand | Brand kit Sawarna (`brand/`) |
 | Biaya | Gratis dioperasikan setelah KKN (pokdarwis tidak menanggung tagihan rutin selain domain) |
-| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Satu peta detail ±6.200 file (24 tampilan), peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
+| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Satu peta detail ±13.500 file (24 tampilan, zoom 16–20), peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
 | Repo | Tile tidak terus menambah riwayat git tanpa batas (riwayat saat ini ±380 MB) |
 
 ## 9. Ukuran keberhasilan

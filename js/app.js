@@ -135,10 +135,25 @@
       return c.x >= 0 && c.y >= 0 && (c.x + 1) * 256 > k[0] * sk && c.x * 256 < k[2] * sk && (c.y + 1) * 256 > k[1] * sk && c.y * 256 < k[3] * sk;
     },
   });
-  // maxZoom lapisan dibulatkan ke atas: Leaflet membulatkan zoom 20,5 → tile zoom 21 dan menyembunyikan lapisan bila melebihi maxZoom
+  // Tile zoom 20 hanya di sekitar pulau (js/tile-pulau.js); di luar itu lapisan zoom 19 di bawahnya yang tampil
+  const TP = window.TILE_PULAU, polyPulau = {};
+  const TilePulau = TileIlustrasi.extend({
+    _isValidTile(c) {
+      if (!TileIlustrasi.prototype._isValidTile.call(this, c)) return false;
+      const k = this.options.arah;
+      polyPulau[k] ||= TP.proyeksi(PETA.pulau, ISO, ISO.arah[k].m);
+      return TP.tileAda(c.x, c.y, ISO.S0 * Math.pow(2, c.z - 18), polyPulau[k]);
+    },
+  });
+  // Ketajaman: tiap lapisan aktif sejak zoom yang membuat tile-nya diperkecil, bukan diperbesar.
+  // Catatan Leaflet: lapisan dibuang seluruhnya bila zoom peta < minZoom-nya (bukan zoom tile yang dibulatkan),
+  // jadi minZoom lapisan 19 = 18,5 agar tampilan awal (18,75) memakai tile 19, bukan tile 18 diregangkan 1,7×.
+  // Layar rapat (HP, devicePixelRatio ≥ 1,5) memakai tile 20 lebih awal. maxZoom dibulatkan ke atas: zoom 20,5 → tile 21.
+  const layarRapat = (window.devicePixelRatio || 1) >= 1.5;
   const tileIlustrasi = [
     new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minNativeZoom: 16, maxNativeZoom: 18, maxZoom: Math.ceil(config.zoomMaks) }),
-    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minZoom: 19, minNativeZoom: 19, maxNativeZoom: 19, maxZoom: Math.ceil(config.zoomMaks) }),
+    new TileIlustrasi(ilustrasi.tiles, { ...opsiTile, minZoom: 18.5, minNativeZoom: 19, maxNativeZoom: 19, maxZoom: Math.ceil(config.zoomMaks) }),
+    ...(TP && PETA.pulau ? [new TilePulau(ilustrasi.tiles, { ...opsiTile, minZoom: layarRapat ? 18.5 : 19.5, minNativeZoom: TP.ZOOM, maxNativeZoom: TP.ZOOM, maxZoom: Math.ceil(config.zoomMaks) })] : []),
   ];
   const aturBatasInti = () => {}; // batas tile kini dicek oleh TileIlustrasi._isValidTile
 
