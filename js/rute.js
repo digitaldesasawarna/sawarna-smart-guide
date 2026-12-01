@@ -128,9 +128,13 @@ window.RUTE = {
       deskripsi: "Pantai berpasir putih yang luas dengan ombak favorit peselancar, sekaligus pusat kuliner dan homestay Sawarna.",
       deskripsi_en: "A wide white-sand beach with waves loved by surfers, and the hub of Sawarna's food stalls and homestays.",
       peta: "ciantir", // punya peta detail
-      akses: "Mobil tidak bisa masuk (jembatan gantung desa sempit); motor bisa sampai dekat pantai. Jalan kaki dari parkir mobil ±15–20 menit.",
-      akses_en: "Cars cannot enter (narrow village suspension bridge); motorbikes can get close to the beach. About 15–20 minutes on foot from the car park.",
-      parkir: "Parkir utama desa · motor Rp5.000 · mobil Rp20.000–25.000 per malam.", parkir_en: "Main village car park · motorbike IDR 5,000 · car IDR 20,000–25,000 per night.",
+      // akses dari tim KKN (1 Des 2026)
+      akses: "Mobil hanya lewat Pintu Masuk 2: parkir di Parkir Mobil 1 & 2 sebelum jembatan gantung (±8 menit jalan kaki ke pantai), atau lewati loket tiket 2 dan jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor bisa lewat Pintu Masuk 1 di samping Indomaret (loket tiket 1, jembatan gantung khusus motor): ±4 menit naik motor atau ±10 menit jalan kaki ke pantai; atau lewat Pintu Masuk 2.",
+      akses_en: "Cars can only enter via Entrance 2: park at Car parks 1 & 2 before the suspension bridge (about 8 minutes on foot to the beach), or pass ticket booth 2 and the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes can use Entrance 1 next to Indomaret (ticket booth 1, a motorbike-only suspension bridge): about 4 minutes by motorbike or 10 minutes on foot to the beach; or Entrance 2.",
+      // tarif dari tim KKN (1 Des 2026)
+      parkir: "Mobil Rp25.000 (Parkir Mobil 1 & 2 sebelum jembatan gantung, atau di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai.",
+      parkir_en: "Cars IDR 25,000 (Car parks 1 & 2 before the suspension bridge, or in the homestay area, near the stalls, or on the open field as directed by the parking attendants). Motorbikes park free, usually right at the homestay or in front of the beach stalls.",
+      parkirSingkat: "Mobil Rp25.000 · motor gratis", parkirSingkat_en: "Car IDR 25,000 · motorbike free", // untuk peta unduhan (JPG)
       tiket: "Rp10.000/orang, tiket terusan desa (berlaku juga untuk Tanjung Layar dan Legon Pari), dibayar di pos gerbang utama desa.",
       tiket_en: "IDR 10,000/person, village combined ticket (also valid for Tanjung Layar and Legon Pari), paid at the main village gate.",
       waktu: "", keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
