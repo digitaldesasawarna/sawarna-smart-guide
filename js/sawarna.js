@@ -11,7 +11,7 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const kurangiGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const VERSI = "sw2"; // naikkan setiap tile peta besar dirender ulang
+  const VERSI = "sw7"; // naikkan setiap tile peta besar dirender ulang
 
   // ---------------------------------------------------------------- CRS isometrik peta besar (satu tampilan)
   const [A, B, C, D, E, F] = IS.m, det = A * D - C * B;
@@ -125,7 +125,7 @@
     if (mode === "besar") { map.invalidateSize(); aturZoomMin(); } else window.petaDetail?.tampil();
     if (simpanRiwayat) history.pushState({ mode }, "", mode === "detail" ? "?peta=ciantir" : location.pathname);
   }
-  function keDetail() { aturMode("detail", true); }
+  function keDetail() { aturMode("detail", true); window.petaDetail?.sorot?.(); } // animasi zoom ke Pintu Masuk Ciantir 1
   function keBesar() {
     aturMode("besar", true);
     const ciantir = wisata.find((w) => w.peta);

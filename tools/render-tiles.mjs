@@ -13,6 +13,7 @@
  *
  * Zoom 16–18 dirender untuk seluruh gambar; zoom 19 hanya untuk kawasan inti (batas + margin)
  * agar ukuran total tetap kecil. Di luar kawasan inti, zoom 19 memakai tile 18 yang diperbesar.
+ * Zoom 20 (tajam di layar HP & saat diperbesar) hanya untuk tile yang menyentuh pulau (js/tile-pulau.js).
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -30,6 +31,9 @@ const GEO = JSON.parse(fs.readFileSync(path.join(ROOT, "data/geografi.json"), "u
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data.js"), "utf8"), ctx);
 const PETA = ctx.window.PETA;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/iso.js"), "utf8"), ctx);
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/tile-pulau.js"), "utf8"), ctx);
+const TP = ctx.window.TILE_PULAU, ISOJS = ctx.window.ISO;
 const KUALITAS = Number(process.env.QUALITY || 80);
 
 const B = GEO.batasGambar;
@@ -94,7 +98,8 @@ for (const arah of ARAH) {
   const BONGKAH = 8; // 8×8 tile per bongkah
   // ruang piksel isometrik: piksel = unit × S0 × 2^(z−18) (sama dengan CRS di js/iso.js)
   const meta = JSON.parse(fs.readFileSync(path.join(DIR, `peta-${arah}.json`), "utf8"));
-  for (const z of meta.zooms || [16, 17, 18, 19]) { // peta besar: zoom sendiri (lihat peta-sawarna.json)
+  const polyPulau = PETA.pulau && !meta.zooms ? TP.proyeksi(PETA.pulau, ISOJS, meta.m) : null;
+  for (const z of meta.zooms || (polyPulau ? [16, 17, 18, 19, TP.ZOOM] : [16, 17, 18, 19])) { // peta besar: zoom sendiri (lihat peta-sawarna.json)
     const sk = S0 * 2 ** (z - 18);
     const X0 = 0, Y0 = 0, X1 = meta.w * sk, Y1 = meta.h * sk;
     const R = z === 19 ? meta.inti.map((v) => v * sk) : [0, 0, X1, Y1];
@@ -104,7 +109,11 @@ for (const arah of ARAH) {
     for (let bx = tx0; bx <= tx1; bx += BONGKAH) {
       for (let by = ty0; by <= ty1; by += BONGKAH) {
         const nx = Math.min(BONGKAH, tx1 - bx + 1), ny = Math.min(BONGKAH, ty1 - by + 1);
-        const arg = JSON.stringify({ X0, Y0, X1, Y1, bx, by, nx, ny, q: KUALITAS / 100 });
+        // zoom 20: hanya tile yang menyentuh pulau (laut kosong di sudut gambar dilewati)
+        const pilih = [];
+        for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (z < TP.ZOOM || TP.tileAda(bx + i, by + j, sk, polyPulau)) pilih.push([i, j]);
+        if (!pilih.length) continue;
+        const arg = JSON.stringify({ X0, Y0, X1, Y1, bx, by, nx, ny, pilih, q: KUALITAS / 100 });
         const { result, exceptionDetails } = await page("Runtime.evaluate", {
           expression: `(async (a) => {
             const img = document.getElementById("i"), s = (a.X1 - a.X0) / img.naturalWidth, sy = (a.Y1 - a.Y0) / img.naturalHeight;
@@ -114,7 +123,7 @@ for (const arah of ARAH) {
             g.drawImage(img, 0, 0);
             const t = document.createElement("canvas"); t.width = t.height = 256; const tg = t.getContext("2d");
             const out = {};
-            for (let i = 0; i < a.nx; i++) for (let j = 0; j < a.ny; j++) {
+            for (const [i, j] of a.pilih) {
               tg.putImageData(g.getImageData(i * 256, j * 256, 256, 256), 0, 0); // salin piksel persis (tanpa penghalusan tepi)
               out[(a.bx + i) + "/" + (a.by + j)] = t.toDataURL("image/webp", a.q).split(",")[1];
             }

@@ -120,6 +120,10 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 ### F10 — Bisa dipakai offline (PWA) *(belum)*
 - Halaman, data, dan tile yang sudah dilihat tersedia tanpa sinyal; bisa ditambahkan ke layar utama. Penting untuk Legon Pari dan Goa Langir yang sinyalnya lemah.
 
+### F10b — Peta unduhan JPG *(sudah)*
+- Karena fitur offline belum bisa diandalkan, pengunjung bisa mengunduh **gambar peta** (Peta Besar Sawarna & Peta Detail Pantai Ciantir, versi ID & EN) bergaya peta kawasan bernomor: daftar tempat per kawasan, keterangan ikon, nomor darurat, QR ke website, kompas, skala, tanggal pembaruan.
+- Pop-up tawaran unduh muncul sekali per perangkat saat pertama membuka website; tombol unduh selalu ada di header. Peta wisata lain menyusul setelah datanya dikumpulkan.
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 
@@ -158,7 +162,7 @@ Kolom titik: `id`, `kategori`, `nama`/`nama_en`, `lat`, `lng`, `deskripsi`/`desk
 | Privasi | Tanpa akun & cookie pelacak; nomor WA hanya dengan izin |
 | Brand | Brand kit Sawarna (`brand/`) |
 | Biaya | Gratis dioperasikan setelah KKN (pokdarwis tidak menanggung tagihan rutin selain domain) |
-| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Satu peta detail ±6.200 file (24 tampilan), peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
+| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Satu peta detail ±13.500 file (24 tampilan, zoom 16–20), peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
 | Repo | Tile tidak terus menambah riwayat git tanpa batas (riwayat saat ini ±380 MB) |
 
 ## 9. Ukuran keberhasilan
