@@ -45,7 +45,7 @@ const KATA = {
     kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
     kJalan: "Jalan & jalur ke pantai", kWisata: "Objek wisata (lihat daftar)", kSkala: "Skala perkiraan",
     nDarurat: [["112", "Panggilan darurat"], ["115", "Basarnas · SAR laut & penjaga pantai"], ["119", "Ambulans · layanan kesehatan"], ["110", "Polisi"]],
-    qr: "Peta interaktif & info terbaru", tiket: "Tiket", waktu: "Waktu terbaik",
+    qr: "Peta interaktif & info terbaru", tiket: "Tiket", parkir: "Parkir", waktu: "Waktu terbaik",
     kredit: "KKN Desa Sawarna 2026 · Ilustrasi berdasarkan data OpenStreetMap & survei lapangan",
   },
   en: {
@@ -55,7 +55,7 @@ const KATA = {
     kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
     kJalan: "Roads & paths to the beach", kWisata: "Attraction (see list)", kSkala: "Approximate scale",
     nDarurat: [["112", "Emergency"], ["115", "Basarnas · sea rescue & lifeguards"], ["119", "Ambulance · medical help"], ["110", "Police"]],
-    qr: "Interactive map & latest info", tiket: "Ticket", waktu: "Best time",
+    qr: "Interactive map & latest info", tiket: "Ticket", parkir: "Parking", waktu: "Best time",
     kredit: "KKN Sawarna Village 2026 · Illustration based on OpenStreetMap data & field survey",
   },
 };
@@ -171,8 +171,8 @@ function petaCiantir(b) {
   const ciantir = RUTE.tujuan.find((w) => w.id === "ciantir");
   // kawasan & isinya (urutan = urutan nomor). Pintu Masuk 1: koordinat dari Google Maps kiriman pengguna.
   const KELOMPOK = [
-    { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor)", "Ciantir Entrance 1 & ticket booth (motorbikes only)"]]] },
-    { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (mobil & motor)", "Ciantir Entrance 2 (cars & motorbikes)"]], ["loket-tiket-pintu-masuk-2"], ["parkir-wisata"], ["parkir-mobil-2"]] },
+    { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor) · tiket Rp10.000/orang, parkir motor gratis", "Ciantir Entrance 1 & ticket booth (motorbikes only) · ticket IDR 10,000/person, free motorbike parking"]]] },
+    { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (mobil & motor)", "Ciantir Entrance 2 (cars & motorbikes)"]], ["loket-tiket-pintu-masuk-2", ["Loket Tiket Pintu Masuk 2 · Rp10.000/orang", "Entrance 2 ticket booth · IDR 10,000/person"]], ["parkir-wisata", ["Parkir Mobil 1 · Rp25.000", "Car park 1 · IDR 25,000"]], ["parkir-mobil-2", ["Parkir Mobil 2 · Rp25.000", "Car park 2 · IDR 25,000"]]] },
     { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
     { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
     { nama: ["Pantai", "Beach"], warna: "#DF9232", isi: [[{ ll: ciantir.lokasi }, ["Tulisan \u201cPantai Ciantir\u201d", "\u201cPantai Ciantir\u201d sign"]], ["spot-sunset"]] },
@@ -255,9 +255,10 @@ function petaSawarna(b) {
       <div class="pin" style="left:${(x + 80).toFixed(0)}px;top:${(y - 190).toFixed(0)}px;background:${warna}">${no}</div>
       <div class="zona-label" style="left:${x.toFixed(0)}px;top:${(y + 42).toFixed(0)}px;background:${warna};font-size:42px">${esc(nm(w, b))}</div>
       <svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
-    const tiket = w["tiket" + bi] || w.tiket, waktu = singkat(w["waktu" + bi] || w.waktu);
+    const tiket = w["tiket" + bi] || w.tiket, parkir = w["parkir" + bi] || w.parkir, waktu = singkat(w["waktu" + bi] || w.waktu);
     kotak.push(`<div class="kotak"><h2 style="background:${warna}">${no}. ${esc(nm(w, b)).toUpperCase()}</h2><ul>
       ${tiket ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].tiket}</small>${esc(tiket)}</span></li>` : ""}
+      ${parkir ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].parkir}</small>${esc(parkir)}</span></li>` : ""}
       ${waktu ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].waktu}</small>${esc(waktu)}</span></li>` : ""}</ul></div>`);
   });
   const c = urut[Math.floor(urut.length / 2)].ll, [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.01, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.01]);

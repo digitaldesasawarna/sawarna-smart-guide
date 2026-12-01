@@ -45,6 +45,15 @@ ID_TETAP = {"Poskespan (Pos Kesehatan Pantai)": "poskespan", "Pintu Masuk Cianti
             "Pos Penjaga Pantai": "pos-balawista"}
 LEWATI = ("bendera", "tempat organik", "masuk pantai", "bumdes")  # BUMDes: cukup titik Gedung TIC  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
 JASA = ("tatto", "vermak")
+# deskripsi tetap untuk titik tertentu (tarif dari tim KKN, 1 Des 2026)
+PARKIR_MOBIL = ("Parkir mobil Rp25.000. Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan Pantai Ciantir.",
+                "Car parking IDR 25,000. Motorbikes park free, usually right at the homestay or in front of the stalls around Ciantir Beach.")
+DESKRIPSI = {
+    "parkir-wisata": PARKIR_MOBIL, "parkir-mobil-2": PARKIR_MOBIL,
+    "loket-tiket-pintu-masuk-2": ("Tiket masuk Pantai Ciantir Rp10.000/orang.", "Ciantir Beach entrance ticket IDR 10,000/person."),
+    "pintu-masuk-2": ("Untuk mobil dan motor. Tiket masuk Rp10.000/orang; parkir mobil Rp25.000 di dekat lapangan.",
+                      "For cars and motorbikes. Entrance ticket IDR 10,000/person; car parking IDR 25,000 near the field."),
+}
 TANPA_PIN = {"kuliner", "sewa", "penginapan"}
 
 def kategori(nama):
@@ -80,6 +89,8 @@ for nama, lat, lng in survei:
     tid = dasar if n == 1 else f"{dasar}-{n}"
     hitung[kat] = hitung.get(kat, 0) + 1
     ekstra = ', perluCek: true' if perlu_cek else ''
+    if tid in DESKRIPSI:
+        ekstra += f', deskripsi: {json.dumps(DESKRIPSI[tid][0], ensure_ascii=False)}, deskripsi_en: {json.dumps(DESKRIPSI[tid][1], ensure_ascii=False)}'
     if tid == 'poskespan-pos-kesehatan-pantai' or n_asli == 'poskespan': ekstra += ', ikon: "kesehatan"'  # pos kesehatan, bukan UMKM
     # UMKM, jasa, dan penginapan tidak diberi pin sendiri (cukup marker kawasan UMKM/Homestay);
     # datanya tetap dipakai gen-ilustrasi.mjs untuk menggambar bangunan usahanya

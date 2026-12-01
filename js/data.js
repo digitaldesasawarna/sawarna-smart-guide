@@ -249,11 +249,11 @@ window.PETA = {
     { id: "warung-ibu-yuana", kategori: "kuliner", nama: "Warung Ibu Yuana", nama_en: "Warung Ibu Yuana", lat: -6.983962, lng: 106.307117, survei: true, aktif: false },
     { id: "toilet-11", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984589, lng: 106.307779, survei: true, aktif: true },
     { id: "toilet-12", kategori: "dasar", nama: "Toilet", nama_en: "Toilet", lat: -6.984489, lng: 106.307683, survei: true, aktif: true },
-    { id: "parkir-mobil-2", kategori: "fasilitas", nama: "Parkir Mobil 2", nama_en: "Car park 2", lat: -6.980528, lng: 106.306566, survei: true, aktif: true },
-    { id: "parkir-wisata", kategori: "fasilitas", nama: "Parkir Mobil 1", nama_en: "Car park 1", lat: -6.980367, lng: 106.306832, survei: true, aktif: true },
-    { id: "pintu-masuk-2", kategori: "akses", nama: "Pintu Masuk Ciantir 2", nama_en: "Ciantir Entrance 2", lat: -6.978961, lng: 106.306656, survei: true, aktif: true },
+    { id: "parkir-mobil-2", kategori: "fasilitas", nama: "Parkir Mobil 2", nama_en: "Car park 2", lat: -6.980528, lng: 106.306566, survei: true, deskripsi: "Parkir mobil Rp25.000. Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan Pantai Ciantir.", deskripsi_en: "Car parking IDR 25,000. Motorbikes park free, usually right at the homestay or in front of the stalls around Ciantir Beach.", aktif: true },
+    { id: "parkir-wisata", kategori: "fasilitas", nama: "Parkir Mobil 1", nama_en: "Car park 1", lat: -6.980367, lng: 106.306832, survei: true, deskripsi: "Parkir mobil Rp25.000. Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan Pantai Ciantir.", deskripsi_en: "Car parking IDR 25,000. Motorbikes park free, usually right at the homestay or in front of the stalls around Ciantir Beach.", aktif: true },
+    { id: "pintu-masuk-2", kategori: "akses", nama: "Pintu Masuk Ciantir 2", nama_en: "Ciantir Entrance 2", lat: -6.978961, lng: 106.306656, survei: true, deskripsi: "Untuk mobil dan motor. Tiket masuk Rp10.000/orang; parkir mobil Rp25.000 di dekat lapangan.", deskripsi_en: "For cars and motorbikes. Entrance ticket IDR 10,000/person; car parking IDR 25,000 near the field.", aktif: true },
     { id: "warkop-kencana", kategori: "kuliner", nama: "Warkop Kencana", nama_en: "Warkop Kencana", lat: -6.978953, lng: 106.306588, survei: true, aktif: false },
-    { id: "loket-tiket-pintu-masuk-2", kategori: "fasilitas", nama: "Loket Tiket Pintu Masuk 2", nama_en: "Entrance 2 ticket booth", lat: -6.980631, lng: 106.306671, survei: true, aktif: true },
+    { id: "loket-tiket-pintu-masuk-2", kategori: "fasilitas", nama: "Loket Tiket Pintu Masuk 2", nama_en: "Entrance 2 ticket booth", lat: -6.980631, lng: 106.306671, survei: true, deskripsi: "Tiket masuk Pantai Ciantir Rp10.000/orang.", deskripsi_en: "Ciantir Beach entrance ticket IDR 10,000/person.", aktif: true },
     { id: "papan-jalur-evakuasi", kategori: "keselamatan", nama: "Papan Jalur Evakuasi", nama_en: "Evacuation route sign", lat: -6.981699, lng: 106.306988, survei: true, aktif: true },
     { id: "warung-sawarna-indah", kategori: "kuliner", nama: "Warung Sawarna Indah", nama_en: "Warung Sawarna Indah", lat: -6.980516, lng: 106.306843, survei: true, aktif: false },
     { id: "jasa-vermak", kategori: "sewa", nama: "Jasa Vermak", nama_en: "Jasa Vermak", lat: -6.981919, lng: 106.307098, survei: true, aktif: false },
@@ -294,7 +294,7 @@ window.PETA = {
     // </survei>
     // Koordinat pintu masuk dari Google Maps (dikirim pengguna, 27 Nov 2026). Loket tiket berada di titik Pintu 1.
     { id: "pintu-masuk", kategori: "akses", nama: "Pintu Masuk Ciantir 1 & Loket Tiket", nama_en: "Ciantir Entrance 1 & ticket booth", lat: -6.979842, lng: 106.310189, jam: "24 jam",
-      deskripsi: "Khusus motor, lewat jembatan biru. Bayar retribusi masuk di loket di sini.", deskripsi_en: "Motorbikes only, across the blue bridge. Pay the entrance fee at the booth here.", contoh: true, aktif: true },
+      deskripsi: "Khusus motor, lewat jembatan biru. Tiket masuk Rp10.000/orang dibayar di loket di sini. Motor tidak dikenai biaya parkir.", deskripsi_en: "Motorbikes only, across the blue bridge. Pay the IDR 10,000/person entrance ticket at the booth here. Motorbikes park free.", contoh: true, aktif: true },
     // Koordinat TIC dari Google Maps (dikirim pengguna, 27 Nov 2026)
     { id: "tic", kategori: "info", nama: "Gedung TIC (Tourists International Center)", nama_en: "TIC building (Tourists International Center)", lat: -6.984636, lng: 106.309047,
       deskripsi: "Pusat informasi wisata: tanya rute, keselamatan, dan layanan di Pantai Ciantir.", deskripsi_en: "Visitor information centre: ask about routes, safety and services at Ciantir Beach.", aktif: true },

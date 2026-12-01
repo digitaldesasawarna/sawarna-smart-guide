@@ -130,7 +130,9 @@ window.RUTE = {
       peta: "ciantir", // punya peta detail
       akses: "Mobil tidak bisa masuk (jembatan gantung desa sempit); motor bisa sampai dekat pantai. Jalan kaki dari parkir mobil ±15–20 menit.",
       akses_en: "Cars cannot enter (narrow village suspension bridge); motorbikes can get close to the beach. About 15–20 minutes on foot from the car park.",
-      parkir: "Parkir utama desa · motor Rp5.000 · mobil Rp20.000–25.000 per malam.", parkir_en: "Main village car park · motorbike IDR 5,000 · car IDR 20,000–25,000 per night.",
+      // tarif dari tim KKN (1 Des 2026)
+      parkir: "Mobil Rp25.000 (Parkir Mobil 1 & 2, lewat Pintu Masuk 2). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai.",
+      parkir_en: "Cars IDR 25,000 (Car parks 1 & 2, via Entrance 2). Motorbikes park free, usually right at the homestay or in front of the beach stalls.",
       tiket: "Rp10.000/orang, tiket terusan desa (berlaku juga untuk Tanjung Layar dan Legon Pari), dibayar di pos gerbang utama desa.",
       tiket_en: "IDR 10,000/person, village combined ticket (also valid for Tanjung Layar and Legon Pari), paid at the main village gate.",
       waktu: "", keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
