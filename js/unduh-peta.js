@@ -49,9 +49,12 @@
   dlg.addEventListener("close", () => btn.focus({ preventScroll: true }));
   if (!sudah) {
     const mulai = performance.now();
-    (function tunggu() { // tunggu layar pembuka (#pembuka) selesai, paling lama ±4 detik
-      if (!$("pembuka") || performance.now() - mulai > 4000) setTimeout(tawarkan, 400);
-      else setTimeout(tunggu, 200);
+    (function tunggu() {
+      // tunggu layar pembuka (#pembuka) selesai (paling lama ±4 detik) dan kartu "Sedang dikembangkan" (#info-dev,
+      // hanya di branch main sebelum rilis) ditutup, agar tidak dua pemberitahuan sekaligus
+      const pembukaBeres = !$("pembuka") || performance.now() - mulai > 4000, info = $("info-dev");
+      if (pembukaBeres && (!info || info.hidden)) setTimeout(tawarkan, 400);
+      else setTimeout(tunggu, 250);
     })();
   }
 })();
