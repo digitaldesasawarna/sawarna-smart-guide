@@ -294,11 +294,11 @@ window.PETA = {
       deskripsi: "Khusus motor, lewat jembatan biru. Bayar retribusi masuk di loket di sini.", deskripsi_en: "Motorbikes only, across the blue bridge. Pay the entrance fee at the booth here.", contoh: true, aktif: true },
     // Koordinat TIC dari Google Maps (dikirim pengguna, 27 Nov 2026)
     { id: "tic", kategori: "info", nama: "Gedung TIC (Tourists International Center)", nama_en: "TIC building (Tourists International Center)", lat: -6.984636, lng: 106.309047,
-      deskripsi: "Pusat informasi wisata: tanya rute, keselamatan, dan layanan di Pantai Ciantir.", deskripsi_en: "Visitor information centre: ask about routes, safety and services at Ciantir Beach.", contoh: true, aktif: true },
+      deskripsi: "Pusat informasi wisata: tanya rute, keselamatan, dan layanan di Pantai Ciantir.", deskripsi_en: "Visitor information centre: ask about routes, safety and services at Ciantir Beach.", aktif: true },
     { id: "titik-kumpul", kategori: "keselamatan", nama: "Titik Kumpul Evakuasi", nama_en: "Evacuation assembly point", lat: -6.98200, lng: 106.30985,
       deskripsi: "Tujuan evakuasi saat peringatan tsunami. Tunggu di sini sampai ada pengumuman aman.", deskripsi_en: "Go here after a tsunami warning. Wait until it is declared safe.", contoh: true, aktif: true },
     { id: "spot-sunset", kategori: "spot", nama: "Spot Matahari Terbenam", nama_en: "Sunset spot", lat: -6.9844878, lng: 106.3068282, jam: "17.15–18.00", // titik "Pantai Sawarna" di Google Maps
-      deskripsi: "Pasir landai menghadap barat, tempat terbaik melihat senja.", deskripsi_en: "Wide west-facing sand, the best place to watch the sunset.", contoh: true, aktif: true },
+      deskripsi: "Pasir landai menghadap barat, tempat terbaik melihat senja.", deskripsi_en: "Wide west-facing sand, the best place to watch the sunset.", aktif: true },
   ],
 
   // Kode titik QR (?dari=...) → id titik tempat QR dipasang

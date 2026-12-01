@@ -5,6 +5,7 @@
 (function () {
   const P = {
     // kategori
+    unduh: '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
     toko: '<path d="M4 10v9h16v-9"/><path d="M3 10l2-5h14l2 5"/><path d="M3 10c0 1.4 1.3 2.5 3 2.5S9 11.4 9 10c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5"/><path d="M10 19v-4h4v4"/>',
     selancar: '<path d="M17.5 3.5c2.5 2.5-.5 9-5 13.5S4.6 22.5 3.6 20.4c-1-2.1 2.5-8 7-12.5s4.4-6.9 6.9-4.4z"/><path d="M8.5 15.5l7-7"/>',
     tiket: '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.2"/>',

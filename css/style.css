@@ -77,6 +77,21 @@ h1, h2, p { margin: 0; }
   font-size: 12px; font-weight: 600; color: var(--sw-abu-500);
 }
 .tanda-offline .ikon { width: 16px; height: 16px; }
+.tanda-offline[hidden] { display: none; }
+/* HP sangat sempit (≤359px): di peta detail logo disembunyikan (tombol "← Sawarna" sudah ada) agar tombol unduh muat */
+@media (max-width: 359px) { .header { gap: 8px; } .kembali:not([hidden]) ~ .header-logo { display: none; } }
+.tombol-unduh {
+  flex: none; position: relative; width: 36px; height: 36px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--sw-biru-600); color: #fff; text-decoration: none;
+  transition: background-color 150ms ease-out, scale 150ms ease-out;
+}
+.tombol-unduh::after { content: ""; position: absolute; inset: -4px; } /* target sentuh ±44px */
+.tombol-unduh .ikon { width: 20px; height: 20px; stroke-width: 2.2; }
+.tombol-unduh:active { scale: .96; }
+@media (hover: hover) { .tombol-unduh:hover { background: var(--sw-biru-700); } }
+.lembar.unduh .unduh-teks { margin-top: 10px; color: var(--sw-abu-700); text-wrap: pretty; }
+@media (min-width: 768px) { .lembar.unduh { width: 420px; inset: auto auto 24px 50%; translate: -50% 0; border-radius: 20px; } .lembar.unduh::before { display: none; } }
 .bahasa { margin-left: auto; display: flex; padding: 3px; border-radius: 10px; background: var(--sw-abu-100); }
 .bahasa button {
   min-width: 40px; height: 34px; border: 0; border-radius: 8px; background: transparent;

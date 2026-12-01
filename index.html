@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="brand/tokens.css?v=iso43">
-  <link rel="stylesheet" href="css/style.css?v=iso43">
+  <link rel="stylesheet" href="brand/tokens.css?v=iso44">
+  <link rel="stylesheet" href="css/style.css?v=iso45">
 </head>
 <body>
   <!-- Layar pembuka: logo memudar ±1 detik (DESIGN §4.1) -->
@@ -40,6 +40,7 @@
         <button type="button" data-bahasa="id" aria-pressed="true">ID</button>
         <button type="button" data-bahasa="en" aria-pressed="false">EN</button>
       </div>
+      <a class="tombol-unduh" id="btn-unduh" href="assets/unduh/peta-sawarna-id.jpg" download></a>
     </header>
     <nav id="filter" class="filter" aria-label="Saring tempat"></nav>
   </div>
@@ -100,20 +101,36 @@
     </div>
   </dialog>
 
+  <!-- Pop-up unduh peta JPG (sekali per perangkat, js/unduh-peta.js) -->
+  <dialog id="dialog-unduh" class="lembar unduh" aria-labelledby="unduh-judul" aria-describedby="unduh-teks">
+    <div class="lembar-isi">
+      <header class="panel-kepala">
+        <h2 id="unduh-judul" class="lembar-judul" data-t="unduhJudul">Unduh peta untuk dipakai tanpa sinyal</h2>
+        <button type="button" class="tutup" data-tutup="dialog-unduh"></button>
+      </header>
+      <p id="unduh-teks" class="unduh-teks"></p>
+      <div class="kt-aksi">
+        <a class="tombol utama" id="unduh-jpg" href="assets/unduh/peta-sawarna-id.jpg" download></a>
+        <button type="button" class="tombol garis" id="unduh-nanti" data-t="nanti">Nanti</button>
+      </div>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="js/data.js?v=iso43"></script>
-  <script src="js/posisi-survei.js?v=iso43"></script>
-  <script src="js/iso.js?v=iso43"></script>
-  <script src="js/tile-pulau.js?v=iso43"></script>
-  <script src="js/rute.js?v=iso43"></script>
-  <script src="js/i18n.js?v=iso43"></script>
-  <script src="js/ikon.js?v=iso43"></script>
-  <script src="js/popup.js?v=iso43"></script>
-  <script src="js/app.js?v=iso43"></script>
-  <script src="js/iso-sawarna.js?v=iso43"></script>
-  <script src="js/ikon-wisata.js?v=iso43"></script>
-  <script src="js/sawarna.js?v=iso43"></script>
+  <script src="js/data.js?v=iso44"></script>
+  <script src="js/posisi-survei.js?v=iso44"></script>
+  <script src="js/iso.js?v=iso44"></script>
+  <script src="js/tile-pulau.js?v=iso44"></script>
+  <script src="js/rute.js?v=iso44"></script>
+  <script src="js/i18n.js?v=iso44"></script>
+  <script src="js/ikon.js?v=iso44"></script>
+  <script src="js/popup.js?v=iso44"></script>
+  <script src="js/app.js?v=iso44"></script>
+  <script src="js/iso-sawarna.js?v=iso44"></script>
+  <script src="js/ikon-wisata.js?v=iso44"></script>
+  <script src="js/sawarna.js?v=iso44"></script>
+  <script src="js/unduh-peta.js?v=iso44"></script>
 </body>
 </html>
