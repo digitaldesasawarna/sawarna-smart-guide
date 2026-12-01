@@ -28,6 +28,10 @@ export const GAMBAR = {
   // kendaraan isometrik (gambar dari pengguna, 1 Des 2026); pangkal: titik jalan di tengah badan mobil (0–1 dari bawah)
   "mobil-biru": { w: 158, h: 120, dasar: 0.5, pangkal: 0.22 }, "mobil-putih": { w: 193, h: 120, dasar: 0.5, pangkal: 0.22 },
   "mobil-merah": { w: 174, h: 120, dasar: 0.5, pangkal: 0.22 }, bus: { w: 146, h: 120, dasar: 0.5, pangkal: 0.18 },
+  // aktor (orang) isometrik & bangunan loket tiket (gambar dari pengguna, 1 Des 2026)
+  "orang-lipat": { w: 34, h: 120, dasar: 0.33 }, "orang-salaman": { w: 68, h: 120, dasar: 0.5 },
+  "orang-papan": { w: 47, h: 120, dasar: 0.59 }, "orang-tunjuk": { w: 65, h: 120, dasar: 0.64 }, "orang-jalan": { w: 68, h: 120, dasar: 0.55 },
+  loket: { w: 113, h: 120, dasar: 0.5 },
 };
 
 // <defs>: satu <image> per gambar
@@ -47,6 +51,7 @@ export function sprite(id, nama, tinggi, cermin = false) {
 }
 
 export const POHON = ["pohon1", "pohon2", "pohon3"];
+export const ORANG = ["orang-lipat", "orang-salaman", "orang-papan", "orang-tunjuk", "orang-jalan"];
 
 export const KELAPA = ["kelapa1", "kelapa2"];
 export const RUMAH = ["rumah-kecil", "rumah-gudang", "rumah-panjang", "rumah-besar"];

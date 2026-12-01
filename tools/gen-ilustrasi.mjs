@@ -271,7 +271,8 @@ S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`
 defs.push(SP.pisang("pisang", R), PG.sprite("cemara", "pinus", 42));
 ["sm0", "sm1", "sm2", "sm3", "sm4"].forEach((id) => ids.semak.push(id));
 defs.push(PG.sprite("sm0", "semak-bulat", 13), PG.sprite("sm1", "semak-kotak", 14), PG.sprite("sm2", "semak-bulat", 11), PG.sprite("sm3", "cemara", 18), PG.sprite("sm4", "semak-kotak", 12));
-["#E0674F", "#4677B4", "#F2C14E", "#4E9F6A", "#D35B9A", "#FFFFFF", "#2A9DB5", "#7A5FB8"].forEach((c, i) => { defs.push(SP.orang(`o${i}`, c, pick(["#2D3A4A", "#4677B4", "#8C6A3E", "#2D3A4A"]))); ids.orang.push(`o${i}`); });
+// orang = aktor isometrik dari pengguna (berdiri, bersalaman, membawa papan klip, menunjuk, berjalan), juga versi cermin
+PG.ORANG.forEach((nama, i) => [false, true].forEach((c, j) => { const id = `o${i * 2 + j}`; defs.push(PG.sprite(id, nama, 12, c)); ids.orang.push(id); }));
 // mobil = gambar isometrik dari pengguna (biru, putih, merah), masing-masing juga versi cermin agar arahnya beragam
 ["mobil-biru", "mobil-putih", "mobil-merah"].forEach((nama, i) => [false, true].forEach((c, j) => { const id = `m${i * 2 + j}`; defs.push(PG.sprite(id, nama, 13, c)); ids.mobil.push(id); }));
 defs.push(PG.sprite("bus", "bus", 20), PG.sprite("bus2", "bus", 20, true));
@@ -768,7 +769,12 @@ if (NY) {
 const PANGGUNG = [-6.985078, 106.308706];
 // tulisan "PANTAI CIANTIR" (foto Street View) di titik Pantai Ciantir: koordinat dari Google Maps
 const TULISAN = [-6.985272, 106.308475];
-for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid", 28, 28, 64], ["tic", "aula", 46, 26, 28], [PANGGUNG, "panggung", 30, 18, 26], [TULISAN, "papanNama", 44, 20, 34]]) {
+// loket tiket (gambar dari pengguna, 1 Des 2026): Pintu Masuk 2 di titik survei loketnya; Pintu 1 di lahan bekas toko
+// bergaris di barat jalan masuk (OSM 630693844, dihapus), tepat di sisi jalur masuk
+const bekasToko = NY?.bangunan.find((b) => b.id === 630693844);
+const LOKET1 = bekasToko ? [bekasToko.poly.reduce((t, q) => t + q[0], 0) / bekasToko.poly.length, bekasToko.poly.reduce((t, q) => t + q[1], 0) / bekasToko.poly.length] : null;
+for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid", 28, 28, 64], ["tic", "aula", 46, 26, 28], [PANGGUNG, "panggung", 30, 18, 26], [TULISAN, "papanNama", 44, 20, 34],
+  ["loket-tiket-pintu-masuk-2", "loket", 16, 16, 20], ...(LOKET1 ? [[LOKET1, "loket", 16, 16, 16]] : [])]) {
   const t = typeof idTitik === "string" ? PETA.titik.find((x) => x.id === idTitik) : { lat: idTitik[0], lng: idTitik[1] };
   if (!t) continue;
   let c = P([t.lat, t.lng]);
@@ -794,7 +800,7 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon] of [["masjid", "masjid",
   const ca = Math.cos(sudut), sa = Math.sin(sudut), hp = panjang / 2, hl = lebar / 2;
   const poly = [[-hp, -hl], [hp, -hl], [hp, hl], [-hp, hl]].map(([x, y]) => [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca]);
   const dalam = (q, m = 0) => { const dx = q[0] - c[0], dy = q[1] - c[1], u = dx * ca + dy * sa, v = -dx * sa + dy * ca; return Math.abs(u) <= hp + m && Math.abs(v) <= hl + m; };
-  for (let i = daftarGedung.length - 1; i >= 0; i--) { const g = daftarGedung[i]; if (dalam(g.c, 4) || g.poly.some((q) => dalam(q, 1))) daftarGedung.splice(i, 1); }
+  for (let i = daftarGedung.length - 1; i >= 0; i--) { const g = daftarGedung[i]; if (OSM_PINTU.includes(g.osm)) continue; if (dalam(g.c, 4) || g.poly.some((q) => dalam(q, 1))) daftarGedung.splice(i, 1); }
   for (let i = sprite.length - 1; i >= 0; i--) if (dalam([sprite[i].x, sprite[i].y], bebasPohon)) sprite.splice(i, 1); // halaman bebas pohon agar bangunan terlihat
   // panggung: dinding latar di tepi yang paling dekat ke Gedung TIC (panggung menghadap lapangan);
   // tulisan: dinding huruf di tepi yang paling dekat ke laut (huruf menghadap ke darat, seperti di foto)
@@ -974,6 +980,7 @@ const RUMAH_GAMBAR = new Set(["rumah", "rumah2", "seng"]);
 // (bangunan kecil di kawasan UMKM yang bukan titik survei), rumah biasa; sisanya diekstrusi
 const gambarGedung = (g, P) => {
   if (g.jenis === "masjid") return PG.rumahGambar(g, P, kt, "masjid", 1.45);
+  if (g.jenis === "loket") return PG.rumahGambar(g, P, kt, "loket", 1.3); // loket tiket = gambar toko beratap belang dari pengguna
   if (g.jenis === "warung" || (g.survei && g.jenis === "kios")) return PG.rumahGambar(g, P, kt, g.id % 2 ? "lapak1" : "lapak2", 1.2);
   if (g.jenis === "kios") return PG.rumahGambar(g, P, kt, "gazebo", 1.25);
   if (RUMAH_GAMBAR.has(g.jenis)) return PG.rumahGambar(g, P, kt);
