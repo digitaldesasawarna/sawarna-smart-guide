@@ -182,6 +182,19 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 - Pin bernomor tidak saling menutupi: kepalanya didorong menjauh, ekornya tetap di titik dengan garis penghubung.
 - **Website**: tombol unduh (ikon panah, 36 px, target sentuh ±44 px) selalu ada di header, mengunduh peta mode yang sedang tampil dalam bahasa aktif. **Pop-up "Unduh peta untuk dipakai tanpa sinyal"** (lembar bawah di HP, kartu tengah-bawah di laptop) muncul **sekali per perangkat** setelah layar pembuka, tombol **Unduh JPG** dan **Nanti** (`js/unduh-peta.js`).
 
+### 4.17 HP: potret & lanskap (dirampingkan, 1 Des 2026)
+Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke peta besar, peta melompat, pop-up terpotong, tombol Kembali, zoom.
+- **Batas tampilan**: HP = lebar < 768 px **atau** tinggi < 560 px (HP lanskap 812×375 tidak lagi dianggap laptop); laptop = lebar ≥ 768 & tinggi ≥ 560.
+- **Header**: logo disembunyikan, tombol kembali hanya ikon (label aksesibel tetap), judul utuh ("Pantai Ciantir"), tombol unduh tetap di header.
+- **Tombol mengambang**: hanya **Keselamatan**, **Lokasi saya**, dan **Lainnya** (ikon lapisan). Kompas & zoom +/− dihilangkan (cubit untuk zoom). **Lainnya** membuka lembar Arah pandang + Sudut kamera + **Tampilan awal** (+ **Cara ke Sawarna** di lanskap).
+- **Chip filter** satu baris yang digeser; di **lanskap** header & chip berbagi satu baris.
+- **Kartu tempat/wisata** = **lembar bawah** (potret, maks. 60% tinggi layar) atau **panel samping kanan** setinggi isinya (lanskap), bukan pop-up melayang; pin digeser agar tetap terlihat di luar lembar; ketuk peta menutup lembar. Foto yang belum ada tidak memakan tempat.
+- **Lembar keselamatan, Cara ke Sawarna, panel arah**: dari bawah (potret), dari samping kanan (lanskap).
+- **Tombol Kembali Android**: menutup lembar/panel/dialog yang terbuka lebih dulu, baru berpindah peta. Panel arah ditutup saat kembali ke peta besar.
+- **Tidak melompat**: animasi ke Pintu Masuk 1 hanya sekali per kunjungan; zoom minimum tidak berubah saat bilah alamat Chrome muncul/hilang.
+- **Pop-up unduh**: kartu kecil di bawah, **tidak modal** (peta tetap bisa dipakai). **Layar pembuka**: logo lebih kecil.
+- Mencubit tombol/kartu tidak memperbesar halaman (cubit di peta tetap memperbesar peta).
+
 ## 5. Peta detail (ilustrasi isometrik)
 
 | Aspek | Ketentuan |

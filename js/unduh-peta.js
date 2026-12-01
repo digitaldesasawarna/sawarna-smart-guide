@@ -41,8 +41,9 @@
     sudah = true;
     try { localStorage.setItem(KUNCI, "1"); } catch {}
     perbarui();
-    dlg.showModal();
+    dlg.show(); // tidak modal: kartu kecil, peta tetap bisa dipakai (docs/DESIGN.md §4.16)
   }
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open) dlg.close(); });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   $("unduh-nanti").addEventListener("click", () => dlg.close());
   unduhDlg.addEventListener("click", () => setTimeout(() => dlg.close(), 300));

@@ -49,8 +49,11 @@
   }).addTo(map);
 
   // batas: zoom terjauh = seluruh pulau terlihat; pusat dijaga agar layar tidak keluar dari gambar
+  let ukuranStabil = { x: 0, y: 0 }; // tinggi terbesar untuk lebar yang sama (bilah alamat HP tidak memicu lompatan zoom)
   function aturZoomMin() {
-    const s = map.getSize();
+    const s0 = map.getSize();
+    ukuranStabil = s0.x !== ukuranStabil.x ? { x: s0.x, y: s0.y } : { x: s0.x, y: Math.max(ukuranStabil.y, s0.y) };
+    const s = ukuranStabil;
     const z = 18 + Math.log2((Math.min(s.x / IS.w, s.y / IS.h) * 1.05) / IS.S0);
     map.setMinZoom(Math.max(12, Math.ceil(z * 4) / 4));
   }
@@ -109,7 +112,8 @@
       mk.addTo(lapisIkon);
     }
   }
-  map.getContainer().addEventListener("click", (e) => {
+  // kartu wisata bisa berada di lembar HP (di luar wadah peta) → dengarkan di dokumen
+  document.addEventListener("click", (e) => {
     const r = e.target.closest("[data-rute-wisata]"), p = e.target.closest("[data-peta-detail]");
     if (r) { map.closePopup(); window.bukaRute?.(r.dataset.ruteWisata, $("btn-rute")); }
     if (p) { map.closePopup(); keDetail(p.dataset.petaDetail); }
@@ -122,7 +126,7 @@
     judul.dataset.t = mode === "besar" ? "judulBesar" : "judul";
     judul.textContent = t(judul.dataset.t);
     $("btn-kembali").hidden = mode !== "detail";
-    if (mode === "besar") { map.invalidateSize(); aturZoomMin(); } else window.petaDetail?.tampil();
+    if (mode === "besar") { window.petaDetail?.sembunyi?.(); map.invalidateSize(); aturZoomMin(); } else { map.closePopup(); window.petaDetail?.tampil(); }
     if (simpanRiwayat) history.pushState({ mode }, "", mode === "detail" ? "?peta=ciantir" : location.pathname);
   }
   function keDetail() { aturMode("detail", true); window.petaDetail?.sorot?.(); } // animasi zoom ke Pintu Masuk Ciantir 1
