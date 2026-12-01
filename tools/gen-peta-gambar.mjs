@@ -82,6 +82,9 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .judul p{font-size:40px;font-weight:600;color:#4A5D72;margin-top:8px}
 .judul .kanan{margin-left:auto;display:flex;align-items:center;gap:40px}
 .pin{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:5px solid #fff;color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw svg{width:40px;height:40px;stroke-width:2.2}
+.pin-kw b{position:absolute;right:-12px;top:-12px;min-width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,30,50,.3)}
 .pin-ikon{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
 .pin-ikon svg{width:26px;height:26px;stroke-width:2.2}
 .zona-label{position:absolute;transform:translate(-50%,-50%);font-size:30px;font-weight:800;letter-spacing:.06em;color:#fff;padding:8px 22px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 16px rgba(15,30,50,.3);white-space:nowrap}
@@ -144,7 +147,9 @@ function susunPin(pin, jarak = 66) {
     if (!gerak) break;
   }
   const garis = pin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="7"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="${p.warna}" stroke-width="3.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="${p.warna}" stroke="#fff" stroke-width="3"/>`).join("");
-  return { garis, kepala: pin.map((p) => `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
+  return { garis, kepala: pin.map((p) => p.ikon
+    ? `<div class="pin-kw" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${p.warnaIkon || teksDi(p.warna)}">${ikon(p.ikon)}<b style="color:${p.warna === "#F8C111" ? "#3A2C00" : p.warna}">${p.no}</b></div>`
+    : `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
 }
 
 // potongan gambar (unit SVG) → muat di area peta; px(unit) = posisi di kanvas
@@ -168,8 +173,8 @@ function petaCiantir(b) {
   const KELOMPOK = [
     { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor)", "Ciantir Entrance 1 & ticket booth (motorbikes only)"]]] },
     { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (mobil & motor)", "Ciantir Entrance 2 (cars & motorbikes)"]], ["loket-tiket-pintu-masuk-2"], ["parkir-wisata"], ["parkir-mobil-2"]] },
-    { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
-    { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
+    { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
+    { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
     { nama: ["Pantai", "Beach"], warna: "#DF9232", isi: [[{ ll: ciantir.lokasi }, ["Tulisan \u201cPantai Ciantir\u201d", "\u201cPantai Ciantir\u201d sign"]], ["spot-sunset"]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["masjid"], ["tic"], ["balai-warga"]] },
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista"], ["poskespan"], ["papan-jalur-evakuasi"]] },
@@ -184,7 +189,7 @@ function petaCiantir(b) {
       const ll = tt ? [tt.lat, tt.lng] : ref.ll;
       no++;
       const [x, y] = ke(ll);
-      pin.push({ x, y, no, warna: k.warna });
+      pin.push({ x, y, no, warna: k.warna, ...(ref?.zona ? { ikon: ref.zona.ikon, warnaIkon: ref.zona.warnaIkon } : {}) });
       li.push(`<li><b style="background:${k.warna};color:${teksDi(k.warna)}">${no}</b><span>${esc(teks ? teks[bi] : nm(tt, b))}</span></li>`);
     }
     if (li.length) kotak.push(`<div class="kotak"><h2 style="background:${k.warna};color:${teksDi(k.warna)}">${k.nama[bi].toUpperCase()}</h2><ol>${li.join("")}</ol></div>`);
@@ -224,7 +229,7 @@ function petaCiantir(b) {
   </ul></div>`;
   return { judul: KATA[b].judulCiantir, html: `
   <div class="peta"><img src="${url("assets/ilustrasi/peta-225.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
-    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${labelZona}${toiletHtml}${kepala}
+    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${toiletHtml}${kepala}
     </div>${judul(KATA[b].judulCiantir, b, skala(pxPerM, 100, b) + kompas(sudut, b))}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
