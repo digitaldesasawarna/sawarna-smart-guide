@@ -46,13 +46,13 @@ ID_TETAP = {"Poskespan (Pos Kesehatan Pantai)": "poskespan", "Pintu Masuk Cianti
 LEWATI = ("bendera", "tempat organik", "masuk pantai", "bumdes")  # BUMDes: cukup titik Gedung TIC  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
 JASA = ("tatto", "vermak")
 # deskripsi tetap untuk titik tertentu (tarif dari tim KKN, 1 Des 2026)
-PARKIR_MOBIL = ("Parkir mobil Rp25.000. Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan Pantai Ciantir.",
-                "Car parking IDR 25,000. Motorbikes park free, usually right at the homestay or in front of the stalls around Ciantir Beach.")
+PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung. Mobil juga bisa melewati jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor tidak dikenai biaya parkir.",
+                "Car parking IDR 25,000, before the suspension bridge. Cars can also cross the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes park free.")
 DESKRIPSI = {
     "parkir-wisata": PARKIR_MOBIL, "parkir-mobil-2": PARKIR_MOBIL,
     "loket-tiket-pintu-masuk-2": ("Tiket masuk Pantai Ciantir Rp10.000/orang.", "Ciantir Beach entrance ticket IDR 10,000/person."),
-    "pintu-masuk-2": ("Untuk mobil dan motor. Tiket masuk Rp10.000/orang; parkir mobil Rp25.000 di dekat lapangan.",
-                      "For cars and motorbikes. Entrance ticket IDR 10,000/person; car parking IDR 25,000 near the field."),
+    "pintu-masuk-2": ("Satu-satunya jalan masuk mobil (motor juga bisa). Tiket masuk Rp10.000/orang. Parkir mobil Rp25.000 sebelum jembatan gantung, atau lewati loket dan jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir.",
+                      "The only entrance for cars (motorbikes too). Entrance ticket IDR 10,000/person. Car parking IDR 25,000 before the suspension bridge, or pass the ticket booth and the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants."),
 }
 TANPA_PIN = {"kuliner", "sewa", "penginapan"}
 
