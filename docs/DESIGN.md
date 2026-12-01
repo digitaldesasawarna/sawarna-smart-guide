@@ -46,13 +46,14 @@ Antarmuka memakai **brand kit Sawarna** (`brand/tokens.css`, variabel `--sw-*`) 
 | Penginapan | `#4E9F6A` | rumah |
 | Sewa & Jasa | `#2A8FA5` | papan selancar |
 | Tiket & Parkir | `#6E5AA8` | tiket |
-| Toilet & Ibadah | `#6B7A8F` | toilet |
+| Toilet | `#6B7A8F` | toilet |
+| Ibadah | `#7A7F22` | masjid (kubah) |
 | Keselamatan | `#C94545` | pelampung |
 | Spot Wisata | `#BF5A8C` | kamera |
 | Informasi | `#2F8F74` | i (lingkaran) |
 | Akses | `#3F6DA6` | gerbang |
 
-Marker kawasan: UMKM Pantai `#E0674F` (toko), Homestay `#4E9F6A` (rumah).
+Marker kawasan (warna dari pengguna, 1 Des 2026): UMKM Pantai `#F8C111` (toko, **ikon gelap `#3A2C00`** agar terbaca di kuning, kontras 8,2:1), Homestay `#21A58E` (rumah, ikon putih 3,07:1). Batas wilayah Homestay mengikuti area yang ditandai pengguna di peta.
 
 ### 2.1 Sentuhan tema pesisir & pantai
 
@@ -176,10 +177,23 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 ### 4.16 Peta unduhan (JPG) untuk tanpa sinyal
 - **Dua gambar, masing-masing ID & EN** (`assets/unduh/peta-{ciantir|sawarna}-{id|en}.jpg`, 4000×2667 px, ±2 MB, cukup untuk di-zoom di HP & cetak A3), dibuat `node tools/gen-peta-gambar.mjs` dari ilustrasi isometrik 225° yang sama dengan website.
 - Gaya **peta kawasan bernomor** (acuan: peta Taman Impian Jaya Ancol): ilustrasi di atas, judul + logo Sawarna di kiri atas, kompas & skala perkiraan di kanan bawah area peta; panel bawah = **Keterangan** · **daftar bernomor berwarna per kawasan** · **Nomor darurat** (112, 115 Basarnas, 119, 110) · **QR website** + tanggal pembaruan.
-- Peta Ciantir: kelompok Pintu Masuk 1 · Pintu Masuk 2 & Parkir · Kawasan UMKM · Kawasan Homestay · Pantai · Fasilitas Umum · Keselamatan. Kawasan UMKM & Homestay digambar sebagai wilayah bergaris putus-putus (dipotong sebatas pulau); nama UMKM & penginapan satu per satu **tidak** dicantumkan. Toilet = ikon tanpa nomor (yang berdekatan digabung). Hanya titik terverifikasi (tanpa `contoh`); Pintu Masuk 1 memakai koordinat Google Maps dari pengguna.
+- Peta Ciantir: kelompok Pintu Masuk 1 · Pintu Masuk 2 & Parkir · Kawasan UMKM · Kawasan Homestay · Pantai · Fasilitas Umum · Keselamatan. Kawasan UMKM & Homestay digambar sebagai **isian warna marker kawasannya, transparansi 25%, tanpa garis pembatas** (dipotong sebatas pulau); nama UMKM & penginapan satu per satu **tidak** dicantumkan. Toilet = ikon tanpa nomor (yang berdekatan digabung). Hanya titik terverifikasi (tanpa `contoh`); Pintu Masuk 1 memakai koordinat Google Maps dari pengguna.
 - Peta besar: satu nomor per wisata (urut kiri → kanan di gambar), kotak berisi tiket & waktu terbaik singkat.
 - Pin bernomor tidak saling menutupi: kepalanya didorong menjauh, ekornya tetap di titik dengan garis penghubung.
 - **Website**: tombol unduh (ikon panah, 36 px, target sentuh ±44 px) selalu ada di header, mengunduh peta mode yang sedang tampil dalam bahasa aktif. **Pop-up "Unduh peta untuk dipakai tanpa sinyal"** (lembar bawah di HP, kartu tengah-bawah di laptop) muncul **sekali per perangkat** setelah layar pembuka, tombol **Unduh JPG** dan **Nanti** (`js/unduh-peta.js`).
+
+### 4.17 HP: potret & lanskap (dirampingkan, 1 Des 2026)
+Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke peta besar, peta melompat, pop-up terpotong, tombol Kembali, zoom.
+- **Batas tampilan**: HP = lebar < 768 px **atau** tinggi < 560 px (HP lanskap 812×375 tidak lagi dianggap laptop); laptop = lebar ≥ 768 & tinggi ≥ 560.
+- **Header**: logo disembunyikan, tombol kembali hanya ikon (label aksesibel tetap), judul utuh ("Pantai Ciantir"), tombol unduh tetap di header.
+- **Tombol mengambang**: hanya **Keselamatan**, **Lokasi saya**, dan **Lainnya** (ikon lapisan). Kompas & zoom +/− dihilangkan (cubit untuk zoom). **Lainnya** membuka lembar Arah pandang + Sudut kamera + **Tampilan awal** (+ **Cara ke Sawarna** di lanskap).
+- **Chip filter** satu baris yang digeser; di **lanskap** header & chip berbagi satu baris.
+- **Kartu tempat/wisata** = **lembar bawah** (potret, maks. 60% tinggi layar) atau **panel samping kanan** setinggi isinya (lanskap), bukan pop-up melayang; pin digeser agar tetap terlihat di luar lembar; ketuk peta menutup lembar. Foto yang belum ada tidak memakan tempat.
+- **Lembar keselamatan, Cara ke Sawarna, panel arah**: dari bawah (potret), dari samping kanan (lanskap).
+- **Tombol Kembali Android**: menutup lembar/panel/dialog yang terbuka lebih dulu, baru berpindah peta. Panel arah ditutup saat kembali ke peta besar.
+- **Tidak melompat**: animasi ke Pintu Masuk 1 hanya sekali per kunjungan; zoom minimum tidak berubah saat bilah alamat Chrome muncul/hilang.
+- **Pop-up unduh**: kartu kecil di bawah, **tidak modal** (peta tetap bisa dipakai). **Layar pembuka**: logo lebih kecil.
+- Mencubit tombol/kartu tidak memperbesar halaman (cubit di peta tetap memperbesar peta).
 
 ## 5. Peta detail (ilustrasi isometrik)
 

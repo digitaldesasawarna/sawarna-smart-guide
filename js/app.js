@@ -80,9 +80,14 @@
 
   // Batas peta dihitung di ruang piksel gambar. maxBounds & getBoundsZoom Leaflet memakai kotak lintang/bujur
   // dan hanya dua sudutnya, sehingga salah pada proyeksi isometrik yang berputar (zoom & geser terkunci).
+  // Tinggi layar HP berubah-ubah saat bilah alamat Chrome muncul/hilang; zoom minimum memakai tinggi terbesar
+  // untuk lebar yang sama, agar peta tidak "melompat" (zoom dipaksa) setiap bilah alamat bergerak.
+  let ukuranStabil = { x: 0, y: 0 };
   function aturZoomMin() {
     // gambar = pulau + awan di sekelilingnya: zoom terjauh = seluruh pulau muat di layar (di luar itu langit)
-    const { w, h } = ISO.arah[kunci()], s = map.getSize();
+    const { w, h } = ISO.arah[kunci()], s0 = map.getSize();
+    ukuranStabil = s0.x !== ukuranStabil.x ? { x: s0.x, y: s0.y } : { x: s0.x, y: Math.max(ukuranStabil.y, s0.y) };
+    const s = ukuranStabil;
     let z = 18 + Math.log2((Math.min(s.x / w, s.y / h) * 1.05) / ISO.S0);
     z = Math.min(config.zoomMaks, Math.max(config.zoomMin, Math.ceil(z * 4) / 4));
     map.setMinZoom(z);
@@ -209,7 +214,7 @@
       const mk = bisaKeyboard(L.marker(z.label, {
         title: judul, alt: nama, riseOnHover: true, zIndexOffset: 500,
         icon: L.divIcon({ className: "pin-kawasan", iconSize: [0, 0],
-          html: `<div class="kw" style="--c:${z.warna}">${ikon(z.ikon || "toko")}</div>` }),
+          html: `<div class="kw" style="--c:${z.warna};--ci:${z.warnaIkon || "#fff"}">${ikon(z.ikon || "toko")}</div>` }),
       }));
       mk.on("add", () => mk.getElement()?.setAttribute("aria-label", judul));
       if (isi && !z.tautan) mk.on("click", () => masukKawasan(z));
@@ -276,8 +281,8 @@
     else { aktif.has(id) ? aktif.delete(id) : aktif.add(id); if (!aktif.size) semuaKat.forEach((i) => aktif.add(i)); terapkanFilter(); }
   });
 
-  // klik di dalam pop-up (Leaflet menghentikan propagasi → fase capture)
-  map.getContainer().addEventListener("click", (e) => {
+  // klik di dalam kartu (pop-up Leaflet menghentikan propagasi → fase capture; di HP kartu ada di lembar)
+  document.addEventListener("click", (e) => {
     const fz = e.target.closest("[data-fokus-zona]");
     if (fz) {
       masukKawasan(zona.find((x) => x.id === fz.dataset.fokusZona));
@@ -296,12 +301,13 @@
   }
 
   // ================================================================ panel kecil (satu terbuka sekaligus)
-  const PANEL = { "panel-arah": $("btn-kompas") };
+  const PANEL = { "panel-arah": [$("btn-kompas"), $("btn-menu")] };
+  const pemicuPanel = (id) => PANEL[id].find((b) => b.offsetParent) || PANEL[id][0]; // tombol yang sedang tampil
   function bukaPanel(id, buka) {
-    Object.entries(PANEL).forEach(([pid, btn]) => {
+    Object.entries(PANEL).forEach(([pid, tombol]) => {
       const b = pid === id ? buka : false;
       $(pid).hidden = !b;
-      btn.setAttribute("aria-expanded", String(b));
+      tombol.forEach((btn) => btn.setAttribute("aria-expanded", String(b)));
     });
     if (buka) $(id).querySelector("button, input")?.focus({ preventScroll: true });
   }
@@ -310,12 +316,12 @@
     if (!tp) return;
     const id = tp.dataset.tutup;
     if ($(id)?.tagName === "DIALOG") $(id).close();
-    else { bukaPanel(id, false); PANEL[id].focus(); }
+    else { bukaPanel(id, false); pemicuPanel(id).focus(); }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     const terbuka = Object.keys(PANEL).find((pid) => !$(pid).hidden);
-    if (terbuka) { bukaPanel(terbuka, false); PANEL[terbuka].focus(); }
+    if (terbuka) { bukaPanel(terbuka, false); pemicuPanel(terbuka).focus(); }
   });
 
   // ================================================================ arah pandang (8 arah, kunci 45°)
@@ -382,6 +388,10 @@
     if (st) setArah(arahKini() + +st.dataset.step);
   });
   btnKompas.addEventListener("click", () => bukaPanel("panel-arah", $("panel-arah").hidden));
+  $("btn-menu").addEventListener("click", () => bukaPanel("panel-arah", $("panel-arah").hidden));
+  // tombol khusus HP di panel: kembali ke tampilan awal, Cara ke Sawarna (pengganti tombol yang dirampingkan)
+  $("pa-awal").addEventListener("click", () => { bukaPanel("panel-arah", false); keAwal(); });
+  $("pa-rute").addEventListener("click", () => { bukaPanel("panel-arah", false); bukaRute(null, $("btn-menu")); });
   btnKompas.addEventListener("dblclick", () => { bukaPanel("panel-arah", false); keAwal(); });
   function keAwal() {
     setMiring(MIRING_AWAL);
@@ -553,7 +563,7 @@
 
   // ================================================================ bahasa
   const FAB = { "btn-aman": ["pelampung", "keselamatan"], "btn-lokasi": ["lokasi", "lokasi"],
-    "btn-plus": ["plus", "perbesar"], "btn-minus": ["minus", "perkecil"], "btn-koordinat": ["koordinat", "koordinat"] };
+    "btn-plus": ["plus", "perbesar"], "btn-minus": ["minus", "perkecil"], "btn-koordinat": ["koordinat", "koordinat"], "btn-menu": ["lapisan", "menuHp"] };
   Object.entries(FAB).forEach(([id, [ik]]) => ($(id).innerHTML = ikon(ik)));
   document.querySelectorAll("[data-tutup]").forEach((b) => (b.innerHTML = ikon("tutup")));
   document.querySelector('[data-step="-45"]').innerHTML = ikon("minus");
@@ -571,6 +581,8 @@
     map.closePopup();
     buatChip(); buatPin(); buatLabel(); buatPreset(); buatMiring(); buatAman(); aturOnline(false);
     $("btn-rute").innerHTML = `${ikon("bus")}<span>${t("caraKeSawarna")}</span>`;
+    $("pa-rute").innerHTML = `${ikon("bus")}<span>${t("caraKeSawarna")}</span>`;
+    $("pa-awal").innerHTML = `${ikon("kompas")}<span>${t("tampilanAwal")}</span>`;
     if (dlgRute.open) buatRute();
     if (map.hasLayer(lapisEvak)) gambarEvakuasi();
   }
@@ -597,9 +609,11 @@
   let pembukaSelesai = false;
   // Membuka peta Ciantir: mulai dari seluruh pulau lalu animasi zoom ke Pintu Masuk Ciantir 1 (gerbang utama).
   // Tautan QR (?dari=…) tidak dianimasikan: peta langsung berpusat di titik QR. "Kurangi gerakan": langsung tanpa animasi.
+  let sudahSorot = false; // animasi ke Pintu Masuk 1 hanya sekali per kunjungan (bolak-balik peta tidak melompat lagi)
   function sorotPintuMasuk() {
     const tp = PETA.titik.find((x) => x.id === "pintu-masuk");
-    if (!tp || params.has("dari")) return;
+    if (!tp || params.has("dari") || sudahSorot) return;
+    sudahSorot = true;
     const z = Math.min(config.zoomMaks, 18.75);
     // pintu masuk di tepi pulau: pusatkan sedikit ke arah pantai agar pintu tampak di bagian bawah layar dan
     // jalan masuknya terlihat, bukan tebing di bawah pulau
@@ -623,5 +637,7 @@
   setTimeout(tutupPembuka, 2200); // batas atas bila tile lambat (sinyal lemah)
 
   // dipakai js/sawarna.js saat berpindah dari peta besar ke peta detail
-  window.petaDetail = { map, tampil() { map.invalidateSize(); aturZoomMin(); jagaBatas(); }, sorot: sorotPintuMasuk };
+  // sembunyi: dipanggil saat kembali ke peta besar (panel arah & kartu peta detail ditutup)
+  window.petaDetail = { map, tampil() { map.invalidateSize(); aturZoomMin(); jagaBatas(); }, sorot: sorotPintuMasuk,
+    sembunyi() { bukaPanel("panel-arah", false); map.closePopup(); } };
 })();

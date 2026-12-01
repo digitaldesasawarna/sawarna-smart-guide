@@ -11,7 +11,7 @@
     const src = tt.foto || `assets/foto/${tt.id}.webp`;
     return `<figure class="kt-foto" style="--c:${k.warna}">
       <img src="${esc(src)}" alt="${esc(d(tt, "nama"))}" loading="lazy" decoding="async"
-        onerror="this.parentNode.classList.add('kosong');this.remove()">
+        onerror="this.parentNode.remove()">
       <span class="kt-foto-kosong" aria-hidden="true">${ikon(k.ikon)}</span>
     </figure>`;
   }

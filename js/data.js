@@ -40,7 +40,8 @@ window.PETA = {
     penginapan:  { label: "Penginapan",       label_en: "Places to stay",    ikon: "rumah",    warna: "#4E9F6A" },
     sewa:        { label: "Sewa & Jasa",      label_en: "Rentals",           ikon: "selancar", warna: "#2A8FA5" },
     fasilitas:   { label: "Tiket & Parkir",   label_en: "Tickets & parking", ikon: "tiket",    warna: "#6E5AA8" },
-    dasar:       { label: "Toilet & Ibadah",  label_en: "Toilets & prayer",  ikon: "toilet",   warna: "#6B7A8F" },
+    dasar:       { label: "Toilet",           label_en: "Toilets",           ikon: "toilet",   warna: "#6B7A8F" },
+    ibadah:      { label: "Ibadah",           label_en: "Prayer",            ikon: "masjid",   warna: "#7A7F22" },
     keselamatan: { label: "Keselamatan",      label_en: "Safety",            ikon: "pelampung", warna: "#C94545" },
     spot:        { label: "Spot Wisata",      label_en: "Sights",            ikon: "kamera",   warna: "#BF5A8C" },
     info:        { label: "Informasi",        label_en: "Information",       ikon: "info",     warna: "#2F8F74" },
@@ -84,7 +85,7 @@ window.PETA = {
     {
       id: "zona-umkm",
       nama: "Kawasan UMKM Pantai", nama_en: "Beach market",
-      warna: "#E0674F", ikon: "toko",
+      warna: "#F8C111", warnaIkon: "#3A2C00", ikon: "toko", // kuning terang: ikon gelap agar terbaca (kontras 8,2:1)
       label: [-6.985575, 106.3086], // titik marker kawasan dari Google Maps (dikirim pengguna, 27 Nov 2026)
       deskripsi: "Deretan warung, kuliner laut, sewa papan selancar, dan fasilitas bilas di sepanjang Pantai Ciantir.",
       deskripsi_en: "Food stalls, seafood, surfboard rentals and showers along Ciantir Beach.",
@@ -100,16 +101,18 @@ window.PETA = {
     {
       id: "zona-homestay",
       nama: "Kawasan Homestay", nama_en: "Homestay area",
-      warna: "#4E9F6A", ikon: "rumah",
+      warna: "#21A58E", ikon: "rumah",
       label: [-6.98235, 106.3088],
       tautan: "visitSawarna", // penginapan hasil survei punya pin sendiri; homestay lain lewat visitsawarna.com
       deskripsi: "Rumah warga yang menyediakan penginapan, 5–10 menit jalan kaki ke pantai.",
       deskripsi_en: "Village homes offering stays, a 5–10 minute walk from the beach.",
+      // batas mengikuti area yang ditandai pengguna di peta (1 Des 2026)
       koordinat: [
-        [-6.98297, 106.30699], [-6.98174, 106.30809], [-6.98141, 106.30877],
-        [-6.98160, 106.30987], [-6.98283, 106.31001], [-6.98392, 106.31001],
-        [-6.98474, 106.31042], [-6.98543, 106.30960], [-6.98433, 106.30891],
-        [-6.98392, 106.30822], [-6.98379, 106.30767],
+        [-6.984269, 106.309980], [-6.980610, 106.310883], [-6.980595, 106.310697], [-6.980458, 106.310538],
+        [-6.980479, 106.310347], [-6.980431, 106.310278], [-6.980489, 106.310102], [-6.980726, 106.309768],
+        [-6.981264, 106.309120], [-6.981876, 106.308504], [-6.982007, 106.308403], [-6.982545, 106.308222],
+        [-6.982687, 106.308259], [-6.982988, 106.308562], [-6.983947, 106.309019], [-6.984121, 106.309194],
+        [-6.984290, 106.309683],
       ],
     },
   ],
@@ -188,7 +191,7 @@ window.PETA = {
     { id: "warung-bakaran-seafood", kategori: "kuliner", nama: "Warung Bakaran Seafood", nama_en: "Warung Bakaran Seafood", lat: -6.985292, lng: 106.308861, survei: true, aktif: false },
     { id: "warung-mainan", kategori: "kuliner", nama: "Warung Mainan", nama_en: "Warung Mainan", lat: -6.984816, lng: 106.309217, survei: true, aktif: false },
     { id: "poskespan", kategori: "keselamatan", nama: "Poskespan (Pos Kesehatan Pantai)", nama_en: "Beach health post", lat: -6.984792, lng: 106.308671, survei: true, ikon: "kesehatan", aktif: true },
-    { id: "masjid", kategori: "dasar", nama: "Masjid Nurul Barokah", nama_en: "Nurul Barokah Mosque", lat: -6.984607, lng: 106.308768, survei: true, aktif: true },
+    { id: "masjid", kategori: "ibadah", nama: "Masjid Nurul Barokah", nama_en: "Nurul Barokah Mosque", lat: -6.984607, lng: 106.308768, survei: true, aktif: true },
     { id: "balai-warga", kategori: "info", nama: "Balai Warga", nama_en: "Community hall", lat: -6.98505, lng: 106.308753, survei: true, aktif: true },
     { id: "warung-2", kategori: "kuliner", nama: "Warung", nama_en: "Warung", lat: -6.985244, lng: 106.308913, survei: true, perluCek: true, aktif: false },
     { id: "toilet-umum", kategori: "dasar", nama: "Toilet Umum", nama_en: "Public toilet", lat: -6.985216, lng: 106.30894, survei: true, aktif: true },
