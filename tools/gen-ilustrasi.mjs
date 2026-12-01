@@ -277,7 +277,9 @@ PG.ORANG.forEach((nama, i) => [false, true].forEach((c, j) => { const id = `o${i
 ["mobil-biru", "mobil-putih", "mobil-merah"].forEach((nama, i) => [false, true].forEach((c, j) => { const id = `m${i * 2 + j}`; defs.push(PG.sprite(id, nama, 13, c)); ids.mobil.push(id); }));
 defs.push(PG.sprite("bus", "bus", 20), PG.sprite("bus2", "bus", 20, true));
 defs.push(SP.motor("motor"), SP.lampu("lampu2"), SP.umbul("umbul"), SP.batu("batu2"), PG.sprite("selancar", "peselancar", 17), PG.sprite("kapal", "kapal-biru", 34), PG.sprite("perahu2", "kapal-kayu", 26), SP.camar("camar"));
-["#E0674F", "#F2C14E", "#2D3A4A"].forEach((c, i) => defs.push(SP.perenang(`renang${i}`, c)));
+// perenang = gambar dari pengguna (5 gaya renang), panjang badan ±18 unit, juga versi cermin
+const idsRenang = [];
+PG.RENANG.forEach((nama, i) => [false, true].forEach((c, j) => { const id = `renang${i * 2 + j}`; defs.push(PG.sprite(id, nama, (18 * PG.GAMBAR[nama].h) / PG.GAMBAR[nama].w, c)); idsRenang.push(id); }));
 const pohonAcak = () => (rnd() < 0.68 ? pick(ids.pohon) : rnd() < 0.7 ? pick(ids.kelapa) : "pisang");
 
 // pola (pattern) alam
@@ -662,7 +664,7 @@ for (const [dist, gap] of [[28, 30], [58, 40]]) {
   }
 }
 for (const [x, y] of along(offset(laut, 6), 34, 10)) if (rnd() < 0.45 && inside([x, y], pasirSelatan)) tambah([x, y], pick(ids.orang));
-for (const [x, y] of along(offset(laut, 26), 40, 20).slice(0, 26)) if (rnd() < 0.55) tambah([x + rr(-6, 6), y + rr(-6, 6)], `renang${Math.floor(rnd() * 3)}`);
+for (const [x, y] of along(offset(laut, 26), 40, 20).slice(0, 26)) if (rnd() < 0.55) tambah([x + rr(-6, 6), y + rr(-6, 6)], pick(idsRenang));
 for (const [x, y] of along(offset(laut, 75), 90, 40).slice(1, 10)) if (rnd() < 0.7) tambah([x + rr(-14, 14), y + rr(-14, 14)], "selancar");
 
 // kelapa & cemara laut di tepi pantai

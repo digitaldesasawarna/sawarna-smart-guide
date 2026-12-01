@@ -32,6 +32,10 @@ export const GAMBAR = {
   "orang-lipat": { w: 34, h: 120, dasar: 0.33 }, "orang-salaman": { w: 68, h: 120, dasar: 0.5 },
   "orang-papan": { w: 47, h: 120, dasar: 0.59 }, "orang-tunjuk": { w: 65, h: 120, dasar: 0.64 }, "orang-jalan": { w: 68, h: 120, dasar: 0.55 },
   loket: { w: 113, h: 120, dasar: 0.5 },
+  // perenang (gambar dari pengguna, 1 Des 2026): mengapung di titiknya (pangkal 0,5), riak air putih sebagai pengganti bayangan
+  renang1: { w: 224, h: 120, dasar: 0.5, pangkal: 0.5, riak: true }, renang2: { w: 436, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
+  renang3: { w: 241, h: 120, dasar: 0.5, pangkal: 0.5, riak: true }, renang4: { w: 177, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
+  renang5: { w: 547, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
 };
 
 // <defs>: satu <image> per gambar
@@ -45,12 +49,15 @@ export function defsGambar() {
 // sprite: bayangan lembut di tanah + gambar setinggi `tinggi` unit, pangkal di (0,0); cermin: dibalik kiri-kanan
 export function sprite(id, nama, tinggi, cermin = false) {
   const g = GAMBAR[nama], k = Math.round((tinggi / g.h) * 10000) / 10000, w = g.w * k, turun = (g.pangkal || 0) * tinggi;
-  const bayang = `<ellipse cx="${f1(cermin ? -w * 0.08 : w * 0.08)}" cy="${f1(turun * 0.5 - 0.5)}" rx="${f1(w * 0.42)}" ry="${f1(Math.max(1.5, w * 0.15))}" fill="#152638" opacity=".2"/>`;
+  const bayang = g.riak
+    ? `<ellipse cx="0" cy="0" rx="${f1(w * 0.56)}" ry="${f1(Math.max(1.6, w * 0.14))}" fill="#FFFFFF" opacity=".35"/><ellipse cx="0" cy="0" rx="${f1(w * 0.56)}" ry="${f1(Math.max(1.6, w * 0.14))}" fill="none" stroke="#FFFFFF" stroke-width=".6" opacity=".8"/>`
+    : `<ellipse cx="${f1(cermin ? -w * 0.08 : w * 0.08)}" cy="${f1(turun * 0.5 - 0.5)}" rx="${f1(w * 0.42)}" ry="${f1(Math.max(1.5, w * 0.15))}" fill="#152638" opacity=".2"/>`;
   const tf = cermin ? `translate(${f1(g.dasar * w)} ${f1(turun - tinggi)}) scale(${-k} ${k})` : `translate(${f1(-g.dasar * w)} ${f1(turun - tinggi)}) scale(${k})`;
   return `<g id="${id}">${bayang}<use href="#gb-${nama}" transform="${tf}"/></g>`;
 }
 
 export const POHON = ["pohon1", "pohon2", "pohon3"];
+export const RENANG = ["renang1", "renang2", "renang3", "renang4", "renang5"];
 export const ORANG = ["orang-lipat", "orang-salaman", "orang-papan", "orang-tunjuk", "orang-jalan"];
 
 export const KELAPA = ["kelapa1", "kelapa2"];
