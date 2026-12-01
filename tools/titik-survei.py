@@ -46,8 +46,8 @@ ID_TETAP = {"Poskespan (Pos Kesehatan Pantai)": "poskespan", "Pintu Masuk Cianti
 LEWATI = ("bendera", "tempat organik", "masuk pantai", "bumdes")  # BUMDes: cukup titik Gedung TIC  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
 JASA = ("tatto", "vermak")
 # deskripsi tetap untuk titik tertentu (tarif dari tim KKN, 1 Des 2026)
-PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung. Mobil juga bisa melewati jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor tidak dikenai biaya parkir.",
-                "Car parking IDR 25,000, before the suspension bridge. Cars can also cross the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes park free.")
+PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung; ±8 menit jalan kaki ke pantai. Mobil juga bisa melewati jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor tidak dikenai biaya parkir.",
+                "Car parking IDR 25,000, before the suspension bridge; about 8 minutes on foot to the beach. Cars can also cross the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes park free.")
 DESKRIPSI = {
     "parkir-wisata": PARKIR_MOBIL, "parkir-mobil-2": PARKIR_MOBIL,
     "loket-tiket-pintu-masuk-2": ("Tiket masuk Pantai Ciantir Rp10.000/orang.", "Ciantir Beach entrance ticket IDR 10,000/person."),
