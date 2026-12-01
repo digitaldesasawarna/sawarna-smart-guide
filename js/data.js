@@ -85,7 +85,7 @@ window.PETA = {
     {
       id: "zona-umkm",
       nama: "Kawasan UMKM Pantai", nama_en: "Beach market",
-      warna: "#E0674F", ikon: "toko",
+      warna: "#F8C111", warnaIkon: "#3A2C00", ikon: "toko", // kuning terang: ikon gelap agar terbaca (kontras 8,2:1)
       label: [-6.985575, 106.3086], // titik marker kawasan dari Google Maps (dikirim pengguna, 27 Nov 2026)
       deskripsi: "Deretan warung, kuliner laut, sewa papan selancar, dan fasilitas bilas di sepanjang Pantai Ciantir.",
       deskripsi_en: "Food stalls, seafood, surfboard rentals and showers along Ciantir Beach.",
@@ -101,16 +101,18 @@ window.PETA = {
     {
       id: "zona-homestay",
       nama: "Kawasan Homestay", nama_en: "Homestay area",
-      warna: "#4E9F6A", ikon: "rumah",
+      warna: "#21A58E", ikon: "rumah",
       label: [-6.98235, 106.3088],
       tautan: "visitSawarna", // penginapan hasil survei punya pin sendiri; homestay lain lewat visitsawarna.com
       deskripsi: "Rumah warga yang menyediakan penginapan, 5–10 menit jalan kaki ke pantai.",
       deskripsi_en: "Village homes offering stays, a 5–10 minute walk from the beach.",
+      // batas mengikuti area yang ditandai pengguna di peta (1 Des 2026)
       koordinat: [
-        [-6.98297, 106.30699], [-6.98174, 106.30809], [-6.98141, 106.30877],
-        [-6.98160, 106.30987], [-6.98283, 106.31001], [-6.98392, 106.31001],
-        [-6.98474, 106.31042], [-6.98543, 106.30960], [-6.98433, 106.30891],
-        [-6.98392, 106.30822], [-6.98379, 106.30767],
+        [-6.984269, 106.309980], [-6.980610, 106.310883], [-6.980595, 106.310697], [-6.980458, 106.310538],
+        [-6.980479, 106.310347], [-6.980431, 106.310278], [-6.980489, 106.310102], [-6.980726, 106.309768],
+        [-6.981264, 106.309120], [-6.981876, 106.308504], [-6.982007, 106.308403], [-6.982545, 106.308222],
+        [-6.982687, 106.308259], [-6.982988, 106.308562], [-6.983947, 106.309019], [-6.984121, 106.309194],
+        [-6.984290, 106.309683],
       ],
     },
   ],

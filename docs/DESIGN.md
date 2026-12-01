@@ -53,7 +53,7 @@ Antarmuka memakai **brand kit Sawarna** (`brand/tokens.css`, variabel `--sw-*`) 
 | Informasi | `#2F8F74` | i (lingkaran) |
 | Akses | `#3F6DA6` | gerbang |
 
-Marker kawasan: UMKM Pantai `#E0674F` (toko), Homestay `#4E9F6A` (rumah).
+Marker kawasan (warna dari pengguna, 1 Des 2026): UMKM Pantai `#F8C111` (toko, **ikon gelap `#3A2C00`** agar terbaca di kuning, kontras 8,2:1), Homestay `#21A58E` (rumah, ikon putih 3,07:1). Batas wilayah Homestay mengikuti area yang ditandai pengguna di peta.
 
 ### 2.1 Sentuhan tema pesisir & pantai
 
@@ -177,7 +177,7 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 ### 4.16 Peta unduhan (JPG) untuk tanpa sinyal
 - **Dua gambar, masing-masing ID & EN** (`assets/unduh/peta-{ciantir|sawarna}-{id|en}.jpg`, 4000×2667 px, ±2 MB, cukup untuk di-zoom di HP & cetak A3), dibuat `node tools/gen-peta-gambar.mjs` dari ilustrasi isometrik 225° yang sama dengan website.
 - Gaya **peta kawasan bernomor** (acuan: peta Taman Impian Jaya Ancol): ilustrasi di atas, judul + logo Sawarna di kiri atas, kompas & skala perkiraan di kanan bawah area peta; panel bawah = **Keterangan** · **daftar bernomor berwarna per kawasan** · **Nomor darurat** (112, 115 Basarnas, 119, 110) · **QR website** + tanggal pembaruan.
-- Peta Ciantir: kelompok Pintu Masuk 1 · Pintu Masuk 2 & Parkir · Kawasan UMKM · Kawasan Homestay · Pantai · Fasilitas Umum · Keselamatan. Kawasan UMKM & Homestay digambar sebagai wilayah bergaris putus-putus (dipotong sebatas pulau); nama UMKM & penginapan satu per satu **tidak** dicantumkan. Toilet = ikon tanpa nomor (yang berdekatan digabung). Hanya titik terverifikasi (tanpa `contoh`); Pintu Masuk 1 memakai koordinat Google Maps dari pengguna.
+- Peta Ciantir: kelompok Pintu Masuk 1 · Pintu Masuk 2 & Parkir · Kawasan UMKM · Kawasan Homestay · Pantai · Fasilitas Umum · Keselamatan. Kawasan UMKM & Homestay digambar sebagai **isian warna marker kawasannya, transparansi 25%, tanpa garis pembatas** (dipotong sebatas pulau); nama UMKM & penginapan satu per satu **tidak** dicantumkan. Toilet = ikon tanpa nomor (yang berdekatan digabung). Hanya titik terverifikasi (tanpa `contoh`); Pintu Masuk 1 memakai koordinat Google Maps dari pengguna.
 - Peta besar: satu nomor per wisata (urut kiri → kanan di gambar), kotak berisi tiket & waktu terbaik singkat.
 - Pin bernomor tidak saling menutupi: kepalanya didorong menjauh, ekornya tetap di titik dengan garis penghubung.
 - **Website**: tombol unduh (ikon panah, 36 px, target sentuh ±44 px) selalu ada di header, mengunduh peta mode yang sedang tampil dalam bahasa aktif. **Pop-up "Unduh peta untuk dipakai tanpa sinyal"** (lembar bawah di HP, kartu tengah-bawah di laptop) muncul **sekali per perangkat** setelah layar pembuka, tombol **Unduh JPG** dan **Nanti** (`js/unduh-peta.js`).

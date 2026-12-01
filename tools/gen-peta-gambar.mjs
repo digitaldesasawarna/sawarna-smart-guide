@@ -18,7 +18,11 @@ import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "assets/unduh");
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, "assets/unduh");
+// kawasan UMKM & Homestay: isian warna marker kawasan yang transparan, tanpa garis pembatas
+const ZONA_OPASITAS = Number(process.env.ZONA_OPASITAS || 0.25); // dipilih pengguna (1 Des 2026)
+// warna teks di atas warna kelompok: gelap untuk warna terang (mis. kuning UMKM), putih selain itu
+const teksDi = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.35 ? "#3A2C00" : "#fff"; };
 const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const W = 4000, H = 2667, PETA_H = 1900; // kanvas & tinggi area peta (sisanya panel keterangan)
 const DIPERBARUI = { id: "Diperbarui 1 Desember 2026", en: "Updated 1 December 2026" };
@@ -137,7 +141,7 @@ function susunPin(pin, jarak = 84) {
     if (!gerak) break;
   }
   const garis = pin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="7"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="${p.warna}" stroke-width="3.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="${p.warna}" stroke="#fff" stroke-width="3"/>`).join("");
-  return { garis, kepala: pin.map((p) => `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna}">${p.no}</div>`).join("") };
+  return { garis, kepala: pin.map((p) => `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
 }
 
 // potongan gambar (unit SVG) → muat di area peta; px(unit) = posisi di kanvas
@@ -178,9 +182,9 @@ function petaCiantir(b) {
       no++;
       const [x, y] = ke(ll);
       pin.push({ x, y, no, warna: k.warna });
-      li.push(`<li><b style="background:${k.warna}">${no}</b><span>${esc(teks ? teks[bi] : nm(tt, b))}</span></li>`);
+      li.push(`<li><b style="background:${k.warna};color:${teksDi(k.warna)}">${no}</b><span>${esc(teks ? teks[bi] : nm(tt, b))}</span></li>`);
     }
-    if (li.length) kotak.push(`<div class="kotak"><h2 style="background:${k.warna}">${k.nama[bi].toUpperCase()}</h2><ol>${li.join("")}</ol></div>`);
+    if (li.length) kotak.push(`<div class="kotak"><h2 style="background:${k.warna};color:${teksDi(k.warna)}">${k.nama[bi].toUpperCase()}</h2><ol>${li.join("")}</ol></div>`);
   }
   // toilet: ikon (tanpa nomor), yang berdekatan digabung
   const toilet = [];
@@ -192,7 +196,7 @@ function petaCiantir(b) {
   // kawasan UMKM & Homestay: garis putus-putus + label
   const pulauLayar = pulau.map((q) => bk.px(q)), dalamPulau = ([x, y]) => { let c = false; for (let i = 0, j = pulauLayar.length - 1; i < pulauLayar.length; j = i++) { const [xi, yi] = pulauLayar[i], [xj, yj] = pulauLayar[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
   const klip = `<clipPath id="cPulau"><polygon points="${pulauLayar.map((q) => q.map((n) => n.toFixed(1)).join(",")).join(" ")}"/></clipPath>`;
-  const zonaSvg = klip + `<g clip-path="url(#cPulau)">` + [zU, zH].map((z) => `<polygon points="${z.koordinat.map((q) => ke(q).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="${z.warna}" fill-opacity=".14" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polygon points="${z.koordinat.map((q) => ke(q).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${z.warna}" stroke-width="7" stroke-dasharray="26 14" stroke-linejoin="round"/>`).join("") + `</g>`;
+  const zonaSvg = klip + `<g clip-path="url(#cPulau)">` + [zU, zH].map((z) => `<polygon points="${z.koordinat.map((q) => ke(q).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="${z.warna}" fill-opacity="${ZONA_OPASITAS}"/>`).join("") + `</g>`;
   const labelZona = [[zU, b === "en" ? "MARKET AREA" : "KAWASAN UMKM"], [zH, b === "en" ? "HOMESTAY AREA" : "KAWASAN HOMESTAY"]]
     .map(([z, teks]) => {
       // titik tengah kawasan di pulau (sampel grid di dalam poligon kawasan & pulau), lalu dijauhkan dari kepala pin
@@ -202,7 +206,7 @@ function petaCiantir(b) {
       let x = sx / n, y = sy / n;
       const halang = [...pin.map((p) => [p.hx, p.hy]), ...toilet], lebarL = teks.length * 15 + 60;
       for (let ulang = 0; ulang < 30 && halang.some(([hx, hy]) => Math.abs(hx - x) < lebarL / 2 + 40 && Math.abs(hy - y) < 75); ulang++) y += 30;
-      return `<div class="zona-label" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background:${z.warna}">${teks}</div>`; }).join("");
+      return `<div class="zona-label" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background:${z.warna};color:${teksDi(z.warna)}">${teks}</div>`; }).join("");
   const toiletHtml = toilet.map(([x, y]) => `<div class="pin-ikon" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${ikon("toilet")}</div>`).join("");
   // kompas & skala
   const c = [-6.983, 106.3088], [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.001, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.001]);
@@ -211,8 +215,8 @@ function petaCiantir(b) {
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
     <li><i><span class="pin" style="position:static;margin:0;width:50px;height:50px;font-size:24px;border-width:4px;background:#2E5E9E">1</span></i>${KATA[b].kTempat}</li>
     <li><i><span class="pin-ikon" style="position:static;margin:0;width:50px;height:50px;border-width:4px">${ikon("toilet")}</span></i>${KATA[b].kToilet}</li>
-    <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zU.warna}" fill-opacity=".18" stroke="${zU.warna}" stroke-width="4" stroke-dasharray="9 5"/></svg></i>${KATA[b].kUmkm}</li>
-    <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity=".18" stroke="${zH.warna}" stroke-width="4" stroke-dasharray="9 5"/></svg></i>${KATA[b].kHomestay}</li>
+    <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zU.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kUmkm}</li>
+    <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kHomestay}</li>
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
   </ul></div>`;
   return { judul: KATA[b].judulCiantir, html: `

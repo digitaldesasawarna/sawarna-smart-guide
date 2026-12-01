@@ -209,7 +209,7 @@
       const mk = bisaKeyboard(L.marker(z.label, {
         title: judul, alt: nama, riseOnHover: true, zIndexOffset: 500,
         icon: L.divIcon({ className: "pin-kawasan", iconSize: [0, 0],
-          html: `<div class="kw" style="--c:${z.warna}">${ikon(z.ikon || "toko")}</div>` }),
+          html: `<div class="kw" style="--c:${z.warna};--ci:${z.warnaIkon || "#fff"}">${ikon(z.ikon || "toko")}</div>` }),
       }));
       mk.on("add", () => mk.getElement()?.setAttribute("aria-label", judul));
       if (isi && !z.tautan) mk.on("click", () => masukKawasan(z));
