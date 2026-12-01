@@ -24,7 +24,9 @@ const ZONA_OPASITAS = Number(process.env.ZONA_OPASITAS || 0.25); // dipilih peng
 // warna teks di atas warna kelompok: gelap untuk warna terang (mis. kuning UMKM), putih selain itu
 const teksDi = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.35 ? "#3A2C00" : "#fff"; };
 const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
-const W = 4000, H = 2667, PETA_H = 1900; // kanvas & tinggi area peta (sisanya panel keterangan)
+const W = 4000, H = 2667, PETA_H = 1900; // kanvas & batas bawah area peta (sisanya panel keterangan)
+// pita judul di atas peta (judul tidak lagi menutupi ilustrasi); area peta = di antara pita judul dan panel
+const JUDUL_H = 230, PETA_T = PETA_H - JUDUL_H;
 const DIPERBARUI = { id: "Diperbarui 1 Desember 2026", en: "Updated 1 December 2026" };
 const SITUS = "sawarna-smart-guide.pages.dev";
 
@@ -71,19 +73,23 @@ function proyektor(iso, m) {
 const CSS = `
 *{box-sizing:border-box;margin:0}
 body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#1C2B3A;background:#F4F7FA;overflow:hidden;position:relative}
-.peta{position:absolute;left:0;top:0;width:${W}px;height:${PETA_H}px;overflow:hidden;background:linear-gradient(#CDE7F7,#EAF5FC)}
+.peta{position:absolute;left:0;top:${JUDUL_H}px;width:${W}px;height:${PETA_T}px;overflow:hidden;background:linear-gradient(#CDE7F7,#EAF5FC)}
 .peta>img{position:absolute;max-width:none}
-.lapis{position:absolute;left:0;top:0;width:${W}px;height:${PETA_H}px}
-.judul{position:absolute;left:70px;top:56px;display:flex;align-items:center;gap:44px;background:rgba(255,255,255,.92);border-radius:40px;padding:34px 56px 34px 40px;box-shadow:0 10px 40px rgba(20,40,70,.18)}
-.judul img{height:150px}
-.judul h1{font-size:104px;font-weight:800;letter-spacing:-.01em;line-height:1.02;color:#244A7A}
-.judul p{font-size:44px;font-weight:600;color:#4A5D72;margin-top:10px}
-.pin{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:6px solid #fff;color:#fff;font-weight:800;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
-.pin-ikon{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
-.pin-ikon svg{width:34px;height:34px;stroke-width:2.2}
-.zona-label{position:absolute;transform:translate(-50%,-50%);font-size:40px;font-weight:800;letter-spacing:.06em;color:#fff;padding:12px 30px;border-radius:999px;border:5px solid #fff;box-shadow:0 6px 16px rgba(15,30,50,.3);white-space:nowrap}
-.kompas{position:absolute;right:90px;top:${PETA_H - 330}px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 30px rgba(20,40,70,.2)}
-.skala{position:absolute;right:380px;top:${PETA_H - 200}px;background:rgba(255,255,255,.92);border-radius:24px;padding:22px 30px;font-size:30px;font-weight:700;box-shadow:0 8px 30px rgba(20,40,70,.15)}
+.lapis{position:absolute;left:0;top:0;width:${W}px;height:${PETA_T}px}
+.judul{position:absolute;left:0;top:0;width:${W}px;height:${JUDUL_H}px;display:flex;align-items:center;gap:40px;padding:0 70px;background:#fff;box-shadow:0 6px 24px rgba(20,40,70,.12);z-index:2}
+.judul img{height:140px}
+.judul h1{font-size:96px;font-weight:800;letter-spacing:-.01em;line-height:1.02;color:#244A7A}
+.judul p{font-size:40px;font-weight:600;color:#4A5D72;margin-top:8px}
+.judul .kanan{margin-left:auto;display:flex;align-items:center;gap:40px}
+.pin{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:5px solid #fff;color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw svg{width:40px;height:40px;stroke-width:2.2}
+.pin-kw b{position:absolute;right:-12px;top:-12px;min-width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,30,50,.3)}
+.pin-ikon{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
+.pin-ikon svg{width:26px;height:26px;stroke-width:2.2}
+.zona-label{position:absolute;transform:translate(-50%,-50%);font-size:30px;font-weight:800;letter-spacing:.06em;color:#fff;padding:8px 22px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 16px rgba(15,30,50,.3);white-space:nowrap}
+.kompas{width:170px;height:170px;border-radius:50%;background:#F4F8FC;flex:none}
+.skala{font-size:28px;font-weight:700;color:#33475B}
 .skala .bar{height:18px;border:5px solid #1C2B3A;border-top:0;margin:10px 0 6px}
 .skala .ang{display:flex;justify-content:space-between;font-size:28px}
 .panel{position:absolute;left:0;top:${PETA_H}px;width:${W}px;height:${H - PETA_H}px;display:flex;gap:26px;padding:30px 40px 40px}
@@ -113,7 +119,7 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .kredit{position:absolute;left:44px;bottom:8px;font-size:19px;color:#7A8796}
 `;
 function kompas(sudut, b) {
-  return `<div class="kompas"><svg viewBox="0 0 100 100" width="250" height="250"><circle cx="50" cy="50" r="44" fill="none" stroke="#244A7A" stroke-opacity=".25" stroke-width="1.5"/>
+  return `<div class="kompas"><svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="44" fill="none" stroke="#244A7A" stroke-opacity=".25" stroke-width="1.5"/>
   <g transform="rotate(${sudut.toFixed(1)} 50 50)"><path d="M50 12l7 38H43z" fill="#C94545"/><path d="M50 88l7-38H43z" fill="#244A7A" fill-opacity=".45"/>
   <text x="50" y="9" text-anchor="middle" font-size="13" font-weight="800" fill="#C94545" transform="rotate(${(-sudut).toFixed(1)} 50 5)">${KATA[b].utara}</text></g></svg></div>`;
 }
@@ -125,10 +131,10 @@ function panelKanan(b) {
   return `<div class="kanan"><div class="kotak darurat"><h2>${KATA[b].darurat}</h2><ul>${KATA[b].nDarurat.map(([n, t]) => `<li><strong>${n}</strong><span>${esc(t)}</span></li>`).join("")}</ul></div>
   <div class="kotak qr"><img src="${url("tools/peta-gambar/qr-website.png")}" alt=""><p>${KATA[b].qr}</p><p class="situs">${SITUS}</p><p class="tgl">${DIPERBARUI[b]}</p></div></div>`;
 }
-const judul = (teks, b) => `<div class="judul"><img src="${url("brand/logo/sawarna-logo-web.png")}" alt=""><div><h1>${teks}</h1><p>${KATA[b].sub}</p></div></div>`;
+const judul = (teks, b, kanan = "") => `<div class="judul"><img src="${url("brand/logo/sawarna-logo-web.png")}" alt=""><div><h1>${teks}</h1><p>${KATA[b].sub}</p></div><div class="kanan">${kanan}</div></div>`;
 
 // Pin bernomor tidak boleh saling menutupi: kepala pin didorong menjauh (ekor tetap di titiknya, digambar garis)
-function susunPin(pin, jarak = 84) {
+function susunPin(pin, jarak = 66) {
   for (const p of pin) { p.hx = p.x; p.hy = p.y; }
   for (let ulang = 0; ulang < 80; ulang++) {
     let gerak = false;
@@ -141,11 +147,13 @@ function susunPin(pin, jarak = 84) {
     if (!gerak) break;
   }
   const garis = pin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="7"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="${p.warna}" stroke-width="3.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="${p.warna}" stroke="#fff" stroke-width="3"/>`).join("");
-  return { garis, kepala: pin.map((p) => `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
+  return { garis, kepala: pin.map((p) => p.ikon
+    ? `<div class="pin-kw" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${p.warnaIkon || teksDi(p.warna)}">${ikon(p.ikon)}<b style="color:${p.warna === "#F8C111" ? "#3A2C00" : p.warna}">${p.no}</b></div>`
+    : `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
 }
 
 // potongan gambar (unit SVG) → muat di area peta; px(unit) = posisi di kanvas
-function bingkai(box, ruang = { x: 0, y: 0, w: W, h: PETA_H }) {
+function bingkai(box, ruang = { x: 0, y: 0, w: W, h: PETA_T }) {
   const [x0, y0, x1, y1] = box, s = Math.min(ruang.w / (x1 - x0), ruang.h / (y1 - y0));
   const ox = ruang.x + (ruang.w - (x1 - x0) * s) / 2 - x0 * s, oy = ruang.y + (ruang.h - (y1 - y0) * s) / 2 - y0 * s;
   return { s, px: ([u, v]) => [ox + u * s, oy + v * s], ox, oy };
@@ -155,8 +163,8 @@ function bingkai(box, ruang = { x: 0, y: 0, w: W, h: PETA_H }) {
 function petaCiantir(b) {
   const v = ISO.arah["225"], P = proyektor(ISO, v.m);
   const pulau = PETA.pulau.map(P);
-  const box = [Math.min(...pulau.map((q) => q[0])) - 60, Math.min(...pulau.map((q) => q[1])) - 40, Math.max(...pulau.map((q) => q[0])) + 60, Math.max(...pulau.map((q) => q[1])) + 230];
-  const bk = bingkai(box, { x: 0, y: 40, w: W, h: PETA_H - 40 });
+  const box = [Math.min(...pulau.map((q) => q[0])) - 25, Math.min(...pulau.map((q) => q[1])) - 18, Math.max(...pulau.map((q) => q[0])) + 25, Math.max(...pulau.map((q) => q[1])) + 105];
+  const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
   const ke = (ll) => bk.px(P(ll));
   const t = (id) => PETA.titik.find((x) => x.id === id && !x.contoh && x.aktif !== false) || (id === "pintu-masuk" ? PETA.titik.find((x) => x.id === id) : null);
   const zU = PETA.zona.find((z) => z.id === "zona-umkm"), zH = PETA.zona.find((z) => z.id === "zona-homestay");
@@ -165,8 +173,8 @@ function petaCiantir(b) {
   const KELOMPOK = [
     { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor)", "Ciantir Entrance 1 & ticket booth (motorbikes only)"]]] },
     { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (mobil & motor)", "Ciantir Entrance 2 (cars & motorbikes)"]], ["loket-tiket-pintu-masuk-2"], ["parkir-wisata"], ["parkir-mobil-2"]] },
-    { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
-    { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
+    { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
+    { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
     { nama: ["Pantai", "Beach"], warna: "#DF9232", isi: [[{ ll: ciantir.lokasi }, ["Tulisan \u201cPantai Ciantir\u201d", "\u201cPantai Ciantir\u201d sign"]], ["spot-sunset"]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["masjid"], ["tic"], ["balai-warga"]] },
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista"], ["poskespan"], ["papan-jalur-evakuasi"]] },
@@ -181,7 +189,7 @@ function petaCiantir(b) {
       const ll = tt ? [tt.lat, tt.lng] : ref.ll;
       no++;
       const [x, y] = ke(ll);
-      pin.push({ x, y, no, warna: k.warna });
+      pin.push({ x, y, no, warna: k.warna, ...(ref?.zona ? { ikon: ref.zona.ikon, warnaIkon: ref.zona.warnaIkon } : {}) });
       li.push(`<li><b style="background:${k.warna};color:${teksDi(k.warna)}">${no}</b><span>${esc(teks ? teks[bi] : nm(tt, b))}</span></li>`);
     }
     if (li.length) kotak.push(`<div class="kotak"><h2 style="background:${k.warna};color:${teksDi(k.warna)}">${k.nama[bi].toUpperCase()}</h2><ol>${li.join("")}</ol></div>`);
@@ -190,7 +198,7 @@ function petaCiantir(b) {
   const toilet = [];
   for (const tt of PETA.titik.filter((x) => x.kategori === "dasar" && x.id.startsWith("toilet") && !x.contoh && x.aktif !== false)) {
     const [x, y] = ke([tt.lat, tt.lng]);
-    if (!toilet.some((q) => Math.hypot(q[0] - x, q[1] - y) < 90)) toilet.push([x, y]);
+    if (!toilet.some((q) => Math.hypot(q[0] - x, q[1] - y) < 64)) toilet.push([x, y]);
   }
   const { garis, kepala } = susunPin(pin);
   // kawasan UMKM & Homestay: garis putus-putus + label
@@ -204,8 +212,8 @@ function petaCiantir(b) {
       const xs = zl.map((q) => q[0]), ys = zl.map((q) => q[1]); let sx = 0, sy = 0, n = 0;
       for (let gx = Math.min(...xs); gx < Math.max(...xs); gx += 12) for (let gy = Math.min(...ys); gy < Math.max(...ys); gy += 12) if (dalamZ([gx, gy]) && dalamPulau([gx, gy])) { sx += gx; sy += gy; n++; }
       let x = sx / n, y = sy / n;
-      const halang = [...pin.map((p) => [p.hx, p.hy]), ...toilet], lebarL = teks.length * 15 + 60;
-      for (let ulang = 0; ulang < 30 && halang.some(([hx, hy]) => Math.abs(hx - x) < lebarL / 2 + 40 && Math.abs(hy - y) < 75); ulang++) y += 30;
+      const halang = [...pin.map((p) => [p.hx, p.hy]), ...toilet], lebarL = teks.length * 12 + 50;
+      for (let ulang = 0; ulang < 30 && halang.some(([hx, hy]) => Math.abs(hx - x) < lebarL / 2 + 40 && Math.abs(hy - y) < 58); ulang++) y += 24;
       return `<div class="zona-label" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background:${z.warna};color:${teksDi(z.warna)}">${teks}</div>`; }).join("");
   const toiletHtml = toilet.map(([x, y]) => `<div class="pin-ikon" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${ikon("toilet")}</div>`).join("");
   // kompas & skala
@@ -221,8 +229,8 @@ function petaCiantir(b) {
   </ul></div>`;
   return { judul: KATA[b].judulCiantir, html: `
   <div class="peta"><img src="${url("assets/ilustrasi/peta-225.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
-    <svg class="lapis" viewBox="0 0 ${W} ${PETA_H}">${zonaSvg}${garis}</svg>${labelZona}${toiletHtml}${kepala}
-    ${judul(KATA[b].judulCiantir, b)}${kompas(sudut, b)}${skala(pxPerM, 100, b)}</div>
+    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${toiletHtml}${kepala}
+    </div>${judul(KATA[b].judulCiantir, b, skala(pxPerM, 100, b) + kompas(sudut, b))}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
@@ -233,7 +241,7 @@ function petaSawarna(b) {
   const wisata = RUTE.tujuan.filter((w) => w.lokasi);
   const pp = wisata.map((w) => P(w.lokasi));
   const box = [Math.min(...pp.map((q) => q[0])) - 650, Math.min(...pp.map((q) => q[1])) - 900, Math.max(...pp.map((q) => q[0])) + 650, Math.max(...pp.map((q) => q[1])) + 650];
-  const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_H });
+  const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
   const ke = (ll) => bk.px(P(ll));
   const WARNA = ["#2E5E9E", "#C9822B", "#2A8FA5", "#6E5AA8", "#4E9F6A", "#BF5A8C"];
   // urutan nomor: kiri → kanan di gambar (tampilan 225°: barat di kanan)
@@ -246,7 +254,7 @@ function petaSawarna(b) {
     ikonHtml.push(`<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:190px;height:190px;margin:-200px 0 0 -95px;border-radius:50%;background:#fff;border:8px solid ${warna};box-shadow:0 10px 24px rgba(15,30,50,.35);overflow:hidden">${ikonWisata(w.id).replace('class="iw-svg"', 'width="174" height="174"')}</div>
       <div class="pin" style="left:${(x + 80).toFixed(0)}px;top:${(y - 190).toFixed(0)}px;background:${warna}">${no}</div>
       <div class="zona-label" style="left:${x.toFixed(0)}px;top:${(y + 42).toFixed(0)}px;background:${warna};font-size:42px">${esc(nm(w, b))}</div>
-      <svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_H}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
+      <svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
     const tiket = w["tiket" + bi] || w.tiket, waktu = singkat(w["waktu" + bi] || w.waktu);
     kotak.push(`<div class="kotak"><h2 style="background:${warna}">${no}. ${esc(nm(w, b)).toUpperCase()}</h2><ul>
       ${tiket ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].tiket}</small>${esc(tiket)}</span></li>` : ""}
@@ -262,7 +270,7 @@ function petaSawarna(b) {
   </ul></div>`;
   return { html: `
   <div class="peta"><img src="${url("assets/ilustrasi/peta-sawarna.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(IS.w * bk.s).toFixed(1)}px;height:${(IS.h * bk.s).toFixed(1)}px">
-    ${ikonHtml.join("")}${judul(KATA[b].judulSawarna, b)}${kompas(sudut, b)}${skala(pxPerM, meter, b)}</div>
+    ${ikonHtml.join("")}</div>${judul(KATA[b].judulSawarna, b, skala(pxPerM, meter, b) + kompas(sudut, b))}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
