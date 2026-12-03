@@ -3,3 +3,7 @@ node_modules/
 # bahan ilustrasi (dibuat ulang oleh tools/gen-ilustrasi.mjs); situs memakai assets/tiles
 assets/peta-ilustrasi.svg
 assets/ilustrasi/
+
+# tile peta dilayani dari proyek Pages terpisah (repo digitaldesasawarna/sawarna-tiles, js/tile-dasar.js);
+# salinan lokal tetap dibuat tools/render-tiles.mjs lalu disalin dengan tools/salin-tile.sh
+assets/tiles/
