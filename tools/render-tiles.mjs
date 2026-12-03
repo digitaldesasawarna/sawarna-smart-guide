@@ -42,7 +42,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/iso.js"), "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/tile-pulau.js"), "utf8"), ctx);
 if (ID_PETA !== "ciantir") vm.runInNewContext(fs.readFileSync(path.join(ROOT, `js/iso-${ID_PETA}.js`), "utf8"), ctx);
 const TP = ctx.window.TILE_PULAU, ISOJS = ID_PETA === "ciantir" ? ctx.window.ISO : ctx.window["ISO_" + VAR];
-const KUALITAS = Number(process.env.QUALITY || 80);
+const KUALITAS = Number(process.env.QUALITY || 92); // 92: tepi garis & tulisan bersih (sebelumnya 80)
 
 const B = GEO.batasGambar;
 const lats = PETA.batas.map((p) => p[0]), lngs = PETA.batas.map((p) => p[1]), M = 0.0015;
@@ -121,18 +121,21 @@ for (const arah of ARAH) {
         const pilih = [];
         for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (z < TP.ZOOM || TP.tileAda(bx + i, by + j, sk, polyPulau)) pilih.push([i, j]);
         if (!pilih.length) continue;
-        const arg = JSON.stringify({ X0, Y0, X1, Y1, bx, by, nx, ny, pilih, q: KUALITAS / 100 });
+        // resolusi ganda (512 px per tile, tetap tampil 256 px): zoom teratas peta detail (20) & peta besar → tajam di layar HP
+        const RES = z === TP.ZOOM || (meta.zooms && z === Math.max(...meta.zooms)) ? 2 : 1;
+        const arg = JSON.stringify({ X0, Y0, X1, Y1, bx, by, nx, ny, pilih, q: KUALITAS / 100, r: RES });
         const { result, exceptionDetails } = await page("Runtime.evaluate", {
           expression: `(async (a) => {
             const img = document.getElementById("i"), s = (a.X1 - a.X0) / img.naturalWidth, sy = (a.Y1 - a.Y0) / img.naturalHeight;
-            const c = document.createElement("canvas"); c.width = a.nx * 256; c.height = a.ny * 256;
+            const T = 256 * a.r; // ukuran piksel tile (512 untuk resolusi ganda)
+            const c = document.createElement("canvas"); c.width = a.nx * T; c.height = a.ny * T;
             const g = c.getContext("2d", { willReadFrequently: true });
-            g.setTransform(s, 0, 0, sy, a.X0 - a.bx * 256, a.Y0 - a.by * 256);
+            g.setTransform(s * a.r, 0, 0, sy * a.r, (a.X0 - a.bx * 256) * a.r, (a.Y0 - a.by * 256) * a.r);
             g.drawImage(img, 0, 0);
-            const t = document.createElement("canvas"); t.width = t.height = 256; const tg = t.getContext("2d");
+            const t = document.createElement("canvas"); t.width = t.height = T; const tg = t.getContext("2d");
             const out = {};
             for (const [i, j] of a.pilih) {
-              tg.putImageData(g.getImageData(i * 256, j * 256, 256, 256), 0, 0); // salin piksel persis (tanpa penghalusan tepi)
+              tg.putImageData(g.getImageData(i * T, j * T, T, T), 0, 0); // salin piksel persis (tanpa penghalusan tepi)
               out[(a.bx + i) + "/" + (a.by + j)] = t.toDataURL("image/webp", a.q).split(",")[1];
             }
             return out;
