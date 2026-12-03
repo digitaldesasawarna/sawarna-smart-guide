@@ -202,6 +202,12 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
 - Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
 
+### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
+- Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
+- Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).
+- Alur: `node tools/render-tiles.mjs …` → `bash tools/salin-tile.sh` (salin & commit ke repo tile) → `git push` di repo tile. Peta baru yang membuat proyek tile penuh → proyek tile berikutnya.
+- R2 tidak dipakai: tidak punya batas pengeluaran otomatis dan perlu kartu.
+
 ## 5. Peta detail (ilustrasi isometrik)
 
 | Aspek | Ketentuan |

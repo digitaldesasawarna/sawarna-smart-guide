@@ -43,7 +43,7 @@
   const TileBesar = L.TileLayer.extend({
     _isValidTile(c) { const sk = IS.S0 * Math.pow(2, c.z - 18); return c.x >= 0 && c.y >= 0 && c.x * 256 < IS.w * sk && c.y * 256 < IS.h * sk; },
   });
-  new TileBesar(`assets/tiles/sawarna/{z}/{x}/{y}.webp?v=${VERSI}`, {
+  new TileBesar(`${window.TILE_DASAR || "assets/tiles/"}sawarna/{z}/{x}/{y}.webp?v=${VERSI}`, { // awalan: js/tile-dasar.js
     minNativeZoom: Math.min(...IS.zooms), maxNativeZoom: Math.max(...IS.zooms), noWrap: true, keepBuffer: 3, className: "ilustrasi",
     attribution: "Ilustrasi © KKN Sawarna · data © kontributor <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
   }).addTo(map);
