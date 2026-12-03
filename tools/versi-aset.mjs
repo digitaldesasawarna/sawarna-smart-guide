@@ -20,7 +20,10 @@ const salah = [];
 html = html.replace(/((?:src|href)=")((?:js|css)\/[^"?]+\.(?:js|css))\?v=([^"]*)(")/g, (m, a, file, v, z) => {
   const p = path.join(AKAR, file);
   if (!fs.existsSync(p)) return m;
-  const h = crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
+  // akhir baris disamakan (CRLF di checkout Windows = LF di GitHub/Cloudflare) agar hash sama di semua salinan
+  const h = crypto.createHash("sha1").update(fs.readFileSync(p, "utf8").replace(/
+/g, "
+")).digest("hex").slice(0, 8);
   if (h !== v) salah.push(`${file}: ?v=${v} → ${h}`);
   return `${a}${file}?v=${h}${z}`;
 });
