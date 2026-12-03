@@ -21,9 +21,7 @@ html = html.replace(/((?:src|href)=")((?:js|css)\/[^"?]+\.(?:js|css))\?v=([^"]*)
   const p = path.join(AKAR, file);
   if (!fs.existsSync(p)) return m;
   // akhir baris disamakan (CRLF di checkout Windows = LF di GitHub/Cloudflare) agar hash sama di semua salinan
-  const h = crypto.createHash("sha1").update(fs.readFileSync(p, "utf8").replace(/
-/g, "
-")).digest("hex").slice(0, 8);
+  const h = crypto.createHash("sha1").update(fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 8);
   if (h !== v) salah.push(`${file}: ?v=${v} → ${h}`);
   return `${a}${file}?v=${h}${z}`;
 });
