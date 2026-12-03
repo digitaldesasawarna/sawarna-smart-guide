@@ -5,3 +5,5 @@
  *   window.TILE_DASAR = "https://sawarna-tiles.pages.dev/";
  */
 window.TILE_DASAR = "https://sawarna-tiles.pages.dev/"; // proyek Pages tile (repo digitaldesasawarna/sawarna-tiles)
+// proyek tile kedua (repo digitaldesasawarna/sawarna-tiles-2): peta detail baru (Legon Pari, …) karena proyek pertama hampir 20.000 file
+window.TILE_DASAR_2 = "https://sawarna-tiles-2.pages.dev/";

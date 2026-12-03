@@ -175,7 +175,7 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 - Tautan QR (`?dari=…`) langsung membuka peta detail; tautan biasa membuka peta besar.
 
 ### 4.16 Peta unduhan (JPG) untuk tanpa sinyal
-- **Jembatan Tanjung Beruk** (di luar cakupan utama, satu pintu & satu tiket dengan Karang Bokor) tampil sebagai wisata ke-6 di peta besar; karena hanya ±100 m dari Karang Bokor, ikonnya digeser (`geserIkon` di web, `geserGambar` di JPG) dengan garis penunjuk ke lokasi aslinya. Kartu wisata peta besar menampilkan Tiket, **Parkir**, dan Waktu terbaik.
+- **Jembatan Tanjung Beruk** (di luar cakupan utama, satu pintu & satu tiket dengan Karang Bokor) tampil sebagai wisata ke-6 di peta besar; lokasinya dari Google Maps (±650 m barat laut Karang Bokor); saat peta jauh ikonnya digeser (`geserIkon`) dengan garis penunjuk ke lokasi aslinya, di JPG tidak perlu digeser. Kartu wisata peta besar menampilkan Tiket, **Parkir**, dan Waktu terbaik.
 - **Dua gambar, masing-masing ID & EN** (`assets/unduh/peta-{ciantir|sawarna}-{id|en}.jpg`, 6000×4000 px (tata letak 4000×2667 dipotret 1,5×), ±3–4 MB, cukup untuk di-zoom di HP & cetak A3), dibuat `node tools/gen-peta-gambar.mjs` dari ilustrasi isometrik 225° yang sama dengan website.
 - Gaya **peta kawasan bernomor** (acuan: peta Taman Impian Jaya Ancol): ilustrasi di atas, judul + logo Sawarna di kiri atas, kompas & skala perkiraan di kanan bawah area peta; panel bawah = **Keterangan** · **daftar bernomor berwarna per kawasan** · **Nomor darurat** (112, 115 Basarnas, 119, 110) · **QR website** + tanggal pembaruan.
 - Peta Ciantir: kelompok Pintu Masuk 1 · Pintu Masuk 2 & Parkir · Kawasan UMKM · Kawasan Homestay · Pantai · Fasilitas Umum · Keselamatan. Kawasan UMKM & Homestay digambar sebagai **isian warna marker kawasannya, transparansi 25%, tanpa garis pembatas**, ditandai **marker ikon kawasan** (toko/rumah, dengan lencana nomor) tanpa tulisan nama di peta (dipotong sebatas pulau); nama UMKM & penginapan satu per satu **tidak** dicantumkan. Toilet = ikon tanpa nomor (yang berdekatan digabung). Hanya titik terverifikasi (tanpa `contoh`); Pintu Masuk 1 memakai koordinat Google Maps dari pengguna.
@@ -207,11 +207,22 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
 - Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
 
+### 4.18b Peta detail ketiga: Pantai Legon Pari (4 Des 2026, branch eksperimen-1-legonpari)
+- **Wilayah**: dari gang masuk (gerbang awal) & lapangan parkir mobil di desa, menyeberang **Jembatan Cisawarna** (hanya motor & pejalan kaki), gapura, jalur naik-turun lewat hutan & ladang, sampai Teluk Legon Pari dan **Karang Taraje** di ujung timur. Batas gambar sendiri (`data/legon-pari.json`), di luar batas peta Ciantir, sehingga punya tutupan lahan sendiri (`data/tutupan-legon-pari.json`, `tools/tutupan-lahan.py --peta legon-pari`). Garis pantai & jalan dari OSM; jalur gang → pantai dihitung sebagai jalan terpendek di jaringan jalan OSM.
+- **Pin**: titik survei KML tim KKN (3 Des 2026). Warung & penginapan diberi **pin kecil per tempat** (16 px, area sentuh 24 px; `kecil: true`), tetap muncul saat diperbesar seperti pin lain di kawasan; kawasan UMKM tetap diwarnai di sepanjang jalan pantai; **tanpa kawasan homestay** (3 penginapan cukup pin). "Penanda letak tanpa judul" & "Tanda Titik Kumpul" dihapus, "Tempat Minum2" = UMKM, bendera merah dilewati.
+- **Spot**: Perahu Nelayan, **Pantai Karang Beureum** & **Pantai Karang Taraje** (koordinat Google Maps); keduanya juga masuk peta besar sebagai wisata (tombol Lihat peta detail → Legon Pari). Hamparan karang digambar di kaki kedua karang.
+- **Ikon khas** = perahu nelayan kayu bersandar di pasir; **animasi pembuka ke pintu awal masuk (gang gerbang awal)**.
+- **Jalur harus terbaca** (permintaan pengguna, 4 Des 2026): jalur gang → pantai aslinya di bawah rimbun pohon. Di peta ini pohon/semak yang tajuknya menutupi jalur disingkirkan **per arah pandang** (`jalurTerlihat`), sehingga jalur tampak utuh dari gang sampai pantai; pohon di belakang jalur tetap. **Jembatan Cisawarna berwarna merah** (`warnaJembatan`) agar batas mobil mudah dikenali.
+- Akses (tim KKN): dari gang gerbang awal ±22 menit jalan kaki / ±8 menit motor; dari parkir mobil ±18 menit / ±6 menit; jalurnya naik-turun & menguras tenaga. Tiket Rp10.000/orang; parkir mobil Rp25.000; motor gratis kecuali libur panjang.
+- Tile di proyek Pages ketiga **`sawarna-tiles-2`** (`window.TILE_DASAR_2`), lihat §4.19.
+- Peta besar: ikon wisata yang berdekatan (`geserIkon`) digeser + garis penunjuk hanya saat peta jauh; pergeseran memudar dari zoom 15 ke 16,75 lalu ikon tampil tepat di lokasinya.
+
 ### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
 - Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
 - Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).
 - Alur: `node tools/render-tiles.mjs …` → `bash tools/salin-tile.sh` (salin & commit ke repo tile) → `git push` di repo tile. Peta baru yang membuat proyek tile penuh → proyek tile berikutnya.
 - R2 tidak dipakai: tidak punya batas pengeluaran otomatis dan perlu kartu.
+- **4 Des 2026**: proyek tile pertama ±18.800 file, jadi Legon Pari memakai proyek ketiga `sawarna-tiles-2` (`window.TILE_DASAR_2`). Pembagian folder per repo di `tools/repo-tile.json`; `salin-tile.sh` & `cek-tile.mjs` memproses semua repo.
 
 ## 5. Peta detail (ilustrasi isometrik)
 

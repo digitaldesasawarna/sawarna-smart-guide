@@ -1,0 +1,7 @@
+{
+  "_catatan": "Pembagian tile peta ke proyek Cloudflare Pages terpisah (masing-masing maks. 20.000 file). folder = folder teratas di assets/tiles; \"*\" = semua folder yang tidak diambil repo lain. dasar = nama variabel alamat di js/tile-dasar.js. Dipakai tools/salin-tile.sh & tools/cek-tile.mjs.",
+  "repo": [
+    { "nama": "sawarna-tiles", "dasar": "TILE_DASAR", "folder": "*" },
+    { "nama": "sawarna-tiles-2", "dasar": "TILE_DASAR_2", "folder": ["legon-pari"] }
+  ]
+}

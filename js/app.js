@@ -232,8 +232,9 @@
   aturTingkat();
 
   // ================================================================ pin titik
-  const ikonPin = (k, diKawasan, ikonKhusus) => L.divIcon({
-    className: diKawasan ? "pin pin-dalam" : "pin", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -13],
+  // kecil: pin warung & penginapan per tempat (Legon Pari) — lebih kecil agar deretan warung tidak menutupi peta
+  const ikonPin = (k, diKawasan, ikonKhusus, kecil) => L.divIcon({
+    className: `${diKawasan ? "pin pin-dalam" : "pin"}${kecil ? " pin-kecil" : ""}`, iconSize: kecil ? [16, 16] : [22, 22], iconAnchor: kecil ? [8, 8] : [11, 11], popupAnchor: [0, kecil ? -10 : -13],
     html: `<div class="pin-bulat" style="--c:${k.warna}">${ikon(ikonKhusus || k.ikon)}</div>`, // ikonKhusus = tt.ikon (mis. pos kesehatan)
   });
   const grupKategori = {};
@@ -244,7 +245,7 @@
     titik.forEach((tt) => {
       const k = kategori[tt.kategori];
       if (!k) return console.warn("Kategori tidak dikenal:", tt.kategori);
-      const mk = bisaKeyboard(L.marker([tt.lat, tt.lng], { icon: ikonPin(k, !!kawasanDari(tt), tt.ikon), title: d(tt, "nama"), alt: d(tt, "nama"), riseOnHover: true }))
+      const mk = bisaKeyboard(L.marker([tt.lat, tt.lng], { icon: ikonPin(k, !!kawasanDari(tt), tt.ikon, tt.kecil), title: d(tt, "nama"), alt: d(tt, "nama"), riseOnHover: true }))
         .bindPopup(() => buatPopupTitik(tt, k), opsiPopup)
         .on("popupopen", () => mk.getElement()?.classList.add("dipilih"))
         .on("popupclose", () => mk.getElement()?.classList.remove("dipilih"))

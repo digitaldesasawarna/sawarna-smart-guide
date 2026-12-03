@@ -37,6 +37,18 @@
       <path d="M18 78q-4-18 12-26q20-10 40 0q16 8 12 26z" fill="#8F7E6C" ${G}/><path d="M24 56q18-10 34-2" stroke="#ADA08C" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M30 52q10-8 22-6q8 0 14 6" stroke="#5E9A45" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M80 70q8-14 4-26q8 10 6 26zM84 60q6-6 10-4q-4 6-10 4z" fill="#fff" opacity=".95"/><circle cx="76" cy="50" r="2.4" fill="#fff"/><circle cx="88" cy="46" r="1.8" fill="#fff"/>`,
+    // karang merah kecokelatan di tepi pantai (Karang Beureum = karang merah)
+    "karang-beureum": `${laut(76, 44, 15)}${ombak(76)}
+      <path d="M16 78q-2-16 10-22q8-4 14 2q6-10 16-6q14 6 12 26z" fill="#B0604A" ${G}/><path d="M24 60q8-4 14 2M46 52q8-2 12 4" stroke="#D0886E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M62 78q0-12 10-14q10 0 10 14z" fill="#9A5240" ${G}/>
+      <path d="M14 80q8-4 14 0q12-5 24 0q8-4 14 0q8-4 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    // karang bertingkat seperti tangga (taraje) diterjang ombak
+    "karang-taraje": `${laut(76, 44, 15)}${ombak(78)}
+      <path d="M20 78h60v-8H68v-8H56v-8H44v-8H34v32z" fill="#8F7E6C" ${G}/>
+      <path d="M34 46h10M44 54h12M56 62h12M68 70h12" stroke="#B3A58F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M30 44q4-6 10-4" stroke="#5E9A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M82 66q8-12 4-22q8 8 6 22zM78 56l3-6" fill="#fff" stroke="#fff" stroke-width="1.5" opacity=".95"/>
+      <path d="M18 80q8-4 14 0q12-5 24 0q8-4 14 0q8-4 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
     // jembatan melengkung di atas teluk berkarang (Tanjung Beruk)
     "tanjung-beruk": `${laut(76, 44, 15)}${ombak(78)}
       <path d="M8 74q-2-12 10-14q8 0 10 14z" fill="#8F7E6C" ${G}/><path d="M72 74q2-14 12-14q10 2 8 14z" fill="#8F7E6C" ${G}/>

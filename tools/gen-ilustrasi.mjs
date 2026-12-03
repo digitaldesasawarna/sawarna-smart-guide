@@ -169,7 +169,7 @@ const sungai = densify([...sungaiAsli, (() => { const [a, b] = sungaiAsli.slice(
 const hutan = pts(GEO.hutan), lapangan = pts(GEO.lapangan);
 const batas = pts(PETA.batas);
 const zUmkm = pts(PETA.zona.find((z) => z.id === "zona-umkm").koordinat);
-const zHome = pts(PETA.zona.find((z) => z.id === "zona-homestay").koordinat);
+const zHome = pts(PETA.zona.find((z) => z.id === "zona-homestay")?.koordinat || []); // Legon Pari: penginapan cukup pin kecil, tanpa kawasan
 const jalur = pts(PETA.jalur.koordinat);                     // Pintu Masuk Ciantir 1 → pantai (motor)
 const jalur2 = PETA.jalur2 ? pts(PETA.jalur2.koordinat) : null; // Pintu Masuk Ciantir 2 → pantai (mobil & motor)
 
@@ -181,7 +181,7 @@ const pasirSelatan = [...dalam, ...laut.slice().reverse()];
 const LS = 34; // lebar sungai (±18 m, diukur dari citra)
 
 // tutupan lahan hasil tools/tutupan-lahan.py: 0 tanah/rumput · 1 pepohonan · 2 sawah/ladang · 3 permukiman · 4 air
-const fileTutupan = path.join(ROOT, "data/tutupan.json");
+const fileTutupan = path.join(ROOT, PETA.tutupan || "data/tutupan.json"); // peta dengan batas gambar sendiri (Legon Pari) punya tutupan sendiri
 const TP = (() => {
   if (!fs.existsSync(fileTutupan)) return null;
   const t = JSON.parse(fs.readFileSync(fileTutupan, "utf8"));
@@ -280,16 +280,23 @@ defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gaz
 defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110), SP.gigiHiu("gigihiu")); // pertigaan, ayunan, batu layar, gigi hiu
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
-[0, 1, 2].forEach((i) => [28, 34, 40].forEach((t, j) => { defs.push(PG.sprite(`p${i}_${j}`, PG.POHON[i], t)); ids.pohon.push(`p${i}_${j}`); }));
-[40, 36, 44].forEach((t, i) => { defs.push(PG.sprite(`c${i}`, PG.KELAPA[i % 2], t)); ids.kelapa.push(`c${i}`); });
-defs.push(SP.pisang("pisang", R), PG.sprite("cemara", "pinus", 42));
+// tumbuhan dicatat ukuran gambarnya (unit layar) agar yang tajuknya menutupi jalur bisa disingkirkan per arah pandang
+const ukuranTumbuhan = {};
+const tumbuhan = (id, nama, t) => { const gb = PG.GAMBAR[nama], w = (gb.w * t) / gb.h, turun = (gb.pangkal || 0) * t;
+  ukuranTumbuhan[id] = { x0: -gb.dasar * w, x1: (1 - gb.dasar) * w, y0: turun - t, y1: turun }; return PG.sprite(id, nama, t); };
+[0, 1, 2].forEach((i) => [28, 34, 40].forEach((t, j) => { defs.push(tumbuhan(`p${i}_${j}`, PG.POHON[i], t)); ids.pohon.push(`p${i}_${j}`); }));
+[40, 36, 44].forEach((t, i) => { defs.push(tumbuhan(`c${i}`, PG.KELAPA[i % 2], t)); ids.kelapa.push(`c${i}`); });
+defs.push(SP.pisang("pisang", R), tumbuhan("cemara", "pinus", 42));
 ["sm0", "sm1", "sm2", "sm3", "sm4"].forEach((id) => ids.semak.push(id));
-defs.push(PG.sprite("sm0", "semak-bulat", 13), PG.sprite("sm1", "semak-kotak", 14), PG.sprite("sm2", "semak-bulat", 11), PG.sprite("sm3", "cemara", 18), PG.sprite("sm4", "semak-kotak", 12));
+defs.push(tumbuhan("sm0", "semak-bulat", 13), tumbuhan("sm1", "semak-kotak", 14), tumbuhan("sm2", "semak-bulat", 11), tumbuhan("sm3", "cemara", 18), tumbuhan("sm4", "semak-kotak", 12));
 // orang = aktor isometrik dari pengguna (berdiri, bersalaman, membawa papan klip, menunjuk, berjalan), juga versi cermin
 PG.ORANG.forEach((nama, i) => [false, true].forEach((c, j) => { const id = `o${i * 2 + j}`; defs.push(PG.sprite(id, nama, 12, c)); ids.orang.push(id); }));
 // mobil = gambar isometrik dari pengguna (biru, putih, merah), masing-masing juga versi cermin agar arahnya beragam
 ["mobil-biru", "mobil-putih", "mobil-merah"].forEach((nama, i) => [false, true].forEach((c, j) => { const id = `m${i * 2 + j}`; defs.push(PG.sprite(id, nama, 13, c)); ids.mobil.push(id); }));
 defs.push(PG.sprite("bus", "bus", 20), PG.sprite("bus2", "bus", 20, true));
+// kapal nelayan bergambar (Legon Pari): lima gambar, masing-masing juga versi cermin
+const idsNelayan = [];
+if (PETA.kapalNelayan) for (let i = 1; i <= 5; i++) [false, true].forEach((c, j) => { const id = `nel${i}${j ? "c" : ""}`; defs.push(PG.sprite(id, `nelayan${i}`, i === 1 ? 30 : 26, c)); idsNelayan.push(id); });
 defs.push(SP.motor("motor"), SP.lampu("lampu2"), SP.umbul("umbul"), SP.batu("batu2"), PG.sprite("selancar", "peselancar", 17), PG.sprite("kapal", "kapal-biru", 34), PG.sprite("perahu2", "kapal-kayu", 26), SP.camar("camar"));
 // perenang = gambar dari pengguna (5 gaya renang), panjang badan ±18 unit, juga versi cermin
 const idsRenang = [];
@@ -487,7 +494,7 @@ L.push(`<g>${ruasJalan.filter((r) => r.marka).map((r) => `<path d="${jalanD(r)}"
 
 // parkir mobil (survei: Parkir Mobil 1 & 2 di jalur Pintu 2, dekat lapangan): pelataran berpaving searah jalur 2
 const sudutDekatJalur2 = (p) => { if (!jalur2) return 0; let m = Infinity, k = 1; for (let i = 1; i < jalur2.length; i++) { const dd = distSeg(p, jalur2[i - 1], jalur2[i]); if (dd < m) { m = dd; k = i; } } return Math.atan2(jalur2[k][1] - jalur2[k - 1][1], jalur2[k][0] - jalur2[k - 1][0]); };
-const daftarParkir = ["parkir-wisata", "parkir-mobil-2"].map((id) => PETA.titik.find((t) => t.id === id)).filter(Boolean).map((t) => { const p = P([t.lat, t.lng]); return { p, sudut: sudutDekatJalur2(p) }; });
+const daftarParkir = ["parkir-wisata", "parkir-mobil-2", "parkir-mobil-wisata-legon-pari"].map((id) => PETA.titik.find((t) => t.id === id)).filter(Boolean).map((t) => { const p = P([t.lat, t.lng]); return { p, sudut: sudutDekatJalur2(p) }; });
 const parkir = daftarParkir[0]?.p || null, sudutParkir = daftarParkir[0]?.sudut || 0;
 for (const { p, sudut } of daftarParkir)
   L.push(`<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${f1((sudut * 180) / Math.PI)})">
@@ -495,6 +502,8 @@ for (const { p, sudut } of daftarParkir)
     ${[-24, -12, 0, 12, 24].map((x) => `<path d="M${x} -17V-4M${x} 4V17" stroke="#FFFFFF" stroke-width="1.2" opacity=".85"/>`).join("")}
   </g>`);
 // 9. jembatan busur baja biru (foto survei) pada ruas jalur yang melintasi sungai
+// warnaJembatan [terang, gelap]: Legon Pari = merah agar Jembatan Cisawarna (batas mobil) mudah dikenali
+const WARNA_JEMBATAN = PETA.warnaJembatan || ["#2E78C7", "#1B4F8A"];
 const jembatan = PETA.jembatan ? { a: P(PETA.jembatan[0]), b: P(PETA.jembatan[1]) } : (() => {
   for (let i = 1; i < jalur.length; i++) {
     const a = jalur[i - 1], b = jalur[i];
@@ -509,7 +518,7 @@ if (jembatan) {
     <rect x="-4" y="-11" width="${f1(pj + 8)}" height="22" fill="#8F969D"/>
     <rect x="-4" y="-8" width="${f1(pj + 8)}" height="16" fill="#AEB4BA"/>
     <path d="M-4 0H${f1(pj + 4)}" stroke="#fff" stroke-width="1" stroke-dasharray="6 6" opacity=".8"/>
-    <path d="M-4 -10.5H${f1(pj + 4)}M-4 10.5H${f1(pj + 4)}" stroke="#2E78C7" stroke-width="1.6"/>
+    <path d="M-4 -10.5H${f1(pj + 4)}M-4 10.5H${f1(pj + 4)}" stroke="${WARNA_JEMBATAN[0]}" stroke-width="1.6"/>
   </g>`);
 }
 
@@ -908,6 +917,12 @@ for (const g of daftarGedung.filter((x) => OSM_PINTU.includes(x.osm))) {
     if (inside(c0, dalam)) continue;
     hasil[t.id] = keLL(terdekatDi(c0, dalam)); pindah++;
   }
+  // pinDiJembatan (Legon Pari): pin jembatan survei dipindah ke tengah jembatan yang digambar (sungai OSM sedikit bergeser
+  // dari titik survei), asalkan jaraknya wajar (< 120 unit ≈ 65 m)
+  const tj = PETA.pinDiJembatan && jembatan && PETA.titik.find((t) => t.id === PETA.pinDiJembatan);
+  if (tj) { const c = [(jembatan.a[0] + jembatan.b[0]) / 2, (jembatan.a[1] + jembatan.b[1]) / 2], c0 = P([tj.lat, tj.lng]), dd = Math.hypot(c[0] - c0[0], c[1] - c0[1]);
+    if (dd < 120) { hasil[tj.id] = keLL(c); pindah++; console.log(`pin ${tj.nama} dipindah ${Math.round(dd * 0.55)} m ke tengah jembatan`); }
+    else console.log(`! pin ${tj.nama} ${Math.round(dd * 0.55)} m dari jembatan yang digambar: tidak dipindah`); }
   fs.writeFileSync(path.join(ROOT, ID_PETA === "ciantir" ? "js/posisi-survei.js" : `js/posisi-survei-${ID_PETA}.js`), `/* Dibuat oleh tools/gen-ilustrasi.mjs — posisi pin UMKM & penginapan dipaskan ke bangunannya di ilustrasi.
  * Hanya titik yang titik surveinya jatuh di luar jejak bangunannya. Jangan disunting; ubah data/survei-earth.json lalu buat ulang. */
 (function () {
@@ -969,8 +984,18 @@ luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g
     for (let i = spriteLaut.length - 1; i >= 0; i--) if (Math.hypot(spriteLaut[i].x - p[0], spriteLaut[i].y - p[1]) < 60) spriteLaut.splice(i, 1);
     if (k.jenis === "batu-layar") spriteLaut.push({ x: p[0], y: p[1], id: "batulayar", s: 1 });
     if (k.jenis === "gigi-hiu") spriteLaut.push({ x: p[0], y: p[1], id: "gigihiu", s: 1.7 });
+    // perahu nelayan bersandar di pasir (ikon khas Legon Pari): deretan perahu kayu di sepanjang garis pantai terdekat
+    if (k.jenis === "perahu-nelayan") {
+      const tepi = densify(offset(garisPantai, -10), 6);
+      const i0 = tepi.reduce((m, q, i) => (Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(tepi[m][0] - p[0], tepi[m][1] - p[1]) ? i : m), 0);
+      for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < 55) sprite.splice(i, 1);
+      const darat = idsNelayan.filter((id) => !id.startsWith("nel1")); // kapal berbuih (nelayan1) hanya di laut
+      [-10, -5, 0, 5, 10].forEach((d, n) => { const q = tepi[Math.max(0, Math.min(tepi.length - 1, i0 + d))]; sprite.push({ x: q[0], y: q[1] + (n % 2 ? 5 : 0), id: darat.length ? darat[(n * 3) % darat.length] : "perahu2", s: 1.35 }); });
+    }
   }
 }
+// Legon Pari: kapal & perahu di laut memakai gambar kapal nelayan dari pengguna
+if (idsNelayan.length) for (const o of spriteLaut) if (o.id === "kapal" || o.id === "perahu2") o.id = pick(idsNelayan);
 const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kawasan)
 
 // ================================================================ tulis: peta isometrik per arah pandang
@@ -1144,21 +1169,32 @@ for (const a of ARAH) {
   const { m, w, h } = semuaArah[kunci];
   const P = ISO.proyektor(m);
   const isi = [];
+  // jalurTerlihat (Legon Pari): jalur ke pantai melewati hutan; pohon/semak yang tajuknya menutupi jalur pada arah
+  // pandang ini disingkirkan, sehingga jalur tampak utuh dari gang masuk sampai pantai (pohon di belakang jalur tetap)
+  const jalurLayar = PETA.jalurTerlihat ? densify(jalur, 4).map(([x, y]) => P(x, y)) : null;
+  const menutupiJalur = (o, X, Y, sk) => {
+    const u = ukuranTumbuhan[o.id]; if (!u || !jalurLayar) return false;
+    const m = 9, xa = X + sk * u.x0 * 0.9 - m, xb = X + sk * u.x1 * 0.9 + m, ya = Y + sk * kt * u.y0 - m, yb = Y + 3;
+    return jalurLayar.some(([x, y]) => x > xa && x < xb && y > ya && y < yb);
+  };
+  let disingkirkan = 0;
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
   for (const o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
     if (karangPoly.length && /^(selancar|kapal|perahu2|renang\d+|banana)$/.test(o.id) && karangPoly.some((kp) => inside([o.x, o.y], kp))) continue;
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
+    if (menutupiJalur(o, X, Y, sk)) { disingkirkan++; continue; }
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);
   }
   // bangunan diekstrusi dari jejak asli
   // rumah biasa (1–2 lantai, beratap seng) = gambar rumah dari pengguna; bangunan khusus & usaha tetap diekstrusi
   for (const g of daftarGedung) if (diPulau(g.c)) isi.push([P(g.c[0], g.c[1])[1] + 2, gambarGedung(g, P)]);
   // rangka jembatan busur biru di atas lantai jembatan
-  if (jembatan && diPulau(jembatan.a)) isi.push(...ISO.jembatanBusur(jembatan.a, jembatan.b, P, { tinggi: 22 * kt }));
+  if (jembatan && diPulau(jembatan.a)) isi.push(...ISO.jembatanBusur(jembatan.a, jembatan.b, P, { tinggi: 22 * kt, warna: WARNA_JEMBATAN }));
   // pagar jembatan kecil (abu-abu, rendah)
   for (const jk of jembatanKecil) if (diPulau([(jk.a[0] + jk.b[0]) / 2, (jk.a[1] + jk.b[1]) / 2])) isi.push(...ISO.jembatanBusur(jk.a, jk.b, P, { lebar: jk.lebar, tinggi: 0, ruas: 8, warna: ["#E9EDF0", "#7D8792"] }));
+  if (jalurLayar) console.log(`  ${a}°: ${disingkirkan} pohon/semak penutup jalur disingkirkan`);
   isi.sort((u, v) => u[0] - v[0]);
   const inti = semuaArah[kunci].inti;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">

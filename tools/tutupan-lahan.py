@@ -4,6 +4,7 @@ Peta tutupan lahan dari citra satelit (docs/DESIGN.md §5.1): agar hutan, sawah,
 di ilustrasi berada di tempat yang sama dengan kenyataan, bukan poligon gambar tangan.
 
   python tools/tutupan-lahan.py [--sawarna] [--debug FOLDER]   (--sawarna: wilayah peta besar → data/tutupan-sawarna.json)
+  python tools/tutupan-lahan.py --peta legon-pari             (batas dari data/legon-pari.json → data/tutupan-legon-pari.json)
 
 1. Mengambil citra Esri World Imagery zoom 17 di batasGambar (HANYA acuan; citra tidak disimpan di repo).
 2. Mengelompokkan tiap sel ±4 m menjadi kelas tutupan lahan berdasarkan warna & tekstur.
@@ -23,6 +24,9 @@ B = GEO["batasGambar"]
 # --sawarna: wilayah peta besar Sawarna (data/sawarna.json), sel lebih kasar
 SAWARNA = "--sawarna" in sys.argv
 if SAWARNA: B = json.load(open(os.path.join(AKAR, "data", "sawarna.json"), encoding="utf-8"))["batas"]
+# --peta <id>: peta detail dengan batas gambar sendiri (mis. Legon Pari, di luar batas peta Ciantir)
+PETA = sys.argv[sys.argv.index("--peta") + 1] if "--peta" in sys.argv else None
+if PETA: B = json.load(open(os.path.join(AKAR, "data", f"{PETA}.json"), encoding="utf-8"))["batasGambar"]
 UA = {"User-Agent": "sawarna-smart-guide/1.0 (peta wisata desa)"}
 Z = 16 if SAWARNA else 17
 U = 200000                    # unit per derajat bujur (sama dengan tools/gen-ilustrasi.mjs)
@@ -119,7 +123,7 @@ if debug:
             for _ in range(n): pp[i, j] = WARNA[c]; i += 1
     peta.save(os.path.join(debug, "kelas.png"))
 
-with open(os.path.join(AKAR, "data", "tutupan-sawarna.json" if SAWARNA else "tutupan.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(AKAR, "data", "tutupan-sawarna.json" if SAWARNA else f"tutupan-{PETA}.json" if PETA else "tutupan.json"), "w", encoding="utf-8") as f:
     json.dump({
         "_catatan": "Dibuat oleh tools/tutupan-lahan.py dari citra Esri World Imagery (acuan; citra tidak disimpan). "
                     "Kelas: 0 tanah/rumput, 1 pepohonan, 2 sawah/ladang, 3 permukiman, 4 air. Baris = run-length 'kelas[panjang]' dipisah titik.",
