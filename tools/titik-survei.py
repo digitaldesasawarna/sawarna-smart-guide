@@ -9,7 +9,9 @@ akses, dan keselamatan yang punya padanan asli menggantikan data contoh. Hasil d
 "// <survei>" dan "// </survei>" di js/data.js, jadi aman dijalankan ulang setelah proyek Earth diperbarui.
 Nama bertanda "?" di Earth ditulis tanpa tanda tanya dan diberi `perluCek: true`.
 """
-import json, re, pathlib
+import json, re, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from golongan_survei import golongkan, baca_kml, DAGANG
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "js" / "data.js"
@@ -46,13 +48,13 @@ ID_TETAP = {"Poskespan (Pos Kesehatan Pantai)": "poskespan", "Pintu Masuk Cianti
 LEWATI = ("bendera", "tempat organik", "masuk pantai", "bumdes")  # BUMDes: cukup titik Gedung TIC  # bendera bisa berpindah; tong sampah & jalan masuk tidak perlu pin
 JASA = ("tatto", "vermak")
 # deskripsi tetap untuk titik tertentu (tarif dari tim KKN, 1 Des 2026)
-PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung; ±8 menit jalan kaki ke pantai. Mobil juga bisa melewati jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir. Motor tidak dikenai biaya parkir.",
-                "Car parking IDR 25,000, before the suspension bridge; about 8 minutes on foot to the beach. Cars can also cross the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants. Motorbikes park free.")
+PARKIR_MOBIL = ("Parkir mobil Rp25.000, sebelum jembatan gantung; ±8 menit jalan kaki ke Pantai Ciantir, ±24 menit ke Tanjung Layar. Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga. Motor tidak dikenai biaya parkir.",
+                "Car parking IDR 25,000, before the suspension bridge; about 8 minutes on foot to Ciantir Beach, 24 minutes to Tanjung Layar. On Fridays, Saturdays and Sundays cars may not cross the suspension bridge: park at Car parks 1 & 2. On other days cars may enter and park in front of the stalls, on the field or at a homestay as directed by the managers or residents. Motorbikes park free.")
 DESKRIPSI = {
     "parkir-wisata": PARKIR_MOBIL, "parkir-mobil-2": PARKIR_MOBIL,
     "loket-tiket-pintu-masuk-2": ("Tiket masuk Pantai Ciantir Rp10.000/orang.", "Ciantir Beach entrance ticket IDR 10,000/person."),
-    "pintu-masuk-2": ("Satu-satunya jalan masuk mobil (motor juga bisa). Tiket masuk Rp10.000/orang. Parkir mobil Rp25.000 sebelum jembatan gantung, atau lewati loket dan jembatan gantung untuk parkir di kawasan homestay, dekat UMKM, atau tanah lapang sesuai arahan petugas parkir.",
-                      "The only entrance for cars (motorbikes too). Entrance ticket IDR 10,000/person. Car parking IDR 25,000 before the suspension bridge, or pass the ticket booth and the suspension bridge to park in the homestay area, near the stalls, or on the open field as directed by the parking attendants."),
+    "pintu-masuk-2": ("Satu-satunya jalan masuk mobil (motor juga bisa). Tiket masuk Rp10.000/orang (Ciantir & Tanjung Layar). Parkir mobil Rp25.000. Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga.",
+                      "The only entrance for cars (motorbikes too). Entrance ticket IDR 10,000/person (Ciantir & Tanjung Layar). Car parking IDR 25,000. On Fridays, Saturdays and Sundays cars may not cross the suspension bridge: park at Car parks 1 & 2. On other days cars may enter and park in front of the stalls, on the field or at a homestay as directed by the managers or residents."),
 }
 TANPA_PIN = {"kuliner", "sewa", "penginapan"}
 
@@ -73,13 +75,25 @@ sudah = {" ".join(n.lower().split()) for n, _, _ in survei}
 for nama, lat, lng in json.loads((ROOT / "data" / "penginapan-gmaps.json").read_text(encoding="utf-8"))["titik"]:
     if " ".join(nama.lower().split()) in sudah: continue
     survei.append(["Penginapan: " + nama if not any(k in nama.lower() for k in ("penginapan", "homestay", "home stay", "villa", "vila", "resort", "pondok", "saung")) else nama, lat, lng])
+# Sumber (3 Des 2026): warung, jasa & penginapan tetap dari data/survei-earth.json (+ Google Maps); semua titik lain
+# (fasilitas, keselamatan, akses, spot, dekorasi ayunan/gazebo) dari ekspor KML terbaru data/survei-earth-v2.kml
+# dengan aturan yang sama dengan peta Tanjung Layar (tools/golongan_survei.py).
+sumber = [(n, la, ln, kategori(n)) for n, la, ln in survei]
+sumber = [r for r in sumber if r[3] and r[3][0] in DAGANG]
+for n, la, ln in baca_kml(ROOT / "data" / "survei-earth-v2.kml"):
+    gol = golongkan(n)
+    if gol and gol[0] not in DAGANG: sumber.append((n, la, ln, gol))
 dipakai, baris, hitung = {}, [], {}
-for nama, lat, lng in survei:
+for nama, lat, lng, k in sumber:
     n_asli = nama.lower().rstrip("?").strip()
     if not di_dalam(lat, lng): continue
-    k = kategori(nama)
-    if not k: continue
-    kat, tampil, tampil_en = k
+    if k[0] == "dekorasi":  # ayunan/gazebo/bale: digambar di ilustrasi saja (tanpa pin)
+        for jenis, la2, ln2 in [(k[1], lat, lng)] + ([("ayunan", round(lat - 0.00003, 6), round(lng + 0.00003, 6))] if k[2] else []):
+            baris.append(f'    {{ id: "dekorasi-{len(baris)}", kategori: "dekorasi", jenis: "{jenis}", lat: {la2}, lng: {ln2}, survei: true, aktif: false }},')
+        hitung["dekorasi"] = hitung.get("dekorasi", 0) + 1
+        continue
+    kat, tampil, tampil_en = k[:3]
+    if len(k) > 3 and k[3] == "kesehatan": n_asli = "poskespan"
     perlu_cek = nama.endswith("?")
     tampil = tampil or " ".join(nama.rstrip("?").split()).removeprefix("Penginapan: ")
     tampil_en = tampil_en or tampil
@@ -98,7 +112,7 @@ for nama, lat, lng in survei:
     baris.append(f'    {{ id: "{tid}", kategori: "{kat}", nama: {json.dumps(tampil, ensure_ascii=False)}, nama_en: {json.dumps(tampil_en, ensure_ascii=False)}, '
                  f'lat: {lat}, lng: {lng}, survei: true{ekstra}, aktif: {aktif} }},')
 
-isi = "\n".join(["    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (proyek Google Earth tim KKN, 30 Nov 2026)", *baris, "    // </survei>"])
+isi = "\n".join(["    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (usaha) + data/survei-earth-v2.kml (fasilitas, 3 Des 2026)", *baris, "    // </survei>"])
 pola = re.compile(r"    // <survei>.*?// </survei>", re.S)
 if pola.search(src):
     src = pola.sub(lambda m: isi, src)

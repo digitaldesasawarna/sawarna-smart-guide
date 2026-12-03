@@ -43,7 +43,7 @@
   const TileBesar = L.TileLayer.extend({
     _isValidTile(c) { const sk = IS.S0 * Math.pow(2, c.z - 18); return c.x >= 0 && c.y >= 0 && c.x * 256 < IS.w * sk && c.y * 256 < IS.h * sk; },
   });
-  new TileBesar(`assets/tiles/sawarna/{z}/{x}/{y}.webp?v=${VERSI}`, {
+  new TileBesar(`${window.TILE_DASAR || "assets/tiles/"}sawarna/{z}/{x}/{y}.webp?v=${VERSI}`, { // awalan: js/tile-dasar.js
     minNativeZoom: Math.min(...IS.zooms), maxNativeZoom: Math.max(...IS.zooms), noWrap: true, keepBuffer: 3, className: "ilustrasi",
     attribution: "Ilustrasi © KKN Sawarna · data © kontributor <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
   }).addTo(map);
@@ -124,15 +124,24 @@
   function aturMode(mode, simpanRiwayat) {
     document.body.dataset.mode = mode;
     judul.dataset.t = mode === "besar" ? "judulBesar" : "judul";
-    judul.textContent = t(judul.dataset.t);
+    judul.textContent = judulMode(mode);
     $("btn-kembali").hidden = mode !== "detail";
     if (mode === "besar") { window.petaDetail?.sembunyi?.(); map.invalidateSize(); aturZoomMin(); } else { map.closePopup(); window.petaDetail?.tampil(); }
-    if (simpanRiwayat) history.pushState({ mode }, "", mode === "detail" ? "?peta=ciantir" : location.pathname);
+    if (simpanRiwayat) history.pushState({ mode }, "", mode === "detail" ? `?peta=${window.PETA_AKTIF_ID || "ciantir"}` : location.pathname);
   }
-  function keDetail() { aturMode("detail", true); window.petaDetail?.sorot?.(); } // animasi zoom ke Pintu Masuk Ciantir 1
+  // judul header peta detail: nama peta aktif (Pantai Ciantir / Tanjung Layar)
+  const judulMode = (mode) => (mode === "besar" ? t("judulBesar") : d(window.PETA.config, "judul") || t("judul"));
+  // satu halaman memuat satu peta detail (js/pilih-peta.js): peta detail lain dibuka dengan memuat ulang ?peta=<id>
+  function keDetail(id) {
+    if (id && id !== (window.PETA_AKTIF_ID || "ciantir")) {
+      window.PINDAH_HALAMAN = true; // js/hp.js: jangan history.back() (membatalkan perpindahan halaman)
+      location.href = `${location.pathname}?peta=${encodeURIComponent(id)}`; return;
+    }
+    aturMode("detail", true); window.petaDetail?.sorot?.(); // animasi zoom ke titik pembuka peta (Pintu Masuk 1 / batu layar)
+  }
   function keBesar() {
     aturMode("besar", true);
-    const ciantir = wisata.find((w) => w.peta);
+    const ciantir = wisata.find((w) => w.peta === (window.PETA_AKTIF_ID || "ciantir")) || wisata.find((w) => w.peta);
     if (ciantir) map.setView(ciantir.lokasi, Math.max(map.getZoom(), 15), { animate: false });
   }
   $("btn-kembali").addEventListener("click", keBesar);
@@ -141,7 +150,7 @@
   // ---------------------------------------------------------------- bahasa & mulai
   function terapkanBahasa() {
     buatIkon();
-    judul.textContent = t(judul.dataset.t || "judul");
+    judul.textContent = judulMode(document.body.dataset.mode);
     $("btn-kembali").innerHTML = `${ikon("kembali")}<span>Sawarna</span>`;
     $("btn-kembali").setAttribute("aria-label", t("kembaliSawarna"));
   }

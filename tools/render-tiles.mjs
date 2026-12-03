@@ -25,15 +25,23 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "assets/ilustrasi");
 // kunci tampilan: "225" (sudut kamera bawaan) atau "225-t38" (sudut lain), sama dengan nama peta-{kunci}.svg
-const ARAH = (process.argv.length > 2 ? process.argv.slice(2) : fs.readdirSync(DIR).map((f) => (f.match(/^peta-(\d+(?:-t\d+)?)\.svg$/) || [])[1]).filter(Boolean)).sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
+// --peta <id>: peta detail selain Ciantir (assets/ilustrasi/peta-<id>-<arah>.svg → assets/tiles/<id>/<arah>/…)
+const iPeta = process.argv.indexOf("--peta"), ID_PETA = iPeta >= 0 ? process.argv[iPeta + 1] : "ciantir";
+const AWALAN = ID_PETA === "ciantir" ? "peta-" : `peta-${ID_PETA}-`, SUB_TILE = ID_PETA === "ciantir" ? "" : ID_PETA;
+const argArah = process.argv.slice(2).filter((v, i, a) => v !== "--peta" && a[i - 1] !== "--peta");
+const polaArah = new RegExp(`^${AWALAN}(\\d+(?:-t\\d+)?)\\.svg$`);
+const ARAH = (argArah.length ? argArah : fs.readdirSync(DIR).map((f) => (f.match(polaArah) || [])[1]).filter(Boolean)).sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
 if (!ARAH.length) { console.error("Belum ada assets/ilustrasi/peta-*.svg. Jalankan dulu: node tools/gen-ilustrasi.mjs"); process.exit(1); }
 const GEO = JSON.parse(fs.readFileSync(path.join(ROOT, "data/geografi.json"), "utf8"));
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data.js"), "utf8"), ctx);
-const PETA = ctx.window.PETA;
+const VAR = ID_PETA.toUpperCase().replace(/-/g, "_");
+if (ID_PETA !== "ciantir") vm.runInNewContext(fs.readFileSync(path.join(ROOT, `js/data-${ID_PETA}.js`), "utf8"), ctx);
+const PETA = ID_PETA === "ciantir" ? ctx.window.PETA : ctx.window["PETA_" + VAR];
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/iso.js"), "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/tile-pulau.js"), "utf8"), ctx);
-const TP = ctx.window.TILE_PULAU, ISOJS = ctx.window.ISO;
+if (ID_PETA !== "ciantir") vm.runInNewContext(fs.readFileSync(path.join(ROOT, `js/iso-${ID_PETA}.js`), "utf8"), ctx);
+const TP = ctx.window.TILE_PULAU, ISOJS = ID_PETA === "ciantir" ? ctx.window.ISO : ctx.window["ISO_" + VAR];
 const KUALITAS = Number(process.env.QUALITY || 80);
 
 const B = GEO.batasGambar;
@@ -82,8 +90,8 @@ await page("Page.enable");
 // lalu bongkah dipotong menjadi tile 256 px dan di-encode WebP oleh Chrome.
 let total = 0, bytes = 0;
 for (const arah of ARAH) {
-  const OUT = path.join(ROOT, "assets/tiles", String(arah));
-  const svgTeks = fs.readFileSync(path.join(DIR, `peta-${arah}.svg`), "utf8");
+  const OUT = path.join(ROOT, "assets/tiles", SUB_TILE, String(arah));
+  const svgTeks = fs.readFileSync(path.join(DIR, `${AWALAN}${arah}.svg`), "utf8");
   fs.rmSync(OUT, { recursive: true, force: true });
   const muat = await page("Runtime.evaluate", {
     expression: `new Promise(r => {
@@ -97,7 +105,7 @@ for (const arah of ARAH) {
 
   const BONGKAH = 8; // 8×8 tile per bongkah
   // ruang piksel isometrik: piksel = unit × S0 × 2^(z−18) (sama dengan CRS di js/iso.js)
-  const meta = JSON.parse(fs.readFileSync(path.join(DIR, `peta-${arah}.json`), "utf8"));
+  const meta = JSON.parse(fs.readFileSync(path.join(DIR, `${AWALAN}${arah}.json`), "utf8"));
   const polyPulau = PETA.pulau && !meta.zooms ? TP.proyeksi(PETA.pulau, ISOJS, meta.m) : null;
   for (const z of meta.zooms || (polyPulau ? [16, 17, 18, 19, TP.ZOOM] : [16, 17, 18, 19])) { // peta besar: zoom sendiri (lihat peta-sawarna.json)
     const sk = S0 * 2 ** (z - 18);

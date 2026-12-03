@@ -195,6 +195,22 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - **Pop-up unduh**: kartu kecil di bawah, **tidak modal** (peta tetap bisa dipakai). **Layar pembuka**: logo lebih kecil.
 - Mencubit tombol/kartu tidak memperbesar halaman (cubit di peta tetap memperbesar peta).
 
+### 4.18 Peta detail kedua: Tanjung Layar (2 Des 2026, branch eksperimen-1-batulayar)
+- **Satu pintu dengan Pantai Ciantir**: dari pertigaan dekat Pantai Ciantir lurus ke Ciantir, **belok kiri ke Tanjung Layar** (papan arah digambar di pertigaan, pin Akses). Wilayah peta bersambung dengan Ciantir: dari pertigaan ke selatan sampai batu layar (batas dari tangkapan Google Maps pengguna, dirujukkan ke jalan OSM).
+- Gaya sama dengan Ciantir (pulau di atas awan, gambar rumah/warung/gazebo/aktor/mobil/rumput dari pengguna). Baru: **batu layar** (ikon khas, di laut) dan **ayunan kayu** (gambar dari pengguna) di titik survei ayunan; gazebo/saung/bale = gambar gazebo Ciantir.
+- Data: 187 titik survei Google Earth (`data/survei-earth-v2.kml`) → `tools/siapkan-tanjung-layar.py` → `js/data-tanjung-layar.js`. Aturan pin sama dengan Ciantir: warung & penginapan tanpa pin (marker kawasan UMKM `#F8C111` & Penginapan `#21A58E`, pita mengikuti jalan pantai), toilet/musholla/keselamatan/parkir/spot/info = pin, ayunan/gazebo/bale/tempat duduk = ilustrasi saja; "WARUNG?" = warung.
+- **Papan huruf merah "tanjung layar"** (foto pengguna, koordinat 6°59'39.31"S 106°18'25.70"E) digambar di depan batu layar, sejajar garis pantai, dengan papan "LEBAK - BANTEN"; pin Spot Wisata.
+- Titik fasilitas **kedua peta** (toilet, musholla, keselamatan, parkir, akses, spot, ayunan/gazebo) diambil dari ekspor KML terbaru (`data/survei-earth-v2.kml`) dengan aturan bersama `tools/golongan_survei.py`; titik warung & penginapan Ciantir tetap dari survei sebelumnya. **Titik kumpul evakuasi & jalur evakuasi contoh dihapus** (3 Des 2026): lembar keselamatan cukup menyebut "ikuti papan jalur evakuasi".
+- **Laut lebih lebar** (±180 m dari pantai, `lautPulau`): batu layar & karang berada di laut, tidak terpotong tepi pulau. **Hamparan batu karang** (tampak saat surut, pengunjung bisa turun) digambar berkelompok di air dangkal sepanjang ujung tanjung (10–115 m dari pantai), tanpa peselancar/perenang/kapal di atasnya. **Spot Foto Gigi Hiu** (6°59'45.02"S 106°18'31.62"E): ikon deretan karang runcing seperti gigi hiu + pin Spot Wisata.
+- Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
+- Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
+
+### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
+- Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
+- Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).
+- Alur: `node tools/render-tiles.mjs …` → `bash tools/salin-tile.sh` (salin & commit ke repo tile) → `git push` di repo tile. Peta baru yang membuat proyek tile penuh → proyek tile berikutnya.
+- R2 tidak dipakai: tidak punya batas pengeluaran otomatis dan perlu kartu.
+
 ## 5. Peta detail (ilustrasi isometrik)
 
 | Aspek | Ketentuan |

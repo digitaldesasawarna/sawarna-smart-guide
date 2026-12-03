@@ -49,7 +49,7 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 
 ## 5. Skenario penggunaan
 
-1. **Merencanakan dari rumah**: buka tautan → peta besar Sawarna → ketuk ikon Tanjung Layar → baca deskripsi, tiket, waktu terbaik (air surut sore hari) → **Cara ke Sawarna**: pilih "Jakarta" → lihat rute tol, KRL + DAMRI, lama perjalanan & ongkos.
+1. **Merencanakan dari rumah**: buka tautan → peta besar Sawarna → ketuk ikon Tanjung Layar → baca deskripsi, tiket, waktu terbaik (saat air surut) → **Cara ke Sawarna**: pilih "Jakarta" → lihat rute tol, KRL + DAMRI, lama perjalanan & ongkos.
 2. **Tiba di gerbang**: scan QR di Pintu Masuk Ciantir 1 → langsung ke peta detail Ciantir, arah 225° menghadap pantai, berpusat di lokasi QR.
 3. **Mencari makan**: di peta detail, marker kawasan UMKM → zoom masuk → pin warung → info → **WhatsApp** atau **Petunjuk Arah**.
 4. **Mencari penginapan**: marker kawasan Homestay → **"Lihat homestay di VisitSawarna"**.
@@ -124,6 +124,10 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 - Karena fitur offline belum bisa diandalkan, pengunjung bisa mengunduh **gambar peta** (Peta Besar Sawarna & Peta Detail Pantai Ciantir, versi ID & EN) bergaya peta kawasan bernomor: daftar tempat per kawasan, keterangan ikon, nomor darurat, QR ke website, kompas, skala, tanggal pembaruan.
 - Pop-up tawaran unduh muncul sekali per perangkat saat pertama membuka website; tombol unduh selalu ada di header. Peta wisata lain menyusul setelah datanya dikumpulkan.
 
+### F10c — Peta detail Tanjung Layar *(sedang dikerjakan, target rilis 6 Des)*
+- Konsep sama dengan Pantai Ciantir, wilayah bersambung (satu pintu; di pertigaan Ciantir lurus, Tanjung Layar belok kiri). Titik dari survei Google Earth tim KKN.
+- Tiket & parkir sama dengan Ciantir (Rp10.000/orang; mobil Rp25.000, motor gratis). **Jumat–Minggu mobil tidak boleh melewati jembatan gantung** (parkir di Parkir Mobil 1 & 2); hari lain boleh parkir di depan warung/lapang/homestay sesuai arahan. Dari parkir mobil atau Pintu Masuk 1: ±24 menit jalan kaki, ±7 menit motor/ojek (tarif ojek belum diketahui).
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 
@@ -162,7 +166,7 @@ Kolom titik: `id`, `kategori`, `nama`/`nama_en`, `lat`, `lng`, `deskripsi`/`desk
 | Privasi | Tanpa akun & cookie pelacak; nomor WA hanya dengan izin |
 | Brand | Brand kit Sawarna (`brand/`) |
 | Biaya | Gratis dioperasikan setelah KKN (pokdarwis tidak menanggung tagihan rutin selain domain) |
-| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Satu peta detail ±13.500 file (24 tampilan, zoom 16–20), peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
+| Hosting | Cloudflare Pages Free: **maks. 20.000 file**, 25 MiB per file, bandwidth tidak dibatasi. Tile peta kini di proyek Pages terpisah `sawarna-tiles.pages.dev` (repo `sawarna-tiles`, ±18.700 file: Ciantir 24 tampilan + Tanjung Layar 8 tampilan + peta besar); situs utama ±300 file, peta besar ±440 file → bila peta detail bertambah, tile dipindah ke **Cloudflare R2** (gratis 10 GB) atau digabung per tampilan |
 | Repo | Tile tidak terus menambah riwayat git tanpa batas (riwayat saat ini ±380 MB) |
 
 ## 9. Ukuran keberhasilan

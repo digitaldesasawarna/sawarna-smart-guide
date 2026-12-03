@@ -32,14 +32,15 @@ const SITUS = "sawarna-smart-guide.pages.dev";
 
 // ---------------------------------------------------------------- data situs
 const ctx = { window: {} };
-for (const f of ["js/data.js", "js/posisi-survei.js", "js/iso.js", "js/iso-sawarna.js", "js/rute.js", "js/ikon.js", "js/ikon-wisata.js"])
+for (const f of ["js/data.js", "js/posisi-survei.js", "js/iso.js", "js/iso-sawarna.js", "js/rute.js", "js/ikon.js", "js/ikon-wisata.js",
+  "js/data-tanjung-layar.js", "js/posisi-survei-tanjung-layar.js", "js/iso-tanjung-layar.js"])
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
-const { PETA, ISO, ISO_SAWARNA, RUTE } = ctx.window;
+const { PETA, ISO, ISO_SAWARNA, RUTE, PETA_TANJUNG_LAYAR, ISO_TANJUNG_LAYAR } = ctx.window;
 const ikon = ctx.window.ikon, ikonWisata = ctx.window.ikonWisata;
 
 const KATA = {
   id: {
-    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA",
+    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR",
     sub: "Desa Wisata Sawarna · Kec. Bayah, Kab. Lebak, Banten",
     keterangan: "KETERANGAN", darurat: "NOMOR DARURAT", utara: "U",
     kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
@@ -49,7 +50,7 @@ const KATA = {
     kredit: "KKN Desa Sawarna 2026 · Ilustrasi berdasarkan data OpenStreetMap & survei lapangan",
   },
   en: {
-    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP",
+    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP",
     sub: "Sawarna Tourist Village · Bayah, Lebak, Banten",
     keterangan: "LEGEND", darurat: "EMERGENCY NUMBERS", utara: "N",
     kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
@@ -160,17 +161,12 @@ function bingkai(box, ruang = { x: 0, y: 0, w: W, h: PETA_T }) {
 }
 
 // ================================================================ Peta detail Pantai Ciantir
-function petaCiantir(b) {
-  const v = ISO.arah["225"], P = proyektor(ISO, v.m);
-  const pulau = PETA.pulau.map(P);
-  const box = [Math.min(...pulau.map((q) => q[0])) - 25, Math.min(...pulau.map((q) => q[1])) - 18, Math.max(...pulau.map((q) => q[0])) + 25, Math.max(...pulau.map((q) => q[1])) + 105];
-  const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
-  const ke = (ll) => bk.px(P(ll));
-  const t = (id) => PETA.titik.find((x) => x.id === id && !x.contoh && x.aktif !== false) || (id === "pintu-masuk" ? PETA.titik.find((x) => x.id === id) : null);
-  const zU = PETA.zona.find((z) => z.id === "zona-umkm"), zH = PETA.zona.find((z) => z.id === "zona-homestay");
+function petaCiantir(b) { return petaDetail(b, CIANTIR); }
+function petaTanjungLayar(b) { return petaDetail(b, TANJUNG_LAYAR); }
+// konfigurasi tiap peta detail: data, proyeksi, gambar, judul, kelompok daftar bernomor
+const CIANTIR = { PETA, ISO, svg: "assets/ilustrasi/peta-225.svg", judul: "judulCiantir", pusatKompas: [-6.983, 106.3088], kelompok: (zU, zH) => {
   const ciantir = RUTE.tujuan.find((w) => w.id === "ciantir");
-  // kawasan & isinya (urutan = urutan nomor). Pintu Masuk 1: koordinat dari Google Maps kiriman pengguna.
-  const KELOMPOK = [
+  return [
     { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor) · tiket Rp10.000/orang, parkir motor gratis · ke pantai ±4 mnt motor, ±10 mnt jalan kaki", "Ciantir Entrance 1 & ticket booth (motorbikes only) · ticket IDR 10,000/person, free motorbike parking · beach ±4 min by motorbike, ±10 min on foot"]]] },
     { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (satu-satunya akses mobil)", "Ciantir Entrance 2 (only car entrance)"]], ["loket-tiket-pintu-masuk-2", ["Loket Tiket Pintu Masuk 2 · Rp10.000/orang", "Entrance 2 ticket booth · IDR 10,000/person"]], ["parkir-wisata", ["Parkir Mobil 1 · Rp25.000", "Car park 1 · IDR 25,000"]], ["parkir-mobil-2", ["Parkir Mobil 2 · Rp25.000 (keduanya ±8 mnt jalan ke pantai)", "Car park 2 · IDR 25,000 (both ±8 min walk to beach)"]]] },
     { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
@@ -178,7 +174,31 @@ function petaCiantir(b) {
     { nama: ["Pantai", "Beach"], warna: "#DF9232", isi: [[{ ll: ciantir.lokasi }, ["Tulisan \u201cPantai Ciantir\u201d", "\u201cPantai Ciantir\u201d sign"]], ["spot-sunset"]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["masjid"], ["tic"], ["balai-warga"]] },
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista"], ["poskespan"], ["papan-jalur-evakuasi"]] },
-  ];
+  ]; } };
+const TANJUNG_LAYAR = PETA_TANJUNG_LAYAR && { PETA: PETA_TANJUNG_LAYAR, ISO: ISO_TANJUNG_LAYAR, svg: "assets/ilustrasi/peta-tanjung-layar-225.svg", judul: "judulTanjungLayar", pusatKompas: [-6.99, 106.3086],
+  kelompok: (zU, zH) => [
+    { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
+      ["pertigaan-ciantir-tanjung-layar", ["Pertigaan: Ciantir lurus, Tanjung Layar belok kiri (papan arah)", "Junction: Ciantir straight, Tanjung Layar left (sign)"]],
+      ["tempat-parkir-tanjung-layar", ["Parkir · mobil Rp25.000 (Jumat–Minggu mobil parkir di Parkir Mobil 1 & 2), motor gratis", "Parking · car IDR 25,000 (Fri–Sun cars use Car parks 1 & 2), motorbike free"]],
+      ["jalan-turun-ke-batu-layar", ["Jalan turun ke batu layar", "Path down to the sail rocks"]]] },
+    { nama: ["Kawasan UMKM", "Food Stalls"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Warung makan, kopi & jajanan di jalan pantai", "Food, coffee & snack stalls on the beach road"]]] },
+    { nama: ["Kawasan Penginapan", "Homestays"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Penginapan & villa warga", "Village guesthouses & villas"]]] },
+    { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["batu-layar", ["Batu Layar · aman didekati saat surut", "Sail rocks · safe at low tide"]], ["tulisan-tanjung-layar"], ["gigi-hiu", ["Spot Foto Gigi Hiu · didekati saat surut", "Shark Tooth rocks · at low tide"]], ["spot-foto-perahu"], ["spot-foto-pohon-lampu"], ["papan-nama-panorama-beach"]] },
+    { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["papan-informasi-tanjung-layar"], ["musholla"]] },
+    { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista-tanjung-layar"]] },
+  ] };
+
+const dalamLL = (tt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [yi, xi] = poly[i], [yj, xj] = poly[j]; if ((yi > tt.lat) !== (yj > tt.lat) && tt.lng < ((xj - xi) * (tt.lat - yi)) / (yj - yi) + xi) c = !c; } return c; };
+function petaDetail(b, K) {
+  const { PETA, ISO } = K;
+  const v = ISO.arah["225"], P = proyektor(ISO, v.m);
+  const pulau = PETA.pulau.map(P);
+  const box = [Math.min(...pulau.map((q) => q[0])) - 25, Math.min(...pulau.map((q) => q[1])) - 18, Math.max(...pulau.map((q) => q[0])) + 25, Math.max(...pulau.map((q) => q[1])) + 105];
+  const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
+  const ke = (ll) => bk.px(P(ll));
+  const t = (id) => PETA.titik.find((x) => x.id === id && !x.contoh && x.aktif !== false) || (id === "pintu-masuk" ? PETA.titik.find((x) => x.id === id) : null);
+  const zU = PETA.zona.find((z) => z.id === "zona-umkm"), zH = PETA.zona.find((z) => z.id === "zona-homestay");
+  const KELOMPOK = K.kelompok(zU, zH); // kawasan & isinya (urutan = urutan nomor)
   const bi = b === "en" ? 1 : 0;
   let no = 0; const pin = [], kotak = [];
   for (const k of KELOMPOK) {
@@ -196,7 +216,7 @@ function petaCiantir(b) {
   }
   // toilet: ikon (tanpa nomor), yang berdekatan digabung
   const toilet = [];
-  for (const tt of PETA.titik.filter((x) => x.kategori === "dasar" && x.id.startsWith("toilet") && !x.contoh && x.aktif !== false)) {
+  for (const tt of PETA.titik.filter((x) => x.kategori === "dasar" && x.id.startsWith("toilet") && !x.contoh && x.aktif !== false && PETA.pulau.length && dalamLL(x, PETA.pulau))) {
     const [x, y] = ke([tt.lat, tt.lng]);
     if (!toilet.some((q) => Math.hypot(q[0] - x, q[1] - y) < 64)) toilet.push([x, y]);
   }
@@ -217,7 +237,7 @@ function petaCiantir(b) {
       return `<div class="zona-label" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background:${z.warna};color:${teksDi(z.warna)}">${teks}</div>`; }).join("");
   const toiletHtml = toilet.map(([x, y]) => `<div class="pin-ikon" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${ikon("toilet")}</div>`).join("");
   // kompas & skala
-  const c = [-6.983, 106.3088], [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.001, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.001]);
+  const c = K.pusatKompas, [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.001, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.001]);
   const sudut = (Math.atan2(nx - ax, -(ny - ay)) * 180) / Math.PI;
   const pxPerM = (Math.hypot(nx - ax, ny - ay) / 110.6 + Math.hypot(ex - ax, ey - ay) / (111.32 * Math.cos((c[0] * Math.PI) / 180))) / 2;
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
@@ -227,10 +247,10 @@ function petaCiantir(b) {
     <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kHomestay}</li>
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
   </ul></div>`;
-  return { judul: KATA[b].judulCiantir, html: `
-  <div class="peta"><img src="${url("assets/ilustrasi/peta-225.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
+  return { judul: KATA[b][K.judul], html: `
+  <div class="peta"><img src="${url(K.svg)}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
     <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${toiletHtml}${kepala}
-    </div>${judul(KATA[b].judulCiantir, b, skala(pxPerM, 100, b) + kompas(sudut, b))}
+    </div>${judul(KATA[b][K.judul], b, skala(pxPerM, 100, b) + kompas(sudut, b))}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
@@ -301,7 +321,7 @@ await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceSc
 
 fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
-for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna]]) {
+for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : [])]) {
   for (const b of ["id", "en"]) {
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);
