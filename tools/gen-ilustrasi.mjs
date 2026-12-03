@@ -277,7 +277,7 @@ const ids = { rumah: ["r0", "r1", "r2"], rumah2: ["h0"], seng: ["s0"], pondok: [
 defs.push(PG.sprite("r0", "rumah-kecil", 26), PG.sprite("r1", "rumah-gudang", 28), PG.sprite("r2", "rumah-panjang", 24), PG.sprite("h0", "rumah-besar", 30), PG.sprite("s0", "rumah-gudang", 22));
 defs.push(`<g id="papanKesehatan"><ellipse cx="1" cy=".6" rx="4" ry="1.2" fill="#152638" opacity=".25"/><rect x="-.6" y="-14" width="1.2" height="14" fill="#7D8792"/><rect x="-6" y="-24" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#AEB8C1" stroke-width=".6"/><path d="M-1.3 -22h2.6v3.2h3.2v2.6h-3.2v3.2h-2.6v-3.2h-3.2v-2.6h3.2z" fill="#D9353B"/></g>`); // papan pos kesehatan
 defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gazebo", "gazebo", 26), SP.tiangReklame("reklame"), SP.spanduk("spanduk"), SP.papan("papan"));
-defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110)); // pertigaan, ayunan, batu layar
+defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110), SP.gigiHiu("gigihiu")); // pertigaan, ayunan, batu layar, gigi hiu
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
 [0, 1, 2].forEach((i) => [28, 34, 40].forEach((t, j) => { defs.push(PG.sprite(`p${i}_${j}`, PG.POHON[i], t)); ids.pohon.push(`p${i}_${j}`); }));
@@ -341,6 +341,21 @@ for (const [dd, sw, op, dash] of [[210, 3, 0.28, "70 60"], [150, 3.5, 0.38, "90 
 let renda = "";
 for (const [x, y] of along(offset(garisPantai, 18), 7)) renda += `<circle cx="${f1(x + rr(-3, 3))}" cy="${f1(y + rr(-3, 3))}" r="${f1(rr(2, 5))}"/>`;
 L.push(`<g fill="#fff" opacity=".8">${renda}</g>`);
+// hamparan batu karang yang tampak saat surut (Tanjung Layar): batu datar cokelat-abu berlumut di air dangkal, genangan
+// terang di sela-selanya; pengunjung bisa turun ke karang saat surut
+for (const kar of PETA.karang || []) {
+  const poly = pts(kar), Rk = S.makeRng(77);
+  let batu = "", lumut = "", genang = "";
+  const kepadatan = noise(60, 31); // karang berkelompok: bercak padat & celah air
+  for (const [x, y] of poisson(poly, 13, (q) => kepadatan(q) > 0.42)) {
+    const r = Rk.rr(3, 7.5), r2 = r * Rk.rr(0.55, 0.8), a = Rk.rr(0, 180);
+    batu += `<ellipse cx="${f1(x + 1.5)}" cy="${f1(y + 1.2)}" rx="${f1(r)}" ry="${f1(r2)}" transform="rotate(${f1(a)} ${f1(x)} ${f1(y)})" fill="#5E5446" opacity=".45"/>`;
+    batu += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r2)}" transform="rotate(${f1(a)} ${f1(x)} ${f1(y)})" fill="${Rk.pick(["#9A8B76", "#A99A83", "#8E806C", "#B3A58F"])}"/>`;
+    if (Rk.rnd() < 0.45) lumut += `<ellipse cx="${f1(x - r * 0.2)}" cy="${f1(y - r2 * 0.2)}" rx="${f1(r * 0.55)}" ry="${f1(r2 * 0.5)}" fill="#7E9A57" opacity=".7"/>`;
+    if (Rk.rnd() < 0.25) genang += `<ellipse cx="${f1(x + r)}" cy="${f1(y - r2)}" rx="${f1(r * 0.5)}" ry="${f1(r2 * 0.35)}" fill="#D6EEF7" opacity=".8"/>`;
+  }
+  L.push(`<g clip-path="url(#cKarang${f1(poly[0][0])})"><clipPath id="cKarang${f1(poly[0][0])}"><path d="${smooth(poly, true)}"/></clipPath>${batu}${lumut}${genang}</g>`);
+}
 
 // 2. daratan + variasi warna
 const daratD = dz(daratan);
@@ -945,10 +960,15 @@ luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g
     for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < (id === "gazebo" ? 16 : 10)) sprite.splice(i, 1);
     sprite.push({ x: p[0], y: p[1], id, s: k.jenis === "duduk" ? 0.7 : 1 });
   }
+  for (const kar of PETA.karang || []) {
+    const poly = pts(kar);
+    for (const [x, y] of poisson(poly, 46, () => rnd() < 0.4)) spriteLaut.push({ x, y, id: "batu2", s: rr(0.7, 1.1) });
+  }
   for (const k of PETA.landmark || []) {
     const p = P([k.lat, k.lng]);
     for (let i = spriteLaut.length - 1; i >= 0; i--) if (Math.hypot(spriteLaut[i].x - p[0], spriteLaut[i].y - p[1]) < 60) spriteLaut.splice(i, 1);
     if (k.jenis === "batu-layar") spriteLaut.push({ x: p[0], y: p[1], id: "batulayar", s: 1 });
+    if (k.jenis === "gigi-hiu") spriteLaut.push({ x: p[0], y: p[1], id: "gigihiu", s: 1.7 });
   }
 }
 const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kawasan)
@@ -968,7 +988,8 @@ const dasar = L.join("\n") + "\n" + luar.join("\n");
 // ================================================================ pulau di atas awan
 // Hanya wilayah Ciantir (PETA.pulau) yang digambar. Laut di dalam batas dibatasi ±50 m dari garis pantai,
 // lalu pulau diberi tebing tanah menggantung dan dikelilingi awan; di luar pulau gambar transparan (langit dari CSS).
-const LAUT_PULAU = 170; // unit (±95 m) laut yang ikut menjadi bagian pulau
+const karangPoly = (PETA.karang || []).map(pts); // hamparan karang: tanpa peselancar/perenang/kapal di atasnya
+const LAUT_PULAU = PETA.lautPulau || 170; // unit (±95 m) laut yang ikut menjadi bagian pulau; Tanjung Layar lebih lebar (batu layar & gigi hiu di laut)
 const garisLautPulau = offset(garisPantai, LAUT_PULAU);
 const darat50 = [[0, 0], [W, 0], [W, H], [garisLautPulau.at(-1)[0], H], ...garisLautPulau.slice().reverse(), [0, garisLautPulau[0][1]]];
 const titikTerdekat = (g, p) => { let best = g[0], m = Infinity;
@@ -1126,6 +1147,7 @@ for (const a of ARAH) {
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
   for (const o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
+    if (karangPoly.length && /^(selancar|kapal|perahu2|renang\d+|banana)$/.test(o.id) && karangPoly.some((kp) => inside([o.x, o.y], kp))) continue;
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);

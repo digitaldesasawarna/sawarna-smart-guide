@@ -63,6 +63,8 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
     titik.append(t)
 
 batu, pertigaan = GEO["batuLayar"], GEO["pertigaan"]
+# spot foto "Gigi Hiu" (pengguna, 3 Des 2026): 6°59'45.02"S 106°18'31.62"E
+GIGI_HIU = (-6.995839, 106.308783)
 DESKRIPSI = {
     "tempat-parkir-tanjung-layar": ("Parkir mobil Rp25.000 (Senin–Kamis). Jumat–Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2 lalu jalan kaki ±24 menit atau naik ojek ±7 menit. Saat sepi mobil boleh parkir di depan warung. Motor gratis.",
                                     "Car parking IDR 25,000 (Monday–Thursday). Friday–Sunday cars may not cross the suspension bridge: park at Car parks 1 & 2, then walk about 24 minutes or take an ojek (about 7 minutes). When it is quiet cars may park in front of the stalls. Motorbikes free."),
@@ -78,6 +80,9 @@ for t in titik:
     if t["id"] in DESKRIPSI: t["deskripsi"], t["deskripsi_en"] = DESKRIPSI[t["id"]]
 # titik tambahan (bukan dari survei)
 titik += [
+    {"id": "gigi-hiu", "kategori": "spot", "nama": "Spot Foto Gigi Hiu", "nama_en": "Shark Tooth rocks photo spot", "lat": GIGI_HIU[0], "lng": GIGI_HIU[1], "aktif": True,
+     "deskripsi": "Deretan batu karang runcing menyerupai gigi hiu. Bisa didekati lewat hamparan karang saat air surut; hati-hati licin dan jangan mendekat saat pasang atau ombak besar.",
+     "deskripsi_en": "A row of sharp rocks shaped like shark teeth. Reachable across the reef flats at low tide; mind the slippery rocks and stay away at high tide or in big waves."},
     {"id": "batu-layar", "kategori": "spot", "nama": "Batu Layar (Tanjung Layar)", "nama_en": "Sail rocks (Tanjung Layar)", "lat": batu[0], "lng": batu[1], "aktif": True,
      "deskripsi": "Dua batu karang besar menyerupai layar kapal, ikon Sawarna. Paling aman didekati sore hari saat air laut surut; jangan mendekat saat pasang.",
      "deskripsi_en": "Two huge rocks shaped like a ship's sails, Sawarna's icon. Safest to approach in the late afternoon at low tide; stay away at high tide."},
@@ -160,6 +165,9 @@ def potong(line, lat_utara, lat_selatan):
 jalan = GEO["jalur"]
 selatan_warung = min(p[0] for p in warung) - 0.0001
 zU = pita(potong(jalan, SELATAN_CIANTIR, selatan_warung), 25, -25)
+# hamparan batu karang yang tampak saat surut: pita di laut sepanjang pantai ujung tanjung (12–150 m dari garis pantai)
+pantai_ujung = [q for q in GEO["pantaiLaut"] if q[0] < -6.9925 and q[1] < 106.3105]
+KARANG = pita(pantai_ujung, -10, -115)
 zH = pita(potong(jalan, SELATAN_CIANTIR, min(p[0] for p in inap) - 0.0001), 60, 25)
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
 
@@ -176,7 +184,10 @@ data = {
     "jalur": {"nama": "Jalur dari pertigaan Ciantir ke Tanjung Layar", "nama_en": "Route from the Ciantir junction to Tanjung Layar", "koordinat": GEO["jalur"]},
     "dekorasi": dekorasi + [{"jenis": "papan-arah", "lat": round(pertigaan[0] + 0.00004, 6), "lng": round(pertigaan[1] - 0.00006, 6)}],
     "geografi": {"pantaiLaut": GEO["pantaiLaut"], "pantaiDalam": GEO["pantaiDalam"], "selatan": -6.9985},
-    "landmark": [{"jenis": "batu-layar", "lat": batu[0], "lng": batu[1]}],
+    "landmark": [{"jenis": "batu-layar", "lat": batu[0], "lng": batu[1]}, {"jenis": "gigi-hiu", "lat": GIGI_HIU[0], "lng": GIGI_HIU[1]}],
+    # laut lebih lebar (±180 m): batu layar & gigi hiu berada di laut, di luar pita laut bawaan ±95 m
+    "lautPulau": 330,
+    "karang": [KARANG],
     "tulisan": [{"lat": TULISAN[0], "lng": TULISAN[1], "teks": "tanjung layar", "subteks": "LEBAK - BANTEN", "panjang": 38, "lebar": 15}],
     "titik": titik,
 }
@@ -195,7 +206,7 @@ js = f"""/*
       sorot: {json.dumps(batu)}, sorotZoom: 18.25, // animasi pembuka: ke batu layar
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Tanjung Layar. ", en: "Hello, I found {{nama}} on the Tanjung Layar map. " }},
     }}),
-    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl2" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl3" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Tanjung Layar", teks_en: "Tanjung Layar", lokasi: {json.dumps(batu)}, tipe: "alam", zoomMin: 17 }},
     ],

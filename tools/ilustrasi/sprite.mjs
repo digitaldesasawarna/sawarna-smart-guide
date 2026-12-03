@@ -126,6 +126,22 @@ export const papan = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="8" ry="1
   <path d="M-6 0V-12M6 0V-12" stroke="#5C6773" stroke-width="1.2"/>
   <rect x="-9" y="-21" width="18" height="10" fill="#F7F8F9" stroke="#5C6773" stroke-width=".8"/>
   <path d="M-6.5 -18H6.5M-6.5 -15.6H4M-6.5 -13.4H5.2" stroke="#3F6DA6" stroke-width=".9"/></g>`;
+// karang "Gigi Hiu" (spot foto Tanjung Layar, 3 Des 2026): deretan batu karang runcing seperti gigi hiu, berdiri di air
+// dangkal dengan buih di kakinya. Tiap gigi: sisi terang (kiri) + sisi bayang (kanan) + lumut hijau di pangkal.
+export function gigiHiu(id) {
+  const gigi = [[-13, 15, 5.5], [-6, 24, 6.5], [2, 30, 7], [10, 21, 6], [17, 13, 5]]; // [x, tinggi, lebar setengah]
+  let s = `<ellipse cx="2" cy="1.5" rx="24" ry="5.5" fill="#152638" opacity=".18"/>`;
+  s += `<ellipse cx="2" cy=".5" rx="23" ry="5" fill="#fff" opacity=".75"/><ellipse cx="2" cy=".5" rx="19" ry="3.6" fill="#8C7E6B"/>`;
+  for (const [x, t, w] of gigi) {
+    const puncak = `${x + w * 0.15} ${-t}`;
+    s += `<path d="M${x - w} 0L${puncak}L${x + w * 0.15} 0Z" fill="#B9AC98"/>`;          // sisi terang
+    s += `<path d="M${x + w * 0.15} 0L${puncak}L${x + w} 0Z" fill="#7D6F5C"/>`;          // sisi bayang
+    s += `<path d="M${x - w * 0.55} ${-t * 0.45}L${x + w * 0.05} ${-t * 0.78}M${x + w * 0.4} ${-t * 0.3}L${x + w * 0.2} ${-t * 0.62}" stroke="#5F5444" stroke-width=".6" opacity=".7"/>`;
+    s += `<path d="M${x - w} 0Q${x} ${-t * 0.12} ${x + w} 0Z" fill="#7E9A57" opacity=".85"/>`; // lumut di pangkal
+  }
+  s += `<path d="M-22 1.5Q-12 4 2 3.5T26 1.5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".9"/>`;
+  return `<g id="${id}">${s}</g>`;
+}
 // papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah
 export const papanArah = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="6" ry="1.5" fill="#152638" opacity=".28"/>
   <path d="M0 0V-24" stroke="#7A5634" stroke-width="1.6"/>
