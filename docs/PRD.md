@@ -130,7 +130,7 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 
 ### F10d — Peta detail Pantai Legon Pari *(sedang dikerjakan, branch eksperimen-1-legonpari)*
 - Konsep sama dengan Pantai Ciantir. Wilayah dari gang masuk/parkir mobil sampai Karang Taraje; **Karang Beureum & Karang Taraje** masuk ruang lingkup sebagai spot wisata (juga di peta besar). Titik dari survei Google Earth tim KKN.
-- Warung & penginapan pin kecil per tempat. Animasi pembuka ke gapura; ikon khas perahu nelayan.
+- Warung & penginapan pin kecil per tempat. Animasi pembuka ke pintu awal masuk (gang gerbang awal); ikon khas perahu nelayan.
 - Akses: mobil parkir di lapangan sebelum Jembatan Cisawarna (jembatan hanya motor & pejalan kaki). Dari gang gerbang awal ±22 menit jalan kaki / ±8 menit motor; dari parkir mobil ±18 / ±6 menit; jalur naik-turun. Tiket Rp10.000/orang, parkir mobil Rp25.000, motor gratis kecuali libur panjang. Tarif ojek belum diketahui.
 
 ### F11 — Data dari Google Sheets *(belum)*

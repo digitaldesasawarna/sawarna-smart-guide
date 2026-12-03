@@ -14,7 +14,7 @@ Aturan (pengguna, 4 Des 2026):
   - warung & penginapan: pin KECIL per tempat (bukan hanya kawasan); kawasan UMKM tetap diwarnai
   - toilet, musholla, keselamatan, parkir, akses, info, spot = pin biasa
   - "Penanda letak tanpa judul" & "Tanda Titik Kumpul" dihapus; "Tempat Minum2" = UMKM; bendera merah dilewati
-  - animasi pembuka ke pintu masuk (gapura); ikon khas = perahu nelayan
+  - animasi pembuka ke pintu awal masuk (gang gerbang awal); ikon khas = perahu nelayan
 """
 import heapq, json, math, pathlib, re, sys
 
@@ -218,7 +218,7 @@ js = f"""/*
     config: Object.assign({{}}, C.config, {{
       id: "legon-pari", judul: "Pantai Legon Pari", judul_en: "Legon Pari Beach",
       pusat: {json.dumps(tengah([(t['lat'], t['lng']) for t in titik]))},
-      sorot: {json.dumps(GEO["gapura"])}, sorotZoom: 18.25, // animasi pembuka: ke pintu masuk (gapura)
+      sorot: {json.dumps(GEO["gangMasuk"])}, sorotZoom: 18.25, // animasi pembuka: ke pintu awal masuk (gang gerbang awal)
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Legon Pari. ", en: "Hello, I found {{nama}} on the Legon Pari Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek

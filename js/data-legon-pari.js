@@ -10,7 +10,7 @@
     config: Object.assign({}, C.config, {
       id: "legon-pari", judul: "Pantai Legon Pari", judul_en: "Legon Pari Beach",
       pusat: [-6.987298, 106.323331],
-      sorot: [-6.98218, 106.31654], sorotZoom: 18.25, // animasi pembuka: ke pintu masuk (gapura)
+      sorot: [-6.979661, 106.31518], sorotZoom: 18.25, // animasi pembuka: ke pintu awal masuk (gang gerbang awal)
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Pantai Legon Pari. ", en: "Hello, I found {nama} on the Legon Pari Beach map. " },
     }),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
