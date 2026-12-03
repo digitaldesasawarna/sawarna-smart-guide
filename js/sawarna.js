@@ -84,7 +84,7 @@
       <div class="kt-isi">
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
-        ${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtWaktu"), d(w, "waktu"))}
+        ${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtParkir"), d(w, "parkir"))}${info(t("rtWaktu"), d(w, "waktu"))}
         <div class="kt-aksi ktw-aksi">
           <a class="tombol utama" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
           <button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>
@@ -93,13 +93,19 @@
       </div>
     </article>`;
   }
+  // geserIkon [dx, dy]: ikon tampil bergeser dari lokasinya (wisata yang sangat berdekatan), dihubungkan garis penunjuk
+  function htmlIkon(w, nama) {
+    const [gx, gy] = w.geserIkon || [0, 0];
+    const garis = gx || gy ? `<span class="iw-garis" style="width:calc(${Math.hypot(gx, gy).toFixed(1)}px * max(var(--skala-iw, 1), .85));rotate:${(Math.atan2(gy, gx) * 180 / Math.PI).toFixed(1)}deg"></span><span class="iw-titik"></span>` : "";
+    return `${garis}<div class="iw"${gx || gy ? ` style="--gx:${gx}px;--gy:${gy}px"` : ""}>${window.ikonWisata(w.id)}<span class="iw-nama">${esc(nama)}</span></div>`;
+  }
   function buatIkon() {
     lapisIkon.clearLayers();
     for (const w of wisata) {
       const nama = d(w, "nama");
       const mk = L.marker(w.lokasi, {
         title: nama, alt: nama, riseOnHover: true, keyboard: true,
-        icon: L.divIcon({ className: "pin-wisata", iconSize: [0, 0], html: `<div class="iw">${window.ikonWisata(w.id)}<span class="iw-nama">${esc(nama)}</span></div>` }),
+        icon: L.divIcon({ className: "pin-wisata", iconSize: [0, 0], html: htmlIkon(w, nama) }),
       }).bindPopup(() => kartuWisata(w), opsiPopup);
       // dipasang sebelum addTo agar peristiwa "add" pertama ikut tertangkap (label aksesibel & keyboard)
       mk.on("add", () => {
