@@ -10,7 +10,7 @@
   const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "9"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "10"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";

@@ -49,7 +49,7 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 
 ## 5. Skenario penggunaan
 
-1. **Merencanakan dari rumah**: buka tautan → peta besar Sawarna → ketuk ikon Tanjung Layar → baca deskripsi, tiket, waktu terbaik (air surut sore hari) → **Cara ke Sawarna**: pilih "Jakarta" → lihat rute tol, KRL + DAMRI, lama perjalanan & ongkos.
+1. **Merencanakan dari rumah**: buka tautan → peta besar Sawarna → ketuk ikon Tanjung Layar → baca deskripsi, tiket, waktu terbaik (saat air surut) → **Cara ke Sawarna**: pilih "Jakarta" → lihat rute tol, KRL + DAMRI, lama perjalanan & ongkos.
 2. **Tiba di gerbang**: scan QR di Pintu Masuk Ciantir 1 → langsung ke peta detail Ciantir, arah 225° menghadap pantai, berpusat di lokasi QR.
 3. **Mencari makan**: di peta detail, marker kawasan UMKM → zoom masuk → pin warung → info → **WhatsApp** atau **Petunjuk Arah**.
 4. **Mencari penginapan**: marker kawasan Homestay → **"Lihat homestay di VisitSawarna"**.
