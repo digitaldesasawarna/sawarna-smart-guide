@@ -198,6 +198,9 @@ data = {
                  "sawah": [], "sawahUtara": [], "hutan": [], "lapangan": []},
     "tutupan": "data/tutupan-legon-pari.json",
     "landmark": [{"jenis": "perahu-nelayan", "lat": GEO["perahu"][0], "lng": GEO["perahu"][1]}],
+    "jalurTerlihat": True,  # pohon yang menutupi jalur gang → pantai disingkirkan per arah pandang (agar mudah dibaca)
+    "warnaJembatan": ["#D8402F", "#8F2118"],
+    "pinDiJembatan": "jembatan-cisawarna",  # pin jembatan ditaruh di atas jembatan merah yang digambar  # Jembatan Cisawarna merah (batas mobil, hanya motor & pejalan kaki)
     "kapalNelayan": True,  # kapal & perahu memakai gambar kapal nelayan dari pengguna (tools/ilustrasi/gambar/nelayan*.png)
     "lautPulau": 560,  # teluk ±500 m: laut di dalam pulau cukup lebar agar seluruh teluk ikut tergambar
     "karang": [k for k in KARANG if len(k) >= 6],
@@ -219,7 +222,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Legon Pari. ", en: "Hello, I found {{nama}} on the Legon Pari Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp1" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp2" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Teluk Legon Pari", teks_en: "Legon Pari Bay", lokasi: [-6.9893, 106.3236], tipe: "alam", zoomMin: 16.5 }},
       {{ teks: "Karang Taraje", teks_en: "Karang Taraje", lokasi: {json.dumps(GEO["karangTaraje"])}, tipe: "alam", zoomMin: 17.25 }},
