@@ -13,7 +13,7 @@
       sorot: [-6.99478, 106.306461], sorotZoom: 18.25, // animasi pembuka: ke batu layar
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Tanjung Layar. ", en: "Hello, I found {nama} on the Tanjung Layar map. " },
     }),
-    ilustrasi: { tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{arah}/{z}/{x}/{y}.webp?v=tl3" }, // awalan: js/tile-dasar.js
+    ilustrasi: { tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{arah}/{z}/{x}/{y}.webp?v=tl4" }, // awalan: js/tile-dasar.js
     label: [
       { teks: "Tanjung Layar", teks_en: "Tanjung Layar", lokasi: [-6.99478, 106.306461], tipe: "alam", zoomMin: 17 },
     ],

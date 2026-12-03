@@ -322,7 +322,9 @@ const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
 const { sessionId } = await cdp("Target.attachToTarget", { targetId, flatten: true });
 const page = (m, p) => cdp(m, p, sessionId);
 await page("Page.enable");
-await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
+// tata letak 4000×2667 dipotret 1,5× → JPG 6000×4000 px (tajam di-zoom di HP & cetak A3)
+const SKALA_FOTO = Number(process.env.SKALA || 1.5);
+await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: SKALA_FOTO, mobile: false });
 
 fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
