@@ -161,7 +161,11 @@ window.RUTE = {
       deskripsi_en: "A calmer bay east of Sawarna where fishing boats moor, with lovely views of the bay and its reefs.",
       akses: "Hanya motor, lewat jalan setapak semen yang sempit dan menanjak di sela rumah warga. Mobil parkir di luar (pemancingan/jalan utama), lalu jalan kaki ±1,5–2 km (30–45 menit). Jembatan semen aksesnya kadang sedang diperbaiki.",
       akses_en: "Motorbikes only, along a narrow, steep concrete path between houses. Cars park outside (fishing pond/main road), then walk about 1.5–2 km (30–45 min). The concrete access bridge is sometimes under repair.",
-      parkir: "", tiket: "Rp10.000/orang, tiket terusan desa, dibayar di pos gerbang utama desa.", tiket_en: "IDR 10,000/person, village combined ticket, paid at the main village gate.",
+      // tiket & parkir dari tim KKN (4 Des 2026)
+      parkir: "Motor biasanya tidak dikenai biaya parkir; saat libur panjang (Lebaran dan libur lainnya) motor dikenai biaya parkir.",
+      parkir_en: "Motorbikes usually park free; during long holidays (Eid and other holidays) motorbikes pay a parking fee.",
+      parkirSingkat: "Motor gratis (bayar saat libur panjang)", parkirSingkat_en: "Motorbike free (fee on long holidays)",
+      tiket: "Rp10.000/orang.", tiket_en: "IDR 10,000/person.",
       waktu: "", keamanan: "Jalur licin saat hujan dan banyak semen berlumut; kurang disarankan untuk lansia.", keamanan_en: "Slippery when it rains, with mossy concrete; not recommended for older visitors.",
       sinyal: "Sinyal sangat lemah, sering tidak ada. Simpan peta/rute sebelum berangkat.", sinyal_en: "Very weak or no signal. Save maps/routes before you go.",
     },
@@ -171,8 +175,9 @@ window.RUTE = {
       deskripsi_en: "A beach with a sea cave in the cliffs that you can explore at low tide.",
       akses: "Mobil dan motor bisa sampai parkir dekat lokasi di tepi jalan raya Sawarna–Bayah; lalu jalan kaki 3–5 menit.",
       akses_en: "Cars and motorbikes can reach the car park by the Sawarna–Bayah main road; then a 3–5 minute walk.",
-      parkir: "Motor Rp3.000–5.000 · mobil Rp25.000.", parkir_en: "Motorbike IDR 3,000–5,000 · car IDR 25,000.",
-      tiket: "Rp10.000/orang, dibayar di pos masuk Goa Langir.", tiket_en: "IDR 10,000/person, paid at the Goa Langir entrance.",
+      // tiket & parkir dari tim KKN (4 Des 2026)
+      parkir: "Mobil Rp25.000 · motor Rp5.000 · mikrobus Rp50.000 · bus Rp100.000.", parkir_en: "Car IDR 25,000 · motorbike IDR 5,000 · minibus IDR 50,000 · bus IDR 100,000.",
+      tiket: "Rp10.000/orang, dibayar di pos masuk Goa Langir. Camping Rp35.000.", tiket_en: "IDR 10,000/person, paid at the Goa Langir entrance. Camping IDR 35,000.",
       waktu: "Bibir pantai dan mulut goa hanya aman dijelajahi saat air surut; saat pasang tinggi ombak bisa sampai ke dinding tebing.",
       waktu_en: "The shore and cave mouth are only safe to explore at low tide; at high tide waves can reach the cliff wall.",
       keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
@@ -184,10 +189,25 @@ window.RUTE = {
       deskripsi_en: "A beach of big rocks and crashing waves, right by the Sawarna–Bayah road.",
       akses: "Mobil dan motor bisa sampai parkir dekat lokasi di tepi jalan raya Sawarna–Bayah; lalu jalan kaki 3–5 menit.",
       akses_en: "Cars and motorbikes can reach the car park by the Sawarna–Bayah main road; then a 3–5 minute walk.",
-      parkir: "Motor Rp3.000–5.000 · mobil Rp25.000.", parkir_en: "Motorbike IDR 3,000–5,000 · car IDR 25,000.",
-      tiket: "Rp20.000/orang (dikelola Perhutani, bukan desa).", tiket_en: "IDR 20,000/person (managed by Perhutani, not the village).",
+      // tiket & parkir dari tim KKN (4 Des 2026): satu pintu dengan Jembatan Tanjung Beruk
+      parkir: "Mobil Rp5.000 · motor Rp3.000.", parkir_en: "Car IDR 5,000 · motorbike IDR 3,000.",
+      tiket: "Rp20.000/orang, satu tiket dengan Jembatan Tanjung Beruk (satu pintu masuk).", tiket_en: "IDR 20,000/person, one ticket with Tanjung Beruk Bridge (same entrance).",
       waktu: "", keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
       sinyal: "",
+    },
+    {
+      // titik "Tanda Welcome Jembatan Beruk" dari survei KML (tim KKN); di luar cakupan utama, dimasukkan karena satu pintu dengan Karang Bokor
+      id: "tanjung-beruk", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977467, 106.279532],
+      geserIkon: [-100, 95], // px (skala 1): ikon digeser + garis penunjuk, agar tidak menimpa Karang Bokor (±100 m)
+      geserGambar: [105, 349], // sama untuk peta unduhan JPG (px tata letak 4000×2667)
+      deskripsi: "Jembatan di kawasan Tanjung Beruk, bersebelahan dengan Pantai Karang Bokor dan satu pintu masuk dengannya.",
+      deskripsi_en: "A bridge in the Tanjung Beruk area, right next to Karang Bokor Beach and sharing its entrance.",
+      akses: "Satu pintu dengan Pantai Karang Bokor: masuk dan parkir di Karang Bokor (tepi jalan raya Sawarna–Bayah), lalu jalan kaki ke jembatan.",
+      akses_en: "Same entrance as Karang Bokor Beach: enter and park at Karang Bokor (by the Sawarna–Bayah road), then walk to the bridge.",
+      parkir: "Mobil Rp5.000 · motor Rp3.000 (parkir Karang Bokor).", parkir_en: "Car IDR 5,000 · motorbike IDR 3,000 (Karang Bokor parking).",
+      parkirSingkat: "Mobil Rp5.000 · motor Rp3.000", parkirSingkat_en: "Car IDR 5,000 · motorbike IDR 3,000",
+      tiket: "Rp20.000/orang, satu tiket dengan Pantai Karang Bokor.", tiket_en: "IDR 20,000/person, one ticket with Karang Bokor Beach.",
+      waktu: "", keamanan: "", sinyal: "",
     },
   ],
 };

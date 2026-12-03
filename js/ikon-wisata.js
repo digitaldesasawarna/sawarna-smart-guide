@@ -37,6 +37,14 @@
       <path d="M18 78q-4-18 12-26q20-10 40 0q16 8 12 26z" fill="#8F7E6C" ${G}/><path d="M24 56q18-10 34-2" stroke="#ADA08C" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M30 52q10-8 22-6q8 0 14 6" stroke="#5E9A45" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M80 70q8-14 4-26q8 10 6 26zM84 60q6-6 10-4q-4 6-10 4z" fill="#fff" opacity=".95"/><circle cx="76" cy="50" r="2.4" fill="#fff"/><circle cx="88" cy="46" r="1.8" fill="#fff"/>`,
+    // jembatan melengkung di atas teluk berkarang (Tanjung Beruk)
+    "tanjung-beruk": `${laut(76, 44, 15)}${ombak(78)}
+      <path d="M8 74q-2-12 10-14q8 0 10 14z" fill="#8F7E6C" ${G}/><path d="M72 74q2-14 12-14q10 2 8 14z" fill="#8F7E6C" ${G}/>
+      <path d="M14 60q36-30 72 0" stroke="#C0603F" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M14 60q36-24 72 0" stroke="#E07A52" stroke-width="2.4" fill="none"/>
+      <path d="M26 51v12M38 45v18M50 43v20M62 45v18M74 51v12" stroke="#5C4538" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 63q38-22 76 0" stroke="#7A5A42" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M44 32q6-8 12 0M52 26q4-5 8 0" stroke="#5E9A45" stroke-width="3" fill="none" stroke-linecap="round"/>`,
   };
   window.ikonWisata = (id) => `<svg class="iw-svg" viewBox="0 0 100 100" aria-hidden="true">${IKON[id] || IKON.ciantir}</svg>`;
 })();
