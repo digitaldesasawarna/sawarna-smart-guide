@@ -196,10 +196,11 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      // titik "Tanda Welcome Jembatan Beruk" dari survei KML (tim KKN); di luar cakupan utama, dimasukkan karena satu pintu dengan Karang Bokor
-      id: "tanjung-beruk", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977467, 106.279532],
-      geserIkon: [-100, 95], // px (skala 1): ikon digeser + garis penunjuk, agar tidak menimpa Karang Bokor (±100 m)
-      geserGambar: [105, 349], // sama untuk peta unduhan JPG (px tata letak 4000×2667)
+      // lokasi Tanjung Beruk dari Google Maps (4 Des 2026), ±650 m barat laut Karang Bokor; di luar cakupan utama,
+      // dimasukkan karena satu pintu dengan Karang Bokor
+      id: "tanjung-beruk", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.976225, 106.274278],
+      geserIkon: [150, -30], // px (skala 1): saat peta jauh ikon digeser + garis penunjuk agar tidak menimpa Karang Bokor
+      geserGambar: [0, 0], // peta unduhan JPG: cukup jarak, tidak perlu digeser
       deskripsi: "Jembatan di kawasan Tanjung Beruk, bersebelahan dengan Pantai Karang Bokor dan satu pintu masuk dengannya.",
       deskripsi_en: "A bridge in the Tanjung Beruk area, right next to Karang Bokor Beach and sharing its entrance.",
       akses: "Satu pintu dengan Pantai Karang Bokor: masuk dan parkir di Karang Bokor (tepi jalan raya Sawarna–Bayah), lalu jalan kaki ke jembatan.",
