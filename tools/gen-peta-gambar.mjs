@@ -43,7 +43,7 @@ const KATA = {
     judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR",
     sub: "Desa Wisata Sawarna · Kec. Bayah, Kab. Lebak, Banten",
     keterangan: "KETERANGAN", darurat: "NOMOR DARURAT", utara: "U",
-    kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
+    catatanWarung: "Beberapa warung juga menyediakan <b>toilet</b> dan <b>musholla</b> untuk pengunjung.", kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
     kJalan: "Jalan & jalur ke pantai", kWisata: "Objek wisata (lihat daftar)", kSkala: "Skala perkiraan",
     nDarurat: [["112", "Panggilan darurat"], ["115", "Basarnas · SAR laut & penjaga pantai"], ["119", "Ambulans · layanan kesehatan"], ["110", "Polisi"]],
     qr: "Peta interaktif & info terbaru", tiket: "Tiket", parkir: "Parkir", waktu: "Waktu terbaik",
@@ -53,7 +53,7 @@ const KATA = {
     judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP",
     sub: "Sawarna Tourist Village · Bayah, Lebak, Banten",
     keterangan: "LEGEND", darurat: "EMERGENCY NUMBERS", utara: "N",
-    kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
+    catatanWarung: "Some food stalls also provide a <b>toilet</b> and a <b>prayer room</b> for visitors.", kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
     kJalan: "Roads & paths to the beach", kWisata: "Attraction (see list)", kSkala: "Approximate scale",
     nDarurat: [["112", "Emergency"], ["115", "Basarnas · sea rescue & lifeguards"], ["119", "Ambulance · medical help"], ["110", "Police"]],
     qr: "Interactive map & latest info", tiket: "Ticket", parkir: "Parking", waktu: "Best time",
@@ -101,6 +101,10 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .kotak li b{flex:none;min-width:44px;height:44px;border-radius:50%;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin-top:-4px}
 .kotak li span small{display:block;font-weight:500;font-size:25px;color:#4A5D72;margin-top:4px}
 .ket{width:560px;flex:none}
+.catatan{margin:auto 18px 18px;padding:14px 16px;border-radius:14px;background:#EEF4FB;color:#244A7A;font-size:24px;font-weight:600;line-height:1.3;display:flex;gap:12px;align-items:flex-start}
+.catatan .ikon2{flex:none;display:flex;gap:4px;margin-top:2px}
+.catatan .ikon2 span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.catatan .ikon2 svg{width:22px;height:22px;stroke-width:2.2}
 .ket h2{background:#5B6B7D}
 .ket li{align-items:center}
 .ket i{flex:none;width:56px;height:44px;display:flex;align-items:center;justify-content:center}
@@ -246,7 +250,8 @@ function petaDetail(b, K) {
     <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zU.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kUmkm}</li>
     <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kHomestay}</li>
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
-  </ul></div>`;
+  </ul>
+  <p class="catatan"><span class="ikon2"><span style="background:#6B7A8F">${ikon("toilet")}</span><span style="background:#7A7F22">${ikon("masjid")}</span></span><span>${KATA[b].catatanWarung}</span></p></div>`; // berlaku untuk semua peta detail
   return { judul: KATA[b][K.judul], html: `
   <div class="peta"><img src="${url(K.svg)}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
     <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${toiletHtml}${kepala}
