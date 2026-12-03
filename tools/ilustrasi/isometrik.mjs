@@ -222,7 +222,7 @@ function panggung(g, P, kt) {
 }
 
 /*
- * Tulisan "PANTAI CIANTIR" (foto Street View): pelataran bertepi biru, dinding batu kali di tepi g.belakang
+ * Tulisan "PANTAI CIANTIR" (foto Street View) atau g.teks (mis. "tanjung layar", papan g.subteks "LEBAK - BANTEN"): pelataran bertepi biru, dinding batu kali di tepi g.belakang
  * dengan papan "DESA SAWARNA", dan huruf merah besar berdiri di atas dinding. Huruf digambar di bidang dinding
  * (ikut perspektif isometrik) dan selalu terbaca dari kiri ke kanan.
  */
@@ -246,8 +246,8 @@ function papanNama(g, P, kt) {
   const sk = pj / 100; // teks digambar di ruang 100 unit sepanjang dinding
   const bidang = (x0, y0) => `matrix(${f1(ux / 100 * 100) / 100} ${f1(uy / 100 * 100) / 100} 0 1 ${f1(x0)} ${f1(y0)})`;
   void sk;
-  const huruf = (dx, dy, warna) => `<text transform="${bidang(A[0] + dx, A[1] - hp - hd + dy)}" x="50" y="0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="${f1(hh * 1.25)}" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" fill="${warna}">PANTAI CIANTIR</text>`;
-  const papan = `<g transform="${bidang(A[0], A[1] - hp - hd * 0.45)}"><rect x="38" y="-2.2" width="24" height="3.4" fill="#fff" stroke="#3F6FB5" stroke-width=".5"/><text x="50" y=".5" font-family="Arial, Helvetica, sans-serif" font-size="2.2" font-weight="700" text-anchor="middle" fill="#3F6FB5">DESA SAWARNA</text></g>`;
+  const huruf = (dx, dy, warna) => `<text transform="${bidang(A[0] + dx, A[1] - hp - hd + dy)}" x="50" y="0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="${f1(hh * 1.25)}" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" fill="${warna}">${g.teks || "PANTAI CIANTIR"}</text>`;
+  const papan = `<g transform="${bidang(A[0], A[1] - hp - hd * 0.45)}"><rect x="38" y="-2.2" width="24" height="3.4" fill="#fff" stroke="#3F6FB5" stroke-width=".5"/><text x="50" y=".5" font-family="Arial, Helvetica, sans-serif" font-size="2.2" font-weight="700" text-anchor="middle" fill="#3F6FB5">${g.subteks || "DESA SAWARNA"}</text></g>`;
   s += dinding + papan + huruf(1.2, 0.8, "#A8323B") + huruf(0, 0, "#E5525C");
   return s;
 }

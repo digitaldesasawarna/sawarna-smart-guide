@@ -445,7 +445,7 @@
         <ul class="bendera-daftar">${k.bendera.map((b) => `<li>${bendera(b.warna)}<p><b>${esc(d(b, "nama"))}</b><span>${esc(d(b, "arti"))}</span></p></li>`).join("")}</ul></section>
       <section class="aman-bagian"><h3>${t("arusJudul")}</h3><p class="aman-info">${esc(d(k, "arusBalik"))}</p></section>
       ${k.evakuasi ? `<section class="aman-bagian"><h3>${t("evakuasiJudul")}</h3><p>${esc(d(k.evakuasi, "teks"))}</p>
-        <button type="button" class="tombol-teks" id="btn-evak">${ikon("lari")}<span>${t("tunjukkan")}</span></button></section>` : ""}
+        ${k.evakuasi.jalur ? `<button type="button" class="tombol-teks" id="btn-evak">${ikon("lari")}<span>${t("tunjukkan")}</span></button>` : ""}</section>` : ""}
       <section class="aman-bagian"><h3>${t("nomorJudul")}</h3>
         <ul class="nomor-daftar">${k.nomor.map((n) => `<li><p class="nm"><b>${esc(d(n, "nama"))}</b><span>${n.nomor ? esc(n.nomor) : t("nomorMenyusul")}</span></p>${
           n.nomor ? `<a href="tel:${esc(n.nomor)}" aria-label="${esc(t("telepon", { x: d(n, "nama") }))}">${ikon("telepon")}</a>` : `<span class="kosong" aria-hidden="true">${ikon("telepon")}</span>`}</li>`).join("")}</ul></section>`;
@@ -584,7 +584,7 @@
     $("pa-rute").innerHTML = `${ikon("bus")}<span>${t("caraKeSawarna")}</span>`;
     $("pa-awal").innerHTML = `${ikon("kompas")}<span>${t("tampilanAwal")}</span>`;
     if (dlgRute.open) buatRute();
-    if (map.hasLayer(lapisEvak) && keselamatan.evakuasi) gambarEvakuasi();
+    if (map.hasLayer(lapisEvak) && keselamatan.evakuasi?.jalur) gambarEvakuasi();
   }
   document.querySelector(".bahasa").addEventListener("click", (e) => {
     const b = e.target.closest("[data-bahasa]");

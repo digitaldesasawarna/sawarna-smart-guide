@@ -35,32 +35,9 @@ def rapi(nama):
     n = " ".join(nama.replace("&amp;", "&").rstrip("?").split())
     return n.title() if n.isupper() else n
 
-# nama (huruf kecil, tanpa "?") -> (kategori, nama, nama_en, ikon khusus)
-def golongkan(nama):
-    n = nama.lower().replace("&amp;", "&").rstrip("?").strip()
-    if any(n.startswith(x) for x in ("tong sampah", "bendera", "tempat organik", "masuk pantai", "bumdes")): return None
-    if "himbauan" in n or "himbaun" in n:
-        return ("keselamatan", "Papan Imbauan Keselamatan", "Safety notice board", None)
-    if "balawi" in n or "penjaga pantai" in n: return ("keselamatan", "Pos Balawista", "Lifeguard post", None)
-    if "poskespan" in n: return ("keselamatan", "Poskespan (Pos Kesehatan Pantai)", "Beach health post", "kesehatan")
-    if n.startswith("musholla") or n.startswith("mushola") or n.startswith("masjid"):
-        return ("ibadah", "Masjid Nurul Barokah" if "barokah" in n else "Musholla", "Nurul Barokah Mosque" if "barokah" in n else "Prayer room", None)
-    if n.startswith(("wc", "toilet", "toiltet", "kamar mandi")) or n in ("wc umum dan es buah",):
-        return ("dasar", "Toilet Umum" if "umum" in n else "Toilet", "Public toilet" if "umum" in n else "Toilet", None)
-    if "parkir" in n: return ("fasilitas", "Tempat Parkir Tanjung Layar", "Tanjung Layar parking", None)
-    if "tanda tanjung layar" in n or "papan nama informasi" in n:
-        return ("info", "Papan Informasi Tanjung Layar", "Tanjung Layar information board", None)
-    if "balai warga" in n: return ("info", "Balai Warga", "Community hall", None)
-    if "tempat turun" in n: return ("akses", "Jalan Turun ke Batu Layar", "Path down to the sail rocks", None)
-    SPOT = {"spot foto perahu": ("Spot Foto Perahu", "Boat photo spot"), "spot foto pohon lampu": ("Spot Foto Pohon Lampu", "Light-tree photo spot"),
-            "papan nama panaroma peach": ("Papan Nama Panorama Beach", "Panorama Beach sign"), "perahu perahu": ("Perahu Nelayan", "Fishing boats"),
-            "baling baling": ("Kincir Baling-baling", "Pinwheel photo spot"), "tempat karang bung love": ("Karang Bung Love", "Bung Love rock"),
-            "camp area": ("Area Kemah", "Camping area")}
-    if n in SPOT: return ("spot",) + SPOT[n] + (None,)
-    if any(w in n for w in ("ayunan", "gazebo", "saung", "bale", "duduk", "nongkrong")): return ("dekorasi",)
-    if any(w in n for w in ("penginapan", "villa", "homestay", "home stay", "home")): return ("penginapan", None, None, None)
-    if any(w in n for w in ("tatto", "vermak")): return ("sewa", None, None, None)
-    return ("kuliner", None, None, None)  # warung, toko, seblak, ikan bakar, bensin, dll.
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from golongan_survei import golongkan  # aturan sama dengan peta Ciantir (tools/titik-survei.py)
 
 titik, dekorasi, dipakai, hitung = [], [], {}, {}
 for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
@@ -71,10 +48,8 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
     g = golongkan(nama)
     if not g: continue
     if g[0] == "dekorasi":
-        n = nama.lower()
-        jenis = "ayunan" if "ayunan" in n and not any(w in n for w in ("gazebo", "bale", "saung")) else "gazebo" if any(w in n for w in ("gazebo", "saung", "bale")) else "duduk"
-        dekorasi.append({"jenis": jenis, "lat": round(lat, 6), "lng": round(lng, 6)})
-        if "ayunan" in n and jenis != "ayunan": dekorasi.append({"jenis": "ayunan", "lat": round(lat - 0.00003, 6), "lng": round(lng + 0.00003, 6)})
+        dekorasi.append({"jenis": g[1], "lat": round(lat, 6), "lng": round(lng, 6)})
+        if g[2]: dekorasi.append({"jenis": "ayunan", "lat": round(lat - 0.00003, 6), "lng": round(lng + 0.00003, 6)})
         continue
     kat, tampil, tampil_en, ikon = g
     tampil = tampil or rapi(nama); tampil_en = tampil_en or tampil
@@ -94,7 +69,12 @@ DESKRIPSI = {
     "jalan-turun-ke-batu-layar": ("Jalan turun ke pantai karang menuju batu layar. Aman dilalui saat air surut (sore hari).", "Path down to the rocky shore and the sail rocks. Safe at low tide (late afternoon)."),
     "papan-informasi-tanjung-layar": ("Papan nama & informasi Tanjung Layar.", "Tanjung Layar name & information board."),
 }
+# papan huruf "tanjung layar" (foto pengguna): koordinat dari pengguna 6°59'39.31"S 106°18'25.70"E
+TULISAN = (-6.994253, 106.307139)
+DESKRIPSI["tulisan-tanjung-layar"] = ("Papan huruf merah besar \u201ctanjung layar\u201d di depan batu layar, tempat foto favorit pengunjung.",
+                                      "Big red \u201ctanjung layar\u201d letters in front of the sail rocks, a favourite photo spot.")
 for t in titik:
+    if t["id"] == "tulisan-tanjung-layar": t["lat"], t["lng"] = TULISAN
     if t["id"] in DESKRIPSI: t["deskripsi"], t["deskripsi_en"] = DESKRIPSI[t["id"]]
 # titik tambahan (bukan dari survei)
 titik += [
@@ -197,6 +177,7 @@ data = {
     "dekorasi": dekorasi + [{"jenis": "papan-arah", "lat": round(pertigaan[0] + 0.00004, 6), "lng": round(pertigaan[1] - 0.00006, 6)}],
     "geografi": {"pantaiLaut": GEO["pantaiLaut"], "pantaiDalam": GEO["pantaiDalam"], "selatan": -6.9985},
     "landmark": [{"jenis": "batu-layar", "lat": batu[0], "lng": batu[1]}],
+    "tulisan": [{"lat": TULISAN[0], "lng": TULISAN[1], "teks": "tanjung layar", "subteks": "LEBAK - BANTEN", "panjang": 38, "lebar": 15}],
     "titik": titik,
 }
 js = f"""/*
@@ -214,7 +195,7 @@ js = f"""/*
       sorot: {json.dumps(batu)}, sorotZoom: 18.25, // animasi pembuka: ke batu layar
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Tanjung Layar. ", en: "Hello, I found {{nama}} on the Tanjung Layar map. " }},
     }}),
-    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl1" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl2" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Tanjung Layar", teks_en: "Tanjung Layar", lokasi: {json.dumps(batu)}, tipe: "alam", zoomMin: 17 }},
     ],

@@ -183,9 +183,9 @@ const TANJUNG_LAYAR = PETA_TANJUNG_LAYAR && { PETA: PETA_TANJUNG_LAYAR, ISO: ISO
       ["jalan-turun-ke-batu-layar", ["Jalan turun ke batu layar", "Path down to the sail rocks"]]] },
     { nama: ["Kawasan UMKM", "Food Stalls"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Warung makan, kopi & jajanan di jalan pantai", "Food, coffee & snack stalls on the beach road"]]] },
     { nama: ["Kawasan Penginapan", "Homestays"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Penginapan & villa warga", "Village guesthouses & villas"]]] },
-    { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["batu-layar", ["Batu Layar · aman didekati saat surut (sore)", "Sail rocks · safe at low tide (late afternoon)"]], ["spot-foto-perahu"], ["spot-foto-pohon-lampu"], ["papan-nama-panorama-beach"]] },
+    { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["batu-layar", ["Batu Layar · aman didekati saat surut (sore)", "Sail rocks · safe at low tide (late afternoon)"]], ["tulisan-tanjung-layar"], ["spot-foto-perahu"], ["spot-foto-pohon-lampu"], ["papan-nama-panorama-beach"]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["papan-informasi-tanjung-layar"], ["musholla"]] },
-    { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista-2", ["Pos Balawista Tanjung Layar", "Tanjung Layar lifeguard post"]]] },
+    { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista-tanjung-layar"]] },
   ] };
 
 const dalamLL = (tt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [yi, xi] = poly[i], [yj, xj] = poly[j]; if ((yi > tt.lat) !== (yj > tt.lat) && tt.lng < ((xj - xi) * (tt.lat - yi)) / (yj - yi) + xi) c = !c; } return c; };

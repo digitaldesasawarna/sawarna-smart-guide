@@ -9,7 +9,9 @@ akses, dan keselamatan yang punya padanan asli menggantikan data contoh. Hasil d
 "// <survei>" dan "// </survei>" di js/data.js, jadi aman dijalankan ulang setelah proyek Earth diperbarui.
 Nama bertanda "?" di Earth ditulis tanpa tanda tanya dan diberi `perluCek: true`.
 """
-import json, re, pathlib
+import json, re, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from golongan_survei import golongkan, baca_kml, DAGANG
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "js" / "data.js"
@@ -73,13 +75,25 @@ sudah = {" ".join(n.lower().split()) for n, _, _ in survei}
 for nama, lat, lng in json.loads((ROOT / "data" / "penginapan-gmaps.json").read_text(encoding="utf-8"))["titik"]:
     if " ".join(nama.lower().split()) in sudah: continue
     survei.append(["Penginapan: " + nama if not any(k in nama.lower() for k in ("penginapan", "homestay", "home stay", "villa", "vila", "resort", "pondok", "saung")) else nama, lat, lng])
+# Sumber (3 Des 2026): warung, jasa & penginapan tetap dari data/survei-earth.json (+ Google Maps); semua titik lain
+# (fasilitas, keselamatan, akses, spot, dekorasi ayunan/gazebo) dari ekspor KML terbaru data/survei-earth-v2.kml
+# dengan aturan yang sama dengan peta Tanjung Layar (tools/golongan_survei.py).
+sumber = [(n, la, ln, kategori(n)) for n, la, ln in survei]
+sumber = [r for r in sumber if r[3] and r[3][0] in DAGANG]
+for n, la, ln in baca_kml(ROOT / "data" / "survei-earth-v2.kml"):
+    gol = golongkan(n)
+    if gol and gol[0] not in DAGANG: sumber.append((n, la, ln, gol))
 dipakai, baris, hitung = {}, [], {}
-for nama, lat, lng in survei:
+for nama, lat, lng, k in sumber:
     n_asli = nama.lower().rstrip("?").strip()
     if not di_dalam(lat, lng): continue
-    k = kategori(nama)
-    if not k: continue
-    kat, tampil, tampil_en = k
+    if k[0] == "dekorasi":  # ayunan/gazebo/bale: digambar di ilustrasi saja (tanpa pin)
+        for jenis, la2, ln2 in [(k[1], lat, lng)] + ([("ayunan", round(lat - 0.00003, 6), round(lng + 0.00003, 6))] if k[2] else []):
+            baris.append(f'    {{ id: "dekorasi-{len(baris)}", kategori: "dekorasi", jenis: "{jenis}", lat: {la2}, lng: {ln2}, survei: true, aktif: false }},')
+        hitung["dekorasi"] = hitung.get("dekorasi", 0) + 1
+        continue
+    kat, tampil, tampil_en = k[:3]
+    if len(k) > 3 and k[3] == "kesehatan": n_asli = "poskespan"
     perlu_cek = nama.endswith("?")
     tampil = tampil or " ".join(nama.rstrip("?").split()).removeprefix("Penginapan: ")
     tampil_en = tampil_en or tampil
@@ -98,7 +112,7 @@ for nama, lat, lng in survei:
     baris.append(f'    {{ id: "{tid}", kategori: "{kat}", nama: {json.dumps(tampil, ensure_ascii=False)}, nama_en: {json.dumps(tampil_en, ensure_ascii=False)}, '
                  f'lat: {lat}, lng: {lng}, survei: true{ekstra}, aktif: {aktif} }},')
 
-isi = "\n".join(["    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (proyek Google Earth tim KKN, 30 Nov 2026)", *baris, "    // </survei>"])
+isi = "\n".join(["    // <survei> dibuat tools/titik-survei.py dari data/survei-earth.json (usaha) + data/survei-earth-v2.kml (fasilitas, 3 Des 2026)", *baris, "    // </survei>"])
 pola = re.compile(r"    // <survei>.*?// </survei>", re.S)
 if pola.search(src):
     src = pola.sub(lambda m: isi, src)
