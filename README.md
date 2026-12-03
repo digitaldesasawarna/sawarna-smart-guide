@@ -1,6 +1,8 @@
 # sawarna-smart-guide
 
-Peta interaktif kawasan wisata **Pantai Ciantir, Desa Sawarna** (Lebak, Banten).
+Peta interaktif wisata **Desa Sawarna** (Lebak, Banten): peta besar Sawarna + peta detail **Pantai Ciantir** dan **Tanjung Layar**.
+
+Situs: https://sawarna-smart-guide.pages.dev · Tile gambar peta: https://sawarna-tiles.pages.dev (repo terpisah, lihat [Hosting & serah terima](#hosting--serah-terima)).
 
 ## Menjalankan
 
@@ -23,10 +25,15 @@ lalu buka http://localhost:5173
 | `js/app.js` | Logika peta (Leaflet): ilustrasi isometrik, marker kawasan bertingkat, filter, lokasi saya, mode ambil koordinat |
 | `data/geografi.json` | Bentuk pantai, sungai, sawah, hutan (untuk ilustrasi) |
 | `tools/gen-ilustrasi.mjs` | Generator ilustrasi peta (8 arah) → `assets/ilustrasi/peta-{arah}.svg` |
-| `tools/render-tiles.mjs` | SVG → tile WebP `assets/tiles/{arah}/{z}/{x}/{y}.webp` |
+| `tools/render-tiles.mjs` | SVG → tile WebP `assets/tiles/{arah}/{z}/{x}/{y}.webp` (salinan lokal; diterbitkan lewat repo tile) |
 | `tools/ilustrasi/` | Pustaka simbol tanah & sprite 2.5D |
 | `js/rute.js` | Data "Cara ke Sawarna": rute kota asal → Desa Sawarna, dan info lokal tiap wisata (akses, parkir, tiket, waktu terbaik, sinyal). Perkiraan dari keterangan warga; perbarui `diperbarui` setiap kali diubah |
 | `js/iso.js` | Parameter proyeksi isometrik per arah (dibuat `gen-ilustrasi.mjs`) |
+| `js/tile-dasar.js` | **Alamat tile peta** (`TILE_DASAR`): proyek Pages tile terpisah |
+| `js/data-tanjung-layar.js` | Data peta Tanjung Layar (dibuat `tools/siapkan-tanjung-layar.py`) |
+| `js/pilih-peta.js` | Memilih peta detail aktif dari `?peta=` |
+| `tools/salin-tile.sh` | Menyalin `assets/tiles` ke repo tile lalu commit |
+| `tools/cek-tile.mjs` | **Pemeriksa wajib sebelum ke `main`**: semua tile yang dipakai situs ada di situs tile |
 | `js/sawarna.js` | Peta besar Sawarna (halaman awal): ikon khas tiap wisata, pop-up wisata, pindah ke peta detail Ciantir dan tombol "← Sawarna" |
 | `js/ikon-wisata.js` | Ikon ilustrasi khas tiap wisata (SVG) |
 | `js/iso-sawarna.js` | Parameter proyeksi peta besar (dibuat `gen-sawarna.mjs`) |
@@ -81,6 +88,59 @@ node tools/render-tiles.mjs sawarna      # 2. tile WebP assets/tiles/sawarna/ (n
 Edit `js/data.js`. Gunakan tombol 📍 di peta untuk menyalin koordinat `[lat, lng]`.
 Titik bertanda `contoh: true` masih **data contoh** dan perlu diganti dengan hasil survei.
 Isi `kontak.wa` / `kontak.telp` hanya dengan izin pemilik usaha.
+
+## Hosting & serah terima
+
+### Cara kerja (dua repo, dua proyek Cloudflare Pages)
+
+| | Repo situs | Repo tile |
+|---|---|---|
+| GitHub | `digitaldesasawarna/sawarna-smart-guide` | `digitaldesasawarna/sawarna-tiles` |
+| Cloudflare Pages | `sawarna-smart-guide` → sawarna-smart-guide.pages.dev | `sawarna-tiles` → sawarna-tiles.pages.dev |
+| Isi | Halaman, kode, data, ikon, JPG unduhan (±140 file) | Hanya gambar tile peta (±18.700 file) |
+| Build | Tanpa build (situs statis) | Tanpa build; preset **None**, output **/** |
+
+Bukan redirect: halaman dari repo situs memuat gambar tile langsung dari situs tile (`js/tile-dasar.js`). Batas Cloudflare Pages
+gratis 20.000 file **per proyek**; repo tile sekarang ±18.700, jadi **peta wisata berikutnya memakai repo tile baru**
+(mis. `sawarna-tiles-2`, cara membuatnya sama). Semua gratis, tanpa kartu kredit.
+
+### Memperbarui peta (urutan wajib)
+
+```
+node tools/gen-ilustrasi.mjs [--peta tanjung-layar]   # 1. ilustrasi
+node tools/render-tiles.mjs [--peta tanjung-layar]    # 2. tile → assets/tiles (tidak di-commit di repo situs)
+bash tools/salin-tile.sh                              # 3. salin ke repo tile & commit
+git -C ../sawarna-tiles push                          # 4. terbitkan tile (tunggu Cloudflare ±3–5 menit)
+node tools/cek-tile.mjs                               # 5. WAJIB "AMAN" sebelum menggabungkan ke main
+```
+
+Naikkan juga tanda versi tile (`?v=` di `js/data.js`, `js/data-tanjung-layar.js`, `VERSI` di `js/sawarna.js`) agar HP
+pengunjung tidak memakai tile lama dari cache (tile disimpan 1 tahun). **Jangan menggabungkan ke `main` bila
+`cek-tile.mjs` menulis "TIDAK AMAN"**: peta akan tampil kosong.
+
+### Serah terima ke desa / Pokdarwis (sebelum KKN berakhir 20 Des 2026)
+
+Situs bergantung pada **dua repo GitHub dan dua proyek Cloudflare Pages**. Bila akun pemiliknya hilang, peta ikut mati.
+
+1. **GitHub**: pastikan pengurus desa menjadi *Owner* organisasi `digitaldesasawarna` (Settings → People → peran Owner),
+   minimal 2 orang. Anggota KKN boleh tetap anggota biasa atau dikeluarkan setelahnya.
+2. **Cloudflare**: kedua proyek Pages (`sawarna-smart-guide`, `sawarna-tiles`) harus berada di akun Cloudflare milik
+   desa, atau akun desa diundang sebagai *Super Administrator* (Manage Account → Members). Bila proyek dibuat di akun
+   pribadi anggota KKN: buat ulang kedua proyek di akun desa dengan pengaturan di tabel atas (hubungkan repo yang sama),
+   lalu hapus proyek lama. Alamat `*.pages.dev` bisa berubah: sesuaikan `js/tile-dasar.js` dan uji dengan `cek-tile.mjs`.
+3. **Domain desa** (bila nanti ada): pasang di Cloudflare Pages → Custom domains untuk situs utama; bila tile juga
+   memakai domain sendiri, perbarui `js/tile-dasar.js`.
+4. **Kredensial**: tidak ada sandi, token, atau kunci yang disimpan di repo. Akses cukup lewat akun GitHub & Cloudflare
+   desa (aktifkan verifikasi dua langkah).
+5. **Data**: titik usaha, tiket, dan rute ada di `js/data.js`, `js/rute.js`, dan survei Google Earth
+   (`data/survei-earth*.{json,kml}`). Nomor WhatsApp usaha hanya dengan izin pemiliknya.
+6. Catat di sini nama & kontak pengurus yang memegang akun, serta tanggal serah terima:
+
+| Akun | Dipegang oleh | Kontak | Tanggal |
+|---|---|---|---|
+| GitHub `digitaldesasawarna` (Owner) | | | |
+| Cloudflare (proyek `sawarna-smart-guide`) | | | |
+| Cloudflare (proyek `sawarna-tiles`) | | | |
 
 ## Brand kit
 
