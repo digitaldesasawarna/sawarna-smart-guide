@@ -19,15 +19,16 @@ import { fileURLToPath } from "node:url";
 const AKAR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TILE = path.join(AKAR, "assets/tiles");
 const umum = execSync("git rev-parse --path-format=absolute --git-common-dir", { cwd: AKAR }).toString().trim().replace(/[\\/]\.git$/, "");
-const REPO_TILE = path.resolve(process.argv[2] || path.join(umum, "..", "sawarna-tiles"));
+const INDUK = path.resolve(process.argv[2] || path.join(umum, ".."));
 const masalah = [], catat = (m) => { masalah.push(m); console.log("  ✗ " + m); }, ok = (m) => console.log("  ✓ " + m);
 
-// alamat tile yang dipakai situs
+// alamat tile yang dipakai situs & pembagian folder per repo tile (tools/repo-tile.json; langkah 2–4 diulang per repo)
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(AKAR, "js/tile-dasar.js"), "utf8"), ctx);
-const DASAR = ctx.window.TILE_DASAR;
-console.log(`Alamat tile situs: ${DASAR}`);
-console.log(`Repo tile lokal  : ${REPO_TILE}\n`);
+const CFG = JSON.parse(fs.readFileSync(path.join(AKAR, "tools/repo-tile.json"), "utf8")).repo;
+const repoDari = (dir) => CFG.find((r) => r.folder !== "*" && r.folder.includes(dir.split("/")[0])) || CFG.find((r) => r.folder === "*");
+for (const r of CFG) console.log(`${r.nama.padEnd(16)}: ${ctx.window[r.dasar]} ← ${path.join(INDUK, r.nama)}`);
+console.log("");
 
 // ---------------------------------------------------------------- 1. tampilan yang dipakai situs punya tile
 console.log("1. Setiap tampilan peta punya tile");
@@ -46,8 +47,10 @@ for (const [dir, ket] of tampilan) {
 }
 if (!masalah.length) ok(`${tampilan.length} tampilan punya folder tile`);
 
+for (const R of CFG) {
+const REPO_TILE = path.join(INDUK, R.nama), DASAR = ctx.window[R.dasar] || "assets/tiles/";
 // ---------------------------------------------------------------- 2. assets/tiles == repo tile
-console.log("\n2. Isi assets/tiles sama dengan repo tile");
+console.log(`\n2. Isi assets/tiles sama dengan repo tile (${R.nama})`);
 const daftar = (akar) => {
   const out = new Map();
   const jalan = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -59,7 +62,7 @@ const daftar = (akar) => {
 };
 if (!fs.existsSync(path.join(REPO_TILE, ".git"))) catat(`repo tile lokal tidak ditemukan di ${REPO_TILE}`);
 else {
-  const a = daftar(TILE), b = daftar(REPO_TILE);
+  const a = new Map([...daftar(TILE)].filter(([k]) => repoDari(k) === R)), b = daftar(REPO_TILE);
   const kurang = [...a.keys()].filter((k) => !b.has(k)), lebih = [...b.keys()].filter((k) => !a.has(k));
   const beda = [...a.keys()].filter((k) => b.has(k) && a.get(k) !== b.get(k));
   if (kurang.length) catat(`${kurang.length} tile belum disalin ke repo tile, mis. ${kurang[0]} → jalankan: bash tools/salin-tile.sh`);
@@ -69,7 +72,7 @@ else {
 }
 
 // ---------------------------------------------------------------- 3. repo tile sudah di-commit & di-push
-console.log("\n3. Repo tile sudah di-commit & di-push");
+console.log(`\n3. Repo tile sudah di-commit & di-push (${R.nama})`);
 if (fs.existsSync(path.join(REPO_TILE, ".git"))) {
   const git = (c) => execSync(`git ${c}`, { cwd: REPO_TILE }).toString().trim();
   try {
@@ -86,7 +89,7 @@ console.log("\n4. Contoh tile terunduh dari " + DASAR);
 if (!/^https?:/.test(DASAR)) console.log("  ! alamat tile lokal (assets/tiles/): langkah ini dilewati");
 else {
   const contoh = [];
-  for (const [dir] of tampilan) {
+  for (const [dir] of tampilan.filter(([d]) => repoDari(d) === R)) {
     const p = path.join(TILE, dir);
     if (!fs.existsSync(p)) continue;
     for (const z of fs.readdirSync(p)) { // satu tile per zoom per tampilan
@@ -109,6 +112,7 @@ else {
   }
   if (gagal > 5) catat(`… dan ${gagal - 5} tile lain (Cloudflare Pages masih menerbitkan? tunggu beberapa menit lalu ulangi)`);
   if (!gagal) ok(`${contoh.length} contoh tile terunduh`);
+}
 }
 
 // ---------------------------------------------------------------- 5. versi skrip/CSS cocok dengan isinya

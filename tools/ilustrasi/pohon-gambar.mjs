@@ -38,6 +38,10 @@ export const GAMBAR = {
   renang5: { w: 547, h: 120, dasar: 0.5, pangkal: 0.5, riak: true },
   // peta Tanjung Layar (gambar dari pengguna, 2 Des 2026): batu layar (ikon khas) & ayunan kayu
   "batu-layar": { w: 105, h: 120, dasar: 0.5, pangkal: 0.12 }, ayunan: { w: 72, h: 120, dasar: 0.5 },
+  // peta Legon Pari (gambar dari pengguna, 4 Des 2026): lima kapal nelayan (nelayan1 berbuih air → di laut)
+  nelayan1: { w: 198, h: 120, dasar: 0.5, pangkal: 0.1 }, nelayan2: { w: 134, h: 120, dasar: 0.5, pangkal: 0.04 },
+  nelayan3: { w: 140, h: 120, dasar: 0.5, pangkal: 0.05 }, nelayan4: { w: 163, h: 120, dasar: 0.5, pangkal: 0.06 },
+  nelayan5: { w: 140, h: 120, dasar: 0.5, pangkal: 0.05 },
 };
 
 // <defs>: satu <image> per gambar

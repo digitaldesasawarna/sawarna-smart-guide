@@ -207,11 +207,21 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
 - Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
 
+### 4.18b Peta detail ketiga: Pantai Legon Pari (4 Des 2026, branch eksperimen-1-legonpari)
+- **Wilayah**: dari gang masuk (gerbang awal) & lapangan parkir mobil di desa, menyeberang **Jembatan Cisawarna** (hanya motor & pejalan kaki), gapura, jalur naik-turun lewat hutan & ladang, sampai Teluk Legon Pari dan **Karang Taraje** di ujung timur. Batas gambar sendiri (`data/legon-pari.json`), di luar batas peta Ciantir, sehingga punya tutupan lahan sendiri (`data/tutupan-legon-pari.json`, `tools/tutupan-lahan.py --peta legon-pari`). Garis pantai & jalan dari OSM; jalur gang → pantai dihitung sebagai jalan terpendek di jaringan jalan OSM.
+- **Pin**: titik survei KML tim KKN (3 Des 2026). Warung & penginapan diberi **pin kecil per tempat** (16 px, area sentuh 24 px; `kecil: true`), tetap muncul saat diperbesar seperti pin lain di kawasan; kawasan UMKM tetap diwarnai di sepanjang jalan pantai; **tanpa kawasan homestay** (3 penginapan cukup pin). "Penanda letak tanpa judul" & "Tanda Titik Kumpul" dihapus, "Tempat Minum2" = UMKM, bendera merah dilewati.
+- **Spot**: Perahu Nelayan, **Pantai Karang Beureum** & **Pantai Karang Taraje** (koordinat Google Maps); keduanya juga masuk peta besar sebagai wisata (tombol Lihat peta detail → Legon Pari). Hamparan karang digambar di kaki kedua karang.
+- **Ikon khas** = perahu nelayan kayu bersandar di pasir; **animasi pembuka ke gapura (pintu masuk)**.
+- Akses (tim KKN): dari gang gerbang awal ±22 menit jalan kaki / ±8 menit motor; dari parkir mobil ±18 menit / ±6 menit; jalurnya naik-turun & menguras tenaga. Tiket Rp10.000/orang; parkir mobil Rp25.000; motor gratis kecuali libur panjang.
+- Tile di proyek Pages ketiga **`sawarna-tiles-2`** (`window.TILE_DASAR_2`), lihat §4.19.
+- Peta besar: ikon wisata yang berdekatan (`geserIkon`) digeser + garis penunjuk hanya saat peta jauh; pergeseran memudar dari zoom 15 ke 16,75 lalu ikon tampil tepat di lokasinya.
+
 ### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
 - Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
 - Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).
 - Alur: `node tools/render-tiles.mjs …` → `bash tools/salin-tile.sh` (salin & commit ke repo tile) → `git push` di repo tile. Peta baru yang membuat proyek tile penuh → proyek tile berikutnya.
 - R2 tidak dipakai: tidak punya batas pengeluaran otomatis dan perlu kartu.
+- **4 Des 2026**: proyek tile pertama ±18.800 file, jadi Legon Pari memakai proyek ketiga `sawarna-tiles-2` (`window.TILE_DASAR_2`). Pembagian folder per repo di `tools/repo-tile.json`; `salin-tile.sh` & `cek-tile.mjs` memproses semua repo.
 
 ## 5. Peta detail (ilustrasi isometrik)
 

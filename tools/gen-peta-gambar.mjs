@@ -33,14 +33,15 @@ const SITUS = "sawarna-smart-guide.pages.dev";
 // ---------------------------------------------------------------- data situs
 const ctx = { window: {} };
 for (const f of ["js/data.js", "js/posisi-survei.js", "js/iso.js", "js/iso-sawarna.js", "js/rute.js", "js/ikon.js", "js/ikon-wisata.js",
-  "js/data-tanjung-layar.js", "js/posisi-survei-tanjung-layar.js", "js/iso-tanjung-layar.js"])
+  "js/data-tanjung-layar.js", "js/posisi-survei-tanjung-layar.js", "js/iso-tanjung-layar.js",
+  ...["js/data-legon-pari.js", "js/posisi-survei-legon-pari.js", "js/iso-legon-pari.js"].filter((f) => fs.existsSync(path.join(ROOT, f)))])
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
-const { PETA, ISO, ISO_SAWARNA, RUTE, PETA_TANJUNG_LAYAR, ISO_TANJUNG_LAYAR } = ctx.window;
+const { PETA, ISO, ISO_SAWARNA, RUTE, PETA_TANJUNG_LAYAR, ISO_TANJUNG_LAYAR, PETA_LEGON_PARI, ISO_LEGON_PARI } = ctx.window;
 const ikon = ctx.window.ikon, ikonWisata = ctx.window.ikonWisata;
 
 const KATA = {
   id: {
-    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR",
+    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR", judulLegonPari: "PETA KAWASAN PANTAI LEGON PARI",
     sub: "Desa Wisata Sawarna · Kec. Bayah, Kab. Lebak, Banten",
     keterangan: "KETERANGAN", darurat: "NOMOR DARURAT", utara: "U",
     catatanWarung: "Beberapa warung juga menyediakan <b>toilet</b> dan <b>musholla</b> untuk pengunjung.", kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
@@ -50,7 +51,7 @@ const KATA = {
     kredit: "KKN Desa Sawarna 2026 · Ilustrasi berdasarkan data OpenStreetMap & survei lapangan",
   },
   en: {
-    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP",
+    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP", judulLegonPari: "LEGON PARI BEACH AREA MAP",
     sub: "Sawarna Tourist Village · Bayah, Lebak, Banten",
     keterangan: "LEGEND", darurat: "EMERGENCY NUMBERS", utara: "N",
     catatanWarung: "Some food stalls also provide a <b>toilet</b> and a <b>prayer room</b> for visitors.", kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
@@ -167,6 +168,7 @@ function bingkai(box, ruang = { x: 0, y: 0, w: W, h: PETA_T }) {
 // ================================================================ Peta detail Pantai Ciantir
 function petaCiantir(b) { return petaDetail(b, CIANTIR); }
 function petaTanjungLayar(b) { return petaDetail(b, TANJUNG_LAYAR); }
+function petaLegonPari(b) { return petaDetail(b, LEGON_PARI); }
 // konfigurasi tiap peta detail: data, proyeksi, gambar, judul, kelompok daftar bernomor
 const CIANTIR = { PETA, ISO, svg: "assets/ilustrasi/peta-225.svg", judul: "judulCiantir", pusatKompas: [-6.983, 106.3088], kelompok: (zU, zH) => {
   const ciantir = RUTE.tujuan.find((w) => w.id === "ciantir");
@@ -190,6 +192,20 @@ const TANJUNG_LAYAR = PETA_TANJUNG_LAYAR && { PETA: PETA_TANJUNG_LAYAR, ISO: ISO
     { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["batu-layar", ["Batu Layar · aman didekati saat surut", "Sail rocks · safe at low tide"]], ["tulisan-tanjung-layar"], ["gigi-hiu", ["Spot Foto Gigi Hiu · didekati saat surut", "Shark Tooth rocks · at low tide"]], ["spot-foto-perahu"], ["spot-foto-pohon-lampu"], ["papan-nama-panorama-beach"]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["papan-informasi-tanjung-layar"], ["musholla"]] },
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-balawista-tanjung-layar"]] },
+  ] };
+
+const LEGON_PARI = PETA_LEGON_PARI && ISO_LEGON_PARI && { PETA: PETA_LEGON_PARI, ISO: ISO_LEGON_PARI, svg: "assets/ilustrasi/peta-legon-pari-225.svg", judul: "judulLegonPari", pusatKompas: [-6.9875, 106.322],
+  kelompok: (zU) => [
+    { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
+      ["gang-masuk-legon-pari-gerbang-awal", ["Gang masuk (gerbang awal) · ±22 mnt jalan, ±8 mnt motor", "Lane entrance (first gate) · ±22 min walk, ±8 min motorbike"]],
+      ["parkir-mobil-wisata-legon-pari", ["Parkir mobil Rp25.000 · ±18 mnt jalan, ±6 mnt motor", "Car park IDR 25,000 · ±18 min walk, ±6 min motorbike"]],
+      ["jembatan-cisawarna", ["Jembatan Cisawarna · motor & pejalan kaki", "Cisawarna Bridge · motorbikes & walkers"]],
+      ["gapura-pantai-legon-pari", ["Gapura · tiket Rp10.000/orang", "Gate · ticket IDR 10,000/person"]]] },
+    { nama: ["Kawasan UMKM", "Food Stalls"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Warung makan, ikan bakar, kopi & jajanan di jalan pantai", "Food, grilled fish, coffee & snack stalls on the beach road"]]] },
+    { nama: ["Penginapan", "Places to Stay"], warna: "#4E9F6A", isi: [["penginapan-hk-lotto"], ["warung-dan-penginapan-3-saudara"], ["warung-dan-penginapan-razky"]] },
+    { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["perahu-nelayan", ["Perahu nelayan bersandar", "Beached fishing boats"]], ["karang-beureum"], ["karang-taraje"]] },
+    { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["papan-peta-kawasan-desa-sawarna"], ["papan-arah-karang-beureum-250-m"], ["papan-asal-usul-karang-taraje"], ["sewa-tenda-toilet-umum"]] },
+    { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-penjaga-pantai"]] },
   ] };
 
 const dalamLL = (tt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [yi, xi] = poly[i], [yj, xj] = poly[j]; if ((yi > tt.lat) !== (yj > tt.lat) && tt.lng < ((xj - xi) * (tt.lat - yi)) / (yj - yi) + xi) c = !c; } return c; };
@@ -228,8 +244,8 @@ function petaDetail(b, K) {
   // kawasan UMKM & Homestay: garis putus-putus + label
   const pulauLayar = pulau.map((q) => bk.px(q)), dalamPulau = ([x, y]) => { let c = false; for (let i = 0, j = pulauLayar.length - 1; i < pulauLayar.length; j = i++) { const [xi, yi] = pulauLayar[i], [xj, yj] = pulauLayar[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
   const klip = `<clipPath id="cPulau"><polygon points="${pulauLayar.map((q) => q.map((n) => n.toFixed(1)).join(",")).join(" ")}"/></clipPath>`;
-  const zonaSvg = klip + `<g clip-path="url(#cPulau)">` + [zU, zH].map((z) => `<polygon points="${z.koordinat.map((q) => ke(q).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="${z.warna}" fill-opacity="${ZONA_OPASITAS}"/>`).join("") + `</g>`;
-  const labelZona = [[zU, b === "en" ? "MARKET AREA" : "KAWASAN UMKM"], [zH, b === "en" ? "HOMESTAY AREA" : "KAWASAN HOMESTAY"]]
+  const zonaSvg = klip + `<g clip-path="url(#cPulau)">` + [zU, zH].filter(Boolean).map((z) => `<polygon points="${z.koordinat.map((q) => ke(q).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="${z.warna}" fill-opacity="${ZONA_OPASITAS}"/>`).join("") + `</g>`;
+  const labelZona = [[zU, b === "en" ? "MARKET AREA" : "KAWASAN UMKM"], [zH, b === "en" ? "HOMESTAY AREA" : "KAWASAN HOMESTAY"]].filter(([z]) => z)
     .map(([z, teks]) => {
       // titik tengah kawasan di pulau (sampel grid di dalam poligon kawasan & pulau), lalu dijauhkan dari kepala pin
       const zl = z.koordinat.map(ke), dalamZ = ([x, y]) => { let c = false; for (let i = 0, j = zl.length - 1; i < zl.length; j = i++) { const [xi, yi] = zl[i], [xj, yj] = zl[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
@@ -248,7 +264,7 @@ function petaDetail(b, K) {
     <li><i><span class="pin" style="position:static;margin:0;width:50px;height:50px;font-size:24px;border-width:4px;background:#2E5E9E">1</span></i>${KATA[b].kTempat}</li>
     <li><i><span class="pin-ikon" style="position:static;margin:0;width:50px;height:50px;border-width:4px">${ikon("toilet")}</span></i>${KATA[b].kToilet}</li>
     <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zU.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kUmkm}</li>
-    <li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kHomestay}</li>
+    ${zH ? `<li><i><svg width="54" height="40"><rect x="3" y="3" width="48" height="34" rx="8" fill="${zH.warna}" fill-opacity="${ZONA_OPASITAS + 0.1}"/></svg></i>${KATA[b].kHomestay}</li>` : ""}
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
   </ul>
   <p class="catatan"><span class="ikon2"><span style="background:#6B7A8F">${ikon("toilet")}</span><span style="background:#7A7F22">${ikon("masjid")}</span></span><span>${KATA[b].catatanWarung}</span></p></div>`; // berlaku untuk semua peta detail
@@ -331,7 +347,7 @@ await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceSc
 
 fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
-for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : [])]) {
+for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : [])]) {
   for (const b of ["id", "en"]) {
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);

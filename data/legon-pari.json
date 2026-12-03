@@ -1,0 +1,12 @@
+{
+  "_catatan": "Peta detail Pantai Legon Pari (4 Des 2026). batasGambar = kotak gambar generator; titik penting dari survei KML tim KKN & Google Maps. Garis pantai, jalur, dan kawasan dihitung tools/siapkan-legon-pari.py dari data OSM (data/sawarna.json, data/nyata.json).",
+  "batasGambar": { "utara": -6.9788, "selatan": -6.9936, "barat": 106.3128, "timur": 106.3292 },
+  "gangMasuk": [-6.979661, 106.31518],
+  "parkirMobil": [-6.981348, 106.315925],
+  "jembatanCisawarna": [-6.981283, 106.316176],
+  "gapura": [-6.98218, 106.31654],
+  "masukPantai": [-6.988046, 106.321271],
+  "perahu": [-6.987772, 106.322208],
+  "karangBeureum": [-6.991796, 106.319439],
+  "karangTaraje": [-6.990784, 106.326248]
+}

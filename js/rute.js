@@ -157,17 +157,38 @@ window.RUTE = {
     },
     {
       id: "legon-pari", nama: "Pantai Legon Pari", nama_en: "Legon Pari Beach", lokasi: [-6.987852, 106.323781],
+      peta: "legon-pari", // punya peta detail
       deskripsi: "Teluk yang lebih tenang di timur Sawarna, tempat perahu nelayan bersandar; pemandangan teluk dan karangnya memikat.",
       deskripsi_en: "A calmer bay east of Sawarna where fishing boats moor, with lovely views of the bay and its reefs.",
-      akses: "Hanya motor, lewat jalan setapak semen yang sempit dan menanjak di sela rumah warga. Mobil parkir di luar (pemancingan/jalan utama), lalu jalan kaki ±1,5–2 km (30–45 menit). Jembatan semen aksesnya kadang sedang diperbaiki.",
-      akses_en: "Motorbikes only, along a narrow, steep concrete path between houses. Cars park outside (fishing pond/main road), then walk about 1.5–2 km (30–45 min). The concrete access bridge is sometimes under repair.",
-      // tiket & parkir dari tim KKN (4 Des 2026)
-      parkir: "Motor biasanya tidak dikenai biaya parkir; saat libur panjang (Lebaran dan libur lainnya) motor dikenai biaya parkir.",
-      parkir_en: "Motorbikes usually park free; during long holidays (Eid and other holidays) motorbikes pay a parking fee.",
-      parkirSingkat: "Motor gratis (bayar saat libur panjang)", parkirSingkat_en: "Motorbike free (fee on long holidays)",
+      // akses, waktu tempuh, tiket & parkir dari tim KKN (4 Des 2026)
+      akses: "Masuk lewat gang gerbang awal Legon Pari. Mobil parkir di lapangan sebelum Jembatan Cisawarna (jembatan hanya untuk motor & pejalan kaki). Dari gang gerbang awal ±22 menit jalan kaki atau ±8 menit motor; dari parkir mobil ±18 menit jalan kaki atau ±6 menit motor. Jalurnya naik-turun, cukup menguras tenaga.",
+      akses_en: "Enter through the first-gate lane to Legon Pari. Cars park on the field before Cisawarna Bridge (the bridge is for motorbikes and walkers only). From the first gate about 22 minutes on foot or 8 by motorbike; from the car park about 18 minutes on foot or 6 by motorbike. The path goes up and down and is fairly tiring.",
+      parkir: "Mobil Rp25.000 (lapangan sebelum Jembatan Cisawarna). Motor biasanya tidak dikenai biaya parkir; saat libur panjang (Lebaran dan libur lainnya) motor dikenai biaya parkir.",
+      parkir_en: "Cars IDR 25,000 (field before Cisawarna Bridge). Motorbikes usually park free; during long holidays (Eid and other holidays) motorbikes pay a parking fee.",
+      parkirSingkat: "Mobil Rp25.000 · motor gratis (bayar saat libur panjang)", parkirSingkat_en: "Car IDR 25,000 · motorbike free (fee on long holidays)",
       tiket: "Rp10.000/orang.", tiket_en: "IDR 10,000/person.",
       waktu: "", keamanan: "Jalur licin saat hujan dan banyak semen berlumut; kurang disarankan untuk lansia.", keamanan_en: "Slippery when it rains, with mossy concrete; not recommended for older visitors.",
       sinyal: "Sinyal sangat lemah, sering tidak ada. Simpan peta/rute sebelum berangkat.", sinyal_en: "Very weak or no signal. Save maps/routes before you go.",
+    },
+    {
+      // Google Maps (4 Des 2026); di wilayah peta detail Legon Pari, ditambahkan ke ruang lingkup atas permintaan pengguna
+      id: "karang-beureum", nama: "Pantai Karang Beureum", nama_en: "Karang Beureum Beach", lokasi: [-6.991796, 106.319439],
+      peta: "legon-pari", geserIkon: [-60, -110],
+      deskripsi: "Pantai berkarang di sisi barat Teluk Legon Pari, ±250 m dari papan arah di jalur menuju Legon Pari.",
+      deskripsi_en: "A rocky beach on the west side of Legon Pari bay, about 250 m from the sign on the path to Legon Pari.",
+      akses: "Lewat jalur yang sama dengan Pantai Legon Pari; belok di papan arah Karang Beureum (±250 m).",
+      akses_en: "Same path as Legon Pari Beach; turn at the Karang Beureum sign (about 250 m).",
+      parkir: "Sama dengan Pantai Legon Pari.", parkir_en: "Same as Legon Pari Beach.",
+      tiket: "", waktu: "", keamanan: "Karang licin; hati-hati saat ombak besar.", keamanan_en: "Slippery rocks; take care in big waves.", sinyal: "",
+    },
+    {
+      id: "karang-taraje", nama: "Pantai Karang Taraje", nama_en: "Karang Taraje Beach", lokasi: [-6.990784, 106.326248],
+      peta: "legon-pari", geserIkon: [-90, 60],
+      deskripsi: "Karang bertingkat seperti tangga (taraje) di ujung timur Teluk Legon Pari; ombak memecah di sela karang.",
+      deskripsi_en: "Stepped rocks like a ladder (taraje) at the east end of Legon Pari bay, with waves breaking between them.",
+      akses: "Dari Pantai Legon Pari ikuti jalan pantai ke ujung timur teluk.", akses_en: "From Legon Pari Beach follow the beach road to the east end of the bay.",
+      parkir: "Sama dengan Pantai Legon Pari.", parkir_en: "Same as Legon Pari Beach.",
+      tiket: "", waktu: "", keamanan: "Karang licin; jangan turun saat ombak besar.", keamanan_en: "Slippery rocks; stay off them in big waves.", sinyal: "",
     },
     {
       id: "goa-langir", nama: "Pantai Goa Langir", nama_en: "Goa Langir Beach", lokasi: [-6.975127, 106.29043],

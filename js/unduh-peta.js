@@ -10,16 +10,17 @@
   const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "13"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "14"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";
     const nama = detail ? (window.PETA_AKTIF_ID || "ciantir") : "sawarna";
     return {
       href: `assets/unduh/peta-${nama}-${b}.jpg?v=${VERSI}`,
-      simpan: detail ? (nama === "tanjung-layar" ? (b === "en" ? "Tanjung-Layar-Map.jpg" : "Peta-Tanjung-Layar.jpg") : (b === "en" ? "Ciantir-Beach-Map.jpg" : "Peta-Pantai-Ciantir.jpg"))
+      simpan: detail ? ({ "tanjung-layar": b === "en" ? "Tanjung-Layar-Map.jpg" : "Peta-Tanjung-Layar.jpg", "legon-pari": b === "en" ? "Legon-Pari-Beach-Map.jpg" : "Peta-Pantai-Legon-Pari.jpg" }[nama]
+          || (b === "en" ? "Ciantir-Beach-Map.jpg" : "Peta-Pantai-Ciantir.jpg"))
         : (b === "en" ? "Sawarna-Tourist-Map.jpg" : "Peta-Wisata-Sawarna.jpg"),
-      label: t(detail ? (nama === "tanjung-layar" ? "unduhTanjungLayar" : "unduhCiantir") : "unduhSawarna"),
+      label: t(detail ? ({ "tanjung-layar": "unduhTanjungLayar", "legon-pari": "unduhLegonPari" }[nama] || "unduhCiantir") : "unduhSawarna"),
     };
   }
   function perbarui() {

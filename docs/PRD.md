@@ -128,6 +128,11 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 - Konsep sama dengan Pantai Ciantir, wilayah bersambung (satu pintu; di pertigaan Ciantir lurus, Tanjung Layar belok kiri). Titik dari survei Google Earth tim KKN.
 - Tiket & parkir sama dengan Ciantir (Rp10.000/orang; mobil Rp25.000, motor gratis). **Jumat–Minggu mobil tidak boleh melewati jembatan gantung** (parkir di Parkir Mobil 1 & 2); hari lain boleh parkir di depan warung/lapang/homestay sesuai arahan. Dari parkir mobil atau Pintu Masuk 1: ±24 menit jalan kaki, ±7 menit motor/ojek (tarif ojek belum diketahui).
 
+### F10d — Peta detail Pantai Legon Pari *(sedang dikerjakan, branch eksperimen-1-legonpari)*
+- Konsep sama dengan Pantai Ciantir. Wilayah dari gang masuk/parkir mobil sampai Karang Taraje; **Karang Beureum & Karang Taraje** masuk ruang lingkup sebagai spot wisata (juga di peta besar). Titik dari survei Google Earth tim KKN.
+- Warung & penginapan pin kecil per tempat. Animasi pembuka ke gapura; ikon khas perahu nelayan.
+- Akses: mobil parkir di lapangan sebelum Jembatan Cisawarna (jembatan hanya motor & pejalan kaki). Dari gang gerbang awal ±22 menit jalan kaki / ±8 menit motor; dari parkir mobil ±18 / ±6 menit; jalur naik-turun. Tiket Rp10.000/orang, parkir mobil Rp25.000, motor gratis kecuali libur panjang. Tarif ojek belum diketahui.
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 
@@ -217,7 +222,7 @@ Kolom titik: `id`, `kategori`, `nama`/`nama_en`, `lat`, `lng`, `deskripsi`/`desk
 
 ## 13. Keputusan yang sudah diambil
 
-- Cakupan: **Desa Sawarna** — peta besar dengan 5 wisata (Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor); peta detail pertama Ciantir. **Karang Taraje tidak termasuk** ruang lingkup.
+- Cakupan: **Desa Sawarna** — peta besar dengan 5 wisata (Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor); peta detail pertama Ciantir. Karang Taraje & Karang Beureum ditambahkan ke ruang lingkup (4 Des 2026) sebagai bagian peta detail Legon Pari.
 - Koordinat Karang Bokor: **-6.97797, 106.27875** (dari tim). Pulau peta besar berakhir di Karang Bokor (barat) dan Legon Pari (timur).
 - Pop-up wisata memakai **foto asli** dan menampilkan **deskripsi utuh**.
 - Peta besar: **ilustrasi ringan** bergaya pulau di atas awan + **ikon ilustrasi khas** tiap wisata.

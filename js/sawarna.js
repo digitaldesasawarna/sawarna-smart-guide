@@ -70,7 +70,13 @@
   let menjagaBatas = false;
   map.on("moveend", jagaBatas);
   // ikon wisata mengecil saat jauh agar tidak saling menutupi, membesar bertahap saat didekati
-  const aturSkalaIkon = () => map.getContainer().style.setProperty("--skala-iw", Math.min(1.15, Math.max(0.45, 0.45 + (map.getZoom() - 13.5) * 0.26)).toFixed(3));
+  // --geser-iw: pengali geserIkon (wisata berdekatan): penuh saat peta jauh (zoom ≤15), hilang saat cukup dekat (≥16,75)
+  // karena saat itu ikon sudah tidak bertumpuk dan bisa tampil tepat di lokasinya
+  const aturSkalaIkon = () => {
+    const z = map.getZoom(), s = Math.min(1.15, Math.max(0.45, 0.45 + (z - 13.5) * 0.26)), f = Math.min(1, Math.max(0, (16.75 - z) / 1.75));
+    map.getContainer().style.setProperty("--skala-iw", s.toFixed(3));
+    map.getContainer().style.setProperty("--geser-iw", (f * Math.max(s, 0.85)).toFixed(3));
+  };
   map.on("zoom", aturSkalaIkon);
 
   // ---------------------------------------------------------------- ikon wisata + pop-up
@@ -96,7 +102,7 @@
   // geserIkon [dx, dy]: ikon tampil bergeser dari lokasinya (wisata yang sangat berdekatan), dihubungkan garis penunjuk
   function htmlIkon(w, nama) {
     const [gx, gy] = w.geserIkon || [0, 0];
-    const garis = gx || gy ? `<span class="iw-garis" style="width:calc(${Math.hypot(gx, gy).toFixed(1)}px * max(var(--skala-iw, 1), .85));rotate:${(Math.atan2(gy, gx) * 180 / Math.PI).toFixed(1)}deg"></span><span class="iw-titik"></span>` : "";
+    const garis = gx || gy ? `<span class="iw-garis" style="width:calc(${Math.hypot(gx, gy).toFixed(1)}px * var(--geser-iw, 1));rotate:${(Math.atan2(gy, gx) * 180 / Math.PI).toFixed(1)}deg"></span><span class="iw-titik"></span>` : "";
     return `${garis}<div class="iw"${gx || gy ? ` style="--gx:${gx}px;--gy:${gy}px"` : ""}>${window.ikonWisata(w.id)}<span class="iw-nama">${esc(nama)}</span></div>`;
   }
   function buatIkon() {
