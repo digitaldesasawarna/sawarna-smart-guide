@@ -33,6 +33,7 @@ lalu buka http://localhost:5173
 | `js/data-tanjung-layar.js` | Data peta Tanjung Layar (dibuat `tools/siapkan-tanjung-layar.py`) |
 | `js/pilih-peta.js` | Memilih peta detail aktif dari `?peta=` |
 | `tools/salin-tile.sh` | Menyalin `assets/tiles` ke repo tile lalu commit |
+| `tools/versi-aset.mjs` | Tanda versi `?v=` skrip & CSS di `index.html` dari isi file (HP tidak memakai salinan lama) |
 | `tools/cek-tile.mjs` | **Pemeriksa wajib sebelum ke `main`**: semua tile yang dipakai situs ada di situs tile |
 | `js/sawarna.js` | Peta besar Sawarna (halaman awal): ikon khas tiap wisata, pop-up wisata, pindah ke peta detail Ciantir dan tombol "← Sawarna" |
 | `js/ikon-wisata.js` | Ikon ilustrasi khas tiap wisata (SVG) |
@@ -111,7 +112,8 @@ node tools/gen-ilustrasi.mjs [--peta tanjung-layar]   # 1. ilustrasi
 node tools/render-tiles.mjs [--peta tanjung-layar]    # 2. tile → assets/tiles (tidak di-commit di repo situs)
 bash tools/salin-tile.sh                              # 3. salin ke repo tile & commit
 git -C ../sawarna-tiles push                          # 4. terbitkan tile (tunggu Cloudflare ±3–5 menit)
-node tools/cek-tile.mjs                               # 5. WAJIB "AMAN" sebelum menggabungkan ke main
+node tools/versi-aset.mjs                             # 5. tanda versi skrip/CSS dari isi file (cegah cache lama)
+node tools/cek-tile.mjs                               # 6. WAJIB "AMAN" sebelum menggabungkan ke main
 ```
 
 Naikkan juga tanda versi tile (`?v=` di `js/data.js`, `js/data-tanjung-layar.js`, `VERSI` di `js/sawarna.js`) agar HP

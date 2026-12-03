@@ -111,5 +111,10 @@ else {
   if (!gagal) ok(`${contoh.length} contoh tile terunduh`);
 }
 
+// ---------------------------------------------------------------- 5. versi skrip/CSS cocok dengan isinya
+console.log("\n5. Versi skrip & CSS di index.html cocok dengan isi file (cache HP)");
+try { execSync("node tools/versi-aset.mjs --cek", { cwd: AKAR, stdio: "pipe" }); ok("versi aset cocok"); }
+catch { catat("versi skrip/CSS tidak cocok dengan isinya (proyeksi lama di cache → pin bergeser) → jalankan: node tools/versi-aset.mjs"); }
+
 console.log(masalah.length ? `\nTIDAK AMAN digabung ke main: ${masalah.length} masalah.` : "\nAMAN: semua tile yang dipakai situs tersedia.");
 process.exit(masalah.length ? 1 : 0);
