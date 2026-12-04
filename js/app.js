@@ -566,6 +566,8 @@
   const FAB = { "btn-aman": ["pelampung", "keselamatan"], "btn-lokasi": ["lokasi", "lokasi"],
     "btn-plus": ["plus", "perbesar"], "btn-minus": ["minus", "perkecil"], "btn-koordinat": ["koordinat", "koordinat"], "btn-menu": ["lapisan", "menuHp"] };
   Object.entries(FAB).forEach(([id, [ik]]) => ($(id).innerHTML = ikon(ik)));
+  // tombol keselamatan bertulisan "Darurat" (ikon pelampung saja tidak dipahami semua pengunjung)
+  $("btn-aman").insertAdjacentHTML("beforeend", '<span class="fab-teks" data-t="darurat">Darurat</span>');
   document.querySelectorAll("[data-tutup]").forEach((b) => (b.innerHTML = ikon("tutup")));
   document.querySelector('[data-step="-45"]').innerHTML = ikon("minus");
   document.querySelector('[data-step="45"]').innerHTML = ikon("plus");

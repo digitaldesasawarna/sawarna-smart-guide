@@ -166,6 +166,14 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
   4. Tinggi kartu maks. layar − 172 px; bila isi lebih panjang, kartu **bisa digulir** dan **baris tombol tetap menempel di bawah** (latar putih + bayangan tipis di atasnya).
   5. Saat pop-up terbuka, peta boleh bergeser keluar batas agar kartu tidak terpotong header atau tombol mengambang.
 
+### 4.14b Mudah dipahami pengunjung awam & wisatawan asing (4 Des 2026)
+Hasil tinjauan dengan sudut pandang orang tua yang awam teknologi dan wisatawan asing di HP 375 px:
+- **Deretan kartu foto wisata** menempel di bawah peta besar ("Pilih tempat wisata"): semua wisata (urutan `js/rute.js`) dengan foto & nama; ketuk = buka kartu wisata yang sama dengan ketuk ikon di peta (peta digeser bila ikon di luar layar, zoom tetap). Kartu berikutnya mengintip di tepi kanan sebagai tanda bisa digeser. Tombol "Cara ke Sawarna", tombol kanan, dan atribusi naik di atas deretan (`--tinggi-dw`, diukur JS). Laptop: deretan di kiri bawah; HP lanskap: kartu lebih kecil, nama satu baris.
+- **Tombol + / − juga di HP** (tidak semua pengunjung bisa mencubit layar), di peta besar dan peta detail.
+- **Tombol keselamatan bertulisan "Darurat" / "Emergency"** (ikon pelampung saja tidak dipahami); nama aksesibel diawali teks yang terlihat.
+- Tombol kartu wisata **"Lihat warung, toilet & parkir"** menggantikan istilah "Lihat peta detail"; "Cara ke sini dari kota Anda" menjadi tautan di isi kartu, sehingga kaki kartu cukup dua tombol satu kolom.
+- **Tawaran unduh JPG** tidak lagi muncul saat pertama membuka situs (bertumpuk dengan pemberitahuan lain), tetapi setelah pengunjung ±8 detik melihat salah satu peta pantai tanpa kartu/dialog lain terbuka (tetap sekali per perangkat).
+
 ### 4.15 Perpindahan peta besar ↔ peta detail
 - "Lihat peta detail" → peta detail wisata itu terbuka seketika, arah 225°, sudut terakhir yang dipilih; alamat menjadi `?peta=ciantir`.
 - Tombol **Kembali** browser/HP berpindah antara peta besar dan peta detail.

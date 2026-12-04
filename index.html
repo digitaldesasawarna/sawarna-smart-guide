@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="brand/tokens.css?v=iso50">
-  <link rel="stylesheet" href="css/style.css?v=35296692">
+  <link rel="stylesheet" href="css/style.css?v=fa7f57dc">
 </head>
 <body>
   <!-- Layar pembuka: logo memudar ±1 detik (DESIGN §4.1) -->
@@ -27,6 +27,8 @@
 
   <main id="map" aria-label="Peta Pantai Ciantir"></main>
   <main id="peta-besar" aria-label="Peta wisata Sawarna"></main>
+  <!-- Peta besar: deretan kartu foto wisata (ketuk = buka info wisata), js/sawarna.js -->
+  <nav id="daftar-wisata" class="daftar-wisata" aria-labelledby="dw-judul"><p id="dw-judul" class="dw-judul" data-t="dwJudul">Pilih tempat wisata</p><ul class="dw-isi" id="dw-isi"></ul></nav>
   <div id="muat" class="muat" role="progressbar" aria-label="Memuat peta" hidden><span></span></div>
 
   <!-- Header & filter (DESIGN §4.2–4.3) -->
@@ -145,14 +147,14 @@
   <script src="js/iso-legon-pari.js?v=30682a54"></script>
   <script src="js/pilih-peta.js?v=addfb63f"></script>
   <script src="js/rute.js?v=248325c5"></script>
-  <script src="js/i18n.js?v=454ba6f8"></script>
+  <script src="js/i18n.js?v=60c326ac"></script>
   <script src="js/ikon.js?v=90a3c235"></script>
   <script src="js/popup.js?v=8628f718"></script>
   <script src="js/hp.js?v=96b93613"></script>
-  <script src="js/app.js?v=533ecf9b"></script>
+  <script src="js/app.js?v=1c9dcd9a"></script>
   <script src="js/iso-sawarna.js?v=6fd30f63"></script>
   <script src="js/ikon-wisata.js?v=7d6cff62"></script>
-  <script src="js/sawarna.js?v=6555de73"></script>
-  <script src="js/unduh-peta.js?v=dfb08a07"></script>
+  <script src="js/sawarna.js?v=166d7663"></script>
+  <script src="js/unduh-peta.js?v=e9d0b14d"></script>
 </body>
 </html>

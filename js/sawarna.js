@@ -81,7 +81,9 @@
   map.on("zoom", aturSkalaIkon);
 
   // ---------------------------------------------------------------- ikon wisata + pop-up
-  const opsiPopup = { className: "popup-kartu", maxWidth: 320, minWidth: 260, autoPanPaddingTopLeft: [16, 76], autoPanPaddingBottomRight: [72, 84] };
+  // bawah: ruang untuk deretan kartu wisata (#daftar-wisata)
+  const opsiPopup = { className: "popup-kartu", maxWidth: 320, minWidth: 260, autoPanPaddingTopLeft: [16, 76], autoPanPaddingBottomRight: [72, 210] };
+  const penanda = {}; // id wisata → marker
   const lapisIkon = L.layerGroup().addTo(map);
   function kartuWisata(w) {
     const ke = `${w.lokasi[0]},${w.lokasi[1]}`;
@@ -92,10 +94,11 @@
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
         ${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtParkir"), d(w, "parkir"))}${info(t("rtWaktu"), d(w, "waktu"))}
+        ${w.peta ? `<button type="button" class="kw-tautan" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSini")}</span></button>` : ""}
         <div class="kt-aksi ktw-aksi">
           <a class="tombol utama" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
-          <button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>
-          ${w.peta ? `<button type="button" class="tombol garis" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>` : ""}
+          ${w.peta ? `<button type="button" class="tombol garis" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>`
+            : `<button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>`}
         </div>
       </div>
     </article>`;
@@ -121,10 +124,36 @@
         el.dataset.kb = "1"; el.setAttribute("role", "button"); el.setAttribute("aria-label", nama);
         el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mk.openPopup(); } });
       });
-      mk.on("popupopen", () => mk.getElement()?.classList.add("dipilih")).on("popupclose", () => mk.getElement()?.classList.remove("dipilih"));
+      mk.on("popupopen", () => { mk.getElement()?.classList.add("dipilih"); tandaiKartu(w.id, true); })
+        .on("popupclose", () => { mk.getElement()?.classList.remove("dipilih"); tandaiKartu(w.id, false); });
+      penanda[w.id] = mk;
       mk.addTo(lapisIkon);
     }
   }
+  // ---------------------------------------------------------------- deretan kartu foto wisata (bawah peta besar)
+  // Pengunjung tidak perlu mencari ikon di peta: semua wisata ada di deretan ini (urutan js/rute.js, yang paling
+  // ramai dulu); ketuk kartu = buka info wisata yang sama dengan ketuk ikon. Kartu berikutnya mengintip di tepi kanan
+  // sebagai tanda deretan bisa digeser.
+  const dwIsi = $("dw-isi");
+  function buatDaftar() {
+    dwIsi.innerHTML = wisata.map((w) => `<li><button type="button" class="dw-kartu" data-wisata="${esc(w.id)}">
+      <span class="dw-foto">${window.ikonWisata(w.id)}<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="" width="240" height="120" loading="lazy" decoding="async" onerror="this.remove()"></span>
+      <span class="dw-nama">${esc(d(w, "nama"))}</span></button></li>`).join("");
+  }
+  // tinggi deretan → --tinggi-dw: tombol "Cara ke Sawarna", tombol kanan & atribusi peta naik di atasnya
+  const elDw = $("daftar-wisata");
+  const ukurDw = () => document.body.style.setProperty("--tinggi-dw", document.body.dataset.mode === "besar" ? `${Math.ceil(innerHeight - elDw.getBoundingClientRect().top)}px` : "0px");
+  new ResizeObserver(ukurDw).observe(elDw); addEventListener("resize", ukurDw);
+  new MutationObserver(ukurDw).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
+  function tandaiKartu(id, on) { dwIsi.querySelector(`[data-wisata="${id}"]`)?.setAttribute("aria-current", on ? "true" : "false"); }
+  dwIsi.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-wisata]"), mk = b && penanda[b.dataset.wisata];
+    if (!mk) return;
+    // pastikan ikon terlihat dulu (zoom tetap), lalu buka kartunya (HP: lembar bawah; laptop: pop-up)
+    if (!map.getBounds().pad(-0.15).contains(mk.getLatLng())) map.panTo(mk.getLatLng(), { animate: false });
+    mk.openPopup();
+  });
+
   // kartu wisata bisa berada di lembar HP (di luar wadah peta) → dengarkan di dokumen
   document.addEventListener("click", (e) => {
     const r = e.target.closest("[data-rute-wisata]"), p = e.target.closest("[data-peta-detail]");
@@ -162,7 +191,7 @@
 
   // ---------------------------------------------------------------- bahasa & mulai
   function terapkanBahasa() {
-    buatIkon();
+    buatIkon(); buatDaftar();
     judul.textContent = judulMode(document.body.dataset.mode);
     $("btn-kembali").innerHTML = `${ikon("kembali")}<span>Sawarna</span>`;
     $("btn-kembali").setAttribute("aria-label", t("kembaliSawarna"));
