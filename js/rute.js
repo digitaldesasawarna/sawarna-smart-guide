@@ -174,6 +174,7 @@ window.RUTE = {
       // Google Maps (4 Des 2026); di wilayah peta detail Legon Pari, ditambahkan ke ruang lingkup atas permintaan pengguna
       id: "karang-beureum", nama: "Pantai Karang Beureum", nama_en: "Karang Beureum Beach", lokasi: [-6.991796, 106.319439],
       peta: "legon-pari", geserIkon: [-60, -110],
+      geserGambar: [-138, -363], // peta unduhan JPG: lebih tinggi agar ada ruang untuk ikon Karang Taraje
       deskripsi: "Pantai berkarang di sisi barat Teluk Legon Pari, ±250 m dari papan arah di jalur menuju Legon Pari.",
       deskripsi_en: "A rocky beach on the west side of Legon Pari bay, about 250 m from the sign on the path to Legon Pari.",
       akses: "Lewat jalur yang sama dengan Pantai Legon Pari; belok di papan arah Karang Beureum (±250 m).",
@@ -184,6 +185,7 @@ window.RUTE = {
     {
       id: "karang-taraje", nama: "Pantai Karang Taraje", nama_en: "Karang Taraje Beach", lokasi: [-6.990784, 106.326248],
       peta: "legon-pari", geserIkon: [-90, 60],
+      geserGambar: [20, -265], // peta unduhan JPG: ke atas (laut), bila ke kiri label terpotong tepi gambar
       deskripsi: "Karang bertingkat seperti tangga (taraje) di ujung timur Teluk Legon Pari; ombak memecah di sela karang.",
       deskripsi_en: "Stepped rocks like a ladder (taraje) at the east end of Legon Pari bay, with waves breaking between them.",
       akses: "Dari Pantai Legon Pari ikuti jalan pantai ke ujung timur teluk.", akses_en: "From Legon Pari Beach follow the beach road to the east end of the bay.",
@@ -210,26 +212,11 @@ window.RUTE = {
       deskripsi_en: "A beach of big rocks and crashing waves, right by the Sawarna–Bayah road.",
       akses: "Mobil dan motor bisa sampai parkir dekat lokasi di tepi jalan raya Sawarna–Bayah; lalu jalan kaki 3–5 menit.",
       akses_en: "Cars and motorbikes can reach the car park by the Sawarna–Bayah main road; then a 3–5 minute walk.",
-      // tiket & parkir dari tim KKN (4 Des 2026): satu pintu dengan Jembatan Tanjung Beruk
+      // tiket & parkir dari tim KKN (4 Des 2026); Jembatan Tanjung Beruk termasuk kawasan Karang Bokor (bukan wisata tersendiri)
       parkir: "Mobil Rp5.000 · motor Rp3.000.", parkir_en: "Car IDR 5,000 · motorbike IDR 3,000.",
-      tiket: "Rp20.000/orang, satu tiket dengan Jembatan Tanjung Beruk (satu pintu masuk).", tiket_en: "IDR 20,000/person, one ticket with Tanjung Beruk Bridge (same entrance).",
+      tiket: "Rp20.000/orang, sudah termasuk Jembatan Tanjung Beruk di kawasan Karang Bokor.", tiket_en: "IDR 20,000/person, including Tanjung Beruk Bridge in the Karang Bokor area.",
       waktu: "", keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
       sinyal: "",
-    },
-    {
-      // lokasi Tanjung Beruk dari Google Maps (4 Des 2026), ±650 m barat laut Karang Bokor; di luar cakupan utama,
-      // dimasukkan karena satu pintu dengan Karang Bokor
-      id: "tanjung-beruk", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.976225, 106.274278],
-      geserIkon: [150, -30], // px (skala 1): saat peta jauh ikon digeser + garis penunjuk agar tidak menimpa Karang Bokor
-      geserGambar: [0, 0], // peta unduhan JPG: cukup jarak, tidak perlu digeser
-      deskripsi: "Jembatan di kawasan Tanjung Beruk, bersebelahan dengan Pantai Karang Bokor dan satu pintu masuk dengannya.",
-      deskripsi_en: "A bridge in the Tanjung Beruk area, right next to Karang Bokor Beach and sharing its entrance.",
-      akses: "Satu pintu dengan Pantai Karang Bokor: masuk dan parkir di Karang Bokor (tepi jalan raya Sawarna–Bayah), lalu jalan kaki ke jembatan.",
-      akses_en: "Same entrance as Karang Bokor Beach: enter and park at Karang Bokor (by the Sawarna–Bayah road), then walk to the bridge.",
-      parkir: "Mobil Rp5.000 · motor Rp3.000 (parkir Karang Bokor).", parkir_en: "Car IDR 5,000 · motorbike IDR 3,000 (Karang Bokor parking).",
-      parkirSingkat: "Mobil Rp5.000 · motor Rp3.000", parkirSingkat_en: "Car IDR 5,000 · motorbike IDR 3,000",
-      tiket: "Rp20.000/orang, satu tiket dengan Pantai Karang Bokor.", tiket_en: "IDR 20,000/person, one ticket with Karang Bokor Beach.",
-      waktu: "", keamanan: "", sinyal: "",
     },
   ],
 };

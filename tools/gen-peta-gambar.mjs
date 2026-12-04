@@ -292,7 +292,7 @@ function petaSawarna(b) {
   const pin = [], kotak = [], ikonHtml = [];
   urut.forEach(({ w }, i) => {
     const warna = WARNA[i % WARNA.length], no = i + 1, [x0, y0] = ke(w.lokasi);
-    // geserIkon (wisata berdekatan, mis. Tanjung Beruk di samping Karang Bokor): ikon digeser + garis penunjuk ke lokasi asli
+    // geserIkon (wisata berdekatan, mis. Karang Beureum di samping Legon Pari): ikon digeser + garis penunjuk ke lokasi asli
     const [gx, gy] = w.geserGambar || (w.geserIkon || [0, 0]).map((v) => v * 2.3), x = x0 + gx, y = y0 + gy;
     if (gx || gy) ikonHtml.push(`<svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><path d="M${x0.toFixed(0)} ${y0.toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}" stroke="${warna}" stroke-width="6" stroke-linecap="round"/><circle cx="${x0.toFixed(0)}" cy="${y0.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
     ikonHtml.push(`<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:190px;height:190px;margin:-200px 0 0 -95px;border-radius:50%;background:#fff;border:8px solid ${warna};box-shadow:0 10px 24px rgba(15,30,50,.35);overflow:hidden">${ikonWisata(w.id).replace('class="iw-svg"', 'width="174" height="174"')}</div>
