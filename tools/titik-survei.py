@@ -1,5 +1,5 @@
 """
-Titik survei Google Earth (data/survei-earth.json) + penginapan Google Maps (data/penginapan-gmaps.json)
+Titik nyata dari ekspor KML Google Earth terbaru (data/survei-earth-v2.kml) + penginapan Google Maps (data/penginapan-gmaps.json, pelengkap)
 -> js/data.js (bagian titik).
 
     python tools/titik-survei.py
@@ -66,23 +66,23 @@ def kategori(nama):
     if any(x in n for x in JASA): return ("sewa", None, None)
     return ("kuliner", None, None)  # warung, toko, bakso, kedai, seafood, bensin eceran, dll.
 
+def rapikan_nama(n):
+    """huruf pertama kapital, "TOKO" → "Toko", kata sambung "Dan"/"Dll" huruf kecil"""
+    n = n[:1].upper() + n[1:]
+    n = re.sub(r"\bTOKO\b", "Toko", n)
+    return re.sub(r" (Dan|Dll)\b", lambda m: " " + m.group(1).lower(), n)
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
-survei = json.loads((ROOT / "data" / "survei-earth.json").read_text(encoding="utf-8"))["titik"]
-# penginapan tambahan dari Google Maps (data/penginapan-gmaps.json); nama yang sudah ada di survei dilewati
-sudah = {" ".join(n.lower().split()) for n, _, _ in survei}
+# 4 Des 2026 (permintaan pengguna): SEMUA titik nyata dari KML terbaru (Ciantir map project.kml = data/survei-earth-v2.kml),
+# termasuk warung & penginapan, ditampilkan sebagai pin kecil per tempat; penginapan Google Maps hanya pelengkap bila
+# tidak ada penginapan KML di titik yang sama (±10 m)
+kml = [(n, la, ln, golongkan(n)) for n, la, ln in baca_kml(ROOT / "data" / "survei-earth-v2.kml")]
+sumber = [r for r in kml if r[3]]
 for nama, lat, lng in json.loads((ROOT / "data" / "penginapan-gmaps.json").read_text(encoding="utf-8"))["titik"]:
-    if " ".join(nama.lower().split()) in sudah: continue
-    survei.append(["Penginapan: " + nama if not any(k in nama.lower() for k in ("penginapan", "homestay", "home stay", "villa", "vila", "resort", "pondok", "saung")) else nama, lat, lng])
-# Sumber (3 Des 2026): warung, jasa & penginapan tetap dari data/survei-earth.json (+ Google Maps); semua titik lain
-# (fasilitas, keselamatan, akses, spot, dekorasi ayunan/gazebo) dari ekspor KML terbaru data/survei-earth-v2.kml
-# dengan aturan yang sama dengan peta Tanjung Layar (tools/golongan_survei.py).
-sumber = [(n, la, ln, kategori(n)) for n, la, ln in survei]
-sumber = [r for r in sumber if r[3] and r[3][0] in DAGANG]
-for n, la, ln in baca_kml(ROOT / "data" / "survei-earth-v2.kml"):
-    gol = golongkan(n)
-    if gol and gol[0] not in DAGANG: sumber.append((n, la, ln, gol))
+    if any(abs(la - lat) < 0.00009 and abs(ln - lng) < 0.00009 and g and g[0] == "penginapan" for _, la, ln, g in sumber): continue
+    sumber.append((nama, lat, lng, ("penginapan", None, None, None)))
 dipakai, baris, hitung = {}, [], {}
 for nama, lat, lng, k in sumber:
     n_asli = nama.lower().rstrip("?").strip()
@@ -96,6 +96,8 @@ for nama, lat, lng, k in sumber:
     if len(k) > 3 and k[3] == "kesehatan": n_asli = "poskespan"
     perlu_cek = nama.endswith("?")
     tampil = tampil or " ".join(nama.rstrip("?").split()).removeprefix("Penginapan: ")
+    if tampil.isupper(): tampil = tampil.title()  # "WARUNG MAKAN ANJANI" → "Warung Makan Anjani"
+    tampil = rapikan_nama(tampil)
     tampil_en = tampil_en or tampil
     dasar = ID_TETAP.get(tampil) or slug(tampil)
     n = dipakai.get(dasar, 0) + 1
@@ -106,9 +108,10 @@ for nama, lat, lng, k in sumber:
     if tid in DESKRIPSI:
         ekstra += f', deskripsi: {json.dumps(DESKRIPSI[tid][0], ensure_ascii=False)}, deskripsi_en: {json.dumps(DESKRIPSI[tid][1], ensure_ascii=False)}'
     if tid == 'poskespan-pos-kesehatan-pantai' or n_asli == 'poskespan': ekstra += ', ikon: "kesehatan"'  # pos kesehatan, bukan UMKM
-    # UMKM, jasa, dan penginapan tidak diberi pin sendiri (cukup marker kawasan UMKM/Homestay);
-    # datanya tetap dipakai gen-ilustrasi.mjs untuk menggambar bangunan usahanya
-    aktif = "false" if kat in TANPA_PIN else "true"
+    # UMKM, jasa, dan penginapan: pin kecil per tempat (tampil saat peta didekatkan di kawasannya, seperti Legon Pari);
+    # gen-ilustrasi.mjs menggambar bangunan usaha di tiap titik
+    aktif = "true"
+    if kat in TANPA_PIN: ekstra += ", kecil: true"
     baris.append(f'    {{ id: "{tid}", kategori: "{kat}", nama: {json.dumps(tampil, ensure_ascii=False)}, nama_en: {json.dumps(tampil_en, ensure_ascii=False)}, '
                  f'lat: {lat}, lng: {lng}, survei: true{ekstra}, aktif: {aktif} }},')
 

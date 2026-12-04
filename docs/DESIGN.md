@@ -174,6 +174,14 @@ Hasil tinjauan dengan sudut pandang orang tua yang awam teknologi dan wisatawan 
 - Tombol kartu wisata **"Lihat warung, toilet & parkir"** menggantikan istilah "Lihat peta detail"; "Cara ke sini dari kota Anda" menjadi tautan di isi kartu, sehingga kaki kartu cukup dua tombol satu kolom.
 - **Tawaran unduh JPG** tidak lagi muncul saat pertama membuka situs (bertumpuk dengan pemberitahuan lain), tetapi setelah pengunjung ±8 detik melihat salah satu peta pantai tanpa kartu/dialog lain terbuka (tetap sekali per perangkat).
 
+### 4.14c Titik nyata, bangunan, pohon & penanda (4 Des 2026, permintaan pengguna)
+- **Semua titik nyata dari KML terbaru** ("Ciantir map project.kml" = `data/survei-earth-v2.kml`) dipakai di ketiga peta detail (Ciantir lewat `tools/titik-survei.py`, termasuk warung & penginapan; penginapan Google Maps hanya pelengkap bila tidak ada titik KML ±10 m). Warung, penginapan & jasa = **pin kecil per tempat** di Ciantir, Tanjung Layar, Legon Pari.
+- **Pin tidak padat**: di dalam kawasan, pin kecil baru tampil mulai zoom 18 sebagai **titik berwarna 10 px tanpa ikon**; titik yang bertabrakan disembunyikan (tetap terangkum di kawasan). Mulai **zoom 19** pin berikon; pin yang rapat **digeser** ke tempat kosong terdekat dengan **garis penunjuk** ke titik aslinya (`rapikanPin` di `js/app.js`).
+- **Setiap titik punya bangunan**: warung/kios/penginapan dan juga toilet & musholla (bila belum ada bangunan OSM di titiknya). Bangunan baru **tidak boleh menimpa jalan mana pun**; bila menimpa digeser tegak lurus ke tepi jalan (maks. ±15 m), bila tetap tidak muat tanpa bangunan (pin tetap ada).
+- **Penginapan** digambar dengan gambar rumah dua lantai dari pengguna (`tools/ilustrasi/gambar/penginapan.png`), menggantikan bangunan beratap hijau.
+- **Pohon tidak menutupi jalan & bangunan usaha**: per arah pandang, pohon/semak yang tajuknya menutupi jalan (semua jalan) atau bangunan UMKM/penginapan disingkirkan; pohon di belakangnya tetap. Tanjung Layar lebih lega (`ruangPohon: 16`, bawaan 9).
+- **Peta unduhan (JPG)**: penanda lebih kecil (46 px, kawasan 60 px, toilet 38 px) dan **dicarikan tempat kosong** (hutan/laut) yang tidak menutupi bangunan, jalan, payung, perahu, lapak, batu layar, penanda lain, atau titik asal penanda lain (data hambatan dari `gen-ilustrasi.mjs`: `assets/ilustrasi/peta-…-225-hambatan.json`), dihubungkan garis penunjuk.
+
 ### 4.15 Perpindahan peta besar ↔ peta detail
 - "Lihat peta detail" → peta detail wisata itu terbuka seketika, arah 225°, sudut terakhir yang dipilih; alamat menjadi `?peta=ciantir`.
 - Tombol **Kembali** browser/HP berpindah antara peta besar dan peta detail.

@@ -59,7 +59,8 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
     t = {"id": tid, "kategori": kat, "nama": tampil, "nama_en": tampil_en, "lat": round(lat, 6), "lng": round(lng, 6), "survei": True}
     if nama.endswith("?"): t["perluCek"] = True
     if ikon: t["ikon"] = ikon
-    t["aktif"] = kat not in ("kuliner", "sewa", "penginapan")
+    t["aktif"] = True  # 4 Des 2026: warung & penginapan juga diberi pin kecil per tempat (seperti Legon Pari)
+    if kat in ("kuliner", "sewa", "penginapan"): t["kecil"] = True
     titik.append(t)
 
 batu, pertigaan = GEO["batuLayar"], GEO["pertigaan"]
@@ -183,6 +184,7 @@ data = {
     ],
     "jalur": {"nama": "Jalur dari pertigaan Ciantir ke Tanjung Layar", "nama_en": "Route from the Ciantir junction to Tanjung Layar", "koordinat": GEO["jalur"]},
     "dekorasi": dekorasi + [{"jenis": "papan-arah", "lat": round(pertigaan[0] + 0.00004, 6), "lng": round(pertigaan[1] - 0.00006, 6)}],
+    "ruangPohon": 16,  # pohon di sekitar jalan & bangunan usaha lebih renggang (permintaan pengguna, 4 Des 2026)
     "geografi": {"pantaiLaut": GEO["pantaiLaut"], "pantaiDalam": GEO["pantaiDalam"], "selatan": -6.9985},
     "landmark": [{"jenis": "batu-layar", "lat": batu[0], "lng": batu[1]}, {"jenis": "gigi-hiu", "lat": GIGI_HIU[0], "lng": GIGI_HIU[1]}],
     # laut lebih lebar (±180 m): batu layar & gigi hiu berada di laut, di luar pita laut bawaan ±95 m
@@ -206,7 +208,7 @@ js = f"""/*
       sorot: {json.dumps(pertigaan)}, sorotZoom: 18.25, sorotGeser: 0.12, // animasi pembuka: ke pintu masuk awal (pertigaan Ciantir–Tanjung Layar, awal jalur)
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Tanjung Layar. ", en: "Hello, I found {{nama}} on the Tanjung Layar map. " }},
     }}),
-    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl4" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=tl5" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Tanjung Layar", teks_en: "Tanjung Layar", lokasi: {json.dumps(batu)}, tipe: "alam", zoomMin: 17 }},
     ],

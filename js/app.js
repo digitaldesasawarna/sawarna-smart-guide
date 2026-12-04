@@ -227,7 +227,13 @@
     map.flyTo(z.label, Math.max(ZOOM_DETAIL, map.getZoom()), { duration: kurangiGerak ? 0 : .6 });
     toast(t("menampilkan", { x: d(z, "nama") }));
   }
-  const aturTingkat = () => map.getContainer().classList.toggle("tingkat-detail", map.getZoom() >= ZOOM_DETAIL - 0.25);
+  // tingkat-dekat: pin kecil (warung, penginapan) baru berikon saat cukup dekat; sebelumnya titik berwarna kecil agar
+  // deretan warung tidak tampak padat (permintaan pengguna, 4 Des 2026)
+  const ZOOM_DEKAT = 19;
+  const aturTingkat = () => {
+    map.getContainer().classList.toggle("tingkat-detail", map.getZoom() >= ZOOM_DETAIL - 0.25);
+    map.getContainer().classList.toggle("tingkat-dekat", map.getZoom() >= ZOOM_DEKAT - 0.25);
+  };
   map.on("zoom", aturTingkat);
   aturTingkat();
 
@@ -254,6 +260,48 @@
     });
   }
 
+  // Pin yang terlalu rapat di layar (mis. beberapa warung bersebelahan) digeser sedikit agar tidak saling menutupi;
+  // garis tipis menunjuk ke titik aslinya. Dihitung ulang setiap peta selesai digeser/di-zoom atau filter berubah.
+  function rapikanPin() {
+    const terlihat = [];
+    for (const [id, g] of Object.entries(grupKategori)) {
+      if (!aktif.has(id) || !map.hasLayer(g)) continue;
+      g.eachLayer((mk) => {
+        const el = mk.getElement(); if (!el) return;
+        el.style.removeProperty("--dx"); el.style.removeProperty("--dy"); el.classList.remove("pin-geser", "pin-sembunyi");
+        if (el.classList.contains("pin-dalam") && !map.getContainer().classList.contains("tingkat-detail")) return;
+        const p = map.latLngToContainerPoint(mk.getLatLng());
+        const kecil = el.classList.contains("pin-kecil"), dekat = map.getContainer().classList.contains("tingkat-dekat");
+        terlihat.push({ el, p, r: kecil ? (dekat ? 10 : 6) : 13, kecil, dekat, dipilih: el.classList.contains("dipilih") });
+      });
+    }
+    terlihat.sort((a, b) => b.dipilih - a.dipilih || b.r - a.r || a.p.y - b.p.y); // pin terpilih & pin besar (fasilitas, keselamatan) lebih dulu
+    const ditaruh = [];
+    const bebas = (x, y, r) => ditaruh.every((q) => Math.hypot(q.x - x, q.y - y) >= q.r + r);
+    for (const t of terlihat) {
+      let x = t.p.x, y = t.p.y;
+      if (!bebas(x, y, t.r)) {
+        // pin kecil saat peta belum cukup dekat: yang bertabrakan disembunyikan saja (warung tetap terangkum di kawasan
+        // UMKM) agar tidak tampak padat; saat dekat digeser ke tempat kosong terdekat (paling jauh 2 lingkar)
+        let dapat = false;
+        const maksCincin = t.kecil && !t.dekat ? 0 : t.kecil ? 2 : 3;
+        for (let cincin = 1; cincin <= maksCincin && !dapat; cincin++) for (let i = 0; i < 12 && !dapat; i++) {
+          const s = (i / 12) * Math.PI * 2 - Math.PI / 2, j = cincin * t.r * 1.9, cx = t.p.x + Math.cos(s) * j, cy = t.p.y + Math.sin(s) * j;
+          if (bebas(cx, cy, t.r)) { x = cx; y = cy; dapat = true; }
+        }
+        if (!dapat && t.kecil) { t.el.classList.add("pin-sembunyi"); continue; }
+      }
+      if (x !== t.p.x || y !== t.p.y) {
+        const dx = x - t.p.x, dy = y - t.p.y;
+        t.el.classList.add("pin-geser");
+        t.el.style.setProperty("--dx", `${dx.toFixed(1)}px`); t.el.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+        t.el.style.setProperty("--pj", `${Math.hypot(dx, dy).toFixed(1)}px`); t.el.style.setProperty("--sd", `${Math.atan2(dy, dx).toFixed(3)}rad`);
+      }
+      ditaruh.push({ x, y, r: t.r });
+    }
+  }
+  map.on("zoomend moveend", rapikanPin);
+
   // ================================================================ filter
   const elFilter = $("filter");
   const semuaKat = Object.keys(kategori).filter((id) => titik.some((x) => x.kategori === id));
@@ -266,7 +314,7 @@
   }
   function terapkanFilter() {
     Object.entries(grupKategori).forEach(([id, g]) => (aktif.has(id) ? map.addLayer(g) : map.removeLayer(g)));
-    buatKawasan();
+    buatKawasan(); requestAnimationFrame(rapikanPin);
     elFilter.querySelectorAll(".chip").forEach((b) => {
       const id = b.dataset.kat;
       b.setAttribute("aria-pressed", String(id === "*" ? aktif.size === semuaKat.length : aktif.has(id) && aktif.size < semuaKat.length));

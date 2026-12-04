@@ -390,6 +390,21 @@ body[data-mode="besar"] #peta-besar .leaflet-bottom { bottom: var(--tinggi-dw); 
 .pin-kecil .pin-bulat { width: 16px; height: 16px; border-width: 1.25px; }
 .pin-kecil .pin-bulat .ikon { width: 10px; height: 10px; }
 .pin-kecil .pin-bulat::before { inset: -4px; } /* area sentuh 24 px (WCAG 2.5.8) */
+/* sebelum cukup dekat (js/app.js ZOOM_DEKAT): pin kecil = titik berwarna 10 px tanpa ikon, area sentuh tetap 24 px */
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat { width: 10px; height: 10px; border-width: 1.5px; margin: 3px; }
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat .ikon { display: none; }
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat::before { inset: -7px; }
+/* pin rapat yang digeser (js/app.js rapikanPin): kepala bergeser, garis tipis ke titik aslinya; yang tidak kebagian tempat disembunyikan */
+.pin-sembunyi { visibility: hidden; pointer-events: none; }
+.pin-geser .pin-bulat { translate: var(--dx) var(--dy); }
+.pin-geser::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: var(--pj); height: 1.5px; margin-top: -0.75px;
+  background: oklch(0.25 0.03 250 / .55); transform-origin: 0 50%; rotate: var(--sd); pointer-events: none;
+}
+.pin-geser::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1.5px oklch(0.25 0.03 250 / .6); pointer-events: none;
+}
 .pin.dipilih { z-index: 1000 !important; }
 .pin.dipilih .pin-bulat { scale: 1.3; }
 .pin.dipilih .pin-bulat::after {
