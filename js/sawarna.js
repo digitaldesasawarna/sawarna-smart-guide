@@ -145,6 +145,19 @@
   const ukurDw = () => document.body.style.setProperty("--tinggi-dw", document.body.dataset.mode === "besar" ? `${Math.ceil(innerHeight - elDw.getBoundingClientRect().top)}px` : "0px");
   new ResizeObserver(ukurDw).observe(elDw); addEventListener("resize", ukurDw);
   new MutationObserver(ukurDw).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
+  // deretan bisa disembunyikan (peta lebih lega); pilihan diingat per perangkat
+  const btnLipat = $("dw-lipat"), KUNCI_LIPAT = "sw-dw-tutup";
+  let dwTutup = false;
+  try { dwTutup = localStorage.getItem(KUNCI_LIPAT) === "1"; } catch {}
+  function aturLipat() {
+    elDw.classList.toggle("tertutup", dwTutup);
+    btnLipat.setAttribute("aria-expanded", String(!dwTutup));
+    btnLipat.innerHTML = `${ikon("lipat")}<span>${t(dwTutup ? "dwTampilkan" : "dwSembunyikan")}</span>`;
+  }
+  btnLipat.addEventListener("click", () => {
+    dwTutup = !dwTutup; aturLipat();
+    try { localStorage.setItem(KUNCI_LIPAT, dwTutup ? "1" : "0"); } catch {}
+  });
   function tandaiKartu(id, on) { dwIsi.querySelector(`[data-wisata="${id}"]`)?.setAttribute("aria-current", on ? "true" : "false"); }
   dwIsi.addEventListener("click", (e) => {
     const b = e.target.closest("[data-wisata]"), mk = b && penanda[b.dataset.wisata];
@@ -191,7 +204,7 @@
 
   // ---------------------------------------------------------------- bahasa & mulai
   function terapkanBahasa() {
-    buatIkon(); buatDaftar();
+    buatIkon(); buatDaftar(); aturLipat();
     judul.textContent = judulMode(document.body.dataset.mode);
     $("btn-kembali").innerHTML = `${ikon("kembali")}<span>Sawarna</span>`;
     $("btn-kembali").setAttribute("aria-label", t("kembaliSawarna"));

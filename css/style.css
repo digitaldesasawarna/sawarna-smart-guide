@@ -296,8 +296,9 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
   padding: 0 0 max(10px, env(safe-area-inset-bottom));
 }
 body[data-mode="detail"] .daftar-wisata { display: none; }
+.dw-kepala { display: flex; align-items: center; gap: 6px; margin: 0 0 6px 12px; }
 .dw-judul {
-  display: inline-block; margin: 0 0 6px 12px; padding: 3px 10px; border-radius: 999px;
+  display: inline-block; margin: 0; padding: 3px 10px; border-radius: 999px;
   background: rgba(255, 255, 255, .94); box-shadow: 0 1px 2px oklch(0 0 0 / .15);
   font-size: 12px; font-weight: 700; color: var(--sw-biru-900);
 }
@@ -306,6 +307,17 @@ body[data-mode="detail"] .daftar-wisata { display: none; }
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: none;
 }
 .dw-isi::-webkit-scrollbar { display: none; }
+/* tombol sembunyikan / tampilkan deretan */
+.dw-lipat {
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px 0 8px;
+  border: 1px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 1px 2px oklch(0 0 0 / .15);
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--sw-biru-700); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.dw-lipat .ikon { width: 16px; height: 16px; stroke-width: 2.2; transition: rotate 200ms ease-out; }
+.daftar-wisata.tertutup .dw-judul, .daftar-wisata.tertutup .dw-isi { display: none; }
+.daftar-wisata.tertutup .dw-lipat .ikon { rotate: 180deg; }
+.daftar-wisata.tertutup .dw-kepala { margin-bottom: 0; }
+@media (hover: hover) { .dw-lipat:hover { background: #fff; } }
 .dw-isi li { flex: none; scroll-snap-align: start; }
 .dw-kartu {
   display: flex; flex-direction: column; width: 128px; padding: 0; overflow: hidden; text-align: start;
@@ -531,7 +543,7 @@ body[data-mode="besar"] #peta-besar .leaflet-bottom { bottom: var(--tinggi-dw); 
   .tumpuk { right: 16px; bottom: 24px; }
   .zoom-laptop { display: flex; }
   .daftar-wisata { left: 16px; right: 84px; bottom: 16px; padding: 0; }
-  .dw-judul { margin-left: 0; }
+  .dw-kepala { margin-left: 0; }
   .dw-isi { padding-inline: 0; scroll-padding-inline: 0; }
   .dw-kartu { width: 150px; }
   body[data-mode="besar"] .tumpuk { bottom: 24px; }
