@@ -620,8 +620,10 @@
     const z = Math.min(config.zoomMaks, config.sorotZoom || 18.75);
     // pintu masuk di tepi pulau: pusatkan sedikit ke arah pantai agar pintu tampak di bagian bawah layar dan
     // jalan masuknya terlihat, bukan tebing di bawah pulau
+    // config.sorotGeser: besar geseran ke arah pantai (bagian tinggi layar, bawaan 0,22); 0 = pintu tepat di tengah
+    const geser = config.sorotGeser ?? 0.22;
     const titikPusat = () => { const p = map.project([tp.lat, tp.lng], z), pantai = map.project(pusatAwal, z), v = pantai.subtract(p);
-      return map.unproject(p.add(v.multiplyBy(Math.min(1, (map.getSize().y * 0.22) / (v.distanceTo(L.point(0, 0)) || 1)))), z); };
+      return map.unproject(p.add(v.multiplyBy(Math.min(1, (map.getSize().y * geser) / (v.distanceTo(L.point(0, 0)) || 1)))), z); };
     if (kurangiGerak) return map.setView(titikPusat(), z, { animate: false });
     map.setView(pusatAwal, map.getMinZoom(), { animate: false });
     setTimeout(() => map.flyTo(titikPusat(), z, { duration: 1.8, easeLinearity: 0.2 }), 350);

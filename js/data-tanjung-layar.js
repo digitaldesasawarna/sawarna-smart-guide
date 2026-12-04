@@ -10,7 +10,7 @@
     config: Object.assign({}, C.config, {
       id: "tanjung-layar", judul: "Tanjung Layar", judul_en: "Tanjung Layar",
       pusat: [-6.991692, 106.308179],
-      sorot: [-6.99478, 106.306461], sorotZoom: 18.25, // animasi pembuka: ke batu layar
+      sorot: [-6.983761, 106.309562], sorotZoom: 18.25, sorotGeser: 0.12, // animasi pembuka: ke pintu masuk awal (pertigaan Ciantir–Tanjung Layar, awal jalur)
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Tanjung Layar. ", en: "Hello, I found {nama} on the Tanjung Layar map. " },
     }),
     ilustrasi: { tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{arah}/{z}/{x}/{y}.webp?v=tl4" }, // awalan: js/tile-dasar.js
