@@ -83,12 +83,12 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .judul h1{font-size:96px;font-weight:800;letter-spacing:-.01em;line-height:1.02;color:#244A7A}
 .judul p{font-size:40px;font-weight:600;color:#4A5D72;margin-top:8px}
 .judul .kanan{margin-left:auto;display:flex;align-items:center;gap:40px}
-.pin{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:5px solid #fff;color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
-.pin-kw{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
-.pin-kw svg{width:40px;height:40px;stroke-width:2.2}
-.pin-kw b{position:absolute;right:-12px;top:-12px;min-width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,30,50,.3)}
-.pin-ikon{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
-.pin-ikon svg{width:26px;height:26px;stroke-width:2.2}
+.pin{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;color:#fff;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
+.pin-kw svg{width:32px;height:32px;stroke-width:2.2}
+.pin-kw b{position:absolute;right:-10px;top:-10px;min-width:28px;height:28px;border-radius:50%;background:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,30,50,.3)}
+.pin-ikon{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
+.pin-ikon svg{width:22px;height:22px;stroke-width:2.2}
 .zona-label{position:absolute;transform:translate(-50%,-50%);font-size:30px;font-weight:800;letter-spacing:.06em;color:#fff;padding:8px 22px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 16px rgba(15,30,50,.3);white-space:nowrap}
 .kompas{width:170px;height:170px;border-radius:50%;background:#F4F8FC;flex:none}
 .skala{font-size:28px;font-weight:700;color:#33475B}
@@ -140,8 +140,8 @@ function panelKanan(b) {
 const judul = (teks, b, kanan = "") => `<div class="judul"><img src="${url("brand/logo/sawarna-logo-web.png")}" alt=""><div><h1>${teks}</h1><p>${KATA[b].sub}</p></div><div class="kanan">${kanan}</div></div>`;
 
 // Pin bernomor tidak boleh saling menutupi: kepala pin didorong menjauh (ekor tetap di titiknya, digambar garis)
-function susunPin(pin, jarak = 66) {
-  for (const p of pin) { p.hx = p.x; p.hy = p.y; }
+function susunPin(pin, jarak = 66, sudahDitempatkan = false) {
+  if (!sudahDitempatkan) for (const p of pin) { p.hx = p.x; p.hy = p.y; }
   for (let ulang = 0; ulang < 80; ulang++) {
     let gerak = false;
     for (let i = 0; i < pin.length; i++) for (let j = i + 1; j < pin.length; j++) {
@@ -152,10 +152,44 @@ function susunPin(pin, jarak = 66) {
     }
     if (!gerak) break;
   }
-  const garis = pin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="7"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="${p.warna}" stroke-width="3.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="${p.warna}" stroke="#fff" stroke-width="3"/>`).join("");
+  const garis = pin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="6"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="${p.warna}" stroke-width="3"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${p.warna}" stroke="#fff" stroke-width="2.5"/>`).join("");
   return { garis, kepala: pin.map((p) => p.ikon
     ? `<div class="pin-kw" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${p.warnaIkon || teksDi(p.warna)}">${ikon(p.ikon)}<b style="color:${p.warna === "#F8C111" ? "#3A2C00" : p.warna}">${p.no}</b></div>`
     : `<div class="pin" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px;background:${p.warna};color:${teksDi(p.warna)}">${p.no}</div>`).join("") };
+}
+
+// Peta detail: kepala penanda dicarikan tempat terdekat yang tidak menutupi bangunan, jalan, penanda lain, atau tepi
+// gambar (hambatan dari tools/gen-ilustrasi.mjs: assets/ilustrasi/peta-…-225-hambatan.json). Ekor tetap di titiknya,
+// dihubungkan garis. Penanda kawasan (ikon besar) & penanda bernomor ditempatkan berurutan; ikon toilet ikut dihindari.
+function tempatkanPin(pin, hambatan, px, s, lain = [], batas = { x0: 40, y0: 40, x1: W - 40, y1: PETA_T - 30 }) {
+  const gedung = hambatan.gedung.map(([a, b2, c, d]) => { const [x0, y0] = px([a, b2]), [x1, y1] = px([c, d]); return [x0, y0, x1, y1]; });
+  const jalan = []; // titik jalan [x, y, setengah lebar]
+  for (const [lebar, ...xy] of hambatan.jalan) for (let i = 0; i < xy.length; i += 2) { const [x, y] = px([xy[i], xy[i + 1]]); jalan.push([x, y, (lebar * s) / 2]); }
+  const SEL = 80, petak = new Map(), simpan = (k, v) => (petak.get(k) || petak.set(k, []).get(k)).push(v);
+  jalan.forEach((j) => simpan(`j${Math.floor(j[0] / SEL)},${Math.floor(j[1] / SEL)}`, j));
+  gedung.forEach((gd) => { for (let cx = Math.floor(gd[0] / SEL); cx <= Math.floor(gd[2] / SEL); cx++) for (let cy = Math.floor(gd[1] / SEL); cy <= Math.floor(gd[3] / SEL); cy++) simpan(`g${cx},${cy}`, gd); });
+  const dekat = (awalan, x, y, r) => { const out = new Set(); for (let cx = Math.floor((x - r) / SEL); cx <= Math.floor((x + r) / SEL); cx++) for (let cy = Math.floor((y - r) / SEL); cy <= Math.floor((y + r) / SEL); cy++) for (const v of petak.get(`${awalan}${cx},${cy}`) || []) out.add(v); return out; };
+  const ditaruh = lain.map(([x, y, r]) => ({ x, y, r }));
+  const ekor = pin.map((p) => [p.x, p.y]); // titik asli semua penanda: kepala penanda lain tidak boleh menutupinya
+  const biaya = (x, y, r, p) => {
+    if (x - r < batas.x0 || x + r > batas.x1 || y - r < batas.y0 || y + r > batas.y1) return Infinity;
+    let c = 0;
+    for (const q of ditaruh) { const d = Math.hypot(q.x - x, q.y - y), min = q.r + r + 10; if (d < min) c += 1000 + (min - d) * 20; }
+    for (const [ex, ey] of ekor) { if (ex === p.x && ey === p.y) continue; const d = Math.hypot(ex - x, ey - y); if (d < r + 12) c += 40 + (r + 12 - d); }
+    for (const [x0, y0, x1, y1] of dekat("g", x, y, r)) { const ox = Math.min(x + r, x1) - Math.max(x - r, x0), oy = Math.min(y + r, y1) - Math.max(y - r, y0); if (ox > 0 && oy > 0) c += 6 + (ox * oy) / 40; }
+    for (const [jx, jy, h] of dekat("j", x, y, r + 30)) { const d = Math.hypot(jx - x, jy - y); if (d < r + h) c += 3 + (r + h - d) * 0.4; }
+    return c + Math.hypot(x - p.x, y - p.y) * 0.035; // lebih suka dekat titiknya, tapi boleh jauh ke hutan/laut yang kosong
+  };
+  for (const p of pin) {
+    const r = (p.ikon ? 30 : p.toilet ? 19 : 23) + 4;
+    let best = { c: biaya(p.x, p.y, r, p), x: p.x, y: p.y };
+    for (const j of [45, 70, 95, 125, 160, 200, 245, 295, 350]) for (let i = 0; i < 24; i++) {
+      const sd = (i / 24) * Math.PI * 2 - Math.PI / 2, x = p.x + Math.cos(sd) * j, y = p.y + Math.sin(sd) * j * 0.85;
+      const c = biaya(x, y, r, p); if (c < best.c) best = { c, x, y };
+    }
+    p.hx = best.x; p.hy = best.y; ditaruh.push({ x: p.hx, y: p.hy, r });
+  }
+  return ditaruh;
 }
 
 // potongan gambar (unit SVG) → muat di area peta; px(unit) = posisi di kanvas
@@ -240,7 +274,17 @@ function petaDetail(b, K) {
     const [x, y] = ke([tt.lat, tt.lng]);
     if (!toilet.some((q) => Math.hypot(q[0] - x, q[1] - y) < 64)) toilet.push([x, y]);
   }
-  const { garis, kepala } = susunPin(pin);
+  // kepala penanda & ikon toilet tidak menutupi bangunan/jalan (bila data hambatan ada; jalankan gen-ilustrasi dulu)
+  const fHambatan = path.join(ROOT, K.svg.replace(/\.svg$/, "-hambatan.json"));
+  let toiletPin = toilet.map(([x, y]) => ({ x, y, toilet: true }));
+  if (fs.existsSync(fHambatan)) {
+    const hb = JSON.parse(fs.readFileSync(fHambatan, "utf8"));
+    const ditaruh = tempatkanPin(pin, hb, bk.px, bk.s);
+    // toilet: ikon kecil (r 23), menghindari penanda yang sudah ada
+    tempatkanPin(toiletPin, hb, bk.px, bk.s, ditaruh.map((q) => [q.x, q.y, q.r]));
+  } else { for (const p of [...pin, ...toiletPin]) { p.hx = p.x; p.hy = p.y; } console.warn("hambatan tidak ada:", fHambatan); }
+  const { garis, kepala } = susunPin(pin, 50, true); // sudah ditempatkan tempatkanPin: hanya jaga jarak minimum
+  const garisToilet = toiletPin.filter((p) => Math.hypot(p.hx - p.x, p.hy - p.y) > 8).map((p) => `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#fff" stroke-width="6"/><line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.hx.toFixed(1)}" y2="${p.hy.toFixed(1)}" stroke="#6B7A8F" stroke-width="3"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#6B7A8F" stroke="#fff" stroke-width="2.5"/>`).join("");
   // kawasan UMKM & Homestay: garis putus-putus + label
   const pulauLayar = pulau.map((q) => bk.px(q)), dalamPulau = ([x, y]) => { let c = false; for (let i = 0, j = pulauLayar.length - 1; i < pulauLayar.length; j = i++) { const [xi, yi] = pulauLayar[i], [xj, yj] = pulauLayar[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
   const klip = `<clipPath id="cPulau"><polygon points="${pulauLayar.map((q) => q.map((n) => n.toFixed(1)).join(",")).join(" ")}"/></clipPath>`;
@@ -252,10 +296,10 @@ function petaDetail(b, K) {
       const xs = zl.map((q) => q[0]), ys = zl.map((q) => q[1]); let sx = 0, sy = 0, n = 0;
       for (let gx = Math.min(...xs); gx < Math.max(...xs); gx += 12) for (let gy = Math.min(...ys); gy < Math.max(...ys); gy += 12) if (dalamZ([gx, gy]) && dalamPulau([gx, gy])) { sx += gx; sy += gy; n++; }
       let x = sx / n, y = sy / n;
-      const halang = [...pin.map((p) => [p.hx, p.hy]), ...toilet], lebarL = teks.length * 12 + 50;
+      const halang = [...pin.map((p) => [p.hx, p.hy]), ...toiletPin.map((p) => [p.hx, p.hy])], lebarL = teks.length * 12 + 50;
       for (let ulang = 0; ulang < 30 && halang.some(([hx, hy]) => Math.abs(hx - x) < lebarL / 2 + 40 && Math.abs(hy - y) < 58); ulang++) y += 24;
       return `<div class="zona-label" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;background:${z.warna};color:${teksDi(z.warna)}">${teks}</div>`; }).join("");
-  const toiletHtml = toilet.map(([x, y]) => `<div class="pin-ikon" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${ikon("toilet")}</div>`).join("");
+  const toiletHtml = toiletPin.map((p) => `<div class="pin-ikon" style="left:${p.hx.toFixed(1)}px;top:${p.hy.toFixed(1)}px">${ikon("toilet")}</div>`).join("");
   // kompas & skala
   const c = K.pusatKompas, [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.001, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.001]);
   const sudut = (Math.atan2(nx - ax, -(ny - ay)) * 180) / Math.PI;
@@ -270,7 +314,7 @@ function petaDetail(b, K) {
   <p class="catatan"><span class="ikon2"><span style="background:#6B7A8F">${ikon("toilet")}</span><span style="background:#7A7F22">${ikon("masjid")}</span></span><span>${KATA[b].catatanWarung}</span></p></div>`; // berlaku untuk semua peta detail
   return { judul: KATA[b][K.judul], html: `
   <div class="peta"><img src="${url(K.svg)}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
-    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garis}</svg>${toiletHtml}${kepala}
+    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garisToilet}${garis}</svg>${toiletHtml}${kepala}
     </div>${judul(KATA[b][K.judul], b, skala(pxPerM, 100, b) + kompas(sudut, b))}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
@@ -347,7 +391,9 @@ await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceSc
 
 fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
-for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : [])]) {
+// node tools/gen-peta-gambar.mjs [nama…]: hanya peta tertentu (ciantir, sawarna, tanjung-layar, legon-pari); tanpa argumen = semua
+const PILIH = process.argv.slice(2);
+for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : [])].filter(([n]) => !PILIH.length || PILIH.includes(n))) {
   for (const b of ["id", "en"]) {
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);

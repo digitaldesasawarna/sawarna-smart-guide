@@ -122,7 +122,7 @@ h1, h2, p { margin: 0; }
 .tumpuk {
   position: fixed; z-index: 1000;
   right: 12px; bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
 }
 .zoom-laptop { display: none; flex-direction: column; gap: 8px; }
 .fab {
@@ -137,6 +137,9 @@ h1, h2, p { margin: 0; }
 .fab:not(:disabled):active { scale: .96; }
 .fab[aria-pressed="true"], .fab[aria-expanded="true"] { background: var(--sw-biru-50); color: var(--sw-biru-600); }
 .fab-aman { color: var(--sw-bahaya-ikon); }
+/* tombol keselamatan bertulisan "Darurat": ikon pelampung saja tidak dipahami semua pengunjung */
+.fab.fab-aman { width: auto; padding: 0 14px 0 10px; grid-auto-flow: column; gap: 6px; }
+.fab-aman .fab-teks { font-size: 13px; font-weight: 700; color: var(--sw-bahaya-teks); white-space: nowrap; }
 .fab-kompas .kompas-mawar { width: 30px; height: 30px; color: var(--sw-biru-900); }
 .fab-kompas .jarum { transform-origin: 20px 20px; transition: transform 300ms var(--sw-ease); }
 /* riak saat ditekan (DESIGN §2.1) */
@@ -270,7 +273,7 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-wisata.dipilih .iw { scale: calc(var(--skala-iw, 1) * 1.1); }
 .pin-wisata:focus-visible { outline: none; }
 .pin-wisata:focus-visible .iw-nama { outline: 2px solid var(--sw-biru-600); outline-offset: 2px; }
-.ktw { max-height: calc(100dvh - 172px); overflow-y: auto; overscroll-behavior: contain; }
+.ktw { max-height: calc(100dvh - 172px - var(--tinggi-dw, 0px)); overflow-y: auto; overscroll-behavior: contain; } /* tidak tertutup deretan kartu wisata */
 .ktw-gambar { position: relative; margin: 0; aspect-ratio: 2 / 1; display: grid; place-items: center; background: linear-gradient(180deg, #BFE3F5, #EAF6FC); }
 .ktw-gambar .iw-svg { z-index: 0; width: auto; height: 80%; filter: none; } /* Leaflet memberi svg di peta z-index 200 */
 .ktw-gambar img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid var(--sw-garis-gambar); outline-offset: -1px; }
@@ -278,12 +281,65 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .kw-info b { display: block; font-size: 12px; font-weight: 600; color: var(--sw-abu-500); }
 /* tombol tetap terlihat di bawah kartu saat teks digulir */
 .kt-aksi.ktw-aksi {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: sticky; z-index: 2; bottom: 0;
+  display: grid; grid-template-columns: 1fr; gap: 8px; position: sticky; z-index: 2; bottom: 0;
   margin: 14px -16px -16px; padding: 10px 16px 16px; background: #fff; box-shadow: 0 -10px 12px -10px oklch(0.25 0.03 250 / .25);
 }
 .kt-aksi.ktw-aksi .tombol { justify-content: center; text-align: center; min-width: 0; }
 .kt-aksi.ktw-aksi .tombol.utama { grid-column: 1 / -1; }
 .kt-aksi.ktw-aksi .tombol.garis { padding-inline: 8px; font-size: 13px; }
+
+/* ---------- Peta besar: deretan kartu foto wisata (js/sawarna.js) ----------
+ * Menempel di bawah layar; tombol "Cara ke Sawarna", tombol kanan, dan atribusi peta naik di atasnya. */
+:root { --tinggi-dw: 0px; } /* tinggi deretan, diukur js/sawarna.js (hanya di mode peta besar) */
+.daftar-wisata {
+  position: fixed; z-index: 790; left: 0; right: 0; bottom: 0;
+  padding: 0 0 max(10px, env(safe-area-inset-bottom));
+}
+body[data-mode="detail"] .daftar-wisata { display: none; }
+.dw-kepala { display: flex; align-items: center; gap: 6px; margin: 0 0 6px 12px; }
+.dw-judul {
+  display: inline-block; margin: 0; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); box-shadow: 0 1px 2px oklch(0 0 0 / .15);
+  font-size: 12px; font-weight: 700; color: var(--sw-biru-900);
+}
+.dw-isi {
+  display: flex; gap: 8px; margin: 0; padding: 2px 12px 4px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: none;
+}
+.dw-isi::-webkit-scrollbar { display: none; }
+/* tombol sembunyikan / tampilkan deretan */
+.dw-lipat {
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px 0 8px;
+  border: 1px solid transparent; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 1px 2px oklch(0 0 0 / .15);
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--sw-biru-700); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.dw-lipat .ikon { width: 16px; height: 16px; stroke-width: 2.2; transition: rotate 200ms ease-out; }
+.daftar-wisata.tertutup .dw-judul, .daftar-wisata.tertutup .dw-isi { display: none; }
+.daftar-wisata.tertutup .dw-lipat .ikon { rotate: 180deg; }
+.daftar-wisata.tertutup .dw-kepala { margin-bottom: 0; }
+@media (hover: hover) { .dw-lipat:hover { background: #fff; } }
+.dw-isi li { flex: none; scroll-snap-align: start; }
+.dw-kartu {
+  display: flex; flex-direction: column; width: 128px; padding: 0; overflow: hidden; text-align: start;
+  border: 1px solid transparent; border-radius: 12px; background: #fff; box-shadow: var(--sw-bayangan-kartu);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: scale 150ms ease-out, box-shadow 150ms ease-out;
+}
+.dw-kartu:not(:disabled):active { scale: .96; }
+.dw-kartu[aria-current="true"] { box-shadow: 0 0 0 2px var(--sw-biru-600), var(--sw-bayangan-kartu); }
+.dw-foto { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 1; background: linear-gradient(180deg, #BFE3F5, #EAF6FC); }
+.dw-foto .iw-svg { position: absolute; top: 7%; left: 50%; translate: -50% 0; width: auto; height: 86%; filter: none; }
+.dw-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dw-nama { padding: 6px 8px 7px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--sw-biru-900); min-height: calc(2 * 1.25em + 13px); }
+@media (hover: hover) { .dw-kartu:hover { box-shadow: var(--sw-bayangan-kartu-hover, var(--sw-bayangan-kartu)); } }
+body[data-mode="besar"] .tombol-rute { bottom: calc(var(--tinggi-dw) + 10px); }
+body[data-mode="besar"] .tumpuk { bottom: calc(var(--tinggi-dw) + 10px); }
+body[data-mode="besar"] #peta-besar .leaflet-bottom { bottom: var(--tinggi-dw); }
+/* tautan "Cara ke sini" di kartu wisata */
+.kw-tautan {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 0; border: 0; background: none;
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--sw-biru-700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.kw-tautan .ikon { width: 18px; height: 18px; stroke-width: 2; }
 
 /* ---------- Cara ke Sawarna ---------- */
 .tombol-rute {
@@ -334,6 +390,21 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-kecil .pin-bulat { width: 16px; height: 16px; border-width: 1.25px; }
 .pin-kecil .pin-bulat .ikon { width: 10px; height: 10px; }
 .pin-kecil .pin-bulat::before { inset: -4px; } /* area sentuh 24 px (WCAG 2.5.8) */
+/* sebelum cukup dekat (js/app.js ZOOM_DEKAT): pin kecil = titik berwarna 10 px tanpa ikon, area sentuh tetap 24 px */
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat { width: 10px; height: 10px; border-width: 1.5px; margin: 3px; }
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat .ikon { display: none; }
+#map:not(.tingkat-dekat) .pin-kecil:not(.dipilih) .pin-bulat::before { inset: -7px; }
+/* pin rapat yang digeser (js/app.js rapikanPin): kepala bergeser, garis tipis ke titik aslinya; yang tidak kebagian tempat disembunyikan */
+.pin-sembunyi { visibility: hidden; pointer-events: none; }
+.pin-geser .pin-bulat { translate: var(--dx) var(--dy); }
+.pin-geser::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: var(--pj); height: 1.5px; margin-top: -0.75px;
+  background: oklch(0.25 0.03 250 / .55); transform-origin: 0 50%; rotate: var(--sd); pointer-events: none;
+}
+.pin-geser::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1.5px oklch(0.25 0.03 250 / .6); pointer-events: none;
+}
 .pin.dipilih { z-index: 1000 !important; }
 .pin.dipilih .pin-bulat { scale: 1.3; }
 .pin.dipilih .pin-bulat::after {
@@ -498,6 +569,11 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
   .filter { margin: 0; padding: 2px 0 6px; flex-wrap: wrap; overflow: visible; }
   .tumpuk { right: 16px; bottom: 24px; }
   .zoom-laptop { display: flex; }
+  .daftar-wisata { left: 16px; right: 84px; bottom: 16px; padding: 0; }
+  .dw-kepala { margin-left: 0; }
+  .dw-isi { padding-inline: 0; scroll-padding-inline: 0; }
+  .dw-kartu { width: 150px; }
+  body[data-mode="besar"] .tumpuk { bottom: 24px; }
   .lembar {
     inset: 16px 16px auto auto; width: 380px; max-height: calc(100dvh - 32px);
     border-radius: 16px;
@@ -544,7 +620,8 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
   .kembali span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .kembali .ikon { width: 20px; height: 20px; }
   .bahasa button { min-width: 34px; height: 32px; }
-  .fab-kompas, .zoom-laptop { display: none !important; }
+  .fab-kompas { display: none !important; }
+  .zoom-laptop { display: flex; } /* zoom +/− tetap ada di HP: tidak semua pengunjung bisa mencubit layar */
   .fab-menu { display: grid; }
   body[data-mode="besar"] .fab-menu, body[data-mode="besar"] #panel-arah { display: none; }
 
@@ -628,6 +705,11 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
   .lembar-tempat .kt-foto { aspect-ratio: 2 / 1; }
   .lembar-tempat { bottom: auto; max-height: calc(100dvh - 16px); } /* setinggi isinya (kartu pendek tidak memanjang) */
   .pembuka-isi img { width: 104px; }
+  .daftar-wisata { right: 64px; }
+  .dw-judul { display: none; }
+  .dw-kartu { width: 112px; }
+  .dw-nama { font-size: 12px; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-mode="besar"] .tumpuk { bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: no-preference) and ((max-width: 767px) or (max-height: 559px)) {
   .lembar-tempat:not([hidden]) { animation: naik 300ms var(--sw-ease) both; }

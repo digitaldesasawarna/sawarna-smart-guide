@@ -280,7 +280,7 @@ defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gaz
 defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110), SP.gigiHiu("gigihiu")); // pertigaan, ayunan, batu layar, gigi hiu
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
-// tumbuhan dicatat ukuran gambarnya (unit layar) agar yang tajuknya menutupi jalur bisa disingkirkan per arah pandang
+// tumbuhan dicatat ukuran gambarnya (unit layar) agar yang tajuknya menutupi jalan/bangunan usaha bisa disingkirkan per arah pandang
 const ukuranTumbuhan = {};
 const tumbuhan = (id, nama, t) => { const gb = PG.GAMBAR[nama], w = (gb.w * t) / gb.h, turun = (gb.pangkal || 0) * t;
   ukuranTumbuhan[id] = { x0: -gb.dasar * w, x1: (1 - gb.dasar) * w, y0: turun - t, y1: turun }; return PG.sprite(id, nama, t); };
@@ -762,11 +762,13 @@ const posisiSurvei = []; // { t: titik, g: bangunan yang mewakilinya } → posis
 // Bangunan OSM di titik survei diberi jenis sesuai usahanya (warung/kios/penginapan). Bila di titik itu tidak ada
 // jejak OSM, dibuat bangunan kecil baru searah jalan terdekat (pohon & objek yang tertimpa dibuang).
 if (NY) {
-  const JENIS = { kuliner: "warung", sewa: "kios", penginapan: "penginapan" };
-  const UKURAN = { warung: [12, 9], kios: [10, 8], penginapan: [20, 15] }; // unit (1 unit ≈ 0,55 m)
-  const PRIORITAS = { kios: 0, warung: 1, penginapan: 2 }; // satu bangunan memuat beberapa usaha: jenis terkuat menang
+  // 4 Des 2026: setiap titik nyata punya bangunan: usaha (warung/kios/penginapan) dan juga toilet & musholla
+  const JENIS = { kuliner: "warung", sewa: "kios", penginapan: "penginapan", dasar: "toilet", ibadah: "musholla" };
+  const UKURAN = { warung: [12, 9], kios: [10, 8], penginapan: [20, 15], toilet: [8, 6], musholla: [14, 11] }; // unit (1 unit ≈ 0,55 m)
+  const PRIORITAS = { toilet: -2, musholla: -1, kios: 0, warung: 1, penginapan: 2 }; // satu bangunan memuat beberapa titik: jenis terkuat menang
   const pakai = (g, jenis) => {
     if (jenis === "warung" && luasPoly(g.poly) * 0.3 < 22) jenis = "kios"; // bangunan < ±22 m² digambar sebagai kios
+    if (["masjid", "loket", "tic"].includes(g.jenis)) return; // bangunan khusus tetap
     if (!g.survei || PRIORITAS[jenis] > PRIORITAS[g.jenis]) g.jenis = jenis;
     g.survei = true;
   };
@@ -774,7 +776,8 @@ if (NY) {
   // pohon & objek berdiri di dalam/sekitar bangunan dibuang agar bangunan usaha terlihat (tajuk pohon tidak menutupinya)
   const bersihkan = (poly, c) => { const luas = poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.6, c[1] + (y - c[1]) * 1.6]);
     for (let i = sprite.length - 1; i >= 0; i--) { const q = [sprite[i].x, sprite[i].y]; if (inside(q, luas) || distLine(q, [...poly, poly[0]]) < 14) sprite.splice(i, 1); } };
-  for (const t of PETA.titik.filter((x) => x.survei && JENIS[x.kategori])) {
+  // toilet: hanya titik bernama toilet/WC (bukan mis. kamar bilas di kolam); masjid utama Ciantir punya gambar sendiri
+  for (const t of PETA.titik.filter((x) => x.survei && JENIS[x.kategori] && !(x.kategori === "dasar" && !/toilet|wc/i.test(x.id)) && x.id !== "masjid")) {
     let c = P([t.lat, t.lng]); const jenis = JENIS[t.kategori];
     let g = daftarGedung.find((b) => inside(c, b.poly)), m = 10;
     if (!g) for (const b of daftarGedung) { const dd = Math.hypot(b.c[0] - c[0], b.c[1] - c[1]); if (dd < m) { m = dd; g = b; } }
@@ -784,10 +787,14 @@ if (NY) {
       for (let i = 1; i < j.length; i++) { const dd = distSeg(c, j[i - 1], j[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(j[i][1] - j[i - 1][1], j[i][0] - j[i - 1][0]); } }
     const [pj, lb] = UKURAN[jenis], ca = Math.cos(sudut), sa = Math.sin(sudut);
     const kotak = (c) => [[-pj / 2, -lb / 2], [pj / 2, -lb / 2], [pj / 2, lb / 2], [-pj / 2, lb / 2]].map(([x, y]) => [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca]);
-    const kenaJalur = (q) => [jalur, ...(jalur2 ? [jalur2] : [])].some((j) => q.some((v) => distLine(v, j) < 5));
+    // bangunan baru tidak boleh menimpa jalan mana pun (jalur ke pantai & jalan OSM), mis. Saung Akinini (pengguna, 4 Des 2026):
+    // diperiksa titik sudut & tengah sisi bangunan terhadap setengah lebar tiap jalan
+    const ruasCek = [[jalur, 11], ...(jalur2 ? [[jalur2, 14]] : []), ...jalanNyata.map((j) => [j.garis, j.lebar / 2 + 1])];
+    const kenaJalur = (q) => { const tt = [...q, ...q.map((v, i) => [(v[0] + q[(i + 1) % q.length][0]) / 2, (v[1] + q[(i + 1) % q.length][1]) / 2])];
+      return ruasCek.some(([j, m]) => tt.some((v) => distLine(v, j) < m)); };
     let poly = kotak(c);
-    // titik survei di atas jalur utama: bangunan digeser tegak lurus jalan ke sisi titik itu (warung menghadap jalan)
-    for (let geser = 4; kenaJalur(poly) && geser <= 16; geser += 4) {
+    // titik survei di atas jalan: bangunan digeser tegak lurus jalan ke sisi titik itu (warung menghadap jalan)
+    for (let geser = 4; kenaJalur(poly) && geser <= 28; geser += 4) {
       for (const sisi of [1, -1]) { const q = [c[0] - sa * geser * sisi, c[1] + ca * geser * sisi]; if (!kenaJalur(kotak(q))) { c = q; poly = kotak(q); break; } }
     }
     const tumpang = daftarGedung.find((b) => poly.some((q) => inside(q, b.poly)) || b.poly.some((q) => inside(q, poly)));
@@ -1066,6 +1073,9 @@ const gambarGedung = (g, P) => {
   if (g.jenis === "loket") return PG.rumahGambar(g, P, kt, "loket", 1.3); // loket tiket = gambar toko beratap belang dari pengguna
   if (g.jenis === "warung" || (g.survei && g.jenis === "kios")) return PG.rumahGambar(g, P, kt, g.id % 2 ? "lapak1" : "lapak2", 1.2);
   if (g.jenis === "kios") return PG.rumahGambar(g, P, kt, "gazebo", 1.25);
+  if (g.jenis === "toilet") return PG.rumahGambar(g, P, kt, "rumah-kecil", 0.95); // toilet umum = bangunan kecil
+  if (g.jenis === "musholla") return PG.rumahGambar(g, P, kt, "masjid", 1.15); // musholla = gambar masjid lebih kecil
+  if (g.jenis === "penginapan") return PG.rumahGambar(g, P, kt, "penginapan", 1.1); // penginapan = gambar rumah dua lantai dari pengguna
   if (RUMAH_GAMBAR.has(g.jenis)) return PG.rumahGambar(g, P, kt);
   return ISO.gedung(g, P, S.TENDA, kt);
 };
@@ -1169,15 +1179,26 @@ for (const a of ARAH) {
   const { m, w, h } = semuaArah[kunci];
   const P = ISO.proyektor(m);
   const isi = [];
-  // jalurTerlihat (Legon Pari): jalur ke pantai melewati hutan; pohon/semak yang tajuknya menutupi jalur pada arah
-  // pandang ini disingkirkan, sehingga jalur tampak utuh dari gang masuk sampai pantai (pohon di belakang jalur tetap)
-  const jalurLayar = PETA.jalurTerlihat ? densify(jalur, 4).map(([x, y]) => P(x, y)) : null;
+  // Jalan & bangunan usaha harus terbaca (permintaan pengguna, 4 Des 2026): pohon/semak yang tajuknya menutupi jalan
+  // (jalur ke pantai & semua jalan OSM) atau bangunan UMKM/penginapan hasil survei pada arah pandang ini disingkirkan;
+  // pohon di belakang jalan/bangunan tetap, sehingga hutan tetap rimbun tetapi jalan & warung tidak tertutup.
+  // Titik yang dilindungi diproyeksikan ke layar lalu dikelompokkan per sel 24 px agar pemeriksaan cepat.
+  const SEL = 24, selTerlihat = new Map();
+  const lindungi = (q) => { if (!diPulau(q)) return; const [x, y] = P(q[0], q[1]), k = `${Math.floor(x / SEL)},${Math.floor(y / SEL)}`;
+    (selTerlihat.get(k) || selTerlihat.set(k, []).get(k)).push([x, y]); };
+  for (const gr of [jalur, ...(jalur2 ? [jalur2] : []), ...jalanNyata.map((j) => j.garis), ...(NY ? [] : jalanDesa)]) for (const q of densify(gr, 4)) lindungi(q);
+  for (const gd of daftarGedung) if (gd.survei) { lindungi(gd.c); for (const q of densify([...gd.poly, gd.poly[0]], 4)) lindungi(q); }
   const menutupiJalur = (o, X, Y, sk) => {
-    const u = ukuranTumbuhan[o.id]; if (!u || !jalurLayar) return false;
-    const m = 9, xa = X + sk * u.x0 * 0.9 - m, xb = X + sk * u.x1 * 0.9 + m, ya = Y + sk * kt * u.y0 - m, yb = Y + 3;
-    return jalurLayar.some(([x, y]) => x > xa && x < xb && y > ya && y < yb);
+    const u = ukuranTumbuhan[o.id]; if (!u) return false;
+    // ruangPohon (unit layar, bawaan 9): Tanjung Layar lebih lega (permintaan pengguna, 4 Des 2026)
+    const m = PETA.ruangPohon ?? 9, xa = X + sk * u.x0 * 0.95 - m, xb = X + sk * u.x1 * 0.95 + m, ya = Y + sk * kt * u.y0 - m, yb = Y + 3;
+    for (let cx = Math.floor(xa / SEL); cx <= Math.floor(xb / SEL); cx++) for (let cy = Math.floor(ya / SEL); cy <= Math.floor(yb / SEL); cy++)
+      for (const [x, y] of selTerlihat.get(`${cx},${cy}`) || []) if (x > xa && x < xb && y > ya && y < yb) return true;
+    return false;
   };
   let disingkirkan = 0;
+  const objekPenting = []; // kotak layar objek yang tidak boleh ditutup penanda JPG (payung, perahu, kios, batu layar, …)
+  const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|gazebo|ayunan|selancar|bus2?|m\d)$/;
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
   for (const o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
@@ -1185,6 +1206,8 @@ for (const a of ARAH) {
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
     if (menutupiJalur(o, X, Y, sk)) { disingkirkan++; continue; }
+    if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "gigihiu" ? [30, 50] : [12, 22];
+      objekPenting.push([Math.round(X - b2[0] * sk), Math.round(Y - b2[1] * sk * kt), Math.round(X + b2[0] * sk), Math.round(Y + 2)]); }
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);
   }
   // bangunan diekstrusi dari jejak asli
@@ -1194,7 +1217,7 @@ for (const a of ARAH) {
   if (jembatan && diPulau(jembatan.a)) isi.push(...ISO.jembatanBusur(jembatan.a, jembatan.b, P, { tinggi: 22 * kt, warna: WARNA_JEMBATAN }));
   // pagar jembatan kecil (abu-abu, rendah)
   for (const jk of jembatanKecil) if (diPulau([(jk.a[0] + jk.b[0]) / 2, (jk.a[1] + jk.b[1]) / 2])) isi.push(...ISO.jembatanBusur(jk.a, jk.b, P, { lebar: jk.lebar, tinggi: 0, ruas: 8, warna: ["#E9EDF0", "#7D8792"] }));
-  if (jalurLayar) console.log(`  ${a}°: ${disingkirkan} pohon/semak penutup jalur disingkirkan`);
+  console.log(`  ${a}°: ${disingkirkan} pohon/semak penutup jalan & bangunan usaha disingkirkan`);
   isi.sort((u, v) => u[0] - v[0]);
   const inti = semuaArah[kunci].inti;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1208,6 +1231,22 @@ ${pulau ? lapisPulau(P).depan : ""}
 </svg>`;
   fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}.svg`), svg);
   fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}.json`), JSON.stringify({ arah: a, miring: pilihMiring.id, m, w, h, inti, peta: ID_PETA }));
+  // hambatan (unit layar gambar ini) untuk peta unduhan JPG (tools/gen-peta-gambar.mjs): penanda bernomor dijauhkan dari
+  // jalan & bangunan agar keduanya tetap terlihat. jalan = [lebar, titik…]; gedung = kotak [x0, y0, x1, y1] termasuk atapnya.
+  if (kunci === "225") {
+    const r = (v) => Math.round(v);
+    const jalan = [jalur, ...(jalur2 ? [jalur2] : []), ...jalanNyata.map((j) => j.garis)].map((gr, i) => {
+      const lebar = i === 0 || (jalur2 && i === 1) ? 20 : jalanNyata[i - (jalur2 ? 2 : 1)]?.lebar || 14;
+      const pts = densify(gr, 8).filter(diPulau).map((q) => P(q[0], q[1]));
+      return pts.length ? [lebar * 0.75, ...pts.flatMap(([x, y]) => [r(x), r(y)])] : null;
+    }).filter(Boolean);
+    const gedung = daftarGedung.filter((gd) => diPulau(gd.c)).map((gd) => {
+      const pp = gd.poly.map(([x, y]) => P(x, y)), xs = pp.map((q) => q[0]), ys = pp.map((q) => q[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys);
+      return [r(x0), r(Math.min(...ys) - (x1 - x0) * 0.6 * kt), r(x1), r(y1)];
+    });
+    fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}-hambatan.json`), JSON.stringify({ jalan, gedung: [...gedung, ...objekPenting] }));
+  }
   console.log(`assets/ilustrasi/${AWALAN}${kunci}.svg  ${w}×${h}  ${(svg.length / 1024).toFixed(0)} KB`);
 }
 

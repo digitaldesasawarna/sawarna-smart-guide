@@ -222,7 +222,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Legon Pari. ", en: "Hello, I found {{nama}} on the Legon Pari Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp2" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp3" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Teluk Legon Pari", teks_en: "Legon Pari Bay", lokasi: [-6.9893, 106.3236], tipe: "alam", zoomMin: 16.5 }},
       {{ teks: "Karang Taraje", teks_en: "Karang Taraje", lokasi: {json.dumps(GEO["karangTaraje"])}, tipe: "alam", zoomMin: 17.25 }},

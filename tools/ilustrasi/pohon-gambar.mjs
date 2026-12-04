@@ -42,6 +42,8 @@ export const GAMBAR = {
   nelayan1: { w: 198, h: 120, dasar: 0.5, pangkal: 0.1 }, nelayan2: { w: 134, h: 120, dasar: 0.5, pangkal: 0.04 },
   nelayan3: { w: 140, h: 120, dasar: 0.5, pangkal: 0.05 }, nelayan4: { w: 163, h: 120, dasar: 0.5, pangkal: 0.06 },
   nelayan5: { w: 140, h: 120, dasar: 0.5, pangkal: 0.05 },
+  // penginapan (gambar dari pengguna, 4 Des 2026): rumah dua lantai atap cokelat, menggantikan bangunan atap hijau
+  penginapan: { w: 130, h: 140, dasar: 0.457, memanjang: "naik" },
 };
 
 // <defs>: satu <image> per gambar

@@ -35,7 +35,8 @@ KHUSUS = {
     "tempat karang bung love": ("spot", "Karang Bung Love", "Bung Love rock", None),
     "camp area": ("spot", "Area Kemah", "Camping area", None),
 }
-LEWATI = ("tong sampah", "tempat sampah", "bendera", "tempat organik", "masuk pantai", "bumdes", "untitled")
+# "spot foto gigi hiu": pin Gigi Hiu sudah ada di peta Tanjung Layar (koordinat dari pengguna) → titik KML dilewati
+LEWATI = ("tong sampah", "tempat sampah", "bendera", "tempat organik", "masuk pantai", "bumdes", "untitled", "spot foto gigi hiu")
 
 def golongkan(nama):
     n = " ".join(nama.lower().replace("&amp;", "&").rstrip("?").split())

@@ -166,6 +166,22 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
   4. Tinggi kartu maks. layar − 172 px; bila isi lebih panjang, kartu **bisa digulir** dan **baris tombol tetap menempel di bawah** (latar putih + bayangan tipis di atasnya).
   5. Saat pop-up terbuka, peta boleh bergeser keluar batas agar kartu tidak terpotong header atau tombol mengambang.
 
+### 4.14b Mudah dipahami pengunjung awam & wisatawan asing (4 Des 2026)
+Hasil tinjauan dengan sudut pandang orang tua yang awam teknologi dan wisatawan asing di HP 375 px:
+- **Deretan kartu foto wisata** menempel di bawah peta besar ("Pilih tempat wisata"): semua wisata (urutan `js/rute.js`) dengan foto & nama; ketuk = buka kartu wisata yang sama dengan ketuk ikon di peta (peta digeser bila ikon di luar layar, zoom tetap). Kartu berikutnya mengintip di tepi kanan sebagai tanda bisa digeser. Tombol "Cara ke Sawarna", tombol kanan, dan atribusi naik di atas deretan (`--tinggi-dw`, diukur JS). Laptop: deretan di kiri bawah; HP lanskap: kartu lebih kecil, nama satu baris. Deretan bisa **disembunyikan** (tombol "Sembunyikan" / "Tampilkan tempat wisata" di samping judul, `aria-expanded`); pilihan diingat per perangkat.
+- **Tombol + / − juga di HP** (tidak semua pengunjung bisa mencubit layar), di peta besar dan peta detail.
+- **Tombol keselamatan bertulisan "Darurat" / "Emergency"** (ikon pelampung saja tidak dipahami); nama aksesibel diawali teks yang terlihat.
+- Tombol kartu wisata **"Lihat warung, toilet & parkir"** menggantikan istilah "Lihat peta detail"; "Cara ke sini dari kota Anda" menjadi tautan di isi kartu, sehingga kaki kartu cukup dua tombol satu kolom.
+- **Tawaran unduh JPG** tidak lagi muncul saat pertama membuka situs (bertumpuk dengan pemberitahuan lain), tetapi setelah pengunjung ±8 detik melihat salah satu peta pantai tanpa kartu/dialog lain terbuka (tetap sekali per perangkat).
+
+### 4.14c Titik nyata, bangunan, pohon & penanda (4 Des 2026, permintaan pengguna)
+- **Semua titik nyata dari KML terbaru** ("Ciantir map project.kml" = `data/survei-earth-v2.kml`) dipakai di ketiga peta detail (Ciantir lewat `tools/titik-survei.py`, termasuk warung & penginapan; penginapan Google Maps hanya pelengkap bila tidak ada titik KML ±10 m). Warung, penginapan & jasa = **pin kecil per tempat** di Ciantir, Tanjung Layar, Legon Pari.
+- **Pin tidak padat**: di dalam kawasan, pin kecil baru tampil mulai zoom 18 sebagai **titik berwarna 10 px tanpa ikon**; titik yang bertabrakan disembunyikan (tetap terangkum di kawasan). Mulai **zoom 19** pin berikon; pin yang rapat **digeser** ke tempat kosong terdekat dengan **garis penunjuk** ke titik aslinya (`rapikanPin` di `js/app.js`).
+- **Setiap titik punya bangunan**: warung/kios/penginapan dan juga toilet & musholla (bila belum ada bangunan OSM di titiknya). Bangunan baru **tidak boleh menimpa jalan mana pun**; bila menimpa digeser tegak lurus ke tepi jalan (maks. ±15 m), bila tetap tidak muat tanpa bangunan (pin tetap ada).
+- **Penginapan** digambar dengan gambar rumah dua lantai dari pengguna (`tools/ilustrasi/gambar/penginapan.png`), menggantikan bangunan beratap hijau.
+- **Pohon tidak menutupi jalan & bangunan usaha**: per arah pandang, pohon/semak yang tajuknya menutupi jalan (semua jalan) atau bangunan UMKM/penginapan disingkirkan; pohon di belakangnya tetap. Tanjung Layar lebih lega (`ruangPohon: 16`, bawaan 9).
+- **Peta unduhan (JPG)**: penanda lebih kecil (46 px, kawasan 60 px, toilet 38 px) dan **dicarikan tempat kosong** (hutan/laut) yang tidak menutupi bangunan, jalan, payung, perahu, lapak, batu layar, penanda lain, atau titik asal penanda lain (data hambatan dari `gen-ilustrasi.mjs`: `assets/ilustrasi/peta-…-225-hambatan.json`), dihubungkan garis penunjuk.
+
 ### 4.15 Perpindahan peta besar ↔ peta detail
 - "Lihat peta detail" → peta detail wisata itu terbuka seketika, arah 225°, sudut terakhir yang dipilih; alamat menjadi `?peta=ciantir`.
 - Tombol **Kembali** browser/HP berpindah antara peta besar dan peta detail.
@@ -182,7 +198,7 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
 - Peta besar: satu nomor per wisata (urut kiri → kanan di gambar), kotak berisi tiket & waktu terbaik singkat.
 - Kotak Keterangan setiap peta detail (Ciantir, Tanjung Layar, dan peta wisata berikutnya) memuat catatan: **"Beberapa warung juga menyediakan toilet dan musholla untuk pengunjung"** (ikon toilet & masjid).
 - Pin bernomor tidak saling menutupi: kepalanya didorong menjauh, ekornya tetap di titik dengan garis penghubung.
-- **Website**: tombol unduh (ikon panah, 36 px, target sentuh ±44 px) selalu ada di header, mengunduh peta mode yang sedang tampil dalam bahasa aktif. **Pop-up "Unduh peta untuk dipakai tanpa sinyal"** (lembar bawah di HP, kartu tengah-bawah di laptop) muncul **sekali per perangkat** setelah layar pembuka, tombol **Unduh JPG** dan **Nanti** (`js/unduh-peta.js`).
+- **Website**: tombol unduh (ikon panah, 36 px, target sentuh ±44 px) selalu ada di header, mengunduh peta mode yang sedang tampil dalam bahasa aktif. **Pop-up "Unduh peta untuk dipakai tanpa sinyal"** (lembar bawah di HP, kartu tengah-bawah di laptop) muncul **sekali per perangkat** setelah pengunjung ±8 detik di salah satu peta pantai (lihat §4.14b), tombol **Unduh JPG** dan **Nanti** (`js/unduh-peta.js`).
 
 ### 4.17 HP: potret & lanskap (dirampingkan, 1 Des 2026)
 Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke peta besar, peta melompat, pop-up terpotong, tombol Kembali, zoom.
@@ -204,7 +220,7 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - **Papan huruf merah "tanjung layar"** (foto pengguna, koordinat 6°59'39.31"S 106°18'25.70"E) digambar di depan batu layar, sejajar garis pantai, dengan papan "LEBAK - BANTEN"; pin Spot Wisata.
 - Titik fasilitas **kedua peta** (toilet, musholla, keselamatan, parkir, akses, spot, ayunan/gazebo) diambil dari ekspor KML terbaru (`data/survei-earth-v2.kml`) dengan aturan bersama `tools/golongan_survei.py`; titik warung & penginapan Ciantir tetap dari survei sebelumnya. **Titik kumpul evakuasi & jalur evakuasi contoh dihapus** (3 Des 2026): lembar keselamatan cukup menyebut "ikuti papan jalur evakuasi".
 - **Laut lebih lebar** (±180 m dari pantai, `lautPulau`): batu layar & karang berada di laut, tidak terpotong tepi pulau. **Hamparan batu karang** (tampak saat surut, pengunjung bisa turun) digambar berkelompok di air dangkal sepanjang ujung tanjung (10–115 m dari pantai), tanpa peselancar/perenang/kapal di atasnya. **Spot Foto Gigi Hiu** (6°59'45.02"S 106°18'31.62"E): ikon deretan karang runcing seperti gigi hiu + pin Spot Wisata.
-- Animasi pembuka ke **batu layar**; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
+- Animasi pembuka ke **pintu masuk awal** (pertigaan Ciantir–Tanjung Layar, awal jalur; 4 Des 2026, sebelumnya batu layar), geseran ke arah pantai dikecilkan (`sorotGeser: 0.12`) karena pertigaan di tepi pulau; 8 arah pandang, **satu sudut kamera** (sedang) agar jumlah file tetap kecil (rencana: tile dipindah ke Cloudflare R2).
 - Website: `?peta=tanjung-layar` (satu halaman = satu peta detail; `js/pilih-peta.js` memilih data sebelum `js/app.js`). Kartu Tanjung Layar di peta besar punya tombol **Lihat peta detail**. Peta unduhan `assets/unduh/peta-tanjung-layar-{id,en}.jpg`.
 
 ### 4.18b Peta detail ketiga: Pantai Legon Pari (4 Des 2026, branch eksperimen-1-legonpari)

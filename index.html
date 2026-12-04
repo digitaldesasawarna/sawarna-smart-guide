@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="brand/tokens.css?v=iso50">
-  <link rel="stylesheet" href="css/style.css?v=0f5898e8">
+  <link rel="stylesheet" href="css/style.css?v=278fe7d8">
   <script src="js/info-dev.js?v=451eb9fb"></script>
 </head>
 <body>
@@ -29,6 +29,8 @@
 
   <main id="map" aria-label="Peta Pantai Ciantir"></main>
   <main id="peta-besar" aria-label="Peta wisata Sawarna"></main>
+  <!-- Peta besar: deretan kartu foto wisata (ketuk = buka info wisata), js/sawarna.js -->
+  <nav id="daftar-wisata" class="daftar-wisata" aria-labelledby="dw-judul"><div class="dw-kepala"><p id="dw-judul" class="dw-judul" data-t="dwJudul">Pilih tempat wisata</p><button type="button" class="dw-lipat" id="dw-lipat" aria-expanded="true" aria-controls="dw-isi"></button></div><ul class="dw-isi" id="dw-isi"></ul></nav>
   <div id="muat" class="muat" role="progressbar" aria-label="Memuat peta" hidden><span></span></div>
 
   <!-- Header & filter (DESIGN §4.2–4.3) -->
@@ -141,28 +143,28 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="js/tile-dasar.js?v=9e2bb5e9"></script>
-  <script src="js/data.js?v=18a61bf0"></script>
-  <script src="js/posisi-survei.js?v=59e937ba"></script>
+  <script src="js/data.js?v=eae2ec31"></script>
+  <script src="js/posisi-survei.js?v=c5a2ad0e"></script>
   <script src="js/iso.js?v=4c600952"></script>
   <script src="js/tile-pulau.js?v=ed911d8e"></script>
-  <script src="js/data-tanjung-layar.js?v=11e1b2d9"></script>
-  <script src="js/posisi-survei-tanjung-layar.js?v=8871e96a"></script>
+  <script src="js/data-tanjung-layar.js?v=c2956154"></script>
+  <script src="js/posisi-survei-tanjung-layar.js?v=1c576a02"></script>
   <script src="js/iso-tanjung-layar.js?v=710905d4"></script>
-  <script src="js/data-legon-pari.js?v=db650c5e"></script>
-  <script src="js/posisi-survei-legon-pari.js?v=f58419ac"></script>
+  <script src="js/data-legon-pari.js?v=8a8d2fc8"></script>
+  <script src="js/posisi-survei-legon-pari.js?v=c6c0aa43"></script>
   <script src="js/iso-legon-pari.js?v=30682a54"></script>
   <script src="js/pilih-peta.js?v=addfb63f"></script>
   <script src="js/rute.js?v=248325c5"></script>
-  <script src="js/i18n.js?v=72a495b7"></script>
+  <script src="js/i18n.js?v=fabbc3c1"></script>
+  <script src="js/ikon.js?v=f404508d"></script>
   <script src="js/info-dev.js?v=451eb9fb"></script>
-  <script src="js/ikon.js?v=90a3c235"></script>
   <script src="js/popup.js?v=8628f718"></script>
   <script src="js/hp.js?v=96b93613"></script>
-  <script src="js/app.js?v=533ecf9b"></script>
+  <script src="js/app.js?v=9ff61fa5"></script>
   <script src="js/iso-sawarna.js?v=6fd30f63"></script>
   <script src="js/ikon-wisata.js?v=7d6cff62"></script>
-  <script src="js/sawarna.js?v=6555de73"></script>
-  <script src="js/unduh-peta.js?v=dfb08a07"></script>
+  <script src="js/sawarna.js?v=1fa70dee"></script>
+  <script src="js/unduh-peta.js?v=4c9037e7"></script>
   <script src="js/info-dev.js?v=451eb9fb"></script>
 </body>
 </html>
