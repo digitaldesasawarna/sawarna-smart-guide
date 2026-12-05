@@ -24,6 +24,7 @@
     lapisan: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     lipat: '<path d="M6 9l6 6 6-6"/>',
+    atm: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
     kesehatan: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
     minus: '<path d="M5 12h14"/>',
     tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
