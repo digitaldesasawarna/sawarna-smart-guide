@@ -797,6 +797,15 @@ if (NY) {
     for (let geser = 4; kenaJalur(poly) && geser <= 28; geser += 4) {
       for (const sisi of [1, -1]) { const q = [c[0] - sa * geser * sisi, c[1] + ca * geser * sisi]; if (!kenaJalur(kotak(q))) { c = q; poly = kotak(q); break; } }
     }
+    // masih di atas jalan (mis. di simpang): cari tempat kosong terdekat di pinggir jalan (lingkar 6–60 unit), tidak
+    // menimpa jalan maupun bangunan lain (pengguna, 5 Des 2026: titik di jalan tetap diberi bangunan di pinggir jalan)
+    const kenaGedung = (q) => daftarGedung.some((b) => q.some((v) => inside(v, b.poly)) || b.poly.some((v) => inside(v, q)));
+    if (kenaJalur(poly)) {
+      cari: for (let r = 6; r <= 60; r += 3) for (let i = 0; i < 24; i++) {
+        const s2 = (i / 24) * Math.PI * 2, q = [c[0] + Math.cos(s2) * r, c[1] + Math.sin(s2) * r], kq = kotak(q);
+        if (!kenaJalur(kq) && !kenaGedung(kq)) { c = q; poly = kq; break cari; }
+      }
+    }
     const tumpang = daftarGedung.find((b) => poly.some((q) => inside(q, b.poly)) || b.poly.some((q) => inside(q, poly)));
     if (tumpang) { pakai(tumpang, jenis); bersihkan(tumpang.poly, tumpang.c); posisiSurvei.push({ t, g: tumpang }); log.push(`${t.nama}: menempel OSM ${tumpang.osm} → ${tumpang.jenis}`); cocok++; continue; } // menempel bangunan lain: pakai bangunan itu
     if (kenaJalur(poly)) { lewat.push(t.nama); continue; } // jangan menutup jalur utama

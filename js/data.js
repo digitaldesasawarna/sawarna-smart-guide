@@ -23,7 +23,7 @@ window.PETA = {
   // Peta ilustrasi: tile WebP hasil tools/gen-ilustrasi.mjs + tools/render-tiles.mjs.
   // Batas HARUS sama dengan data/geografi.json → batasGambar. Zoom 19 hanya ada di kawasan inti.
   ilustrasi: {
-    tiles: (window.TILE_DASAR || "assets/tiles/") + "{arah}/{z}/{x}/{y}.webp?v=iso29", // awalan: js/tile-dasar.js // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
+    tiles: (window.TILE_DASAR || "assets/tiles/") + "{arah}/{z}/{x}/{y}.webp?v=iso30", // awalan: js/tile-dasar.js // naikkan ?v= setiap tile dirender ulang (hindari cache lama) // satu set per arah pandang (0, 45, … 315)
     batas: [[-6.9960, 106.2960], [-6.9735, 106.3180]],
     marginInti: 0.0015,
   },
@@ -316,6 +316,10 @@ window.PETA = {
     // Koordinat pintu masuk dari Google Maps (dikirim pengguna, 27 Nov 2026). Loket tiket berada di titik Pintu 1.
     { id: "pintu-masuk", kategori: "akses", nama: "Pintu Masuk Ciantir 1 & Loket Tiket", nama_en: "Ciantir Entrance 1 & ticket booth", lat: -6.979842, lng: 106.310189, jam: "24 jam",
       deskripsi: "Di samping Indomaret, khusus motor (jembatan gantung). Tiket masuk Rp10.000/orang dibayar di loket di sini. Ke pantai ±4 menit naik motor atau ±10 menit jalan kaki. Motor tidak dikenai biaya parkir.", deskripsi_en: "Next to Indomaret, motorbikes only (suspension bridge). Pay the IDR 10,000/person entrance ticket at the booth here. About 4 minutes by motorbike or 10 minutes on foot to the beach. Motorbikes park free.", contoh: true, aktif: true },
+    // ATM di Indomaret Sawarna (tim KKN, 5 Des 2026; koordinat Indomaret dari Google Maps): satu-satunya ATM dekat pantai
+    { id: "atm-indomaret", kategori: "fasilitas", ikon: "atm", nama: "ATM (Indomaret Sawarna)", nama_en: "ATM (Indomaret Sawarna)", lat: -6.97994, lng: 106.31031,
+      deskripsi: "ATM di dalam Indomaret, di samping Pintu Masuk Ciantir 1. Tiket, parkir, warung, dan penginapan umumnya dibayar tunai; tarif sama untuk wisatawan lokal dan asing.",
+      deskripsi_en: "ATM inside Indomaret, next to Ciantir Entrance 1. Tickets, parking, stalls and guesthouses are usually paid in cash; prices are the same for local and foreign visitors.", aktif: true },
     // Koordinat TIC dari Google Maps (dikirim pengguna, 27 Nov 2026)
     { id: "tic", kategori: "info", nama: "Gedung TIC (Tourists International Center)", nama_en: "TIC building (Tourists International Center)", lat: -6.984636, lng: 106.309047,
       deskripsi: "Pusat informasi wisata: tanya rute, keselamatan, dan layanan di Pantai Ciantir.", deskripsi_en: "Visitor information centre: ask about routes, safety and services at Ciantir Beach.", aktif: true },

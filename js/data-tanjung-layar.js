@@ -13,7 +13,7 @@
       sorot: [-6.983761, 106.309562], sorotZoom: 18.25, sorotGeser: 0.12, // animasi pembuka: ke pintu masuk awal (pertigaan Ciantir–Tanjung Layar, awal jalur)
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Tanjung Layar. ", en: "Hello, I found {nama} on the Tanjung Layar map. " },
     }),
-    ilustrasi: { tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{arah}/{z}/{x}/{y}.webp?v=tl5" }, // awalan: js/tile-dasar.js
+    ilustrasi: { tiles: (window.TILE_DASAR || "assets/tiles/") + "tanjung-layar/{arah}/{z}/{x}/{y}.webp?v=tl6" }, // awalan: js/tile-dasar.js
     label: [
       { teks: "Tanjung Layar", teks_en: "Tanjung Layar", lokasi: [-6.99478, 106.306461], tipe: "alam", zoomMin: 17 },
     ],

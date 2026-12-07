@@ -135,8 +135,9 @@ window.RUTE = {
       parkir: "Mobil Rp25.000 (Parkir Mobil 1 & 2; Senin–Kamis juga di depan warung, lapang, atau homestay sesuai arahan). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai.",
       parkir_en: "Cars IDR 25,000 (Car parks 1 & 2; Monday–Thursday also in front of stalls, on the field or at a homestay as directed). Motorbikes park free, usually right at the homestay or in front of the beach stalls.",
       parkirSingkat: "Mobil Rp25.000 · motor gratis", parkirSingkat_en: "Car IDR 25,000 · motorbike free", // untuk peta unduhan (JPG)
-      tiket: "Rp10.000/orang, tiket terusan desa (berlaku juga untuk Tanjung Layar dan Legon Pari), dibayar di pos gerbang utama desa.",
-      tiket_en: "IDR 10,000/person, village combined ticket (also valid for Tanjung Layar and Legon Pari), paid at the main village gate.",
+      // tim KKN (5 Des 2026): tiket Rp10.000/orang; motor tidak dikenai biaya, hanya mobil parkir Rp25.000
+      tiket: "Rp10.000/orang, dibayar di loket Pintu Masuk 1 atau 2.",
+      tiket_en: "IDR 10,000/person, paid at the Entrance 1 or 2 ticket booth.",
       waktu: "", keamanan: "Relatif aman untuk anak dan lansia bila didampingi.", keamanan_en: "Fairly safe for children and older visitors when accompanied.",
       sinyal: "Sinyal cukup baik untuk beberapa operator besar.", sinyal_en: "Signal is fairly good for the major operators.",
     },
