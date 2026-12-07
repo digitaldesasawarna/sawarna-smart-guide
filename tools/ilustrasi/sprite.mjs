@@ -161,6 +161,75 @@ export function goaKarang(id) {
   s += `<path d="M-42 3.5Q-20 7 4 6T48 3.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/>`;
   return `<g id="${id}">${s}</g>`;
 }
+// tebing karst (batu kapur) Goa Langir: dinding batu menjulang dengan muka depan terang krem, retakan tegak,
+// coreng hitam & cokelat (warna tebing asli), sisi samping gelap, lekuk gelap di kaki (bukan goa) & tajuk hijau di puncak.
+// w = lebar, h = tinggi (unit; 1 unit ≈ 0,55 m), varian = bentuk puncak berbeda per tebing. Pangkal (0,0) = kaki tengah.
+export function tebingKarst(id, w, h, varian = 0, warna = "karst") {
+  const KARANG = warna === "karang"; // tebing batu karang (Karang Bokor): abu-cokelat gelap, bukan krem
+  let a = 12345 + varian * 977;
+  const acak = () => ((a = (a * 16807) % 2147483647) / 2147483647);
+  const L = -w / 2, R = w / 2, sisi = w * 0.18;
+  const n = 7, atas = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = L + t * w * 0.96;
+    const kubah = Math.sin(Math.PI * (0.15 + t * 0.7)) * 0.22;
+    atas.push([x, -h * (0.78 + kubah + (acak() - 0.5) * 0.12)]);
+  }
+  const f = (v) => Math.round(v * 10) / 10;
+  const muka = `M${f(L)} 0L${f(L + 2)} ${f(atas[0][1] * 0.9)}` + atas.map(([x, y]) => `L${f(x)} ${f(y)}`).join("") + `L${f(R - sisi)} 0Z`;
+  const samping = `M${f(R - sisi)} 0L${f(atas[n][0])} ${f(atas[n][1])}L${f(R)} ${f(atas[n][1] * 0.92 + 4)}L${f(R + 2)} 0Z`;
+  let s = `<ellipse cx="${f(w * 0.05)}" cy="2" rx="${f(w * 0.62)}" ry="${f(Math.max(5, w * 0.13))}" fill="#152638" opacity=".22"/>`;
+  s += `<path d="${muka}" fill="${KARANG ? "#8F8470" : "#D3C4A3"}"/>`;
+  s += `<path d="${samping}" fill="${KARANG ? "#5A5043" : "#7A6A55"}"/>`;
+  // pita warna: krem atas, cokelat tengah, hitam di bawah (rembesan air & lumut)
+  s += `<path d="${muka}" fill="url(#gTebing)" opacity=".9"/>`;
+  // retakan & alur tegak
+  for (let i = 0; i < 9; i++) {
+    const x = L + 4 + acak() * (w - sisi - 8), y0 = -h * (0.2 + acak() * 0.55), y1 = y0 + h * (0.15 + acak() * 0.3);
+    s += `<path d="M${f(x)} ${f(y0)}Q${f(x + (acak() - 0.5) * 4)} ${f((y0 + y1) / 2)} ${f(x + (acak() - 0.5) * 3)} ${f(Math.min(-1, y1))}" stroke="#5A4C3C" stroke-width="${f(0.6 + acak() * 0.8)}" fill="none" opacity=".75"/>`;
+  }
+  // coreng hitam (rembesan) dari bibir atas
+  for (let i = 0; i < 4; i++) {
+    const x = L + 6 + acak() * (w - sisi - 12), y0 = -h * (0.7 + acak() * 0.12), lb = 2 + acak() * 4;
+    s += `<path d="M${f(x)} ${f(y0)}q${f(lb / 2)} ${f(h * 0.25)} 0 ${f(h * (0.3 + acak() * 0.25))}q${f(-lb / 2)} ${f(-h * 0.2)} 0 ${f(-h * (0.3 + acak() * 0.25))}Z" fill="#2B2520" opacity=".45"/>`;
+  }
+  // lekuk gelap di kaki tebing (ceruk, bukan goa)
+  s += `<path d="M${f(L + w * 0.18)} 0Q${f(L + w * 0.3)} ${f(-h * 0.16)} ${f(L + w * 0.44)} 0Z" fill="#3B3328" opacity=".7"/>`;
+  // tajuk pohon & semak di puncak, rumput menggantung
+  for (let i = 0; i <= n; i += 1) {
+    const [x, y] = atas[i], r = 4 + acak() * 5;
+    s += `<circle cx="${f(x)}" cy="${f(y - r * 0.4)}" r="${f(r)}" fill="${i % 2 ? "#4F7F33" : "#5E9440"}"/>`;
+  }
+  s += `<path d="${atas.map(([x, y], i) => `${i ? "L" : "M"}${f(x)} ${f(y + 3)}`).join("")}" stroke="#6E9A45" stroke-width="2.2" fill="none" opacity=".8"/>`;
+  s += `<path d="M${f(L - 3)} 1.5Q${f(0)} 5 ${f(R + 4)} 1.5" stroke="#E9DFC8" stroke-width="1.4" fill="none" opacity=".7"/>`;
+  return `<g id="${id}">${s}</g>`;
+}
+export const gradTebing = `<linearGradient id="gTebing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D8BE" stop-opacity=".35"/><stop offset=".45" stop-color="#9C7A55" stop-opacity=".35"/><stop offset=".8" stop-color="#4A3F33" stop-opacity=".55"/><stop offset="1" stop-color="#2B2520" stop-opacity=".75"/></linearGradient>`;
+// Karang Bokor: bongkah batu karang besar terpisah dari daratan, berbentuk bokor (wadah cekung bertepi lebar),
+// ditumbuhi tanaman pantai di atasnya ("Tanah Lot-nya Banten"), dikelilingi buih ombak. Pangkal (0,0) = permukaan laut.
+export function karangBokor(id, w = 110, h = 70) {
+  const f = (v) => Math.round(v * 10) / 10, r = w / 2;
+  let s = `<ellipse cx="0" cy="2" rx="${f(r * 1.18)}" ry="${f(r * 0.32)}" fill="#fff" opacity=".55"/><ellipse cx="0" cy="2" rx="${f(r * 1.05)}" ry="${f(r * 0.26)}" fill="#3F6F86" opacity=".35"/>`;
+  // badan batu: pangkal agak menyempit (tergerus ombak), melebar ke atas, bibir lebar
+  const badan = `M${f(-r * 0.62)} 2Q${f(-r * 0.8)} ${f(-h * 0.35)} ${f(-r)} ${f(-h * 0.72)}L${f(-r * 0.92)} ${f(-h * 0.8)}L${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z`;
+  s += `<path d="${badan}" fill="#7E7462"/>`;
+  s += `<path d="M${f(r * 0.15)} 2Q${f(r * 0.5)} ${f(-h * 0.4)} ${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z" fill="#544B3F"/>`;
+  s += `<path d="M${f(-r * 0.62)} 2Q${f(-r * 0.7)} ${f(-h * 0.2)} ${f(-r * 0.75)} ${f(-h * 0.35)}L${f(r * 0.7)} ${f(-h * 0.33)}Q${f(r * 0.66)} ${f(-h * 0.15)} ${f(r * 0.6)} 2Z" fill="#2E2822" opacity=".55"/>`;
+  for (let i = 0; i < 7; i++) { const x = -r * 0.8 + i * r * 0.27; s += `<path d="M${f(x)} ${f(-h * 0.74)}l${f(2 - (i % 3))} ${f(h * (0.22 + (i % 3) * 0.08))}" stroke="#4A4136" stroke-width="1" opacity=".7"/>`; }
+  // bibir & cekungan bokor di atas
+  s += `<ellipse cx="0" cy="${f(-h * 0.8)}" rx="${f(r * 0.96)}" ry="${f(r * 0.24)}" fill="#A79B84"/>`;
+  s += `<ellipse cx="0" cy="${f(-h * 0.79)}" rx="${f(r * 0.72)}" ry="${f(r * 0.16)}" fill="#5F7F48"/>`;
+  // tanaman pantai: pandan & semak di dalam cekungan, satu pohon kelapa kecil
+  [[-0.55, 0.9], [-0.3, 1.2], [0, 1.4], [0.3, 1.1], [0.55, 0.85], [-0.12, 1], [0.16, 0.95]].forEach(([x, k], i) => {
+    const cx = x * r, cy = -h * 0.8 - 2, rr = 5 * k + 3;
+    s += `<circle cx="${f(cx)}" cy="${f(cy - rr * 0.6)}" r="${f(rr)}" fill="${i % 2 ? "#4C7D31" : "#62983F"}"/>`;
+  });
+  s += `<path d="M${f(r * 0.1)} ${f(-h * 0.82)}Q${f(r * 0.14)} ${f(-h * 1.05)} ${f(r * 0.05)} ${f(-h * 1.22)}" stroke="#7A5634" stroke-width="1.6" fill="none"/>`;
+  s += `<path d="M${f(r * 0.05)} ${f(-h * 1.22)}q-9 2 -14 8M${f(r * 0.05)} ${f(-h * 1.22)}q9 1 14 7M${f(r * 0.05)} ${f(-h * 1.22)}q-2 -6 -10 -8M${f(r * 0.05)} ${f(-h * 1.22)}q4 -6 12 -6" stroke="#4E8A36" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  // buih ombak memecah di kaki batu
+  s += `<path d="M${f(-r * 1.1)} 3Q${f(-r * 0.6)} -3 ${f(-r * 0.2)} 3T${f(r * 0.6)} 3T${f(r * 1.15)} 2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>`;
+  return `<g id="${id}">${s}</g>`;
+}
 // papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah
 export const papanArah = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="6" ry="1.5" fill="#152638" opacity=".28"/>
   <path d="M0 0V-24" stroke="#7A5634" stroke-width="1.6"/>

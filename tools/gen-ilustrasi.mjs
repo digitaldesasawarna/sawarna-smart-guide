@@ -279,6 +279,11 @@ defs.push(`<g id="papanKesehatan"><ellipse cx="1" cy=".6" rx="4" ry="1.2" fill="
 defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gazebo", "gazebo", 26), SP.tiangReklame("reklame"), SP.spanduk("spanduk"), SP.papan("papan"));
 defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110), SP.gigiHiu("gigihiu")); // pertigaan, ayunan, batu layar, gigi hiu
 // mulut goa (ikon khas Goa Langir): gambar dari pengguna bila ada, selain itu gambar vektor sementara
+// tebing karst besar (Goa Langir): tiga tebing raksasa di ujung barat pantai & dinding tebing di sisi jalan masuk
+(PETA.tebing || []).forEach((t, i) => defs.push(SP.tebingKarst(`tbg${i}`, t.lebar, t.tinggi, i + 1, PETA.warnaTebing)));
+if (PETA.karangBokor) defs.push(SP.karangBokor("karangbokor", PETA.karangBokor.lebar, PETA.karangBokor.tinggi));
+if (PETA.dindingTebing) { defs.push(SP.gradTebing); for (let i = 0; i < 4; i++) defs.push(SP.tebingKarst(`dtb${i}`, 30 + i * 4, (34 + i * 6) * (PETA.tinggiDinding || 1), 10 + i, PETA.warnaTebing)); }
+else if (PETA.tebing) defs.push(SP.gradTebing);
 if ((PETA.landmark || []).some((k) => k.jenis === "goa-langir")) defs.push(PG.GAMBAR["goa-langir"] ? PG.sprite("goalangir", "goa-langir", 70) : SP.goaKarang("goalangir"));
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
@@ -1020,6 +1025,27 @@ luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g
     }
   }
 }
+// tebing (Goa Langir: tebing karst; Karang Bokor: tebing karang di tepi ujung tanjung) & bongkah karang bokor di laut
+if (PETA.tebing || PETA.dindingTebing) {
+      // tebing raksasa & dinding tebing: pohon tepat di depannya dibuang agar batunya terlihat
+      const pinTitik = PETA.titik.map((t) => P([t.lat, t.lng]));
+      (PETA.tebing || []).forEach((t, i) => {
+        const q = P([t.lat, t.lng]);
+        for (let j = sprite.length - 1; j >= 0; j--) if (Math.hypot(sprite[j].x - q[0], sprite[j].y - q[1]) < t.lebar * 0.6) sprite.splice(j, 1);
+        sprite.push({ x: q[0], y: q[1], id: `tbg${i}`, s: 1 });
+      });
+      (PETA.dindingTebing || []).forEach((d, i) => {
+        const q = P([d[0], d[1]]);
+        if (pinTitik.some((u) => Math.hypot(u[0] - q[0], u[1] - q[1]) < 22)) return; // jangan menimpa bangunan / tempat bertitik
+        for (let j = sprite.length - 1; j >= 0; j--) if (Math.hypot(sprite[j].x - q[0], sprite[j].y - q[1]) < 18) sprite.splice(j, 1);
+        sprite.push({ x: q[0], y: q[1], id: `dtb${i % 4}`, s: 1 });
+      });
+    }
+if (PETA.karangBokor) {
+  const q = P(PETA.karangBokor.lokasi);
+  for (let j = spriteLaut.length - 1; j >= 0; j--) if (Math.hypot(spriteLaut[j].x - q[0], spriteLaut[j].y - q[1]) < PETA.karangBokor.lebar * 0.7) spriteLaut.splice(j, 1);
+  spriteLaut.push({ x: q[0], y: q[1], id: "karangbokor", s: 1 });
+}
 // Legon Pari: kapal & perahu di laut memakai gambar kapal nelayan dari pengguna
 if (idsNelayan.length) for (const o of spriteLaut) if (o.id === "kapal" || o.id === "perahu2") o.id = pick(idsNelayan);
 const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kawasan)
@@ -1217,7 +1243,7 @@ for (const a of ARAH) {
   };
   let disingkirkan = 0;
   const objekPenting = []; // kotak layar objek yang tidak boleh ditutup penanda JPG (payung, perahu, kios, batu layar, …)
-  const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|goalangir|gazebo|ayunan|selancar|bus2?|m\d)$/;
+  const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|goalangir|tbg\d|dtb\d|karangbokor|gazebo|ayunan|selancar|bus2?|m\d)$/;
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
   for (const o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
@@ -1225,7 +1251,7 @@ for (const a of ARAH) {
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
     if (menutupiJalur(o, X, Y, sk)) { disingkirkan++; continue; }
-    if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "goalangir" ? [46, 60] : o.id === "gigihiu" ? [30, 50] : [12, 22];
+    if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "goalangir" ? [46, 60] : /^tbg/.test(o.id) ? [50, 120] : o.id === "karangbokor" ? [60, 70] : /^dtb/.test(o.id) ? [20, 50] : o.id === "gigihiu" ? [30, 50] : [12, 22];
       objekPenting.push([Math.round(X - b2[0] * sk), Math.round(Y - b2[1] * sk * kt), Math.round(X + b2[0] * sk), Math.round(Y + 2)]); }
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);
   }

@@ -9,5 +9,13 @@
     { "_catatan": "bukit hutan lebat di utara pantai: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
       "poly": [[-6.9716, 106.2882], [-6.9716, 106.2949], [-6.9745, 106.2949], [-6.9751, 106.2938], [-6.97505, 106.2926], [-6.97495, 106.2912], [-6.9749, 106.2898], [-6.9751, 106.2882]] }
   ],
+  "_tebing": "tiga tebing karst raksasa di ujung barat pantai (pengguna, 8 Des 2026; artikel: tinggi 30–70 m, batu kapur hitam/cokelat/krem); celah antar-tebing mirip goa tetapi bukan goa. Posisi = ujung tonjolan hutan di citra Esri. tinggi & lebar dalam unit generator (±0,55 m)",
+  "tebing": [
+    { "lat": -6.97528, "lng": 106.29075, "tinggi": 100, "lebar": 78 },
+    { "lat": -6.97520, "lng": 106.29128, "tinggi": 125, "lebar": 92 },
+    { "lat": -6.97500, "lng": 106.29200, "tinggi": 108, "lebar": 84 }
+  ],
+  "_dinding": "dinding tebing di sisi kanan jalan dari loket ke pantai (pengguna); jarak dari jalur dalam meter: [batas bujur, jarak]",
+  "dindingJarak": [[106.2925, 46], [106.2950, 40], [106.2970, 24]],
   "lebarPasir": [[106.2884, 4], [106.2899, 5], [106.2905, 9], [106.2912, 34], [106.2920, 58], [106.2932, 72], [106.2945, 95], [106.2960, 118], [106.2975, 130], [106.2990, 135]]
 }

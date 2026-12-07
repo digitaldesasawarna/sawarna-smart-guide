@@ -12,5 +12,8 @@
     { "_catatan": "hutan tanjung: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
       "poly": [[-6.9725, 106.2751], [-6.9725, 106.2844], [-6.9760, 106.2844], [-6.9778, 106.2828], [-6.9785, 106.2810], [-6.9782, 106.2797], [-6.9774, 106.2790], [-6.9772, 106.2770], [-6.9765, 106.2751]] }
   ],
+  "_bokor": "Karang Bokor = bongkah batu karang besar berbentuk bokor (cekung bertepi lebar), terpisah dari daratan, ditumbuhi tanaman pantai ('Tanah Lot-nya Banten'; artikel wisata, 8 Des 2026) = pulau karang di ujung tanjung (cincin garis pantai OSM). Tebing karang di tepi ujung tanjung (pagar pembatas & tempat duduk di bibir tebing). Ukuran dalam unit generator (±0,55 m)",
+  "bokor": { "lebar": 96, "tinggi": 58 },
+  "tebingTepi": { "dari": 106.2786, "sampaiLintang": -6.9781, "masuk": 5 },
   "lebarPasir": [[106.2753, 4], [106.2770, 6], [106.2780, 14], [106.2790, 12], [106.2800, 5], [106.2842, 4]]
 }

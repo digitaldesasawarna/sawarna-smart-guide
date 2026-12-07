@@ -168,9 +168,30 @@ zU = pita(GEO["cabang"][1], 24, -24)       # ujung tanjung: warung, gazebo & are
 BATAS = pita(GEO["jalur"][-3:] + GEO["cabang"][1][1:], 60, -60)  # kawasan inti (detail lebih rapat)
 # hamparan karang di pantai barat tanjung (tampak saat surut) & pulau karang di ujung tanjung
 def potong_dekat(line, pusat, r): return [q for q in line if jarak(q, pusat) < r]
-KARANG = [pita(potong_dekat(LAUT, GEO["karangBokor"], 260), -4, -70)] + PULAU_KARANG
+KARANG = [pita(potong_dekat(LAUT, GEO["karangBokor"], 260), -4, -70)]  # pulau karang digambar sebagai batu bokor
 warung = [(t["lat"], t["lng"]) for t in titik if t["kategori"] == "kuliner"]
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
+
+# ---------------------------------------------------------------- Karang Bokor & tebing karang (artikel wisata, 8 Des 2026)
+# batu bokor = pulau karang di ujung tanjung; pin "Karang Bokor" dipindah ke sana (titik tim KKN di pantai barat = hamparan karang)
+pk = PULAU_KARANG[0]
+BOKOR = r6([sum(q[0] for q in pk[:-1]) / (len(pk) - 1), sum(q[1] for q in pk[:-1]) / (len(pk) - 1)])
+for t in titik:
+    if t["id"] == "karang-bokor":
+        t.update(lat=BOKOR[0], lng=BOKOR[1], nama="Karang Bokor (batu bokor)", nama_en="Karang Bokor (bowl rock)",
+                 deskripsi="Bongkah batu karang besar berbentuk bokor (wadah cekung bertepi lebar), terpisah dari daratan dan ditumbuhi tanaman pantai, di depan ujung tanjung. Dilihat dari bibir tebing di balik pagar; dilarang berenang, ombak besar & karang tajam.",
+                 deskripsi_en="A big bowl-shaped rock (bokor) standing apart from the land with coastal plants on top, off the headland tip. Watch it from the cliff edge behind the railing; no swimming, big waves and sharp rocks.")
+# tebing karang di tepi ujung tanjung: garis pantai dari sisi barat ujung tanjung memutar ke sisi timur, sedikit ke darat
+T = GEO["tebingTepi"]
+i0 = next(i for i, q in enumerate(LAUT) if q[1] >= T["dari"])
+i1 = max(i for i, q in enumerate(LAUT) if q[0] <= T["sampaiLintang"])
+rim = geser(LAUT[i0:i1 + 1], T["masuk"])
+DINDING, sisa = [], 0.0
+for a, b in zip(rim, rim[1:]):
+    d = jarak(a, b); t_ = sisa
+    while t_ < d:
+        DINDING.append(r6([a[0] + (b[0] - a[0]) * t_ / d, a[1] + (b[1] - a[1]) * t_ / d])); t_ += 13
+    sisa = t_ - d
 
 data = {
     "pulau": PULAU, "batas": BATAS,
@@ -188,6 +209,8 @@ data = {
     "landmark": [],
     "jalurTerlihat": True,  # pohon yang menutupi jalur pintu masuk → ujung tanjung disingkirkan per arah pandang (agar mudah dibaca)
     "lautPulau": 230,
+    "karangBokor": {"lokasi": BOKOR, "lebar": GEO["bokor"]["lebar"], "tinggi": GEO["bokor"]["tinggi"]},
+    "dindingTebing": DINDING, "warnaTebing": "karang", "tinggiDinding": 0.75,
     "dilarangBerenang": True,  # pantai berkarang, ombak besar: tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
@@ -208,9 +231,9 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Karang Bokor. ", en: "Hello, I found {{nama}} on the Karang Bokor Beach map. " }},
     }}),
     // tile di proyek Pages tile ketiga (repo digitaldesasawarna/sawarna-tiles-3): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb1" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb2" }}, // awalan: js/tile-dasar.js
     label: [
-      {{ teks: "Karang Bokor", teks_en: "Karang Bokor", lokasi: [-6.97835, 106.27850], tipe: "alam", zoomMin: 16.75 }},
+      {{ teks: "Karang Bokor", teks_en: "Karang Bokor", lokasi: [-6.98025, 106.27965], tipe: "alam", zoomMin: 16.75 }},
       {{ teks: "Tanjung Karang Bokor", teks_en: "Karang Bokor headland", lokasi: [-6.9768, 106.2812], tipe: "alam", zoomMin: 16.5 }},
       {{ teks: "Jalan Raya Sawarna–Bayah", teks_en: "Sawarna–Bayah road", lokasi: [-6.97355, 106.2810], tipe: "jalan", zoomMin: 17.25 }},
     ],
