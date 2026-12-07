@@ -109,6 +109,28 @@ for j in range(GH):
         kodeNada.append(nada(r, g, b))
     baris.append(rle(kode))
     barisNada.append(rle(kodeNada))
+# koreksi per wilayah dari data/<peta>.json ("koreksiTutupan": [{"poly": [[lat, lng]…], "dari": [kelas…], "ke": kelas}]):
+# mis. kanopi hutan bukit yang terang/berbayang terbaca sawah → dipaksa pepohonan
+KOREKSI = json.load(open(os.path.join(AKAR, "data", f"{PETA}.json"), encoding="utf-8")).get("koreksiTutupan", []) if PETA else []
+def di_poly(x, y, poly):
+    c = False
+    for a in range(len(poly)):
+        (xa, ya), (xb, yb) = poly[a], poly[a - 1]
+        if (ya > y) != (yb > y) and x < (xb - xa) * (y - ya) / (yb - ya) + xa: c = not c
+    return c
+if KOREKSI:
+    def buka(rl):
+        out = []
+        for seg in rl.split("."): out += [int(seg[0])] * int(seg[1:] or 1)
+        return out
+    for kr in KOREKSI:
+        poly = [((lng - B["barat"]) * U / SEL, (merc(B["utara"]) - merc(lat)) * KY / SEL) for lat, lng in kr["poly"]]
+        for j in range(GH):
+            kode = buka(baris[j]); ubah = False
+            for i in range(GW):
+                if kode[i] in kr["dari"] and di_poly(i + 0.5, j + 0.5, poly):
+                    hitung[kode[i]] -= 1; hitung[kr["ke"]] += 1; kode[i] = kr["ke"]; ubah = True
+            if ubah: baris[j] = rle(kode)
 total = GW * GH
 print("  kelas:", {n: f"{c * 100 / total:.0f}%" for n, c in zip(["tanah", "pohon", "sawah", "permukiman", "air"], hitung)})
 

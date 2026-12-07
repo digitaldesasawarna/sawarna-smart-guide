@@ -18,10 +18,10 @@
     const nama = detail ? (window.PETA_AKTIF_ID || "ciantir") : "sawarna";
     return {
       href: `assets/unduh/peta-${nama}-${b}.jpg?v=${VERSI}`,
-      simpan: detail ? ({ "tanjung-layar": b === "en" ? "Tanjung-Layar-Map.jpg" : "Peta-Tanjung-Layar.jpg", "legon-pari": b === "en" ? "Legon-Pari-Beach-Map.jpg" : "Peta-Pantai-Legon-Pari.jpg" }[nama]
+      simpan: detail ? ({ "tanjung-layar": b === "en" ? "Tanjung-Layar-Map.jpg" : "Peta-Tanjung-Layar.jpg", "legon-pari": b === "en" ? "Legon-Pari-Beach-Map.jpg" : "Peta-Pantai-Legon-Pari.jpg", "goa-langir": b === "en" ? "Goa-Langir-Beach-Map.jpg" : "Peta-Pantai-Goa-Langir.jpg" }[nama]
           || (b === "en" ? "Ciantir-Beach-Map.jpg" : "Peta-Pantai-Ciantir.jpg"))
         : (b === "en" ? "Sawarna-Tourist-Map.jpg" : "Peta-Wisata-Sawarna.jpg"),
-      label: t(detail ? ({ "tanjung-layar": "unduhTanjungLayar", "legon-pari": "unduhLegonPari" }[nama] || "unduhCiantir") : "unduhSawarna"),
+      label: t(detail ? ({ "tanjung-layar": "unduhTanjungLayar", "legon-pari": "unduhLegonPari", "goa-langir": "unduhGoaLangir" }[nama] || "unduhCiantir") : "unduhSawarna"),
     };
   }
   function perbarui() {

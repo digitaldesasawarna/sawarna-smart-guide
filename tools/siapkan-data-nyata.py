@@ -3,6 +3,9 @@
 Menyiapkan data dunia nyata untuk ilustrasi peta (docs/DESIGN.md §5.1–5.2).
 
   python tools/siapkan-data-nyata.py
+  python tools/siapkan-data-nyata.py --peta goa-langir [--osm FILE]
+      peta detail di luar batas Ciantir: batas dari data/<peta>.json → data/nyata-<peta>.json;
+      --osm FILE: pakai jawaban Overpass yang sudah diunduh (format "out body;>;" atau "out geom;")
 
 1. Mengambil bangunan, jalan, dan sungai dari OpenStreetMap (Overpass API) di batasGambar.
 2. Mengambil citra satelit Esri zoom 18 HANYA sebagai acuan warna atap tiap bangunan
@@ -18,6 +21,9 @@ from PIL import Image, ImageDraw
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEO = json.load(open(os.path.join(AKAR, "data", "geografi.json"), encoding="utf-8"))
 B = GEO["batasGambar"]
+PETA = sys.argv[sys.argv.index("--peta") + 1] if "--peta" in sys.argv else None
+if PETA: B = json.load(open(os.path.join(AKAR, "data", f"{PETA}.json"), encoding="utf-8"))["batasGambar"]
+OSM_FILE = sys.argv[sys.argv.index("--osm") + 1] if "--osm" in sys.argv else None
 UA = {"User-Agent": "sawarna-smart-guide/1.0 (peta wisata desa)"}
 Z = 18
 
@@ -37,8 +43,12 @@ q = f"""[out:json][timeout:90];
 (way["building"]({bbox});way["highway"]({bbox});way["waterway"]({bbox}););
 out body;>;out skel qt;"""
 print("OSM: mengambil…")
-osm = json.loads(ambil("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode()))
+osm = json.load(open(OSM_FILE, encoding="utf-8")) if OSM_FILE else json.loads(ambil("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode()))
 node = {e["id"]: (e["lat"], e["lon"]) for e in osm["elements"] if e["type"] == "node"}
+for e in osm["elements"]:  # "out geom": koordinat langsung di tiap way
+    if e["type"] == "way" and "geometry" in e:
+        e["nodes"] = [-(e["id"] * 10000 + i) for i in range(len(e["geometry"]))]
+        for n, g in zip(e["nodes"], e["geometry"]): node[n] = (g["lat"], g["lon"])
 bangunan, jalan, air = [], [], []
 for e in osm["elements"]:
     if e["type"] != "way" or "tags" not in e: continue
@@ -120,6 +130,7 @@ keluar = {
     "jalan": [{"kelas": j["kelas"], "nama": j["nama"], "garis": [r6(p) for p in j["garis"]]} for j in jalan],
     "air": [{"kelas": a["kelas"], "nama": a["nama"], "garis": [r6(p) for p in a["garis"]]} for a in air],
 }
-with open(os.path.join(AKAR, "data", "nyata.json"), "w", encoding="utf-8") as f:
+nama = f"nyata-{PETA}.json" if PETA else "nyata.json"
+with open(os.path.join(AKAR, "data", nama), "w", encoding="utf-8") as f:
     json.dump(keluar, f, ensure_ascii=False, separators=(",", ":"))
-print("data/nyata.json ditulis")
+print(f"data/{nama} ditulis")

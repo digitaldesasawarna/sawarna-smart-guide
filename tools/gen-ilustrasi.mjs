@@ -152,7 +152,7 @@ const spitLaut = pts(GEO.pantaiSpitLaut), spitDalam = pts(GEO.pantaiSpitDalam);
 const laut = pts(GEO.pantaiLaut), dalam = pts(GEO.pantaiDalam);
 // sungai utama: alur Cisawarna dari OpenStreetMap (stream hulu + river di muara) agar tidak menimpa rumah;
 // garis gambar tangan di data/geografi.json hanya cadangan bila data OSM tidak ada
-const fileNyata = path.join(ROOT, "data/nyata.json");
+const fileNyata = path.join(ROOT, PETA.nyata || "data/nyata.json"); // peta di luar batas Ciantir (Goa Langir) punya data OSM sendiri
 const NY = fs.existsSync(fileNyata) ? JSON.parse(fs.readFileSync(fileNyata, "utf8")) : null;
 const sungaiOSM = (() => {
   if (!NY) return null;
@@ -278,6 +278,8 @@ defs.push(PG.sprite("r0", "rumah-kecil", 26), PG.sprite("r1", "rumah-gudang", 28
 defs.push(`<g id="papanKesehatan"><ellipse cx="1" cy=".6" rx="4" ry="1.2" fill="#152638" opacity=".25"/><rect x="-.6" y="-14" width="1.2" height="14" fill="#7D8792"/><rect x="-6" y="-24" width="12" height="11" rx="1.5" fill="#FFFFFF" stroke="#AEB8C1" stroke-width=".6"/><path d="M-1.3 -22h2.6v3.2h3.2v2.6h-3.2v3.2h-2.6v-3.2h-3.2v-2.6h3.2z" fill="#D9353B"/></g>`); // papan pos kesehatan
 defs.push(SP.pondok("pondok"), PG.sprite("warung", "lapak1", 22), PG.sprite("gazebo", "gazebo", 26), SP.tiangReklame("reklame"), SP.spanduk("spanduk"), SP.papan("papan"));
 defs.push(SP.papanArah("papanArah"), PG.sprite("ayunan", "ayunan", 16), PG.sprite("batulayar", "batu-layar", 110), SP.gigiHiu("gigihiu")); // pertigaan, ayunan, batu layar, gigi hiu
+// mulut goa (ikon khas Goa Langir): gambar dari pengguna bila ada, selain itu gambar vektor sementara
+if ((PETA.landmark || []).some((k) => k.jenis === "goa-langir")) defs.push(PG.GAMBAR["goa-langir"] ? PG.sprite("goalangir", "goa-langir", 70) : SP.goaKarang("goalangir"));
 S.TENDA.forEach((t, i) => { defs.push(SP.kios(`k${i}`, t, { lebar: i % 2 ? 24 : 28 })); ids.kios.push(`k${i}`); });
 S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`u${i}`); });
 // tumbuhan dicatat ukuran gambarnya (unit layar) agar yang tajuknya menutupi jalan/bangunan usaha bisa disingkirkan per arah pandang
@@ -702,8 +704,11 @@ for (const [dist, gap] of [[28, 30], [58, 40]]) {
   }
 }
 for (const [x, y] of along(offset(laut, 6), 34, 10)) if (rnd() < 0.45 && inside([x, y], pasirSelatan)) tambah([x, y], pick(ids.orang));
-for (const [x, y] of along(offset(laut, 26), 40, 20).slice(0, 26)) if (rnd() < 0.55) tambah([x + rr(-6, 6), y + rr(-6, 6)], pick(idsRenang));
-for (const [x, y] of along(offset(laut, 75), 90, 40).slice(1, 10)) if (rnd() < 0.7) tambah([x + rr(-14, 14), y + rr(-14, 14)], "selancar");
+// dilarangBerenang (Goa Langir: ombak & arus kuat, papan dilarang berenang): tanpa perenang & peselancar
+if (!PETA.dilarangBerenang) {
+  for (const [x, y] of along(offset(laut, 26), 40, 20).slice(0, 26)) if (rnd() < 0.55) tambah([x + rr(-6, 6), y + rr(-6, 6)], pick(idsRenang));
+  for (const [x, y] of along(offset(laut, 75), 90, 40).slice(1, 10)) if (rnd() < 0.7) tambah([x + rr(-14, 14), y + rr(-14, 14)], "selancar");
+}
 
 // kelapa & cemara laut di tepi pantai
 for (const line of [offset(dalamD, -10), offset(spitDalamD, 10)])
@@ -1000,6 +1005,11 @@ luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g
     for (let i = spriteLaut.length - 1; i >= 0; i--) if (Math.hypot(spriteLaut[i].x - p[0], spriteLaut[i].y - p[1]) < 60) spriteLaut.splice(i, 1);
     if (k.jenis === "batu-layar") spriteLaut.push({ x: p[0], y: p[1], id: "batulayar", s: 1 });
     if (k.jenis === "gigi-hiu") spriteLaut.push({ x: p[0], y: p[1], id: "gigihiu", s: 1.7 });
+    // mulut goa di kaki tebing (Goa Langir): pohon di depannya dibuang agar goa terlihat dari semua arah
+    if (k.jenis === "goa-langir") {
+      for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < 60) sprite.splice(i, 1);
+      sprite.push({ x: p[0], y: p[1], id: "goalangir", s: 1 });
+    }
     // perahu nelayan bersandar di pasir (ikon khas Legon Pari): deretan perahu kayu di sepanjang garis pantai terdekat
     if (k.jenis === "perahu-nelayan") {
       const tepi = densify(offset(garisPantai, -10), 6);
@@ -1044,7 +1054,7 @@ const diPulau = (p) => !pulau || inside(p, pulau);
 if (pulau) {
   for (const [x, y] of along(offset(garisPantai, 70), 55, 20)) {
     const p = [x + rr(-12, 12), y + rr(-30, 40)];
-    if (rnd() < 0.6 && diPulau(p) && !inside(p, daratan)) spriteLaut.push({ x: p[0], y: p[1], id: "selancar", s: rr(0.9, 1.15) });
+    if (rnd() < 0.6 && diPulau(p) && !inside(p, daratan) && !PETA.dilarangBerenang) spriteLaut.push({ x: p[0], y: p[1], id: "selancar", s: rr(0.9, 1.15) });
   }
   for (const [x, y] of along(offset(garisPantai, LAUT_PULAU - 35), 170, 60)) {
     const p = [x + rr(-20, 20), y + rr(-12, 12)];
@@ -1207,7 +1217,7 @@ for (const a of ARAH) {
   };
   let disingkirkan = 0;
   const objekPenting = []; // kotak layar objek yang tidak boleh ditutup penanda JPG (payung, perahu, kios, batu layar, …)
-  const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|gazebo|ayunan|selancar|bus2?|m\d)$/;
+  const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|goalangir|gazebo|ayunan|selancar|bus2?|m\d)$/;
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
   for (const o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
@@ -1215,7 +1225,7 @@ for (const a of ARAH) {
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
     if (menutupiJalur(o, X, Y, sk)) { disingkirkan++; continue; }
-    if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "gigihiu" ? [30, 50] : [12, 22];
+    if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "goalangir" ? [46, 60] : o.id === "gigihiu" ? [30, 50] : [12, 22];
       objekPenting.push([Math.round(X - b2[0] * sk), Math.round(Y - b2[1] * sk * kt), Math.round(X + b2[0] * sk), Math.round(Y + 2)]); }
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);
   }

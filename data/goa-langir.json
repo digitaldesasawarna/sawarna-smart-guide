@@ -1,0 +1,13 @@
+{
+  "_catatan": "Peta detail Pantai Goa Langir (7 Des 2026). batasGambar = kotak gambar generator (gerbang di jalan raya Sawarna–Bayah sampai mulut goa); titik penting dari survei KML tim KKN (titik, jalur 'Jalur Pantai Goa Langir', poligon Parkiran / Camp Area / Plang) & node OSM 'Goa Langir' (cave_entrance). Bangunan, jalan, dan garis pantai dari OSM (data/nyata-goa-langir.json, data/sawarna.json); lebar pasir diukur dari citra Esri (acuan).",
+  "batasGambar": { "utara": -6.9718, "selatan": -6.9795, "barat": 106.2884, "timur": 106.2990 },
+  "gerbang": [-6.974053, 106.296934],
+  "plang": [-6.975605, 106.292682],
+  "parkir": [-6.975533, 106.29264],
+  "goa": [-6.975127, 106.29043],
+  "koreksiTutupan": [
+    { "_catatan": "bukit hutan lebat di utara pantai: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
+      "poly": [[-6.9716, 106.2882], [-6.9716, 106.2949], [-6.9745, 106.2949], [-6.9751, 106.2938], [-6.97505, 106.2926], [-6.97495, 106.2912], [-6.9749, 106.2898], [-6.9751, 106.2882]] }
+  ],
+  "lebarPasir": [[106.2884, 4], [106.2899, 5], [106.2905, 9], [106.2912, 34], [106.2920, 58], [106.2932, 72], [106.2945, 95], [106.2960, 118], [106.2975, 130], [106.2990, 135]]
+}

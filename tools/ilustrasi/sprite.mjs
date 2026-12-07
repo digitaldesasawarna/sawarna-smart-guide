@@ -142,6 +142,25 @@ export function gigiHiu(id) {
   s += `<path d="M-22 1.5Q-12 4 2 3.5T26 1.5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".9"/>`;
   return `<g id="${id}">${s}</g>`;
 }
+// mulut goa karang (Goa Langir) — gambar sementara sampai gambar dari pengguna (tools/ilustrasi/gambar/goa-langir.png):
+// bongkah tebing karang bertingkat dengan mulut goa gelap melengkung menghadap laut, lumut di puncak & pangkal
+export function goaKarang(id) {
+  let s = `<ellipse cx="4" cy="2" rx="46" ry="9" fill="#152638" opacity=".2"/>`;
+  s += `<ellipse cx="4" cy="1" rx="44" ry="8" fill="#fff" opacity=".7"/><ellipse cx="4" cy="1" rx="38" ry="6" fill="#8C7E6B"/>`;
+  // tebing: sisi terang (kiri) & bayang (kanan)
+  s += `<path d="M-40 2L-38 -22L-30 -38L-16 -50L-2 -56L12 -52L26 -44L36 -30L42 -12L44 2Z" fill="#A89A84"/>`;
+  s += `<path d="M6 2L8 -30L12 -52L26 -44L36 -30L42 -12L44 2Z" fill="#7D6F5C"/>`;
+  s += `<path d="M-34 -18L-22 -24M-26 -36L-12 -40M18 -40L30 -30M24 -18L36 -14M-8 -46L4 -48" stroke="#5F5444" stroke-width=".9" opacity=".7" fill="none"/>`;
+  // mulut goa
+  s += `<path d="M-20 2L-19 -12Q-16 -30 -2 -32Q12 -30 15 -12L16 2Z" fill="#3B3328"/>`;
+  s += `<path d="M-14 2L-13 -10Q-10 -24 -2 -25Q7 -24 9 -10L10 2Z" fill="#1E1A15"/>`;
+  s += `<path d="M-19 -12Q-16 -30 -2 -32" stroke="#C9BCA6" stroke-width="1.2" fill="none" opacity=".8"/>`;
+  // lumut & semak di puncak, pasir basah di pangkal
+  s += `<path d="M-30 -38Q-20 -54 -2 -57Q16 -56 28 -44Q14 -48 0 -50Q-16 -48 -30 -38Z" fill="#5E8C3E"/>`;
+  s += `<path d="M-40 2Q-30 -4 -20 2M16 2Q30 -5 44 2" fill="#7E9A57" opacity=".85"/>`;
+  s += `<path d="M-42 3.5Q-20 7 4 6T48 3.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/>`;
+  return `<g id="${id}">${s}</g>`;
+}
 // papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah
 export const papanArah = (id) => `<g id="${id}"><ellipse cx="1" cy=".8" rx="6" ry="1.5" fill="#152638" opacity=".28"/>
   <path d="M0 0V-24" stroke="#7A5634" stroke-width="1.6"/>

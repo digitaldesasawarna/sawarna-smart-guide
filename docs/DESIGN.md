@@ -235,6 +235,15 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 - Tile di proyek Pages ketiga **`sawarna-tiles-2`** (`window.TILE_DASAR_2`), lihat §4.19.
 - Peta besar: ikon wisata yang berdekatan (`geserIkon`) digeser + garis penunjuk hanya saat peta jauh; pergeseran memudar dari zoom 15 ke 16,75 lalu ikon tampil tepat di lokasinya.
 
+### 4.18c Peta detail keempat: Pantai Goa Langir (7 Des 2026)
+- **Wilayah** (pilihan pengguna: parkir sampai goa): dari **Gerbang Goa Langir** di tikungan jalan raya Sawarna–Bayah, jalan turun ke permukiman di ujung timur pantai, lalu menyusuri pasir ke area parkir, deretan warung & penginapan, area camping, sampai **mulut goa** di kaki tebing (±940 m). Batas gambar sendiri (`data/goa-langir.json`) di luar batas peta Ciantir: bangunan & jalan OSM sendiri (`data/nyata-goa-langir.json`, `tools/siapkan-data-nyata.py --peta goa-langir`), tutupan lahan sendiri (`data/tutupan-goa-langir.json`) dengan **koreksi per wilayah** (`koreksiTutupan`: kanopi bukit hutan yang terbaca sawah dipaksa pepohonan). Garis pantai OSM terputus di mulut goa (dua way) dan disambung barat → timur; lebar pasir diukur dari citra (`lebarPasir`, sempit di kaki tebing, ±130 m di muara).
+- **Jalur** = garis "Jalur Pantai Goa Langir" yang digambar tim KKN di KML (gerbang → pantai → goa); pohon penutup jalur disingkirkan per arah pandang (`jalurTerlihat`). Poligon KML "Parkiran" & "Camp Area" menjadi pin di titik tengahnya.
+- **Pin** (aturan Legon Pari): warung, penginapan & sewa = pin kecil; toilet, musholla, keselamatan, parkir, akses, spot = pin biasa; bendera merah, tong sampah, batas camping, "tenda tenda" & papan buang sampah dilewati; gazebo, ayunan, tempat duduk & gazebo penjaga = gambar kecil tanpa pin. Pin Goa Langir di mulut goa (node OSM `cave_entrance`).
+- **Ikon khas** = mulut goa karang di kaki tebing (`landmark` `goa-langir`): gambar dari pengguna `tools/ilustrasi/gambar/goa-langir.png` bila ada, selain itu gambar vektor sementara (`goaKarang` di `tools/ilustrasi/sprite.mjs`). Pohon di depan goa dibuang agar terlihat dari semua arah.
+- **Dilarang berenang** (ombak & arus kuat; papan di lokasi): gambar laut **tanpa perenang & peselancar** (`dilarangBerenang`). Kapal nelayan tetap.
+- Akses & tarif (tim KKN): parkir mobil Rp25.000 · motor Rp5.000 · mikrobus Rp50.000 · bus Rp100.000; tiket Rp10.000/orang; camping Rp35.000. Goa hanya dijelajahi saat surut. **Animasi pembuka ke area parkir** (pintu masuk pantai).
+- Tile di proyek Pages ketiga **`sawarna-tiles-2`** bersama Legon Pari (`?v=gl1`).
+
 ### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
 - Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
 - Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).
