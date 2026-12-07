@@ -4,7 +4,7 @@
  * Satu halaman memuat satu peta detail; pindah ke peta detail lain = memuat ulang dengan ?peta=<id> (js/sawarna.js).
  */
 (function () {
-  const PETA_LAIN = { "tanjung-layar": ["PETA_TANJUNG_LAYAR", "ISO_TANJUNG_LAYAR"], "legon-pari": ["PETA_LEGON_PARI", "ISO_LEGON_PARI"] };
+  const PETA_LAIN = { "tanjung-layar": ["PETA_TANJUNG_LAYAR", "ISO_TANJUNG_LAYAR"], "legon-pari": ["PETA_LEGON_PARI", "ISO_LEGON_PARI"], "goa-langir": ["PETA_GOA_LANGIR", "ISO_GOA_LANGIR"] };
   const id = new URLSearchParams(location.search).get("peta");
   window.PETA_CIANTIR = window.PETA;
   window.PETA.id = window.PETA.id || "ciantir";

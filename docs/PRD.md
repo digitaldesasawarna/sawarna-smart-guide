@@ -133,6 +133,12 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 - Warung & penginapan pin kecil per tempat. Animasi pembuka ke pintu awal masuk (gang gerbang awal); ikon khas perahu nelayan.
 - Akses: mobil parkir di lapangan sebelum Jembatan Cisawarna (jembatan hanya motor & pejalan kaki). Dari gang gerbang awal ±22 menit jalan kaki / ±8 menit motor; dari parkir mobil ±18 / ±6 menit; jalur naik-turun. Tiket Rp10.000/orang, parkir mobil Rp25.000, motor gratis kecuali libur panjang. Tarif ojek belum diketahui.
 
+### F10e — Peta detail Pantai Goa Langir *(sedang dikerjakan, 7 Des 2026)*
+- Konsep sama dengan Legon Pari. Wilayah dari Gerbang Goa Langir di jalan raya Sawarna–Bayah dan area parkir sampai mulut goa; titik & jalur dari survei Google Earth tim KKN.
+- Warung, penginapan & sewa pin kecil; gazebo, ayunan & tempat duduk hanya digambar. Animasi pembuka ke area parkir; ikon khas mulut goa karang (gambar dari pengguna menyusul).
+- Dilarang berenang (ombak & arus kuat): gambar laut tanpa perenang & peselancar. Goa hanya dijelajahi saat surut.
+- Tarif: parkir mobil Rp25.000, motor Rp5.000, mikrobus Rp50.000, bus Rp100.000; tiket Rp10.000/orang; camping Rp35.000.
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 

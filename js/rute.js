@@ -195,6 +195,7 @@ window.RUTE = {
     },
     {
       id: "goa-langir", nama: "Pantai Goa Langir", nama_en: "Goa Langir Beach", lokasi: [-6.975127, 106.29043],
+      peta: "goa-langir", // punya peta detail
       deskripsi: "Pantai dengan goa karang di tebing tepi laut yang bisa dijelajahi saat air surut.",
       deskripsi_en: "A beach with a sea cave in the cliffs that you can explore at low tide.",
       akses: "Mobil dan motor bisa sampai parkir dekat lokasi di tepi jalan raya Sawarna–Bayah; lalu jalan kaki 3–5 menit.",
