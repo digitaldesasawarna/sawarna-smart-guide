@@ -9,13 +9,21 @@
     { "_catatan": "bukit hutan lebat di utara pantai: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
       "poly": [[-6.9716, 106.2882], [-6.9716, 106.2949], [-6.9745, 106.2949], [-6.9751, 106.2938], [-6.97505, 106.2926], [-6.97495, 106.2912], [-6.9749, 106.2898], [-6.9751, 106.2882]] }
   ],
-  "_tebing": "tiga tebing karst raksasa di ujung barat pantai (pengguna, 8 Des 2026; artikel: tinggi 30–70 m, batu kapur hitam/cokelat/krem); celah antar-tebing mirip goa tetapi bukan goa. Posisi = ujung tonjolan hutan di citra Esri. tinggi & lebar dalam unit generator (±0,55 m)",
-  "tebing": [
-    { "lat": -6.97528, "lng": 106.29075, "tinggi": 100, "lebar": 78 },
-    { "lat": -6.97520, "lng": 106.29128, "tinggi": 125, "lebar": 92 },
-    { "lat": -6.97500, "lng": 106.29200, "tinggi": 108, "lebar": 84 }
-  ],
-  "_dinding": "dinding tebing di sisi kanan jalan dari loket ke pantai (pengguna); jarak dari jalur dalam meter: [batas bujur, jarak]",
-  "dindingJarak": [[106.2925, 46], [106.2950, 40], [106.2970, 24]],
+  "_bukit": "bukit terjal berhutan di belakang pantai & di kanan jalan dari loket (pengguna, 8 Des 2026: Google Earth tilt 90° + titik 1–30 KML 'Ciantir map project'). kaki = kaki bukit dari barat ke timur (punggungan 1 di titik 30/bendera merah, teluk goa, punggungan 2 di antara titik 28 & 27, teluk tikar/warung nasi goreng, punggungan 3 di antara titik 25 & 24, lalu di belakang deretan warung); kakiJarak = [batas bujur, jarak kaki dari jalan (m)] di timur; tinggi dalam unit gambar (±0,55 m); punggung = tambahan tinggi punggungan (lebar dalam m)",
+  "bukit": {
+    "kaki": [[-6.97538, 106.28975], [-6.97536, 106.29000], [-6.97533, 106.29018], [-6.97518, 106.29026], [-6.97503, 106.29034], [-6.97500, 106.29042],
+             [-6.97512, 106.29048], [-6.97537, 106.29054], [-6.97536, 106.29061], [-6.97520, 106.29068], [-6.97515, 106.29080], [-6.97515, 106.29096],
+             [-6.97527, 106.29105], [-6.97532, 106.29112], [-6.97518, 106.29120], [-6.97508, 106.29130], [-6.97504, 106.29160], [-6.97503, 106.29200],
+             [-6.97504, 106.29240], [-6.97508, 106.29262]],
+    "kakiJarak": [[106.2930, 28], [106.2950, 24], [106.2965, 20]],
+    "jarakKolom": 9, "jarakBaris": 9, "dalam": 81,
+    "tinggiKaki": 40, "tinggiPuncak": 110,
+    "jalan": { "dari": 106.2948, "tinggiKaki": 30, "tinggiPuncak": 80 },
+    "punggung": [{ "lng": 106.29000, "lebar": 50, "tambah": 50 }, { "lng": 106.29057, "lebar": 24, "tambah": 46 }, { "lng": 106.29112, "lebar": 30, "tambah": 50 }],
+    "_lembah": "teluk di antara punggungan = lembah/jurang bukit (lebih rendah, gelap di Google Earth): kurang = bagian tinggi yang hilang",
+    "lembah": [{ "lng": 106.29036, "lebar": 20, "kurang": 0.6 }, { "lng": 106.29085, "lebar": 30, "kurang": 0.55 }],
+    "batu": [[106.2880, 106.29145], [106.2950, 106.2990]],
+    "ujungLandai": 6
+  },
   "lebarPasir": [[106.2884, 4], [106.2899, 5], [106.2905, 9], [106.2912, 34], [106.2920, 58], [106.2932, 72], [106.2945, 95], [106.2960, 118], [106.2975, 130], [106.2990, 135]]
 }

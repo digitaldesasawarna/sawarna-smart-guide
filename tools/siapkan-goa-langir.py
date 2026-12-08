@@ -5,7 +5,7 @@ Data peta detail Pantai Goa Langir -> js/data-goa-langir.js
 
 Masukan:
   data/goa-langir.json        batas gambar, titik penting (gerbang di jalan raya, plang, parkir, mulut goa), lebar pasir
-  data/survei-earth-v2.kml    proyek Google Earth tim KKN: titik usaha & fasilitas, garis "Jalur Pantai Goa Langir"
+  data/survei-earth-v3.kml    proyek Google Earth tim KKN ("Ciantir map project", 8 Des 2026): titik usaha & fasilitas, garis "Jalan GOA LANGIR"
                               (gerbang → pantai → goa), poligon Parkiran / Camp Area
   data/sawarna.json           garis pantai OSM;  data/nyata-goa-langir.json  bangunan & jalan OSM
 
@@ -23,7 +23,8 @@ from golongan_survei import golongkan  # aturan bersama peta Ciantir, Tanjung La
 
 GEO = json.loads((ROOT / "data" / "goa-langir.json").read_text(encoding="utf-8"))
 SAW = json.loads((ROOT / "data" / "sawarna.json").read_text(encoding="utf-8"))
-KML = (ROOT / "data" / "survei-earth-v2.kml").read_text(encoding="utf-8")
+KML = (ROOT / "data" / "survei-earth-v3.kml").read_text(encoding="utf-8")       # jalur & titik 1–30 (bentuk bukit)
+KML_TITIK = (ROOT / "data" / "survei-earth-v2.kml").read_text(encoding="utf-8")  # titik usaha & fasilitas (pin)
 OUT = ROOT / "js" / "data-goa-langir.js"
 B = GEO["batasGambar"]
 COS = math.cos(math.radians(-6.975))
@@ -84,11 +85,83 @@ SPIT_LAUT, SPIT_DALAM = LAUT[:2], DALAM[:2]
 # ---------------------------------------------------------------- KML: titik, jalur, poligon
 def koordinat(p):
     return [[float(y), float(x)] for x, y, *_ in (c.split(",") for c in re.search(r"<coordinates>(.*?)</coordinates>", p, re.S).group(1).split())]
-TEMPAT = {}
-for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
-    n = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
-    if "<LineString" in p or "<Polygon" in p: TEMPAT.setdefault(n, koordinat(p))
-JALUR = [r6(q) for q in TEMPAT["Jalur Pantai Goa Langir"]]  # gerbang (jalan raya) → pantai → goa, digambar tim KKN
+TEMPAT = {}  # garis & poligon; poligon Parkiran hanya ada di proyek lama (v2), sisanya dari proyek terbaru (v3)
+for sumber in (KML, KML_TITIK):
+    for p in re.findall(r"<Placemark.*?</Placemark>", sumber, re.S):
+        n = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
+        if "<LineString" in p or "<Polygon" in p: TEMPAT.setdefault(n, koordinat(p))
+JALUR = [r6(q) for q in TEMPAT["Jalan GOA LANGIR"]]  # gerbang (jalan raya) → pantai → goa, digambar tim KKN
+# ---------------------------------------------------------------- koreksi garis pantai OSM di ujung barat
+# OSM menggambar teluk kecil di mulut goa ±30 m terlalu ke utara: titik 28–30 & "Jalan GOA LANGIR" (KML tim KKN,
+# di pasir menurut Google Earth) jatuh di laut. Garis air dibuat minimal 9 m di selatan jalur (pengguna, 8 Des 2026).
+def interp(tabel, x):
+    if x <= tabel[0][0]: return tabel[0][1]
+    for (a, va), (b, vb) in zip(tabel, tabel[1:]):
+        if x <= b: return va + (vb - va) * (x - a) / (b - a)
+    return tabel[-1][1]
+_jb = sorted((q[1], q[0]) for q in JALUR if q[1] < 106.2915)
+LAUT = [r6([min(q[0], interp(_jb, q[1]) - 9 / M), q[1]]) if 106.2899 <= q[1] <= 106.2913 else q for q in LAUT]
+
+# ---------------------------------------------------------------- bukit tebing berhutan (pengguna, 8 Des 2026)
+# Google Earth (tilt 90°): di belakang pantai berdiri bukit terjal berhutan lebat sepanjang jalan dari loket sampai ujung
+# barat; di ujung barat tiga punggungan bukit turun sampai pasir, dipisah teluk pasir yang lebarnya berbeda (teluk goa
+# di antara punggungan 1 & 2 lebih sempit daripada teluk tikar/warung nasi goreng di antara 2 & 3).
+# Bukit = barisan potongan lereng (kaki → ke darat makin tinggi); baris depan bermuka batu (tebing).
+BK = GEO["bukit"]
+def resample(line, step):
+    out, sisa = [line[0]], 0.0
+    for a, b in zip(line, line[1:]):
+        d = jarak(a, b); t = step - sisa
+        while t <= d:
+            out.append([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d]); t += step
+        sisa = d - (t - step)
+    return out
+def haluskan(line, k=2):
+    return [[sum(q[0] for q in line[max(0, i - k): i + k + 1]) / len(line[max(0, i - k): i + k + 1]),
+             sum(q[1] for q in line[max(0, i - k): i + k + 1]) / len(line[max(0, i - k): i + k + 1])] for i in range(len(line))]
+# kaki bukit: ujung barat = tebing langsung di laut (garis air + 5 m), lalu titik tangan (punggungan & teluk, dibaca
+# dari Google Earth + titik KML), lalu sepanjang jalan ke loket = jalur digeser ke kanan (dari arah gerbang)
+kaki_barat = [q for q in geser(LAUT, 5) if q[1] < BK["kaki"][0][1] - 0.00005]
+jalan = haluskan(resample([q for q in JALUR[::-1]], 6), 3)
+jalan = [q for q in jalan if q[1] > BK["kaki"][-1][1] + 0.0001 and jarak(q, GEO["gerbang"]) > 35]
+kaki_timur = geser(jalan, lambda q: interp(BK["kakiJarak"], q[1]))
+KAKI = haluskan(resample(kaki_barat + [list(q) for q in BK["kaki"]] + kaki_timur, BK["jarakKolom"]), 1)
+lat_kaki = sorted((q[1], q[0]) for q in KAKI if q[1] < 106.2930)
+def tinggi(q, d):
+    """tinggi lereng (unit gambar ±0,55 m) di jarak d meter dari kaki; punggungan lebih tinggi; sepanjang jalan lebih rendah"""
+    jl = min(1, max(0, (q[1] - BK["jalan"]["dari"]) / 0.0008))
+    hk = BK["tinggiKaki"] + (BK["jalan"]["tinggiKaki"] - BK["tinggiKaki"]) * jl
+    hp = BK["tinggiPuncak"] + (BK["jalan"]["tinggiPuncak"] - BK["tinggiPuncak"]) * jl
+    u = min(1, d / BK["dalam"])
+    h = hk + (hp - hk) * (1 - (1 - u) ** 2)
+    for pg in BK["punggung"]:
+        dx = (q[1] - pg["lng"]) * M * COS
+        h += pg["tambah"] * math.exp(-(dx / (pg["lebar"] / 2)) ** 2) * (0.6 + 0.4 * u)
+    for lb in BK["lembah"]:
+        dx = (q[1] - lb["lng"]) * M * COS
+        h *= 1 - lb["kurang"] * math.exp(-(dx / (lb["lebar"] / 2)) ** 2) * (1 - 0.5 * u)
+    if u > 0.8: h *= 1 - 0.4 * (u - 0.8) / 0.2  # punggung bukit melandai ke hutan di belakangnya (tanpa dinding tegak)
+    return h
+BUKIT = []
+for i, q in enumerate(KAKI):
+    a, b = KAKI[max(0, i - 2)], KAKI[min(len(KAKI) - 1, i + 2)]
+    dx, dy = (b[1] - a[1]) * M * COS, (b[0] - a[0]) * M
+    l = math.hypot(dx, dy) or 1
+    nx, ny = -dy / l, dx / l  # kiri arah garis = darat (meter: timur, utara)
+    for d in range(0, BK["dalam"] + 1, BK["jarakBaris"]):
+        p = [q[0] + ny * d / M, q[1] + nx * d / (M * COS)]
+        if not di_dalam(p[0], p[1]): continue
+        h = tinggi(q, d) * min(1, 0.35 + 0.65 * (len(KAKI) - 1 - i) / BK["ujungLandai"])  # ujung dekat loket melandai
+        batu = d == 0 and any(a <= q[1] <= b for a, b in BK["batu"])
+        # nada: 2 = punggungan (terang tersinar), 1 = lembah/teluk (gelap berbayang, seperti di Google Earth), 0 = lereng biasa
+        bobot = lambda daftar: max([math.exp(-(((q[1] - x["lng"]) * M * COS) / (x["lebar"] / 2)) ** 2) for x in daftar] or [0])
+        nada = 2 if bobot(BK["punggung"]) > 0.45 else 1 if bobot(BK["lembah"]) > 0.35 else 0
+        BUKIT.append([round(p[0], 6), round(p[1], 6), round(h), 1 if batu else 0, round(nx, 2), round(ny, 2), nada])
+
+# pasir di ujung barat naik sampai kaki bukit (teluk goa & teluk tikar)
+DALAM = geser(LAUT, lebar_pasir)
+DALAM = [r6([max(q[0], interp(lat_kaki, q[1]) + 2 / M), q[1]]) if q[1] <= 106.2926 else q for q in DALAM]
+SPIT_LAUT, SPIT_DALAM = LAUT[:2], DALAM[:2]
 panjang_jalur = sum(jarak(a, b) for a, b in zip(JALUR, JALUR[1:]))
 tengah_poly = lambda poly: r6([sum(q[0] for q in poly[:-1]) / (len(poly) - 1), sum(q[1] for q in poly[:-1]) / (len(poly) - 1)])
 
@@ -113,7 +186,7 @@ def rapi(nama):
     return re.sub(r" (Dan|Dll)\b", lambda m: " " + m.group(1).lower(), n)
 
 titik, dekorasi, dipakai, hitung = [], [], {}, {}
-for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
+for p in re.findall(r"<Placemark.*?</Placemark>", KML_TITIK, re.S):
     if "<Point" not in p: continue
     nama = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
     lng, lat = map(float, re.search(r"<coordinates>\s*(.*?)\s*</coordinates>", p, re.S).group(1).split(",")[:2])
@@ -173,23 +246,6 @@ KARANG = [pita(potong_dekat(LAUT, GEO["goa"], 120), -4, -38)]
 warung = [(t["lat"], t["lng"]) for t in titik if t["kategori"] == "kuliner"]
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
 
-# ---------------------------------------------------------------- tebing karst (pengguna, 8 Des 2026)
-# dinding tebing di sisi kanan jalan dari loket ke pantai: jalur dibalik (goa → gerbang) sehingga kiri = sisi tebing
-# (utara di pantai, barat laut di turunan dari gerbang); titik tiap ±14 m, berhenti ±35 m sebelum gerbang (loket)
-def jarak_dinding(q):
-    for batas, w in GEO["dindingJarak"]:
-        if q[1] <= batas: return w
-    return GEO["dindingJarak"][-1][1]
-balik = JALUR[::-1]
-balik = [q for q in balik if q[1] >= GEO["tebing"][-1]["lng"] + 0.0004 and jarak(q, GEO["gerbang"]) > 35]
-garis_dinding = geser(balik, jarak_dinding)
-DINDING, sisa = [], 0.0
-for a, b in zip(garis_dinding, garis_dinding[1:]):
-    d = jarak(a, b); t = sisa
-    while t < d:
-        DINDING.append(r6([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d])); t += 14
-    sisa = t - d
-
 data = {
     "pulau": PULAU, "batas": BATAS,
     "zona": [
@@ -206,15 +262,14 @@ data = {
     "landmark": [{"jenis": "goa-langir", "lat": GEO["goa"][0], "lng": GEO["goa"][1]}],
     "jalurTerlihat": True,  # pohon yang menutupi jalur gerbang → pantai disingkirkan per arah pandang (agar mudah dibaca)
     "lautPulau": 230,
-    "tebing": GEO["tebing"],
-    "dindingTebing": DINDING,
+    "bukit": BUKIT,
     "dilarangBerenang": True,  # ombak & arus kuat (papan dilarang berenang): tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
 }
 js = f"""/*
  * Peta detail Pantai Goa Langir. Dibuat oleh tools/siapkan-goa-langir.py — jangan disunting manual;
- * ubah data/goa-langir.json atau data/survei-earth-v2.kml lalu jalankan ulang skripnya.
+ * ubah data/goa-langir.json atau data/survei-earth-v3.kml lalu jalankan ulang skripnya.
  * Kategori, keselamatan, dan pengaturan umum memakai milik peta Ciantir (js/data.js).
  */
 (function (C) {{
@@ -228,7 +283,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Goa Langir. ", en: "Hello, I found {{nama}} on the Goa Langir Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl2" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl3" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Goa Langir", teks_en: "Goa Langir cave", lokasi: [-6.97562, 106.29046], tipe: "alam", zoomMin: 17 }},
       {{ teks: "Pantai Goa Langir", teks_en: "Goa Langir Beach", lokasi: [-6.9764, 106.2935], tipe: "alam", zoomMin: 16.5 }},
