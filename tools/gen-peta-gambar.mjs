@@ -434,6 +434,9 @@ function petaSawarna(b) {
 // laut, sungai & jalan dari OpenStreetMap (data/sawarna.json); 18 titik wisata dari js/rute.js (7 berpeta detail + 11 tambahan)
 // berlabel foto/ikon & nomor; logo Universitas Bhayangkara & KKN di pita judul; daftar wisata bernomor + info singkat di panel bawah.
 const GEO_SW = JSON.parse(fs.readFileSync(path.join(ROOT, "data/sawarna.json"), "utf8"));
+// semua jalan OSM (termasuk track, setapak, footway) & rute ke tiap wisata (tools/siapkan-rute-kawasan.py)
+const JALAN_KW = JSON.parse(fs.readFileSync(path.join(ROOT, "data/jalan-kawasan.json"), "utf8")).jalan;
+const RUTE_KW = JSON.parse(fs.readFileSync(path.join(ROOT, "data/rute-kawasan.json"), "utf8")).rute;
 const JENIS_KW = {
   pantai: { warna: "#2E7DBA", id: "Pantai & karang", en: "Beaches & rocks" },
   goa: { warna: "#9A6A3E", id: "Gua", en: "Caves" },
@@ -456,7 +459,7 @@ function petaKawasan(b) {
   const pantai = [...GEO_SW.pantai[0], ...GEO_SW.pantai[2].slice(1)].filter((q) => q[1] > B.barat - 0.01 && q[1] < B.timur + 0.01);
   const darat = `${d(pantai)}L${ke([-6.90, pantai.at(-1)[1]]).map((v) => v.toFixed(1)).join(" ")}L${ke([-6.90, pantai[0][1]]).map((v) => v.toFixed(1)).join(" ")}Z`;
   const pulauKecil = GEO_SW.pantai[1];
-  const jalan = GEO_SW.jalan.map((j) => ({ ...j, dd: d(j.garis) }));
+  const jalan = JALAN_KW.map((j) => ({ ...j, dd: d(j.garis) }));
   const air = GEO_SW.air.map((a) => `<path d="${d(a.garis)}" stroke="#7CB9E0" stroke-width="${a.kelas === "river" ? 9 : 5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   let svg = `<defs><linearGradient id="kwLaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE2F5"/><stop offset="1" stop-color="#8CC8EC"/></linearGradient>
     <pattern id="kwOmbak" width="220" height="90" patternUnits="userSpaceOnUse"><path d="M10 30q25-14 50 0t50 0M120 72q25-14 50 0t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/></pattern>
@@ -468,14 +471,30 @@ function petaKawasan(b) {
       <path d="${d(pantai)}" stroke="#E9D3A6" stroke-width="4" fill="none" transform="translate(0 -17)" opacity=".0"/>${air}</g>
     <path d="${d(pantai)}" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".9"/>
     <path d="${d(pulauKecil)}Z" fill="#B9AE98" stroke="#fff" stroke-width="3"/>`;
-  // jalan: desa tipis putih bertepi krem, jalan raya Sawarna–Bayah tebal bertepi gelap
-  const kelasRaya = (j) => j.kelas === "tertiary";
+  // jalan: desa tipis putih bertepi krem, setapak/track cokelat putus-putus, jalan raya Sawarna–Bayah tebal bertepi gelap
+  const kelasRaya = (j) => j.kelas === "tertiary", setapak = (j) => /^(track|path|footway|steps|bridleway)$/.test(j.kelas);
+  const desa = (j) => !kelasRaya(j) && !setapak(j);
   svg += `<g clip-path="url(#kwDarat)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    ${jalan.filter((j) => !kelasRaya(j)).map((j) => `<path d="${j.dd}" stroke="#D9C49B" stroke-width="9"/>`).join("")}
-    ${jalan.filter((j) => !kelasRaya(j)).map((j) => `<path d="${j.dd}" stroke="#FFFDF7" stroke-width="5"/>`).join("")}
+    ${jalan.filter(setapak).map((j) => `<path d="${j.dd}" stroke="#A8865A" stroke-width="4" stroke-dasharray="10 8"/>`).join("")}
+    ${jalan.filter(desa).map((j) => `<path d="${j.dd}" stroke="#D9C49B" stroke-width="9"/>`).join("")}
+    ${jalan.filter(desa).map((j) => `<path d="${j.dd}" stroke="#FFFDF7" stroke-width="5"/>`).join("")}
     ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#5B4A36" stroke-width="20"/>`).join("")}
     ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#FFFFFF" stroke-width="14"/>`).join("")}
     ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#F2C14E" stroke-width="2.4" stroke-dasharray="18 16"/>`).join("")}</g>`;
+  // rute ke tiap wisata: pantai berpeta detail = jalur tim KKN (KML/Google Earth & survei) dari data petanya; Tanjung Beruk lewat
+  // jalur Karang Bokor & cabang ke tangga jembatan; Goa Sarah lewat jalur Goa Langir lalu menyusuri pantai; wisata lain = rute OSM.
+  // Ruas yang belum ada jalannya di OSM = "perkiraan" (putus-putus).
+  const jl = (P) => (P && P.jalur && P.jalur.koordinat) || [];
+  const tim = [jl(PETA), PETA.jalur2?.koordinat || [], jl(PETA_TANJUNG_LAYAR), jl(PETA_LEGON_PARI), jl(PETA_GOA_LANGIR), jl(PETA_KARANG_BOKOR),
+    ...((PETA_KARANG_BOKOR && PETA_KARANG_BOKOR.jalurCabang) || []).map((c) => (Array.isArray(c) ? c : c.garis))].filter((g) => g.length > 1);
+  const garisRute = [...tim, ...Object.values(RUTE_KW).map((r) => r.garis).filter((g) => g.length > 1)];
+  const goa = PETA_GOA_LANGIR && jl(PETA_GOA_LANGIR), sarah = RUTE.tujuan.find((w) => w.id === "goa-sarah");
+  const putus = [...Object.values(RUTE_KW).map((r) => r.perkiraan).filter((g) => g.length > 1), ...(goa && sarah ? [[goa.at(-1), sarah.lokasi]] : [])];
+  svg += `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    ${garisRute.map((g) => `<path d="${d(g)}" stroke="#fff" stroke-width="17" opacity=".9"/>`).join("")}
+    ${putus.map((g) => `<path d="${d(g)}" stroke="#fff" stroke-width="13" opacity=".8" stroke-dasharray="2 20"/>`).join("")}
+    ${garisRute.map((g) => `<path d="${d(g)}" stroke="#E2573A" stroke-width="9"/>`).join("")}
+    ${putus.map((g) => `<path d="${d(g)}" stroke="#E2573A" stroke-width="7" stroke-dasharray="14 12"/>`).join("")}</g>`;
   // nama tempat umum
   const teksPeta = (ll, teks, uk, warna, gaya = "") => { const [x, y] = ke(ll); return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle" font-size="${uk}" font-weight="800" fill="${warna}" letter-spacing=".12em" ${gaya}>${teks}</text>`; };
   svg += teksPeta([-7.0005, 106.2820], b === "en" ? "INDIAN OCEAN" : "SAMUDRA HINDIA", 64, "#FFFFFF", `opacity=".85" font-style="italic"`);
@@ -502,7 +521,10 @@ function petaKawasan(b) {
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
     ${Object.values(JENIS_KW).map((j) => `<li><i><svg width="44" height="44"><circle cx="22" cy="22" r="14" fill="${j.warna}" stroke="#fff" stroke-width="5"/></svg></i>${j[b]}</li>`).join("")}
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#5B4A36" stroke-width="14"/><path d="M2 15H52" stroke="#fff" stroke-width="9"/><path d="M4 15H50" stroke="#F2C14E" stroke-width="2" stroke-dasharray="7 6"/></svg></i>${b === "en" ? "Sawarna–Bayah main road" : "Jalan Raya Sawarna–Bayah"}</li>
-    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#D9C49B" stroke-width="9"/><path d="M2 15H52" stroke="#FFFDF7" stroke-width="5"/></svg></i>${b === "en" ? "Village road / path" : "Jalan desa / setapak"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#fff" stroke-width="15"/><path d="M2 15H52" stroke="#E2573A" stroke-width="9"/></svg></i>${b === "en" ? "Route to the attraction" : "Rute ke objek wisata"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#E2573A" stroke-width="7" stroke-dasharray="12 9"/></svg></i>${b === "en" ? "Approximate route (not yet on OSM)" : "Rute perkiraan (belum ada di OSM)"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#D9C49B" stroke-width="9"/><path d="M2 15H52" stroke="#FFFDF7" stroke-width="5"/></svg></i>${b === "en" ? "Village road" : "Jalan desa"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#A8865A" stroke-width="4" stroke-dasharray="9 7"/></svg></i>${b === "en" ? "Track / footpath" : "Jalan tanah / setapak"}</li>
     <li><i><svg width="54" height="30"><path d="M2 20Q15 6 28 16T52 10" stroke="#7CB9E0" stroke-width="7" fill="none" stroke-linecap="round"/></svg></i>${b === "en" ? "River" : "Sungai"}</li>
   </ul></div>`;
   const daftar = `<div class="kotak kw-daftar"><h2 style="background:#244A7A">${b === "en" ? "ATTRACTIONS (WEST → EAST)" : "DAFTAR WISATA (BARAT → TIMUR)"}</h2><ol>${wisata.map(({ w, j }, i) => {

@@ -93,7 +93,7 @@
       <div class="kt-isi">
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
-        ${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtParkir"), d(w, "parkir"))}${info(t("rtWaktu"), d(w, "waktu"))}
+        ${w.peta ? "" : info(t("rtAkses"), d(w, "akses"))}${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtParkir"), d(w, "parkir"))}${info(t("rtWaktu"), d(w, "waktu"))}
         ${d(w, "tiket") ? `<p class="kw-catatan">${ikon("info")}<span>${esc(t("infoBayar"))}</span></p>` : ""}
         ${w.peta ? `<button type="button" class="kw-tautan" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSini")}</span></button>` : ""}
       </div>
