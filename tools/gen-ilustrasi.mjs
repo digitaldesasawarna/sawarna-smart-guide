@@ -871,7 +871,9 @@ const LOKET1 = bekasToko ? [bekasToko.poly.reduce((t, q) => t + q[0], 0) / bekas
 for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "masjid", 28, 28, 64], ["tic", "aula", 46, 26, 28], [PANGGUNG, "panggung", 30, 18, 26], [TULISAN, "papanNama", 44, 20, 34],
   ["loket-tiket-pintu-masuk-2", "loket", 16, 16, 20], ...(LOKET1 ? [[LOKET1, "loket", 16, 16, 16]] : []),
   // papan huruf besar peta lain (mis. "tanjung layar" di depan batu layar, foto & koordinat pengguna 3 Des 2026)
-  ...(PETA.tulisan || []).map((u) => [[u.lat, u.lng], "papanNama", u.panjang || 40, u.lebar || 16, 30, u])]) {
+  ...(PETA.tulisan || []).map((u) => [[u.lat, u.lng], "papanNama", u.panjang || 40, u.lebar || 16, 30, u]),
+  // bangunan khas dari foto pengguna di titik survei (Goa Langir: pos tiket & gapura, 8 Des 2026)
+  ...(PETA.bangunanKhusus || []).map((u) => [u.titik, u.jenis, u.panjang, u.lebar, u.bebasPohon ?? 16])]) {
   const t = typeof idTitik === "string" ? PETA.titik.find((x) => x.id === idTitik) : { lat: idTitik[0], lng: idTitik[1] };
   if (!t) continue;
   let c = P([t.lat, t.lng]);
@@ -892,7 +894,8 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
     }
   }
   let sudut = 0, dMin = Infinity;
-  for (const g of [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
+  const khusus = jenis === "posTiket" || jenis === "gapuraGL"; // searah jalur masuk (bukan jalan raya di dekatnya)
+  for (const g of khusus ? [jalur] : [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
     for (let i = 1; i < g.length; i++) { const dd = distSeg(c, g[i - 1], g[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(g[i][1] - g[i - 1][1], g[i][0] - g[i - 1][0]); } }
   // papan huruf peta lain: sejajar garis pantai terdekat (huruf menghadap darat, batu/laut di belakangnya)
   if (ekstra) { let m = Infinity; for (let i = 1; i < garisPantai.length; i++) { const dd = distSeg(c, garisPantai[i - 1], garisPantai[i]); if (dd < m) { m = dd; sudut = Math.atan2(garisPantai[i][1] - garisPantai[i - 1][1], garisPantai[i][0] - garisPantai[i - 1][0]); } } }
@@ -910,7 +913,7 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
   if (jenis === "masjid") posisiSurvei.push({ t, g: { poly, c, masjid: true } }); // pin masjid ikut ke bangunannya
   daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang,
     ...(ekstra ? { teks: ekstra.teks, subteks: ekstra.subteks } : {}) });
-  L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
+  if (jenis !== "gapuraGL") L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
 }
 
 // Poskespan (Pos Kesehatan Pantai, titik survei): bangunannya digambar sebagai pos kesehatan (dinding putih, palang merah),

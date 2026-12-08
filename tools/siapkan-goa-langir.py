@@ -286,6 +286,9 @@ data = {
     "jalurTerlihat": True,  # pohon yang menutupi jalur gerbang → pantai disingkirkan per arah pandang (agar mudah dibaca)
     "lautPulau": 230,
     "bukit": BUKIT,
+    # bangunan khas dari foto pengguna (8 Des 2026) di titik KML-nya: panjang searah jalur masuk, lebar melintang (unit ±0,55 m)
+    "bangunanKhusus": [{"titik": "loket-tiket-goa-langir", "jenis": "posTiket", "panjang": 22, "lebar": 16},
+                       {"titik": "gerbang-goa-langir", "jenis": "gapuraGL", "panjang": 3, "lebar": 18, "bebasPohon": 6}],
     "dilarangBerenang": True,  # ombak & arus kuat (papan dilarang berenang): tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
@@ -307,7 +310,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Goa Langir. ", en: "Hello, I found {{nama}} on the Goa Langir Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl5" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl6" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Goa Langir", teks_en: "Goa Langir cave", lokasi: [-6.97562, 106.29046], tipe: "alam", zoomMin: 17 }},
       {{ teks: "Pantai Goa Langir", teks_en: "Goa Langir Beach", lokasi: [-6.9764, 106.2935], tipe: "alam", zoomMin: 16.5 }},
