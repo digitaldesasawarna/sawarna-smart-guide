@@ -681,6 +681,9 @@
     pembukaSelesai = true;
     elPembuka.classList.add("selesai");
     if (params.has("peta") && document.body.dataset.mode === "detail") sorotPintuMasuk();
+    // tautan QR/embed (?dari=…): posisi diterapkan ulang setelah peta tampil — saat app.js berjalan wadah peta detail
+    // belum berukuran, sehingga zoom 18 tadi tertimpa zoom terjauh
+    if (titikQr) map.setView([titikQr.lat, titikQr.lng], 18, { animate: false });
     setTimeout(() => elPembuka.remove(), 350);
   }
   elPembuka.addEventListener("pointerdown", tutupPembuka);
