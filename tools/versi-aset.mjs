@@ -25,6 +25,16 @@ html = html.replace(/((?:src|href)=")((?:js|css)\/[^"?]+\.(?:js|css))\?v=([^"]*)
   if (h !== v) salah.push(`${file}: ?v=${v} → ${h}`);
   return `${a}${file}?v=${h}${z}`;
 });
+// versi situs = gabungan semua tanda versi; ditulis ke <meta name="versi-situs"> & versi.json (js/perbarui-versi.js memuat
+// ulang tab HP yang masih memakai salinan lama)
+const semuaV = [...html.matchAll(/(?:src|href)="(?:js|css)\/[^"?]+\?v=([^"]*)"/g)].map((m) => m[1]).join(",");
+const versiSitus = crypto.createHash("sha1").update(semuaV).digest("hex").slice(0, 10);
+const metaLama = html.match(/<meta name="versi-situs" content="([^"]*)">/);
+if (!metaLama) html = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">
+  <meta name="versi-situs" content="${versiSitus}">`);
+else if (metaLama[1] !== versiSitus) { salah.push(`versi-situs: ${metaLama[1]} → ${versiSitus}`); html = html.replace(metaLama[0], `<meta name="versi-situs" content="${versiSitus}">`); }
+const FILE_VERSI = path.join(AKAR, "versi.json"), isiVersi = JSON.stringify({ versi: versiSitus }) + "\n";
+if (!fs.existsSync(FILE_VERSI) || fs.readFileSync(FILE_VERSI, "utf8").replace(/\r\n/g, "\n") !== isiVersi) { salah.push(`versi.json → ${versiSitus}`); if (!cek) fs.writeFileSync(FILE_VERSI, isiVersi); }
 if (cek) {
   if (salah.length) { console.log("Versi aset tidak cocok dengan isi file:\n  " + salah.join("\n  ") + "\nJalankan: node tools/versi-aset.mjs"); process.exit(1); }
   console.log("Versi aset cocok."); process.exit(0);
