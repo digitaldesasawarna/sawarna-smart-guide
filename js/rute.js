@@ -210,7 +210,7 @@ window.RUTE = {
     },
     {
       id: "karang-bokor", nama: "Pantai Karang Bokor", nama_en: "Karang Bokor Beach", lokasi: [-6.979955, 106.279764], // batu Karang Bokor di ujung tanjung (pengguna, 8 Des 2026; sebelumnya titik tim KKN -6.97797, 106.27875)
-      peta: "karang-bokor", // punya peta detail
+      peta: "karang-bokor", geserGambar: [0, -70], // punya peta detail; geserGambar: label JPG ilustrasi tidak tertimpa garis Tanjung Beruk
       deskripsi: "Pantai berkarang besar dengan deburan ombak, di tepi jalan raya Sawarna–Bayah.",
       deskripsi_en: "A beach of big rocks and crashing waves, right by the Sawarna–Bayah road.",
       akses: "Mobil dan motor bisa sampai parkir dekat lokasi di tepi jalan raya Sawarna–Bayah; lalu jalan kaki 3–5 menit.",
@@ -237,7 +237,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "tanjung-beruk", foto: false, geserIkon: [45, -75], jenis: "spot", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977394, 106.279592], // pintu masuk, satu pintu dengan Karang Bokor
+      id: "tanjung-beruk", foto: false, geserGambar: [198, -192], geserIkon: [45, -75], jenis: "spot", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977394, 106.279592], // pintu masuk, satu pintu dengan Karang Bokor
       deskripsi: "Spot tebing karang di sebelah kanan Karang Bokor, menghadap langsung ke Samudra Hindia. Jalur jembatan kayu dan spot pandang di tepi tebing menawarkan panorama laut lepas dan deretan pantai Sawarna; satu jalur eksplorasi dengan Karang Bokor.",
       deskripsi_en: "A rocky cliff spot to the right of Karang Bokor, facing the Indian Ocean. Its wooden boardwalk and cliff-edge viewpoints look out over the open sea and Sawarna's beaches; explored together with Karang Bokor.",
       akses: "Satu pintu masuk dengan Karang Bokor dari jalan raya Sawarna–Bayah; dari pintu masuk jembatan, jalan menurun ke jembatan kayu di kaki tebing.",
@@ -249,7 +249,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "goa-sarah", foto: false, geserIkon: [-5, -100], jenis: "goa", nama: "Goa Sarah", nama_en: "Sarah Cave", lokasi: [-6.9752733, 106.2887855],
+      id: "goa-sarah", foto: false, geserGambar: [-230, -389], geserIkon: [-5, -100], jenis: "goa", nama: "Goa Sarah", nama_en: "Sarah Cave", lokasi: [-6.9752733, 106.2887855],
       deskripsi: "Gua dan pantai tersembunyi satu kawasan dengan Pantai Goa Langir, di balik hutan dan tebing kars yang lebih sepi dari pantai utama. Mulut gua menghadap pantai berombak yang dibatasi dinding tebing tinggi; bagian dari terumbu karang purba yang terangkat (Geopark Bayah Dome).",
       deskripsi_en: "A hidden cave and beach in the Goa Langir area, behind forest and karst cliffs and quieter than the main beaches. The cave mouth faces a surf beach walled by tall cliffs; part of an uplifted ancient reef (Bayah Dome Geopark).",
       akses: "Masuk lewat gerbang Pantai Goa Langir; dari parkir jalan kaki menyusuri bibir pantai atau jalan setapak di balik tebing.",
@@ -293,7 +293,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "surfing-spot", foto: false, geserIkon: [10, -85], jenis: "spot", nama: "Surfing Spot Sawarna", nama_en: "Sawarna Surf Spot", lokasi: [-6.9895, 106.3080], // perkiraan: karang Ciantir, antara Pasir Putih & Tanjung Layar
+      id: "surfing-spot", foto: false, geserGambar: [78, -236], geserIkon: [10, -85], jenis: "spot", nama: "Surfing Spot Sawarna", nama_en: "Sawarna Surf Spot", lokasi: [-6.9895, 106.3080], // perkiraan: karang Ciantir, antara Pasir Putih & Tanjung Layar
       deskripsi: "Ombak karang (reef break) kiri yang panjang di depan Pantai Ciantir, konsisten ±150 hari setahun dengan tinggi sepinggang hingga 3× tinggi badan. Favorit peselancar menengah hingga mahir; sewa papan & pelatih ada di kawasan Ciantir.",
       deskripsi_en: "A long left-hand reef break off Ciantir Beach, consistent about 150 days a year, from waist-high to triple overhead. A favourite of intermediate to advanced surfers; board rental and coaches in the Ciantir area.",
       akses: "Lewat Pantai Ciantir (Pintu Masuk 1 atau 2).", akses_en: "Via Ciantir Beach (Entrance 1 or 2).",
@@ -323,7 +323,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "pasir-tangkil", foto: false, geserIkon: [75, 30], jenis: "bukit", nama: "Bukit Pasir Tangkil", nama_en: "Pasir Tangkil Hill", lokasi: [-6.98407, 106.32700], // perkiraan
+      id: "pasir-tangkil", foto: false, geserGambar: [230, 20], geserIkon: [75, 30], jenis: "bukit", nama: "Bukit Pasir Tangkil", nama_en: "Pasir Tangkil Hill", lokasi: [-6.98407, 106.32700], // perkiraan
       deskripsi: "Perbukitan kars (batu gamping, Miosen awal) di pedalaman Sawarna dengan gugusan gua: Gua Lalay di kakinya, Gua Pasir Tangkil, Sikadir, Cimaul, dan Singalong. Perjalanannya melewati sawah, sungai, dan tebing kapur.",
       deskripsi_en: "Inland karst hills (early-Miocene limestone) with a cluster of caves: Lalay Cave at its foot, plus Pasir Tangkil, Sikadir, Cimaul and Singalong caves. The way there crosses rice fields, rivers and limestone cliffs.",
       akses: "Patokan Goa Lalay di kaki bukit (lewat Jl. Goa Lalay dari Jl. Raya Sawarna–Bayah). Dari pusat desa: Gg. Jalur Leles & Jembatan Gantung Leles, lalu belok kiri ±1 km dan kiri lagi ±550 m — ±2,2 km, ±30 menit jalan kaki; atau naik ojek.",
@@ -333,7 +333,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "goa-lalay", foto: false, geserIkon: [35, 95], jenis: "goa", nama: "Goa Lalay", nama_en: "Lalay Cave", lokasi: [-6.98027, 106.32866], // perkiraan: kaki Bukit Pasir Tangkil
+      id: "goa-lalay", foto: false, geserGambar: [-170, 110], geserIkon: [35, 95], jenis: "goa", nama: "Goa Lalay", nama_en: "Lalay Cave", lokasi: [-6.98027, 106.32866], // perkiraan: kaki Bukit Pasir Tangkil
       deskripsi: "Gua kars di kaki Bukit Pasir Tangkil, Kampung Cipanas; lalay (Sunda) = kelelawar. Stalaktit, stalagmit, dan sungai bawah tanah setinggi mata kaki–betis; panjang lebih dari 1 km, pengunjung umum disarankan sampai 200–400 m.",
       deskripsi_en: "A karst cave at the foot of Pasir Tangkil Hill, Kampung Cipanas; lalay is Sundanese for bat. Stalactites, stalagmites and an ankle-to-calf-deep underground stream; over 1 km long, visitors usually go 200–400 m in.",
       akses: "Dari Jl. Raya Sawarna–Bayah (dekat Sawarna Loka Karya Wisata) masuk Jl. Goa Lalay ±850 m, ±12 menit jalan kaki: ±140 m ke Jl. Goa Lalay, belok kiri ±400 m, tetap kiri ±90 m, lalu belok kiri ±240 m. Terakhir lewat pematang sawah & tepi sungai, turun tangga batu (±45°) ke mulut gua. Ada parkir sederhana, pusat informasi, musholla & warung.",

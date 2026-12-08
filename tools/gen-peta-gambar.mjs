@@ -386,7 +386,7 @@ function petaDetail(b, K) {
 // ================================================================ Peta besar Desa Sawarna
 function petaSawarna(b) {
   const IS = ISO_SAWARNA, P = proyektor(IS, IS.m);
-  const wisata = RUTE.tujuan.filter((w) => w.lokasi && w.peta); // gambar ilustrasi: 7 pantai berpeta detail (wisata tambahan ada di peta kawasan)
+  const wisata = RUTE.tujuan.filter((w) => w.lokasi); // 18 wisata (pengguna, 8 Des 2026)
   const pp = wisata.map((w) => P(w.lokasi));
   const box = [Math.min(...pp.map((q) => q[0])) - 650, Math.min(...pp.map((q) => q[1])) - 900, Math.max(...pp.map((q) => q[0])) + 650, Math.max(...pp.map((q) => q[1])) + 650];
   const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
@@ -401,17 +401,16 @@ function petaSawarna(b) {
     const warna = WARNA[i % WARNA.length], no = i + 1, [x0, y0] = ke(w.lokasi);
     // geserIkon (wisata berdekatan, mis. Karang Beureum di samping Legon Pari): ikon digeser + garis penunjuk ke lokasi asli
     const [gx, gy] = w.geserGambar || (w.geserIkon || [0, 0]).map((v) => v * 2.3), x = x0 + gx, y = y0 + gy;
+    if (process.env.LOG_POSISI && b === "id") console.log(w.id, Math.round(x0), Math.round(y0), "→", Math.round(x), Math.round(y));
     if (gx || gy) ikonHtml.push(`<svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><path d="M${x0.toFixed(0)} ${y0.toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}" stroke="${warna}" stroke-width="6" stroke-linecap="round"/><circle cx="${x0.toFixed(0)}" cy="${y0.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
-    ikonHtml.push(`<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:190px;height:190px;margin:-200px 0 0 -95px;border-radius:50%;background:#fff;border:8px solid ${warna};box-shadow:0 10px 24px rgba(15,30,50,.35);overflow:hidden">${ikonWisata(w.id).replace('class="iw-svg"', 'width="174" height="174"')}</div>
-      <div class="pin" style="left:${(x + 80).toFixed(0)}px;top:${(y - 190).toFixed(0)}px;background:${warna}">${no}</div>
-      <div class="zona-label" style="left:${x.toFixed(0)}px;top:${(y + 42).toFixed(0)}px;background:${warna};font-size:42px">${esc(nm(w, b))}</div>
+    ikonHtml.push(`<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:150px;height:150px;margin:-160px 0 0 -75px;border-radius:50%;background:#fff;border:7px solid ${warna};box-shadow:0 10px 24px rgba(15,30,50,.35);overflow:hidden">${ikonWisata(w.id).replace('class="iw-svg"', 'width="136" height="136"')}</div>
+      <div class="pin" style="left:${(x + 62).toFixed(0)}px;top:${(y - 150).toFixed(0)}px;background:${warna}">${no}</div>
+      <div class="zona-label" style="left:${x.toFixed(0)}px;top:${(y + 36).toFixed(0)}px;background:${warna};font-size:32px">${esc(nm(w, b))}</div>
       <svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${warna}" stroke="#fff" stroke-width="4"/></svg>`);
     // parkirSingkat: versi ringkas untuk gambar bila ada
-    const tiket = w["tiket" + bi] || w.tiket, parkir = w["parkirSingkat" + bi] || w.parkirSingkat || w["parkir" + bi] || w.parkir, waktu = singkat(w["waktu" + bi] || w.waktu);
-    kotak.push(`<div class="kotak"><h2 style="background:${warna}">${no}. ${esc(nm(w, b)).toUpperCase()}</h2><ul>
-      ${tiket ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].tiket}</small>${esc(tiket)}</span></li>` : ""}
-      ${parkir ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].parkir}</small>${esc(parkir)}</span></li>` : ""}
-      ${waktu ? `<li><span><small style="font-weight:800;color:${warna}">${KATA[b].waktu}</small>${esc(waktu)}</span></li>` : ""}</ul></div>`);
+    let info = singkat(w["tiket" + bi] || w.tiket) || singkat(w["waktu" + bi] || w.waktu) || singkat(w["akses" + bi] || w.akses);
+    if (info.length > 78) info = info.slice(0, info.lastIndexOf(" ", 76)) + "…";
+    kotak.push(`<li><b style="background:${warna}">${no}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}<small>${esc(info)}</small></span></li>`);
   });
   const c = urut[Math.floor(urut.length / 2)].ll, [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.01, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.01]);
   const sudut = (Math.atan2(nx - ax, -(ny - ay)) * 180) / Math.PI;
@@ -424,7 +423,7 @@ function petaSawarna(b) {
   return { html: `
   <div class="peta"><img src="${url("assets/ilustrasi/peta-sawarna.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(IS.w * bk.s).toFixed(1)}px;height:${(IS.h * bk.s).toFixed(1)}px">
     ${ikonHtml.join("")}${kompas(sudut, b)}</div>${judul(KATA[b].judulSawarna, b, skala(pxPerM, meter, b) + logoKkn())}
-  <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
+  <div class="panel">${ket}<div class="kotak kw-daftar"><h2 style="background:#244A7A">${b === "en" ? "ATTRACTIONS" : "DAFTAR WISATA"}</h2><ol>${kotak.join("")}</ol></div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
 
