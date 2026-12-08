@@ -56,9 +56,11 @@ Tambahkan parameter di belakang alamat `src` iframe (atau tautan biasa).
 |---|---|---|---|
 | `bahasa` | `id` atau `en` | Bahasa tampilan. Tanpa parameter ini peta mengikuti bahasa browser pengunjung. | `?bahasa=en` |
 | `peta` | lihat tabel di bawah | Langsung membuka peta pantai tertentu (bukan peta besar). | `?peta=karang-bokor` |
-| `dari` | id titik pada peta pantai | Peta pantai langsung berpusat di titik itu, dengan penanda "Anda di sini" (dipakai untuk QR di lokasi). Gunakan bersama `peta`. | `?peta=ciantir&dari=pintu-masuk` |
+| `dari` | id titik pada peta pantai (daftar lengkap: [EMBED-TITIK.md](EMBED-TITIK.md)) | Peta pantai langsung berpusat & diperbesar di titik itu, dengan penanda "Anda di sini" (untuk QR di lokasi). Gunakan bersama `peta`. | `?peta=ciantir&dari=pintu-masuk` |
 
 Beberapa parameter digabung dengan `&`, misalnya `?peta=goa-langir&bahasa=en`.
+
+`bahasa` dari URL **didahulukan** di atas pilihan bahasa yang tersimpan dan bahasa browser, lalu diingat saat pengunjung berpindah peta di dalam iframe.
 
 ### Nilai `peta`
 
@@ -78,6 +80,18 @@ Contoh embed **satu pantai saja** dalam bahasa Inggris:
   title="Tanjung Layar map" style="width:100%; height:80vh; min-height:560px; border:0"
   allow="geolocation; fullscreen" loading="lazy"></iframe>
 ```
+
+### QR poster yang sudah tercetak (kode lama)
+
+Bila website pemasang sudah punya QR poster dengan kode sendiri (misalnya `/peta?dari=c`), **jangan ganti posternya**. Cukup terjemahkan kode lama ke parameter peta ini di sisi server website pemasang, lalu susun alamat `src` iframe-nya:
+
+| Kode di poster | Alamat iframe |
+|---|---|
+| `c` (contoh: Pantai Ciantir) | `https://sawarna-smart-guide.pages.dev/?peta=ciantir&dari=pintu-masuk` |
+| `tl` (contoh: Tanjung Layar) | `https://sawarna-smart-guide.pages.dev/?peta=tanjung-layar&dari=pertigaan-ciantir-tanjung-layar` |
+| `kb` (contoh: Karang Bokor) | `https://sawarna-smart-guide.pages.dev/?peta=karang-bokor&dari=pintu-masuk-karang-bokor` |
+
+Id titik masuk yang disarankan per pantai ada di bagian atas [EMBED-TITIK.md](EMBED-TITIK.md). Kode yang belum punya padanan cukup diarahkan ke peta pantainya (`?peta=...` tanpa `dari`).
 
 ---
 
