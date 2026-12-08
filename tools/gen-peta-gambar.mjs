@@ -129,10 +129,10 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .qr .situs{font-size:18px;font-weight:700;color:#375F95;white-space:nowrap}
 .qr .tgl{margin-top:auto;font-size:21px;font-weight:600;color:#6B7A8F}
 .kw-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:7px 22px 7px 7px;border-radius:999px;background:#fff;border:5px solid var(--w);box-shadow:0 8px 20px rgba(15,30,50,.28);white-space:nowrap}
-.kw-label .kw-foto{width:84px;height:84px;border-radius:50%;overflow:hidden;flex:none;background:#EAF5FC;display:flex;align-items:center;justify-content:center}
+.kw-label .kw-foto{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;background:#EAF5FC;display:flex;align-items:center;justify-content:center}
 .kw-label .kw-foto img{width:100%;height:100%;object-fit:cover}
-.kw-label .kw-no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--w);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
-.kw-label b{font-size:32px;font-weight:800;color:#1C2B3A}
+.kw-label .kw-no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--w);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.kw-label b{font-size:28px;font-weight:800;color:#1C2B3A}
 .kw-daftar{flex:1;min-width:0}
 .kw-daftar ol{list-style:none;padding:16px 24px;columns:4;column-gap:30px;font-size:26px;line-height:1.22;font-weight:700}
 .kw-daftar li{display:flex;gap:12px;margin-bottom:14px;break-inside:avoid}
@@ -442,13 +442,6 @@ const JENIS_KW = {
   bukit: { warna: "#3F8F5A", id: "Bukit & panorama", en: "Hills & viewpoints" },
   spot: { warna: "#D9603F", id: "Spot wisata", en: "Attractions" },
 };
-// geser label (px di gambar 4000×1670) agar tidak saling menutupi; default: ke laut (bawah) untuk tepi pantai, ke atas untuk pedalaman
-const LABEL_KW = {
-  "pulo-manuk": [0, 168], "karang-bokor": [-250, 95], "tanjung-beruk": [-130, -215], "goa-sarah": [-200, -260], "goa-langir": [15, 196],
-  "goa-seribu-candi": [130, -220], "bukit-cariang": [370, -89], "pantai-muara": [-174, 126], "ciantir": [-376, 58], "surfing-spot": [-434, 27],
-  "tanjung-layar": [-372, -8], "karang-bodas": [-27, 168], "bukit-senyum": [171, -158], "karang-beureum": [2, 203], "legon-pari": [396, -19],
-  "karang-taraje": [305, 79], "pasir-tangkil": [292, -48], "goa-lalay": [177, -106],
-};
 function petaKawasan(b) {
   const B = { barat: 106.2525, timur: 106.3415, utara: -6.9675, selatan: -7.0045 };
   const kx = W / (B.timur - B.barat), ky = PETA_T / (B.utara - B.selatan);
@@ -502,14 +495,94 @@ function petaKawasan(b) {
 
   // titik wisata: nomor barat → timur (utara di atas)
   const wisata = RUTE.tujuan.filter((w) => w.lokasi).map((w) => ({ w, j: JENIS_KW[w.jenis || "pantai"], p: ke(w.lokasi) })).sort((a, c) => a.p[0] - c.p[0]);
-  const label = [];
-  wisata.forEach(({ w, j, p }, i) => {
-    const no = i + 1, [x, y] = p, [dx, dy] = LABEL_KW[w.id] || [0, -180], lx = x + dx, ly = y + dy;
-    svg += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${lx.toFixed(0)} ${ly.toFixed(0)}" stroke="${j.warna}" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="17" fill="${j.warna}" stroke="#fff" stroke-width="6"/>`;
+  // Label (foto, nomor, nama) TIDAK boleh menutupi rute & isi peta (pengguna, 9 Des 2026): ditempatkan otomatis, laut diutamakan.
+  // Daratan dirasterkan (sel 10 px); tiap label dicari posisi bebas terdekat dari titiknya — seluruh kotaknya di laut,
+  // tidak menimpa label lain, mata angin, maupun tulisan "Samudra Hindia". Di darat hanya titik kecil & garis penunjuk.
+  const SEL = 10, kol = Math.ceil(W / SEL), bar = Math.ceil(PETA_T / SEL);
+  const poliDarat = [...pantai.map(ke), ke([-6.90, pantai.at(-1)[1]]), ke([-6.90, pantai[0][1]])];
+  const diDarat = ([x, y]) => { let c = false; for (let i = 0, k = poliDarat.length - 1; i < poliDarat.length; k = i++) { const [xi, yi] = poliDarat[i], [xk, yk] = poliDarat[k]; if ((yi > y) !== (yk > y) && x < ((xk - xi) * (y - yi)) / (yk - yi) + xi) c = !c; } return c; };
+  let terisi = new Uint8Array(kol * bar);
+  for (let r = 0; r < bar; r++) for (let c = 0; c < kol; c++) terisi[r * kol + c] = diDarat([c * SEL + SEL / 2, r * SEL + SEL / 2]) ? 1 : 0;
+  const tandai = (x0, y0, x1, y1) => { for (let r = Math.max(0, Math.floor(y0 / SEL)); r < Math.min(bar, Math.ceil(y1 / SEL)); r++) for (let c = Math.max(0, Math.floor(x0 / SEL)); c < Math.min(kol, Math.ceil(x1 / SEL)); c++) terisi[r * kol + c] = 1; };
+  const bebas = (x0, y0, x1, y1) => { if (x0 < 12 || y0 < 12 || x1 > W - 12 || y1 > PETA_T - 12) return false;
+    for (let r = Math.floor(y0 / SEL); r < Math.ceil(y1 / SEL); r++) for (let c = Math.floor(x0 / SEL); c < Math.ceil(x1 / SEL); c++) if (terisi[r * kol + c]) return false; return true; };
+  const terisiDarat = terisi.slice(); // daratan murni: label boleh di darat kosong, tetapi dikenai biaya (laut diutamakan)
+  // Yang TIDAK boleh tertutup label: rute, jalan, setapak, sungai, garis pantai, titik wisata & tulisan peta.
+  terisi = new Uint8Array(kol * bar);
+  const coret = (g, rad) => { const P = g.map(ke); for (let i = 1; i < P.length; i++) { const [ax, ay] = P[i - 1], [bx, by] = P[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 5));
+    for (let k = 0; k <= n; k++) { const qx = ax + (bx - ax) * k / n, qy = ay + (by - ay) * k / n; tandai(qx - rad, qy - rad, qx + rad, qy + rad); } } };
+  for (const j of JALAN_KW.filter((j) => setapak(j))) coret(j.garis, 8);
+  const setapakTerisi = terisi.slice(); terisi = new Uint8Array(kol * bar); // setapak tipis: boleh tertutup tetapi berbiaya
+  for (const j of JALAN_KW.filter((j) => !setapak(j))) coret(j.garis, kelasRaya(j) ? 16 : 10);
+  for (const a of GEO_SW.air) coret(a.garis, a.kelas === "river" ? 10 : 8);
+  for (const g of [...garisRute, ...putus]) coret(g, 14);
+  coret(pantai, 12);
+  for (const { p: [x, y] } of wisata) tandai(x - 26, y - 26, x + 26, y + 26);
+  const garisTerisi = terisi.slice(); // untuk menghitung garis penunjuk yang memotong rute/jalan/titik lain
+  for (const [ll, lebar] of [[[-6.9715, 106.3135], 520], [[-6.9712, 106.2725], 560]]) { const [tx, ty] = ke(ll); tandai(tx - lebar / 2, ty - 50, tx + lebar / 2, ty + 16); }
+  tandai(30, PETA_T - 392, 392, PETA_T - 30); // mata angin
+  { const [tx, ty] = ke([-7.0005, 106.2820]); tandai(tx - 380, ty - 60, tx + 380, ty + 20); } // tulisan "Samudra Hindia"
+  const dasarTerisi = terisi.slice(), LH = 86, JARAK = 14;
+  const silang = (a, b2, c, d2) => { const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    return o(a, b2, c) !== o(a, b2, d2) && o(c, d2, a) !== o(c, d2, b2); };
+  const K19 = Array.from({ length: 19 }, (_, i) => (i + 1) / 20);
+  const lewatKotak = (ax, ay, bx, by, x0, y0, x1, y1) => K19.some((k) => { const qx = ax + (bx - ax) * k, qy = ay + (by - ay) * k; return qx > x0 - 6 && qx < x1 + 6 && qy > y0 - 6 && qy < y1 + 6; });
+  const selDarat = (x0, y0, x1, y1) => { let n = 0; for (let r = Math.floor(y0 / SEL); r < Math.ceil(y1 / SEL); r++) for (let c = Math.floor(x0 / SEL); c < Math.ceil(x1 / SEL); c++) n += terisiDarat[r * kol + c] + 6 * setapakTerisi[r * kol + c]; return n; };
+  const potongGaris = (x, y, nx, ny, dd) => { let n = 0, k0 = Math.max(1, Math.ceil(dd / 8)); for (let k = 1; k < k0; k++) { const qx = x + (nx - x) * k / k0, qy = y + (ny - y) * k / k0; if (Math.hypot(qx - x, qy - y) > 40 && garisTerisi[Math.floor(qy / SEL) * kol + Math.floor(qx / SEL)]) n++; } return n; };
+  const biayaPos = (x, y, nx, ny, dd, x0, y0, x1, y1) => dd + 0.3 * panjangDarat(x, y, nx, ny, dd) + 0.7 * selDarat(x0, y0, x1, y1) + 50 * potongGaris(x, y, nx, ny, dd);
+  const panjangDarat = (x, y, nx, ny, dd) => { let s2 = 0; for (let k = 1; k <= 8; k++) { const qx = x + (nx - x) * (k - 0.5) / 8, qy = y + (ny - y) * (k - 0.5) / 8; if (terisiDarat[Math.floor(qy / SEL) * kol + Math.floor(qx / SEL)]) s2 += dd / 8; } return s2; };
+  // pergeseran pusat label, terurut dari yang terdekat (pencarian berhenti bila tak mungkin lebih baik)
+  const GES = []; for (let dy = -PETA_T; dy <= PETA_T; dy += 15) for (let dx = -W; dx <= W; dx += 15) GES.push([dx, dy, Math.hypot(dx, dy)]);
+  GES.sort((u, v) => u[2] - v[2]);
+  const titikLabel = wisata.map((o, i) => ({ ...o, no: i + 1, lw: Math.round((72 + 10 + 40 + 10 + 29 + nm(o.w, b).length * 16.8) * 1.06) }));
+  // Kandidat posisi tiap label (bebas dari rute/jalan/sungai/pantai/titik/tulisan), lalu kombinasi terbaik dicari dengan
+  // simulated annealing: label tak boleh bertumpuk; garis penunjuk yang bersilangan atau menembus label lain dihukum.
+  const KMAX = 150, KAND = titikLabel.map((t2) => {
+    const [x, y] = t2.p, lw = t2.lw, setDiag = Math.hypot(lw / 2, LH / 2), daftar = [];
+    for (const [dx, dy, jr] of GES) {
+      if (daftar.length >= KMAX && jr - setDiag > daftar[daftar.length - 1].skor) break;
+      const cx = x + dx, cy = y + dy, x0 = cx - lw / 2, y0 = cy - LH / 2, x1 = cx + lw / 2, y1 = cy + LH / 2;
+      const nx = Math.max(x0, Math.min(x, x1)), ny = Math.max(y0, Math.min(y, y1)), dd = Math.hypot(nx - x, ny - y);
+      if (dd < 45 || !bebas(x0 - JARAK, y0 - JARAK, x1 + JARAK, y1 + JARAK)) continue;
+      const skor = biayaPos(x, y, nx, ny, dd, x0, y0, x1, y1);
+      if (daftar.length >= KMAX && skor >= daftar[daftar.length - 1].skor) continue;
+      if (daftar.some((k) => Math.abs(k.cx - cx) < 60 && Math.abs(k.cy - cy) < 45 && k.skor <= skor)) continue;
+      daftar.push({ cx, cy, dd, skor, nx, ny, x0, y0, x1, y1 }); daftar.sort((u, v) => u.skor - v.skor); if (daftar.length > KMAX) daftar.pop();
+    }
+    return daftar.length ? daftar : [{ cx: x, cy: y - 120, dd: 120, skor: 1e5, nx: x, ny: y - 120 + LH / 2, x0: x - lw / 2, y0: y - 120 - LH / 2, x1: x + lw / 2, y1: y - 120 + LH / 2 }];
+  });
+  const N = titikLabel.length;
+  const pasang = (i, a, k, c) => { // biaya antara label i (kandidat a) dan label k (kandidat c)
+    const [xi, yi] = titikLabel[i].p, [xk, yk] = titikLabel[k].p;
+    if (a.x0 - JARAK < c.x1 && c.x0 - JARAK < a.x1 && a.y0 - JARAK < c.y1 && c.y0 - JARAK < a.y1) return 1e6;
+    let s2 = 0;
+    if (silang([xi, yi], [a.nx, a.ny], [xk, yk], [c.nx, c.ny])) s2 += 700;
+    if (lewatKotak(xi, yi, a.nx, a.ny, c.x0, c.y0, c.x1, c.y1)) s2 += 2500;
+    if (lewatKotak(xk, yk, c.nx, c.ny, a.x0, a.y0, a.x1, a.y1)) s2 += 2500;
+    return s2;
+  };
+  const pilih = new Array(N).fill(0);
+  const biayaLabel = (i, ki) => { const a = KAND[i][ki]; let s2 = a.skor; for (let k = 0; k < N; k++) if (k !== i) s2 += pasang(i, a, k, KAND[k][pilih[k]]); return s2; };
+  let benih = 7; const acak = () => ((benih = (benih * 16807) % 2147483647) / 2147483647);
+  const LANGKAH = 300000;
+  for (let t = 0; t < LANGKAH; t++) {
+    const suhu = 400 * Math.pow(0.5 / 400, t / LANGKAH), i = Math.floor(acak() * N), baru = Math.floor(acak() * KAND[i].length);
+    if (baru === pilih[i]) continue;
+    const delta = biayaLabel(i, baru) - biayaLabel(i, pilih[i]);
+    if (delta < 0 || acak() < Math.exp(-delta / suhu)) pilih[i] = baru;
+  }
+  // penyelesaian rakus: tiap label ke kandidat termurah sampai tidak ada perbaikan
+  for (let ubah = true, n2 = 0; ubah && n2 < 20; n2++) { ubah = false;
+    for (let i = 0; i < N; i++) { let terbaik = pilih[i], b0 = biayaLabel(i, pilih[i]); for (let k = 0; k < KAND[i].length; k++) { const c = biayaLabel(i, k); if (c < b0 - 1e-6) { b0 = c; terbaik = k; } } if (terbaik !== pilih[i]) { pilih[i] = terbaik; ubah = true; } } }
+  const label = titikLabel.map((t2, i) => ({ no: t2.no, w: t2.w, j: t2.j, x: t2.p[0], y: t2.p[1], ...KAND[i][pilih[i]] }));
+  if (process.env.LOG_POSISI) { let tot = 0; for (let i = 0; i < N; i++) { tot += KAND[i][pilih[i]].skor; for (let k = i + 1; k < N; k++) tot += pasang(i, KAND[i][pilih[i]], k, KAND[k][pilih[k]]); } console.log(`label peta kawasan: biaya ${Math.round(tot)}`); }
+  label.sort((u, v) => u.no - v.no);
+  svg += label.map(({ j, x, y, nx, ny }) => `<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${nx.toFixed(0)} ${ny.toFixed(0)}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/><path d="M${x.toFixed(0)} ${y.toFixed(0)}L${nx.toFixed(0)} ${ny.toFixed(0)}" stroke="${j.warna}" stroke-width="4" stroke-linecap="round"/>`).join("")
+    + label.map(({ j, x, y }) => `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="${j.warna}" stroke="#fff" stroke-width="5"/>`).join("");
+  const labelHtml = label.map(({ w, j, no, cx, cy }) => {
     const foto = w.foto === false ? "" : `assets/foto/wisata/${w.id}.webp`;
-    const gambar = foto && fs.existsSync(path.join(ROOT, foto)) ? `<img src="${url(foto)}" alt="">` : ikonWisata(w.id).replace('class="iw-svg"', 'width="84" height="84"');
-    label.push(`<div class="kw-label" style="left:${lx.toFixed(0)}px;top:${ly.toFixed(0)}px;--w:${j.warna}"><span class="kw-foto">${gambar}</span><span class="kw-no">${no}</span><b>${esc(nm(w, b))}</b></div>`);
+    const gambar = foto && fs.existsSync(path.join(ROOT, foto)) ? `<img src="${url(foto)}" alt="">` : ikonWisata(w.id).replace('class="iw-svg"', 'width="72" height="72"');
+    return `<div class="kw-label" style="left:${cx.toFixed(0)}px;top:${cy.toFixed(0)}px;--w:${j.warna}"><span class="kw-foto">${gambar}</span><span class="kw-no">${no}</span><b>${esc(nm(w, b))}</b></div>`;
   });
   // kompas (utara tepat ke atas) di laut kiri bawah, skala
   const pxPerM = kx / (111320 * Math.cos((6.98 * Math.PI) / 180));
@@ -531,7 +604,7 @@ function petaKawasan(b) {
     if (info.length > 78) info = info.slice(0, info.lastIndexOf(" ", 76)) + "…";
     return `<li><b style="background:${j.warna}">${i + 1}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}<small>${esc(info)}</small></span></li>`; }).join("")}</ol></div>`;
   return { html: `
-  <div class="peta"><svg class="lapis" viewBox="0 0 ${W} ${PETA_T}" style="width:${W}px;height:${PETA_T}px">${svg}</svg>${label.join("")}${kompasKw}</div>
+  <div class="peta"><svg class="lapis" viewBox="0 0 ${W} ${PETA_T}" style="width:${W}px;height:${PETA_T}px">${svg}</svg>${labelHtml.join("")}${kompasKw}</div>
   ${judul(b === "en" ? "SAWARNA TOURIST VILLAGE AREA MAP" : "PETA KAWASAN DESA WISATA SAWARNA", b, skala(pxPerM, 500, b) + logoKkn())}
   <div class="panel">${ket}${daftar}${panelKanan(b)}</div>
   <p class="kredit">${b === "en" ? "KKN UBHARA 2026 · Sawarna Village · map based on OpenStreetMap data & the 2016 Sawarna Village area map; some attraction positions are approximate" : "KKN UBHARA 2026 · Desa Sawarna · peta berdasarkan data OpenStreetMap & peta kawasan Desa Sawarna 2016; sebagian posisi wisata perkiraan"}</p>` };
