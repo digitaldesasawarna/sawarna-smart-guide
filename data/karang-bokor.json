@@ -1,0 +1,19 @@
+{
+  "_catatan": "Peta detail Pantai Karang Bokor (8 Des 2026). batasGambar = kotak gambar generator (pintu masuk di jalan raya Sawarna–Bayah sampai ujung tanjung & pulau karang); titik dari survei KML tim KKN. OSM hanya punya jalan raya & garis pantai (tanpa jalan setapak & bangunan), jadi jalur pintu masuk → pos jaga → parkiran → Karang Bokor & ujung tanjung ditarik lewat titik survei (perkiraan, cek ke tim KKN). Lebar pasir & hamparan karang dari citra Esri (acuan).",
+  "batasGambar": { "utara": -6.9727, "selatan": -6.9810, "barat": 106.2753, "timur": 106.2842 },
+  "pintuMasuk": [-6.97403, 106.278954],
+  "karangBokor": [-6.97797, 106.27875],
+  "jalur": [[-6.97338, 106.27884], [-6.97403, 106.278954], [-6.97470, 106.27930], [-6.97545, 106.27975], [-6.97600, 106.28000], [-6.976367, 106.280056], [-6.97680, 106.27990], [-6.97715, 106.27965], [-6.977382, 106.279535]],
+  "cabang": [
+    [[-6.977382, 106.279535], [-6.97760, 106.27940], [-6.97778, 106.27925], [-6.977898, 106.279006], [-6.97797, 106.27885]],
+    [[-6.977382, 106.279535], [-6.97765, 106.27975], [-6.97800, 106.27995], [-6.97833, 106.28010], [-6.978533, 106.280059], [-6.97890, 106.28010], [-6.97925, 106.28015], [-6.97950, 106.28010]]
+  ],
+  "koreksiTutupan": [
+    { "_catatan": "hutan tanjung: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
+      "poly": [[-6.9725, 106.2751], [-6.9725, 106.2844], [-6.9760, 106.2844], [-6.9778, 106.2828], [-6.9785, 106.2810], [-6.9782, 106.2797], [-6.9774, 106.2790], [-6.9772, 106.2770], [-6.9765, 106.2751]] }
+  ],
+  "_bokor": "Karang Bokor = bongkah batu karang besar berbentuk bokor (cekung bertepi lebar), terpisah dari daratan, ditumbuhi tanaman pantai ('Tanah Lot-nya Banten'; artikel wisata, 8 Des 2026) = pulau karang di ujung tanjung (cincin garis pantai OSM). Tebing karang di tepi ujung tanjung (pagar pembatas & tempat duduk di bibir tebing). Ukuran dalam unit generator (±0,55 m)",
+  "bokor": { "lebar": 96, "tinggi": 58 },
+  "tebingTepi": { "dari": 106.2786, "sampaiLintang": -6.9781, "masuk": 5 },
+  "lebarPasir": [[106.2753, 4], [106.2770, 6], [106.2780, 14], [106.2790, 12], [106.2800, 5], [106.2842, 4]]
+}

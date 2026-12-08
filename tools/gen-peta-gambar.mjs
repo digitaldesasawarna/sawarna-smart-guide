@@ -34,14 +34,14 @@ const SITUS = "sawarna-smart-guide.pages.dev";
 const ctx = { window: {} };
 for (const f of ["js/data.js", "js/posisi-survei.js", "js/iso.js", "js/iso-sawarna.js", "js/rute.js", "js/ikon.js", "js/ikon-wisata.js",
   "js/data-tanjung-layar.js", "js/posisi-survei-tanjung-layar.js", "js/iso-tanjung-layar.js",
-  ...["js/data-legon-pari.js", "js/posisi-survei-legon-pari.js", "js/iso-legon-pari.js", "js/data-goa-langir.js", "js/posisi-survei-goa-langir.js", "js/iso-goa-langir.js"].filter((f) => fs.existsSync(path.join(ROOT, f)))])
+  ...["js/data-legon-pari.js", "js/posisi-survei-legon-pari.js", "js/iso-legon-pari.js", "js/data-goa-langir.js", "js/posisi-survei-goa-langir.js", "js/iso-goa-langir.js", "js/data-karang-bokor.js", "js/posisi-survei-karang-bokor.js", "js/iso-karang-bokor.js"].filter((f) => fs.existsSync(path.join(ROOT, f)))])
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
-const { PETA, ISO, ISO_SAWARNA, RUTE, PETA_TANJUNG_LAYAR, ISO_TANJUNG_LAYAR, PETA_LEGON_PARI, ISO_LEGON_PARI, PETA_GOA_LANGIR, ISO_GOA_LANGIR } = ctx.window;
+const { PETA, ISO, ISO_SAWARNA, RUTE, PETA_TANJUNG_LAYAR, ISO_TANJUNG_LAYAR, PETA_LEGON_PARI, ISO_LEGON_PARI, PETA_GOA_LANGIR, ISO_GOA_LANGIR, PETA_KARANG_BOKOR, ISO_KARANG_BOKOR } = ctx.window;
 const ikon = ctx.window.ikon, ikonWisata = ctx.window.ikonWisata;
 
 const KATA = {
   id: {
-    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR", judulLegonPari: "PETA KAWASAN PANTAI LEGON PARI", judulGoaLangir: "PETA KAWASAN PANTAI GOA LANGIR",
+    judulCiantir: "PETA KAWASAN PANTAI CIANTIR", judulSawarna: "PETA WISATA DESA SAWARNA", judulTanjungLayar: "PETA KAWASAN TANJUNG LAYAR", judulLegonPari: "PETA KAWASAN PANTAI LEGON PARI", judulGoaLangir: "PETA KAWASAN PANTAI GOA LANGIR", judulKarangBokor: "PETA KAWASAN PANTAI KARANG BOKOR",
     sub: "Desa Wisata Sawarna · Kec. Bayah, Kab. Lebak, Banten",
     keterangan: "KETERANGAN", darurat: "NOMOR DARURAT", utara: "U",
     catatanWarung: "Beberapa warung juga menyediakan <b>toilet</b> dan <b>musholla</b> untuk pengunjung.", kTempat: "Tempat bernomor (lihat daftar)", kToilet: "Toilet & kamar bilas", kUmkm: "Kawasan UMKM", kHomestay: "Kawasan Homestay",
@@ -51,7 +51,7 @@ const KATA = {
     kredit: "KKN Desa Sawarna 2026 · Ilustrasi berdasarkan data OpenStreetMap & survei lapangan",
   },
   en: {
-    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP", judulLegonPari: "LEGON PARI BEACH AREA MAP", judulGoaLangir: "GOA LANGIR BEACH AREA MAP",
+    judulCiantir: "CIANTIR BEACH AREA MAP", judulSawarna: "SAWARNA VILLAGE TOURIST MAP", judulTanjungLayar: "TANJUNG LAYAR AREA MAP", judulLegonPari: "LEGON PARI BEACH AREA MAP", judulGoaLangir: "GOA LANGIR BEACH AREA MAP", judulKarangBokor: "KARANG BOKOR BEACH AREA MAP",
     sub: "Sawarna Tourist Village · Bayah, Lebak, Banten",
     keterangan: "LEGEND", darurat: "EMERGENCY NUMBERS", utara: "N",
     catatanWarung: "Some food stalls also provide a <b>toilet</b> and a <b>prayer room</b> for visitors.", kTempat: "Numbered place (see list)", kToilet: "Toilets & showers", kUmkm: "Market & food stall area", kHomestay: "Homestay area",
@@ -204,6 +204,7 @@ function petaCiantir(b) { return petaDetail(b, CIANTIR); }
 function petaTanjungLayar(b) { return petaDetail(b, TANJUNG_LAYAR); }
 function petaLegonPari(b) { return petaDetail(b, LEGON_PARI); }
 function petaGoaLangir(b) { return petaDetail(b, GOA_LANGIR); }
+function petaKarangBokor(b) { return petaDetail(b, KARANG_BOKOR); }
 // konfigurasi tiap peta detail: data, proyeksi, gambar, judul, kelompok daftar bernomor
 const CIANTIR = { PETA, ISO, svg: "assets/ilustrasi/peta-225.svg", judul: "judulCiantir", pusatKompas: [-6.983, 106.3088], kelompok: (zU, zH) => {
   const ciantir = RUTE.tujuan.find((w) => w.id === "ciantir");
@@ -255,6 +256,18 @@ const GOA_LANGIR = PETA_GOA_LANGIR && ISO_GOA_LANGIR && { PETA: PETA_GOA_LANGIR,
     { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["goa-langir", ["Goa Langir · masuk hanya saat surut", "Goa Langir cave · enter only at low tide"]], ["spot-foto-pantai-goa-langir"], ["area-camping", ["Area camping · Rp35.000", "Camping area · IDR 35,000"]]] },
     { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["toilet-umum"], ["musholla"], ["sewa-tenda-atv"], ["sewa-tikar-tripod"]] },
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-penjaga-pantai"], ["papan-dilarang-berenang", ["Dilarang berenang: ombak & arus kuat", "No swimming: strong waves & currents"]]] },
+  ] };
+
+const KARANG_BOKOR = PETA_KARANG_BOKOR && ISO_KARANG_BOKOR && { PETA: PETA_KARANG_BOKOR, ISO: ISO_KARANG_BOKOR, svg: "assets/ilustrasi/peta-karang-bokor-225.svg", judul: "judulKarangBokor", pusatKompas: [-6.9765, 106.2800],
+  kelompok: (zU) => [
+    { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
+      ["pintu-masuk-karang-bokor", ["Pintu masuk dari jalan raya", "Entrance from the main road"]],
+      ["pos-jaga-loket", ["Pos jaga & loket · tiket Rp20.000/orang (termasuk Jembatan Tanjung Beruk)", "Guard post & tickets · IDR 20,000/person (incl. Tanjung Beruk Bridge)"]],
+      ["parkiran", ["Parkiran · mobil Rp5.000, motor Rp3.000", "Parking · car IDR 5,000, motorbike IDR 3,000"]], ["parkir-motor-mobil"], ["pintu-masuk-ujung-tanjung"]] },
+    { nama: ["Ujung Tanjung", "Headland Tip"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Warung, gazebo, ayunan & area foto", "Food stalls, gazebos, swings & photo areas"]], ["warung-mamah-ayang"], ["fotografer-karang-bokor"]] },
+    { nama: ["Pantai & Spot", "Beach & Sights"], warna: "#DF9232", isi: [["karang-bokor", ["Karang Bokor · jangan turun saat ombak besar", "Karang Bokor rocks · stay off in big waves"]], ["tulisan-karang-bokor-area-foto"], ["area-berfoto"], ["spot-foto-perahu"]] },
+    { nama: ["Fasilitas Umum", "Public Facilities"], warna: "#2A8FA5", isi: [["toilet-umum"], ["musholla"], ["tempat-cuci-tangan"], ["denah-peta-kawasan"]] },
+    { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-keamanan-sewa-tikar"], ["papan-peringatan-rawan-tsunami", ["Rawan tsunami: gempa kuat / laut surut → naik ke tempat tinggi", "Tsunami zone: strong quake / sea recedes → go to high ground"]]] },
   ] };
 
 const dalamLL = (tt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [yi, xi] = poly[i], [yj, xj] = poly[j]; if ((yi > tt.lat) !== (yj > tt.lat) && tt.lng < ((xj - xi) * (tt.lat - yi)) / (yj - yi) + xi) c = !c; } return c; };
@@ -406,9 +419,9 @@ await page("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceSc
 
 fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
-// node tools/gen-peta-gambar.mjs [nama…]: hanya peta tertentu (ciantir, sawarna, tanjung-layar, legon-pari, goa-langir); tanpa argumen = semua
+// node tools/gen-peta-gambar.mjs [nama…]: hanya peta tertentu (ciantir, sawarna, tanjung-layar, legon-pari, goa-langir, karang-bokor); tanpa argumen = semua
 const PILIH = process.argv.slice(2);
-for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : []), ...(GOA_LANGIR ? [["goa-langir", petaGoaLangir]] : [])].filter(([n]) => !PILIH.length || PILIH.includes(n))) {
+for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : []), ...(GOA_LANGIR ? [["goa-langir", petaGoaLangir]] : []), ...(KARANG_BOKOR ? [["karang-bokor", petaKarangBokor]] : [])].filter(([n]) => !PILIH.length || PILIH.includes(n))) {
   for (const b of ["id", "en"]) {
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);

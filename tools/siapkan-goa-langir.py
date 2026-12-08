@@ -173,6 +173,23 @@ KARANG = [pita(potong_dekat(LAUT, GEO["goa"], 120), -4, -38)]
 warung = [(t["lat"], t["lng"]) for t in titik if t["kategori"] == "kuliner"]
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
 
+# ---------------------------------------------------------------- tebing karst (pengguna, 8 Des 2026)
+# dinding tebing di sisi kanan jalan dari loket ke pantai: jalur dibalik (goa → gerbang) sehingga kiri = sisi tebing
+# (utara di pantai, barat laut di turunan dari gerbang); titik tiap ±14 m, berhenti ±35 m sebelum gerbang (loket)
+def jarak_dinding(q):
+    for batas, w in GEO["dindingJarak"]:
+        if q[1] <= batas: return w
+    return GEO["dindingJarak"][-1][1]
+balik = JALUR[::-1]
+balik = [q for q in balik if q[1] >= GEO["tebing"][-1]["lng"] + 0.0004 and jarak(q, GEO["gerbang"]) > 35]
+garis_dinding = geser(balik, jarak_dinding)
+DINDING, sisa = [], 0.0
+for a, b in zip(garis_dinding, garis_dinding[1:]):
+    d = jarak(a, b); t = sisa
+    while t < d:
+        DINDING.append(r6([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d])); t += 14
+    sisa = t - d
+
 data = {
     "pulau": PULAU, "batas": BATAS,
     "zona": [
@@ -189,6 +206,8 @@ data = {
     "landmark": [{"jenis": "goa-langir", "lat": GEO["goa"][0], "lng": GEO["goa"][1]}],
     "jalurTerlihat": True,  # pohon yang menutupi jalur gerbang → pantai disingkirkan per arah pandang (agar mudah dibaca)
     "lautPulau": 230,
+    "tebing": GEO["tebing"],
+    "dindingTebing": DINDING,
     "dilarangBerenang": True,  # ombak & arus kuat (papan dilarang berenang): tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
@@ -209,7 +228,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Goa Langir. ", en: "Hello, I found {{nama}} on the Goa Langir Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl1" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl2" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Goa Langir", teks_en: "Goa Langir cave", lokasi: [-6.97562, 106.29046], tipe: "alam", zoomMin: 17 }},
       {{ teks: "Pantai Goa Langir", teks_en: "Goa Langir Beach", lokasi: [-6.9764, 106.2935], tipe: "alam", zoomMin: 16.5 }},

@@ -139,6 +139,11 @@ Wisata yang dicakup: **Pantai Ciantir, Tanjung Layar, Pantai Legon Pari, Pantai 
 - Dilarang berenang (ombak & arus kuat): gambar laut tanpa perenang & peselancar. Goa hanya dijelajahi saat surut.
 - Tarif: parkir mobil Rp25.000, motor Rp5.000, mikrobus Rp50.000, bus Rp100.000; tiket Rp10.000/orang; camping Rp35.000.
 
+### F10f — Peta detail Pantai Karang Bokor *(sedang dikerjakan, 8 Des 2026)*
+- Konsep sama dengan Goa Langir. Wilayah dari pintu masuk di jalan raya Sawarna–Bayah sampai Karang Bokor, ujung tanjung, dan pulau karang; titik dari survei Google Earth tim KKN. Jalur setapak masih perkiraan (belum ada di OSM/KML) dan perlu dicek tim.
+- Warung & fotografer pin kecil; gazebo, saung & ayunan hanya digambar. Animasi pembuka ke pintu masuk.
+- Tiket Rp20.000/orang termasuk Jembatan Tanjung Beruk; parkir mobil Rp5.000, motor Rp3.000. Ada papan rawan tsunami.
+
 ### F11 — Data dari Google Sheets *(belum)*
 - Pokdarwis mengelola titik (UMKM, fasilitas), tiket, dan info rute di Google Sheets; peta membaca data terbaru dan memakai salinan terakhir bila offline.
 
