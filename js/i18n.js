@@ -161,6 +161,9 @@
   let bahasa = "id";
   try { bahasa = localStorage.getItem("sw-bahasa") || ""; } catch {}
   if (bahasa !== "id" && bahasa !== "en") bahasa = (navigator.language || "id").toLowerCase().startsWith("id") ? "id" : "en";
+  // ?bahasa=id|en (mis. untuk iframe di situs lain, docs/EMBED.md) mengalahkan pilihan tersimpan & bahasa browser
+  const bahasaUrl = new URLSearchParams(location.search).get("bahasa");
+  if (bahasaUrl === "id" || bahasaUrl === "en") { bahasa = bahasaUrl; try { localStorage.setItem("sw-bahasa", bahasa); } catch {} } // tetap saat pindah peta
 
   const pendengar = [];
   window.I18N = {
