@@ -582,7 +582,8 @@
         <p>${esc(d(as.pribadi, "rute"))}</p><p class="rt-waktu">${ikon("jam")}<span>${esc(d(as.pribadi, "waktu"))}</span></p></section>
       <section class="aman-bagian"><h3>${ikon("bus")}${t("ruteUmum")}</h3>
         ${as.umum.map((o, i) => `<div class="rt-opsi"><h4>${as.umum.length > 1 ? `${t("ruteOpsi", { n: i + 1 })} · ` : ""}${esc(d(o, "judul"))}</h4>
-          <ol>${o.langkah.map((l) => `<li>${esc(duaBahasa(l))}</li>`).join("")}</ol></div>`).join("")}</section>
+          <ol>${o.langkah.map((l) => `<li>${esc(duaBahasa(l))}</li>`).join("")}</ol>
+          ${o.sumber && o.sumber.length ? `<p class="rt-sumber-web">${t("ruteSumberWeb")}: ${o.sumber.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ")}</p>` : ""}</div>`).join("")}</section>
       ${as.mancanegara && RUTE.mancanegara ? `<section class="aman-bagian rt-asing"><h3>${t("ruteTipsAsing")}</h3>
         <ul>${RUTE.mancanegara.tips.map((p) => `<li>${esc(duaBahasa(p))}</li>`).join("")}</ul>
         <div class="rt-tautan">${RUTE.mancanegara.tautan.map((l) => `<a class="tombol garis" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(d(l, "label"))}${ikon("luar")}</a>`).join("")}</div></section>` : ""}
