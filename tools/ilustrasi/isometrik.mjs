@@ -56,6 +56,11 @@ export function gedung(g, P, TENDA, kt = 1) {
   if (g.jenis === "papanNama") return papanNama(g, P, kt);
   if (g.jenis === "posTiket") return posTiket(g, P, kt);
   if (g.jenis === "gapuraGL") return gapuraGL(g, P, kt);
+  if (g.jenis === "gapuraKB") return gapuraKB(g, P, kt);
+  if (g.jenis === "musholaKB") return musholaKB(g, P, kt);
+  if (g.jenis === "toiletKB") return toiletKB(g, P, kt);
+  if (g.jenis === "warungKB") return warungKB(g, P, kt);
+  if (g.jenis === "gerbangKayu") return gerbangKayu(g, P, kt);
   const r = hashAngka(g.id);
   const base = g.poly.map(([x, y]) => P(x, y));
   const n = base.length;
@@ -228,9 +233,24 @@ function panggung(g, P, kt) {
  * dengan papan "DESA SAWARNA", dan huruf merah besar berdiri di atas dinding. Huruf digambar di bidang dinding
  * (ikut perspektif isometrik) dan selalu terbaca dari kiri ke kanan.
  */
+// tulisan "Karang Bokor" (foto pengguna, 8 Des 2026): huruf sambung merah di atas dinding bata beton abu, tanpa pelataran
+function tulisanKB(g, base, kt) {
+  const n = base.length, hd = 6 * kt, hh = 7 * kt;
+  let A = base[g.belakang], Bp = base[(g.belakang + 1) % n];
+  if (Bp[0] < A[0]) [A, Bp] = [Bp, A];
+  const muka = d([[A[0], A[1]], [Bp[0], Bp[1]], [Bp[0], Bp[1] - hd], [A[0], A[1] - hd]]);
+  let s = `<path d="M${f1(A[0] + 3)} ${f1(A[1] + 1.5)}L${f1(Bp[0] + 3)} ${f1(Bp[1] + 1.5)}" stroke="#152638" stroke-width="3" opacity=".18"/>`;
+  s += `<path d="${muka}" fill="#7E8285" ${GARIS}/><path d="${muka}" fill="url(#pBlokBeton)"/>`;
+  s += `<path d="M${f1(A[0])} ${f1(A[1] - hd)}L${f1(Bp[0])} ${f1(Bp[1] - hd)}" stroke="#A7AAAC" stroke-width="1.2"/>`;
+  const ux = Bp[0] - A[0], uy = Bp[1] - A[1];
+  const bidang = (x0, y0) => `matrix(${f1(ux / 100 * 100) / 100} ${f1(uy / 100 * 100) / 100} 0 1 ${f1(x0)} ${f1(y0)})`;
+  const huruf = (dx, dy, warna) => `<text transform="${bidang(A[0] + dx, A[1] - hd + dy)}" x="50" y="0" font-family="Segoe Script, Brush Script MT, cursive" font-weight="700" font-size="${f1(hh * 1.3)}" text-anchor="middle" textLength="104" lengthAdjust="spacingAndGlyphs" fill="${warna}">${g.teks || "Karang Bokor"}</text>`;
+  return s + huruf(0.9, 0.6, "#8E1219") + huruf(0, 0, "#E3202C");
+}
 function papanNama(g, P, kt) {
   const base = g.poly.map(([x, y]) => P(x, y)), n = base.length;
   const c = base.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
+  if (g.gaya === "kb") return tulisanKB(g, base, kt);
   const hp = 1.6 * kt, hd = 8 * kt, hh = 13 * kt; // tinggi pelataran, dinding, huruf
   let s = `<path d="${d(base.map(([x, y]) => [x + 4, y + 2]))}" fill="#152638" opacity=".14"/>`;
   // pelataran batu berbingkai biru
@@ -265,7 +285,7 @@ function ruang3D(g, P, kt) {
   const dalam = (s, t) => P(...W(s, t))[1];
   // menghadap kamera bila arah normal (di peta) turun di layar
   const menghadap = (s, t, ds, dt) => dalam(s + ds * 0.01, t + dt * 0.01) - dalam(s, t) > 0;
-  const balok = (s0, s1, t0, t1, z0, z1, warna, atas = null, garis = true) => {
+  const balok = (s0, s1, t0, t1, z0, z1, warna, atas = null, garis = true, pola = null) => {
     const G = garis ? GARIS : "";
     const sisi = [[[s0, t0], [s1, t0], 0, -1], [[s1, t0], [s1, t1], 1, 0], [[s1, t1], [s0, t1], 0, 1], [[s0, t1], [s0, t0], -1, 0]];
     let out = "";
@@ -274,6 +294,7 @@ function ruang3D(g, P, kt) {
       const pts = [Q(as, at, z0), Q(bs, bt, z0), Q(bs, bt, z1), Q(as, at, z1)];
       const [m0, m1] = [Q((as + bs) / 2, (at + bt) / 2, z0), Q((as + bs) / 2 + ds * 0.05, (at + bt) / 2 + dt * 0.05, z0)];
       out += `<path d="${d(pts)}" fill="${bayangBidang(warna, m1[0] - m0[0], m1[1] - m0[1])}" ${G}/>`;
+      if (pola) out += `<path d="${d(pts)}" fill="url(#${pola})"/>`;
     }
     out += `<path d="${d([Q(s0, t0, z1), Q(s1, t0, z1), Q(s1, t1, z1), Q(s0, t1, z1)])}" fill="${atas || terang(warna, 0.12)}" ${G}/>`;
     return { svg: out, dalam: dalam((s0 + s1) / 2, (t0 + t1) / 2) };
@@ -345,6 +366,245 @@ function gapuraGL(g, P, kt) {
   return s;
 }
 
+// Gerbang "Wilujeng Sumping di Karang Bokor Sawarna" (foto pengguna, 8 Des 2026): dua tiang bronjong batu berbingkai kayu
+// di tiap sisi jalan, rangka atap huruf A beratap ijuk/rumbia di atasnya, balok kayu melintang, spanduk biru di antara tiang
+function gapuraKB(g, P, kt) {
+  kt *= 1.5; // gerbang setinggi ±1,5× agar seimbang dengan lebar jalan di peta
+  const R = ruang3D(g, P, kt), { Q } = R;
+  const isi = [];
+  for (const [t0, t1] of [[0, 0.11], [0.89, 1]]) {
+    isi.push(R.balok(0.2, 0.8, t0, t1, 0, 13, "#B9A17C", "#8E7552", true, "pBronjong"));
+    for (const [a0, a1] of [[t0, t0 + 0.012], [t1 - 0.012, t1]]) isi.push({ ...R.balok(0.18, 0.82, a0, a1, 0, 13.4, "#7A5634", null, false), dalam: R.dalam(0.5, (a0 + a1) / 2) + 0.01 });
+  }
+  // spanduk biru di antara tiang (bidang tegak di tengah)
+  const A = Q(0.5, 0.2, 8.6), B = Q(0.5, 0.8, 8.6), A2 = Q(0.5, 0.2, 12.4), B2 = Q(0.5, 0.8, 12.4);
+  const spanduk = `<path d="${d([A, B, B2, A2])}" fill="#2D4F93" stroke="#E7EEF7" stroke-width=".5"/>`
+    + teksBidang(A, B, -2.3 * kt, "Wilujeng Sumping", 1.25 * kt, "#F4E7B0", 800, 80) + teksBidang(A, B, -0.75 * kt, "DI KARANG BOKOR SAWARNA", 0.85 * kt, "#FFFFFF", 700, 84);
+  isi.push({ svg: spanduk, dalam: R.dalam(0.5, 0.5) });
+  let s = `<path d="${d([Q(0.1, -0.05, 0), Q(0.9, -0.05, 0), Q(0.9, 1.05, 0), Q(0.1, 1.05, 0)].map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".12"/>` + R.urut(isi);
+  // balok kayu melintang di bawah atap
+  s += R.balok(0.42, 0.58, 0.05, 0.95, 15.6, 16.4, "#7A5634").svg;
+  // atap huruf A berlapis ijuk: dua lempeng miring dari kaki (t -0.06 / 1.06, z 12.2) ke bubungan (t .5, z 25)
+  const s0 = -0.55, s1 = 1.55, tb = 1.6;
+  const lempeng = (tA, tB) => {
+    const zA = 12.2, zB = 25, Lu = [Q(s0, tA, zA), Q(s1, tA, zA), Q(s1, tB, zB), Q(s0, tB, zB)], Lo = [Q(s0, tA, zA + tb), Q(s1, tA, zA + tb), Q(s1, tB, zB + tb), Q(s0, tB, zB + tb)];
+    const ujung = (ss) => d([Q(ss, tA, zA), Q(ss, tB, zB), Q(ss, tB, zB + tb), Q(ss, tA, zA + tb)]);
+    let o = `<path d="${d(Lu)}" fill="#5C452C"/>`;
+    for (const ss of [s0, s1]) o += `<path d="${ujung(ss)}" fill="#6E5233" ${GARIS}/>`;
+    o += `<path d="${d(Lo)}" fill="#8C6A43" ${GARIS}/>`;
+    let gr = "";
+    for (let k = 1; k < 14; k++) { const u = s0 + ((s1 - s0) * k) / 14, p = Q(u, tA, zA + tb), q = Q(u, tB, zB + tb); gr += `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; }
+    o += `<path d="${gr}" stroke="#5F4529" stroke-width=".5" opacity=".75"/>`;
+    const e = [Q(s0, tA, zA), Q(s1, tA, zA)];
+    o += `<path d="M${f1(e[0][0])} ${f1(e[0][1])}L${f1(e[1][0])} ${f1(e[1][1])}" stroke="#4E3A24" stroke-width="1.2"/>`;
+    return { svg: o, dalam: R.dalam(0.5, (tA + tB) / 2) };
+  };
+  s += R.urut([lempeng(-0.06, 0.5), lempeng(1.06, 0.5)]);
+  return s;
+}
+
+/*
+ * Jembatan kayu panggung (foto pengguna Karang Bokor, 8 Des 2026): lantai papan kayu kusam bertiang, pagar kayu di
+ * kedua sisi. garis = titik unit peta, tinggi = tinggi lantai per titik (unit), tangga = [i0, i1] ruas bertangga.
+ * Hasil: daftar [kedalaman Y, svg] per potongan agar ikut diurutkan dengan objek lain.
+ */
+export function jembatanKayu(garis, tinggi, P, kt, { lebar = 6, tangga = null, langkah = 4 } = {}) {
+  const g = [], hh = [], tg = [];
+  for (let i = 1; i < garis.length; i++) {
+    const a = garis[i - 1], b = garis[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / langkah));
+    for (let k = i === 1 ? 0 : 1; k <= n; k++) { const t = k / n; g.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); hh.push(tinggi[i - 1] + (tinggi[i] - tinggi[i - 1]) * t); tg.push(!!tangga && i - 1 >= tangga[0] && i <= tangga[1]); }
+  }
+  const out = [], KAYU = "#B59C77", TEPI = "#7E6649", PAGAR = "#8A6B47";
+  const sisi = (i, sgn) => { const a = g[Math.max(0, i - 1)], b = g[Math.min(g.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [g[i][0] - ((b[1] - a[1]) / l) * sgn * lebar / 2, g[i][1] + ((b[0] - a[0]) / l) * sgn * lebar / 2]; };
+  const Q = (p, z) => { const [x, y] = P(p[0], p[1]); return [x, y - z * kt]; };
+  const garisL = (pp) => pp.map(([x, y], i) => `${i ? "L" : "M"}${f1(x)} ${f1(y)}`).join("");
+  const HP = 4.2; // tinggi pagar
+  for (let i = 1; i < g.length; i++) {
+    const za = hh[i - 1], zb = hh[i];
+    const aL = sisi(i - 1, 1), bL = sisi(i, 1), aR = sisi(i - 1, -1), bR = sisi(i, -1);
+    let s = "";
+    // tiang panggung
+    if (za > 0.8) for (const p of [aL, aR]) { const p0 = Q(p, 0), p1 = Q(p, za); s += `<path d="M${f1(p0[0])} ${f1(p0[1])}L${f1(p1[0])} ${f1(p1[1])}" stroke="#5A4630" stroke-width="1.1"/>`; }
+    if (za > 0.8 || zb > 0.8) s += `<path d="${d([Q(aL, za), Q(bL, zb), Q(bR, zb), Q(aR, za)].map(([x, y]) => [x + 2, y + 1 + Math.min(za, zb) * kt]))}" fill="#152638" opacity=".14"/>`;
+    const pagar = (pa, pb) => { const A0 = Q(pa, za), A1 = Q(pa, za + HP), B1 = Q(pb, zb + HP), Am = Q(pa, za + HP * 0.5), Bm = Q(pb, zb + HP * 0.5);
+      return `<path d="M${f1(A0[0])} ${f1(A0[1])}L${f1(A1[0])} ${f1(A1[1])}" stroke="${PAGAR}" stroke-width="1"/><path d="${garisL([A1, B1])}M${f1(Am[0])} ${f1(Am[1])}L${f1(Bm[0])} ${f1(Bm[1])}" stroke="${PAGAR}" stroke-width=".85" stroke-linecap="round"/>`; };
+    const jauhL = Q(aL, 0)[1] + Q(bL, 0)[1] < Q(aR, 0)[1] + Q(bR, 0)[1];
+    s += jauhL ? pagar(aL, bL) : pagar(aR, bR);
+    // lantai papan
+    const lantai = [Q(aL, za), Q(bL, zb), Q(bR, zb), Q(aR, za)];
+    s += `<path d="${d(lantai)}" fill="${tg[i] ? "#A88D68" : KAYU}" stroke="${TEPI}" stroke-width=".35"/>`;
+    // sambungan papan melintang (anak tangga lebih rapat & berbayang)
+    const nP = tg[i] ? 4 : 3;
+    let gp = "";
+    for (let k = 1; k <= nP; k++) { const t = k / nP, z = za + (zb - za) * t, p = Q([aL[0] + (bL[0] - aL[0]) * t, aL[1] + (bL[1] - aL[1]) * t], z), q = Q([aR[0] + (bR[0] - aR[0]) * t, aR[1] + (bR[1] - aR[1]) * t], z); gp += `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; }
+    s += `<path d="${gp}" stroke="${tg[i] ? "#5E4A33" : "#8E7657"}" stroke-width="${tg[i] ? 0.6 : 0.4}"/>`;
+    // tepi lantai menghadap kamera (tebal papan)
+    const [e0, e1] = jauhL ? [aR, bR] : [aL, bL];
+    s += `<path d="${d([Q(e0, za), Q(e1, zb), Q(e1, zb - 0.9), Q(e0, za - 0.9)])}" fill="${TEPI}"/>`;
+    s += jauhL ? pagar(aR, bR) : pagar(aL, bL);
+    out.push([Math.max(Q(aL, 0)[1], Q(bL, 0)[1], Q(aR, 0)[1], Q(bR, 0)[1]) - 1.5, s]);
+  }
+  return out;
+}
+
+// Gazebo jembatan (foto pengguna Karang Bokor): lantai kayu panggung persegi berpagar, satu tiang tengah, atap limas seng
+// kusam berlis karat. c = pusat (unit peta), sudut = arah jembatan (radian), z = tinggi lantai.
+export function gazeboJembatan(c, sudut, P, kt, { ukuran = 9, z = 3 } = {}) {
+  const ca = Math.cos(sudut), sa = Math.sin(sudut), h = ukuran / 2;
+  const W = (u, v) => [c[0] + u * ca - v * sa, c[1] + u * sa + v * ca];
+  const Q = (u, v, zz) => { const [x, y] = P(...W(u, v)); return [x, y - zz * kt]; };
+  const sudutL = [[-h, -h], [h, -h], [h, h], [-h, h]];
+  let s = `<path d="${d(sudutL.map(([u, v]) => Q(u * 1.4, v * 1.4, 0)).map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".16"/>`;
+  for (const [u, v] of sudutL) { const p0 = Q(u, v, 0), p1 = Q(u, v, z); s += `<path d="M${f1(p0[0])} ${f1(p0[1])}L${f1(p1[0])} ${f1(p1[1])}" stroke="#5A4630" stroke-width="1.3"/>`; }
+  const sisi = [0, 1, 2, 3].map((k) => [sudutL[k], sudutL[(k + 1) % 4]]).map(([p, q]) => ({ p, q, y: (Q(p[0], p[1], 0)[1] + Q(q[0], q[1], 0)[1]) / 2 }));
+  const ySort = [...sisi].sort((a, b) => a.y - b.y), median = (ySort[1].y + ySort[2].y) / 2;
+  const pagar = ({ p, q }) => { const A0 = Q(p[0], p[1], z), A1 = Q(p[0], p[1], z + 4.5), B1 = Q(q[0], q[1], z + 4.5), Am = Q(p[0], p[1], z + 2.2), Bm = Q(q[0], q[1], z + 2.2);
+    return `<path d="M${f1(A0[0])} ${f1(A0[1])}L${f1(A1[0])} ${f1(A1[1])}" stroke="#8A6B47" stroke-width="1.1"/><path d="M${f1(A1[0])} ${f1(A1[1])}L${f1(B1[0])} ${f1(B1[1])}M${f1(Am[0])} ${f1(Am[1])}L${f1(Bm[0])} ${f1(Bm[1])}" stroke="#8A6B47" stroke-width=".9"/>`; };
+  for (const sd of sisi) if (sd.y < median) s += pagar(sd);
+  s += `<path d="${d(sudutL.map(([u, v]) => Q(u, v, z)))}" fill="#B09672" stroke="#7E6649" stroke-width=".4"/>`;
+  let gp = ""; for (let k = 1; k < 5; k++) { const v = -h + (2 * h * k) / 5, p = Q(-h, v, z), q = Q(h, v, z); gp += `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; }
+  s += `<path d="${gp}" stroke="#8E7657" stroke-width=".4"/>`;
+  // bangku kayu & tiang tengah
+  s += `<path d="${d([Q(h * 0.2, h * 0.45, z + 2), Q(h * 0.7, h * 0.45, z + 2), Q(h * 0.7, h * 0.75, z + 2), Q(h * 0.2, h * 0.75, z + 2)])}" fill="#A07A4E"/>`;
+  const t0 = Q(0, 0, z), t1 = Q(0, 0, z + 10.5);
+  s += `<path d="M${f1(t0[0])} ${f1(t0[1])}L${f1(t1[0])} ${f1(t1[1])}" stroke="#6E5233" stroke-width="2.2"/>`;
+  for (const sd of sisi) if (sd.y >= median) s += pagar(sd);
+  // atap limas seng
+  const ea = h * 1.45, zE = z + 10.5, zP = z + 15.5, puncak = Q(0, 0, zP);
+  const tepiA = [[-ea, -ea], [ea, -ea], [ea, ea], [-ea, ea]];
+  const muka = [0, 1, 2, 3].map((k) => { const p = tepiA[k], q = tepiA[(k + 1) % 4], P1 = Q(p[0], p[1], zE), P2 = Q(q[0], q[1], zE);
+    return { P1, P2, y: (P1[1] + P2[1]) / 2, nx: (p[0] + q[0]) / 2, ny: (p[1] + q[1]) / 2 }; }).sort((a, b) => a.y - b.y);
+  for (const m of muka) {
+    const W2 = W(m.nx, m.ny), terangK = Q(m.nx, m.ny, 0)[1] > Q(0, 0, 0)[1] ? 0 : -0.08, sx = Q(m.nx, m.ny, 0)[0] < Q(0, 0, 0)[0] ? 0.05 : -0.05;
+    void W2;
+    s += `<path d="${d([m.P1, m.P2, puncak])}" fill="${terang("#D6CFBF", terangK + sx)}" stroke="#9C5A35" stroke-width=".9" stroke-linejoin="round"/>`;
+    let gl = ""; for (let k = 1; k < 7; k++) { const t = k / 7, e = [m.P1[0] + (m.P2[0] - m.P1[0]) * t, m.P1[1] + (m.P2[1] - m.P1[1]) * t]; gl += `M${f1(e[0])} ${f1(e[1])}L${f1(puncak[0] + (e[0] - puncak[0]) * 0.15)} ${f1(puncak[1] + (e[1] - puncak[1]) * 0.15)}`; }
+    s += `<path d="${gl}" stroke="#A9A190" stroke-width=".45"/><path d="M${f1(m.P1[0])} ${f1(m.P1[1])}L${f1(m.P2[0])} ${f1(m.P2[1])}" stroke="#A45E36" stroke-width="1.3"/>`;
+  }
+  return [Q(0, h, 0)[1] > Q(0, -h, 0)[1] ? Math.max(...sudutL.map(([u, v]) => Q(u, v, 0)[1])) : Math.max(...sudutL.map(([u, v]) => Q(u, v, 0)[1])), s];
+}
+
+// ---------------------------------------------------------------- bangunan kawasan parkir & ujung tanjung Karang Bokor
+// (foto pengguna, 8 Des 2026). Atap pelana seng: bubungan sepanjang s di t = .5; lis opsional.
+function atapPelana(R, eave, puncak, warna, { s0 = -0.08, s1 = 1.08, ta = -0.1, tb = 1.1, lis = null, garisSeng = true } = {}) {
+  const { Q, menghadap } = R;
+  let s = "";
+  const gable = (ss) => [Q(ss, ta, eave), Q(ss, tb, eave), Q(ss, 0.5, puncak)];
+  for (const [ss, ds] of [[s0, -1], [s1, 1]]) if (menghadap(ss, 0.5, ds, 0)) s += `<path d="${d(gable(ss))}" fill="${terang(warna, -0.12)}" ${GARIS}/>`;
+  const bidang = [[ta, -1], [tb, 1]].map(([tt, dt]) => ({ tt, depan: menghadap(0.5, tt, 0, dt) })).sort((a, b) => a.depan - b.depan);
+  for (const { tt, depan } of bidang) {
+    const pts = [Q(s0, tt, eave), Q(s1, tt, eave), Q(s1, 0.5, puncak), Q(s0, 0.5, puncak)];
+    s += `<path d="${d(pts)}" fill="${terang(warna, depan ? 0.04 : -0.08)}" ${GARIS}/>`;
+    if (garisSeng) { let gl = ""; for (let k = 1; k < 12; k++) { const u = s0 + ((s1 - s0) * k) / 12, p = Q(u, tt, eave), q = Q(u, 0.5, puncak); gl += `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; } s += `<path d="${gl}" stroke="${terang(warna, -0.22)}" stroke-width=".35" opacity=".7"/>`; }
+    if (lis) s += `<path d="M${f1(pts[0][0])} ${f1(pts[0][1])}L${f1(pts[1][0])} ${f1(pts[1][1])}" stroke="${lis}" stroke-width="1.1"/>`;
+  }
+  const r0 = Q(s0, 0.5, puncak), r1 = Q(s1, 0.5, puncak);
+  return s + `<path d="M${f1(r0[0])} ${f1(r0[1])}L${f1(r1[0])} ${f1(r1[1])}" stroke="${terang(warna, -0.3)}" stroke-width=".8"/>`;
+}
+// bidang tegak (s tetap) dari t0..t1, z0..z1 → path
+const bidangS = (Q, ss, t0, t1, z0, z1) => d([Q(ss, t0, z0), Q(ss, t1, z0), Q(ss, t1, z1), Q(ss, t0, z1)]);
+const bidangT = (Q, tt, s0, s1, z0, z1) => d([Q(s0, tt, z0), Q(s1, tt, z0), Q(s1, tt, z1), Q(s0, tt, z1)]);
+
+// Mushola: rumah panggung kecil berdinding putih, jendela kisi kayu, papan nama hijau, atap pelana seng abu
+function musholaKB(g, P, kt) {
+  const R = ruang3D(g, P, kt), { Q, menghadap } = R;
+  let s = `<path d="${d([Q(-0.05, -0.05, 0), Q(1.05, -0.05, 0), Q(1.05, 1.05, 0), Q(-0.05, 1.05, 0)].map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".16"/>`;
+  const tiang = []; for (const ss of [0.04, 0.5, 0.96]) for (const tt of [0.05, 0.95]) tiang.push(R.balok(ss - 0.03, ss + 0.03, tt - 0.03, tt + 0.03, 0, 1.8, "#6B5A48", null, false));
+  s += R.urut(tiang);
+  s += R.balok(0, 1, 0, 1, 1.8, 2.3, "#8C7A63").svg;
+  s += R.balok(0, 1, 0, 1, 2.3, 8.5, "#EEF0EE", "#F6F7F5").svg;
+  // jendela kisi & papan hijau di sisi panjang yang menghadap kamera; pintu di sisi pendek
+  for (const [tt, dt] of [[0, -1], [1, 1]]) if (menghadap(0.5, tt, 0, dt)) {
+    s += `<path d="${bidangT(Q, tt, 0.38, 0.72, 4.4, 7)}" fill="#9B7A52" stroke="#5E4A33" stroke-width=".35"/>`;
+    let k = ""; for (let i = 1; i < 7; i++) { const u = 0.38 + (0.34 * i) / 7, a = Q(u, tt, 4.4), b = Q(u, tt, 7); k += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`; }
+    s += `<path d="${k}" stroke="#5E4A33" stroke-width=".35"/><path d="${bidangT(Q, tt, 0.12, 0.26, 6.2, 7.4)}" fill="#2E8B4E"/>`;
+  }
+  for (const [ss, ds] of [[0, -1], [1, 1]]) if (menghadap(ss, 0.5, ds, 0)) s += `<path d="${bidangS(Q, ss, 0.32, 0.68, 2.3, 7.2)}" fill="#C9CCC8" stroke="#9BA09B" stroke-width=".35"/>`;
+  return s + atapPelana(R, 8.5, 12.5, "#B9BEC2");
+}
+// Toilet: bangsal berdinding papan biru muda di atas & hijau toska di bawah, atap datar seng gelap bertanaman pot
+function toiletKB(g, P, kt) {
+  const R = ruang3D(g, P, kt), { Q, menghadap } = R;
+  let s = `<path d="${d([Q(-0.05, -0.08, 0), Q(1.05, -0.08, 0), Q(1.05, 1.08, 0), Q(-0.05, 1.08, 0)].map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".16"/>`;
+  s += R.balok(0, 1, 0, 1, 0, 3.6, "#3FA58E", null).svg;
+  s += R.balok(0, 1, 0, 1, 3.6, 6.4, "#5DB7DA", "#E7E2D6").svg;
+  for (const [tt, dt] of [[0, -1], [1, 1]]) if (menghadap(0.5, tt, 0, dt)) {
+    let k = ""; for (let i = 1; i < 9; i++) { const a = Q(i / 9, tt, 0), b = Q(i / 9, tt, 6.4); k += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`; }
+    s += `<path d="${k}" stroke="#2F6F7E" stroke-width=".3" opacity=".6"/><path d="${bidangT(Q, tt, 0.7, 0.78, 4.6, 5.6)}" fill="#F2D23C"/>`;
+  }
+  // tiang & atap datar menjorok
+  const tiang = []; for (const ss of [0, 1]) for (const tt of [-0.06, 1.06]) tiang.push(R.balok(ss - 0.015, ss + 0.015, tt - 0.03, tt + 0.03, 0, 8, "#3B3F44", null, false));
+  s += R.urut(tiang) + R.balok(-0.06, 1.06, -0.1, 1.1, 8, 8.6, "#4B5157", "#5E656C").svg;
+  for (const [ss, tt] of [[0.2, 0.3], [0.55, 0.7], [0.8, 0.25]]) { const p = Q(ss, tt, 9.4); s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(1.4 * kt)}" fill="#4E8A36"/>`; }
+  return s;
+}
+// Warung ikan bakar: alas beton, dinding papan kayu tegak, atap pelana seng, spanduk oranye "Warung Ikan Bakar – Karang Bokor"
+function warungKB(g, P, kt) {
+  const R = ruang3D(g, P, kt), { Q, menghadap } = R;
+  let s = `<path d="${d([Q(-0.05, -0.05, 0), Q(1.05, -0.05, 0), Q(1.05, 1.05, 0), Q(-0.05, 1.05, 0)].map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".16"/>`;
+  s += R.balok(0, 1, 0, 1, 0, 2.4, "#A3A59F").svg;
+  s += R.balok(0, 1, 0, 1, 2.4, 8, "#A77E52", "#B98F60").svg;
+  const papan = (Qa, Qb) => { let k = ""; for (let i = 1; i < 16; i++) { const u = i / 16, a = Qa(u, 2.4), b = Qb(u, 8); k += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`; } return `<path d="${k}" stroke="#6E5030" stroke-width=".3" opacity=".7"/>`; };
+  for (const [tt, dt] of [[0, -1], [1, 1]]) if (menghadap(0.5, tt, 0, dt)) {
+    s += papan((u, z) => Q(u, tt, z), (u, z) => Q(u, tt, z));
+    const A = Q(0.06, tt, 4.2), B = Q(0.94, tt, 4.2);
+    s += `<path d="${bidangT(Q, tt, 0.06, 0.94, 4.2, 6.8)}" fill="#F08A24" stroke="#fff" stroke-width=".4"/>` + teksBidang(A, B, -0.75 * kt, "Warung Ikan Bakar - Karang Bokor", 1.25 * kt, "#7A1E12", 800, 92);
+  }
+  for (const [ss, ds] of [[0, -1], [1, 1]]) if (menghadap(ss, 0.5, ds, 0)) s += papan((u, z) => Q(ss, u, z), (u, z) => Q(ss, u, z));
+  return s + atapPelana(R, 8, 12, "#C4C7C9", { lis: "#9C5A35" });
+}
+// Gerbang kayu "Wilujeng Sumping Karang Bokor": dua tiang kayu, balok melintang, papan nama kayu berlekuk menggantung,
+// atap huruf A beratap ijuk, pagar kayu kotak-kotak di kedua sayap
+function gerbangKayu(g, P, kt) {
+  kt *= 1.35;
+  const R = ruang3D(g, P, kt), { Q } = R, KAYU = "#C88B47";
+  const isi = [];
+  for (const [t0, t1] of [[0, 0.07], [0.93, 1]]) isi.push(R.balok(0.38, 0.62, t0, t1, 0, 15, KAYU, "#D9A062"));
+  // pagar sayap (s = .5), t -1..0 & 1..2
+  for (const [ta, tb] of [[-0.55, 0], [1, 1.4]]) {
+    let k = ""; const tiang = [];
+    for (let i = 0; i <= 4; i++) { const tt = ta + ((tb - ta) * i) / 4; tiang.push(R.balok(0.46, 0.54, tt - 0.015, tt + 0.015, 0, 5.2, KAYU, null, false)); }
+    for (const z of [1.8, 3.5, 5]) { const a = Q(0.5, ta, z), b = Q(0.5, tb, z); k += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`; }
+    for (let i = 0; i < 8; i++) { const tt = ta + ((tb - ta) * (i + 0.5)) / 8, a = Q(0.5, tt, 1.8), b = Q(0.5, tt, 5); k += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`; }
+    isi.push({ svg: R.urut(tiang) + `<path d="${k}" stroke="${KAYU}" stroke-width="${f1(0.8 * kt)}" stroke-linecap="round"/>`, dalam: R.dalam(0.5, (ta + tb) / 2) });
+  }
+  // papan nama berlekuk menggantung di bawah balok
+  const A = Q(0.5, 0.16, 10.4), B = Q(0.5, 0.84, 10.4), A2 = Q(0.5, 0.16, 12.6), B2 = Q(0.5, 0.84, 12.6), M1 = Q(0.5, 0.5, 9.6), M2 = Q(0.5, 0.5, 11.8);
+  const papan = `<path d="M${f1(A[0])} ${f1(A[1])}Q${f1(M1[0])} ${f1(M1[1] + 2 * kt)} ${f1(B[0])} ${f1(B[1])}L${f1(B2[0])} ${f1(B2[1])}Q${f1(M2[0])} ${f1(M2[1] + 2 * kt)} ${f1(A2[0])} ${f1(A2[1])}Z" fill="#7B4A22" stroke="#4E2E14" stroke-width=".4"/>`
+    + teksBidang(A, B, -1.25 * kt, "Wilujeng Sumping Karang Bokor", 0.95 * kt, "#F3DDAE", 700, 84);
+  isi.push({ svg: papan, dalam: R.dalam(0.5, 0.5) + 0.02 });
+  let s = R.urut(isi) + R.balok(0.36, 0.64, -0.08, 1.08, 13, 14.3, KAYU, "#D9A062").svg;
+  // atap A ijuk
+  const s0 = -0.9, s1 = 1.9, tb = 1.4;
+  const lempeng = (tA, tB) => {
+    const zA = 12.4, zB = 23, Lu = [Q(s0, tA, zA), Q(s1, tA, zA), Q(s1, tB, zB), Q(s0, tB, zB)], Lo = [Q(s0, tA, zA + tb), Q(s1, tA, zA + tb), Q(s1, tB, zB + tb), Q(s0, tB, zB + tb)];
+    let o = `<path d="${d(Lu)}" fill="#5C452C"/>`;
+    for (const ss of [s0, s1]) o += `<path d="${d([Q(ss, tA, zA), Q(ss, tB, zB), Q(ss, tB, zB + tb), Q(ss, tA, zA + tb)])}" fill="#6E5233" ${GARIS}/>`;
+    o += `<path d="${d(Lo)}" fill="#937046" ${GARIS}/>`;
+    let gr = ""; for (let k = 1; k < 18; k++) { const u = s0 + ((s1 - s0) * k) / 18, p = Q(u, tA, zA + tb), q = Q(u, tB, zB + tb); gr += `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; }
+    return { svg: o + `<path d="${gr}" stroke="#5F4529" stroke-width=".5" opacity=".75"/>`, dalam: R.dalam(0.5, (tA + tB) / 2) };
+  };
+  return s + R.urut([lempeng(-0.18, 0.5), lempeng(1.18, 0.5)]);
+}
+
+/*
+ * Pagar kayu/bambu rendah di bibir tebing (foto pengguna Karang Bokor): tiang tiap ±3 m, dua palang. garis = unit peta.
+ * Hasil: daftar [kedalaman Y, svg] per potongan.
+ */
+export function pagarKayu(garis, P, kt, { tinggi = 4.2, warna = "#B08A55", langkah = 6 } = {}) {
+  const g = [];
+  for (let i = 1; i < garis.length; i++) { const a = garis[i - 1], b = garis[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / langkah));
+    for (let k = i === 1 ? 0 : 1; k <= n; k++) g.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); }
+  const out = [], Q = (p, z) => { const [x, y] = P(p[0], p[1]); return [x, y - z * kt]; };
+  for (let i = 1; i < g.length; i++) {
+    const a = g[i - 1], b = g[i], A0 = Q(a, 0), B0 = Q(b, 0), A1 = Q(a, tinggi), B1 = Q(b, tinggi), Am = Q(a, tinggi * 0.5), Bm = Q(b, tinggi * 0.5);
+    const s = `<path d="M${f1(A0[0])} ${f1(A0[1])}L${f1(A1[0])} ${f1(A1[1])}" stroke="#6E5233" stroke-width="1"/><path d="M${f1(A1[0])} ${f1(A1[1])}L${f1(B1[0])} ${f1(B1[1])}M${f1(Am[0])} ${f1(Am[1])}L${f1(Bm[0])} ${f1(Bm[1])}" stroke="${warna}" stroke-width=".9" stroke-linecap="round"/>`;
+    out.push([Math.max(A0[1], B0[1]) - 0.5, s]);
+  }
+  return out;
+}
+
 // pita papan nama minimarket (dari atas ke bawah), mengikuti warna toko di foto survei pintu masuk
 export const MINIMARKET = {
   minimarket1: ["#D9353B", "#F4C21F", "#2059A8"],
@@ -380,4 +640,4 @@ export function jembatanBusur(a, b, P, { lebar = 20, tinggi = 22, ruas = 12, war
   });
 }
 
-export const defsIso = () => `<pattern id="pBatuKali" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h9M0 3h9M3 0v3M7 3v3" stroke="#6E6960" stroke-width=".6" opacity=".7"/><circle cx="5" cy="1.5" r="1" fill="#B9B3A7" opacity=".6"/></pattern><pattern id="pGarisTenda" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="2" height="4" fill="#fff" opacity=".75"/></pattern>`;
+export const defsIso = () => `<pattern id="pBlokBeton" width="8" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 0h8M0 1.6h8M0 0v1.6M4 1.6v1.6" stroke="#5F6366" stroke-width=".35"/></pattern><pattern id="pBronjong" width="5" height="3.4" patternUnits="userSpaceOnUse"><path d="M0 0h5M0 1.7h5M2.5 0v1.7M0 1.7v1.7M5 1.7v1.7" stroke="#6E5A40" stroke-width=".45" opacity=".75"/><circle cx="1.2" cy=".8" r=".55" fill="#E3D2B0" opacity=".55"/><circle cx="3.8" cy="2.5" r=".55" fill="#E3D2B0" opacity=".5"/></pattern><pattern id="pBatuKali" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h9M0 3h9M3 0v3M7 3v3" stroke="#6E6960" stroke-width=".6" opacity=".7"/><circle cx="5" cy="1.5" r="1" fill="#B9B3A7" opacity=".6"/></pattern><pattern id="pGarisTenda" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="2" height="4" fill="#fff" opacity=".75"/></pattern>`;

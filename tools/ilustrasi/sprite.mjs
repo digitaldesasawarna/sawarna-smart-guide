@@ -237,45 +237,30 @@ export function bukitHutan(id, w, h, varian = 0, batu = 0, nada = 0) {
     for (let i = 0; i <= 5; i++) if (acak() < 0.5) s += `<circle cx="${f(L + (w * i) / 5 + (acak() - 0.5) * 3)}" cy="${f(-atas + 1)}" r="${f(2 + acak() * 2.2)}" fill="${hijau[(i + varian) % 4]}"/>`;
     if (batu === 1) return `<g id="${id}">${s}</g>`;
   } else {
-    s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 5)}Q0 ${f(-h - 3)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="${["#2F5A24", "#1F3F18", "#3A6E2C"][nada]}"/>`;
-    s += `<path d="M${f(R * 0.4)} 0L${f(R * 0.4)} ${f(-h + 3)}Q${f(R * 0.75)} ${f(-h + 1)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="#244A1C" opacity=".3"/>`;
-    const nMuka = Math.max(3, Math.round(h / 5));
-    for (let i = 0; i < nMuka; i++) {
-      const y = -6 - acak() * (h - 12), x = L + 4 + acak() * (w - 8), r = 3.5 + acak() * 3;
-      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[Math.floor(acak() * 3)]}" opacity="${f(0.55 + 0.4 * (-y / h))}"/>`;
+    // lereng berhutan polos (pohonnya = gambar pohon biasa yang ditaruh generator di puncak tiap potongan)
+    s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}L${f(R)} 0Z" fill="${["#3F6E2E", "#2C5022", "#4B7E36"][nada]}"/>`;
+    s += `<path d="M${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}" stroke="${["#5A8F42", "#3F6A30", "#6A9F4C"][nada]}" stroke-width="2" fill="none"/>`;
+    // semak rimbun di muka lereng (bukan pohon): gumpalan kecil bernada gelap agar lereng tidak tampak sebagai bidang datar
+    const semak = [["#36652A", "#2C5622", "#427A33"], ["#284B1F", "#22411A", "#30592A"], ["#457D35", "#3A6E2C", "#508A3D"]][nada];
+    for (let i = 0; i < Math.max(4, Math.round(h / 4)); i++) {
+      const x = L + 3 + acak() * (w - 6), y = -4 - acak() * (h - 8), r = 2.5 + acak() * 2.5;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${semak[i % 3]}"/>`;
     }
-  }
-  // tajuk atas (kanopi), sorot terang di kiri atas
-  for (let i = 0; i < 4; i++) {
-    const x = L + 3 + (i + acak() * 0.6) * ((w - 6) / 3.6), r = 5 + acak() * 3, y = -h + 3 + acak() * 4;
-    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[(i + varian) % 4]}"/>`;
-    s += `<circle cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.35)}" r="${f(r * 0.45)}" fill="${sorot}" opacity=".7"/>`;
   }
   return `<g id="${id}">${s}</g>`;
 }
-// Karang Bokor: bongkah batu karang besar terpisah dari daratan, berbentuk bokor (wadah cekung bertepi lebar),
-// ditumbuhi tanaman pantai di atasnya ("Tanah Lot-nya Banten"), dikelilingi buih ombak. Pangkal (0,0) = permukaan laut.
-export function karangBokor(id, w = 110, h = 70) {
-  const f = (v) => Math.round(v * 10) / 10, r = w / 2;
-  let s = `<ellipse cx="0" cy="2" rx="${f(r * 1.18)}" ry="${f(r * 0.32)}" fill="#fff" opacity=".55"/><ellipse cx="0" cy="2" rx="${f(r * 1.05)}" ry="${f(r * 0.26)}" fill="#3F6F86" opacity=".35"/>`;
-  // badan batu: pangkal agak menyempit (tergerus ombak), melebar ke atas, bibir lebar
-  const badan = `M${f(-r * 0.62)} 2Q${f(-r * 0.8)} ${f(-h * 0.35)} ${f(-r)} ${f(-h * 0.72)}L${f(-r * 0.92)} ${f(-h * 0.8)}L${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z`;
-  s += `<path d="${badan}" fill="#7E7462"/>`;
-  s += `<path d="M${f(r * 0.15)} 2Q${f(r * 0.5)} ${f(-h * 0.4)} ${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z" fill="#544B3F"/>`;
-  s += `<path d="M${f(-r * 0.62)} 2Q${f(-r * 0.7)} ${f(-h * 0.2)} ${f(-r * 0.75)} ${f(-h * 0.35)}L${f(r * 0.7)} ${f(-h * 0.33)}Q${f(r * 0.66)} ${f(-h * 0.15)} ${f(r * 0.6)} 2Z" fill="#2E2822" opacity=".55"/>`;
-  for (let i = 0; i < 7; i++) { const x = -r * 0.8 + i * r * 0.27; s += `<path d="M${f(x)} ${f(-h * 0.74)}l${f(2 - (i % 3))} ${f(h * (0.22 + (i % 3) * 0.08))}" stroke="#4A4136" stroke-width="1" opacity=".7"/>`; }
-  // bibir & cekungan bokor di atas
-  s += `<ellipse cx="0" cy="${f(-h * 0.8)}" rx="${f(r * 0.96)}" ry="${f(r * 0.24)}" fill="#A79B84"/>`;
-  s += `<ellipse cx="0" cy="${f(-h * 0.79)}" rx="${f(r * 0.72)}" ry="${f(r * 0.16)}" fill="#5F7F48"/>`;
-  // tanaman pantai: pandan & semak di dalam cekungan, satu pohon kelapa kecil
-  [[-0.55, 0.9], [-0.3, 1.2], [0, 1.4], [0.3, 1.1], [0.55, 0.85], [-0.12, 1], [0.16, 0.95]].forEach(([x, k], i) => {
-    const cx = x * r, cy = -h * 0.8 - 2, rr = 5 * k + 3;
-    s += `<circle cx="${f(cx)}" cy="${f(cy - rr * 0.6)}" r="${f(rr)}" fill="${i % 2 ? "#4C7D31" : "#62983F"}"/>`;
-  });
-  s += `<path d="M${f(r * 0.1)} ${f(-h * 0.82)}Q${f(r * 0.14)} ${f(-h * 1.05)} ${f(r * 0.05)} ${f(-h * 1.22)}" stroke="#7A5634" stroke-width="1.6" fill="none"/>`;
-  s += `<path d="M${f(r * 0.05)} ${f(-h * 1.22)}q-9 2 -14 8M${f(r * 0.05)} ${f(-h * 1.22)}q9 1 14 7M${f(r * 0.05)} ${f(-h * 1.22)}q-2 -6 -10 -8M${f(r * 0.05)} ${f(-h * 1.22)}q4 -6 12 -6" stroke="#4E8A36" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  // buih ombak memecah di kaki batu
-  s += `<path d="M${f(-r * 1.1)} 3Q${f(-r * 0.6)} -3 ${f(-r * 0.2)} 3T${f(r * 0.6)} 3T${f(r * 1.15)} 2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>`;
+// Karang Bokor: bongkah batu karang besar terpisah dari daratan, dinding batu kelabu bertajuk hutan pantai rimbun
+// = gambar dari pengguna (8 Des 2026; tools/ilustrasi/gambar/karang-bokor.png, latar transparan). Pangkal (0,0) =
+// permukaan laut: bagian bawah gambar (dasar batu) terpotong garis air, buih ombak memecah di kakinya.
+const BERKAS_BOKOR = new URL("./gambar/karang-bokor.png", import.meta.url);
+export function karangBokor(id, w = 110) {
+  const f = (v) => Math.round(v * 10) / 10, png = fs.readFileSync(BERKAS_BOKOR);
+  const iw = png.readUInt32BE(16), ih = png.readUInt32BE(20), W = w * 1.25, H = (W * ih) / iw, r = W / 2;
+  const atas = -H * 0.84; // ±84% tinggi gambar di atas air
+  let s = `<ellipse cx="0" cy="2" rx="${f(r * 1.1)}" ry="${f(r * 0.22)}" fill="#fff" opacity=".5"/><ellipse cx="0" cy="1" rx="${f(r * 0.95)}" ry="${f(r * 0.16)}" fill="#2F5E73" opacity=".45"/>`;
+  s += `<clipPath id="${id}Air"><rect x="${f(-r - 2)}" y="${f(atas - 2)}" width="${f(W + 4)}" height="${f(-atas + 3)}"/></clipPath>`;
+  s += `<image x="${f(-r)}" y="${f(atas)}" width="${f(W)}" height="${f(H)}" clip-path="url(#${id}Air)" href="data:image/png;base64,${png.toString("base64")}"/>`;
+  s += `<path d="M${f(-r * 1.05)} 3Q${f(-r * 0.6)} -2 ${f(-r * 0.2)} 3T${f(r * 0.5)} 3T${f(r * 1.05)} 2" stroke="#fff" stroke-width="2.6" fill="none" opacity=".9"/>`;
   return `<g id="${id}">${s}</g>`;
 }
 // papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah
@@ -297,3 +282,25 @@ export function gapura(id, teks = "PANTAI CIANTIR") {
   return `<g id="${id}">${s}</g>`;
 }
 export const batu = (id) => `<g id="${id}"><ellipse cx="2" cy="1" rx="8" ry="2" fill="#152638" opacity=".25" filter="url(#b2)"/><path d="M-7 0Q-8 -5 -3 -7Q2 -9 6 -5Q8 -2 7 0Z" fill="#8E8A82"/><path d="M-3 -7Q2 -9 6 -5Q3 -5 0 -4Q-2 -5 -3 -7Z" fill="#B3AEA4"/></g>`;
+
+// Batu karang di dataran atas tebing Karang Bokor = lukisan batu cat air dari pengguna (8 Des 2026;
+// tools/ilustrasi/gambar/batu-karang/batu{0..5}.png, latar transparan). Pangkal (0,0) = tanah, tinggi = tinggi gambar (unit).
+const DIR_BATU = new URL("./gambar/batu-karang/", import.meta.url);
+export const BATU_KARANG = fs.existsSync(DIR_BATU) ? fs.readdirSync(DIR_BATU).filter((n) => /^batu\d\.png$/.test(n)).sort() : [];
+export function defsBatuKarang(tinggi = 9) {
+  return BATU_KARANG.map((n, i) => {
+    const png = fs.readFileSync(new URL(n, DIR_BATU)), iw = png.readUInt32BE(16), ih = png.readUInt32BE(20);
+    const h = tinggi * (i === 5 ? 0.6 : i === 3 ? 0.8 : 1), w = (h * iw) / ih, f = (v) => Math.round(v * 10) / 10;
+    return `<g id="bk${i}"><ellipse cx="${f(w * 0.05)}" cy="0" rx="${f(w * 0.46)}" ry="${f(Math.max(1.2, w * 0.12))}" fill="#152638" opacity=".2"/><image x="${f(-w / 2)}" y="${f(-h * 0.96)}" width="${f(w)}" height="${f(h)}" href="data:image/png;base64,${png.toString("base64")}"/></g>`;
+  }).join("")
+  // batu karang gelap menjulang (celah tangga kayu Spot Foto Jembatan Kayu, foto pengguna): batu yang sama digelapkan
+  + `<filter id="fBatuGelap"><feColorMatrix type="matrix" values=".42 .08 .05 0 0  .06 .44 .05 0 0  .05 .07 .44 0 0  0 0 0 1 0"/></filter>`
+  + [1, 2].map((i) => `<g id="bkd${i}" filter="url(#fBatuGelap)"><use href="#bk${i}"/></g>`).join("");
+}
+// meja & bangku kayu piknik (foto pengguna, ujung tanjung Karang Bokor)
+export const mejaKayu = (id) => `<g id="${id}"><ellipse cx="1" cy="1" rx="9" ry="2.6" fill="#152638" opacity=".2"/>
+  <path d="M-8 -1.5V0.5M8 -1.5V0.5M-8 4V5.6M8 4V5.6" stroke="#5E4630" stroke-width="1"/>
+  <path d="M-9 -3.2L7 -3.2L9 -1.5L-7 -1.5Z" fill="#9C7A52"/><path d="M-9 -3.2L-7 -1.5V-0.8L-9 -2.5Z" fill="#6E5233"/>
+  <path d="M-5.5 -4.3V0.5M5.5 -4.3V0.5M-3 -4.3V-1.4M7 -4.3V-1.4" stroke="#5E4630" stroke-width="1.1"/>
+  <path d="M-7.5 -7L6.5 -7L8.8 -4.3L-5.2 -4.3Z" fill="#B08C5E"/><path d="M-7.5 -7L-5.2 -4.3V-3.4L-7.5 -6.1Z" fill="#6E5233"/><path d="M-5.2 -4.3H8.8V-3.4H-5.2Z" fill="#7E6142"/>
+  <path d="M-10 2.2L6 2.2L8.2 4L-7.8 4Z" fill="#9C7A52"/><path d="M-7.8 4H8.2V4.8H-7.8Z" fill="#6E5233"/></g>`;

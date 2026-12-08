@@ -3,7 +3,7 @@ Foto tiap titik peta detail → js/foto-titik.js
 
     python tools/foto-titik.py
 
-Foto disimpan di assets/foto/titik/<peta>/<id-titik>.webp (peta: ciantir, tanjung-layar, legon-pari), diambil dari
+Foto disimpan di assets/foto/titik/<peta>/<id-titik>.webp (peta: ciantir, tanjung-layar, legon-pari, goa-langir, karang-bokor), diambil dari
 dokumen Google "Titik Tempat" tim KKN (5–7 Des 2026; satu dokumen per pantai, foto dipasangkan ke titik peta lewat
 koordinat & kemiripan nama). Skrip ini hanya mendaftar foto yang ada lalu menulis js/foto-titik.js, yang dimuat setelah
 data peta dan mengisi `foto` tiap titik (js/popup.js menampilkannya di kartu titik). Jalankan ulang setelah menambah
@@ -13,7 +13,7 @@ import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "assets" / "foto" / "titik"
-VAR = {"ciantir": "PETA", "tanjung-layar": "PETA_TANJUNG_LAYAR", "legon-pari": "PETA_LEGON_PARI"}
+VAR = {"ciantir": "PETA", "tanjung-layar": "PETA_TANJUNG_LAYAR", "legon-pari": "PETA_LEGON_PARI", "goa-langir": "PETA_GOA_LANGIR", "karang-bokor": "PETA_KARANG_BOKOR"}
 
 foto = {}
 for peta in VAR:

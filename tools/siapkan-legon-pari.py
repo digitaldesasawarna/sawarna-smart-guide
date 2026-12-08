@@ -184,6 +184,40 @@ KARANG = [pita(potong_dekat(LAUT, GEO["karangTaraje"], 170), -6, -70), pita(poto
 warung = [(t["lat"], t["lng"]) for t in titik if t["kategori"] == "kuliner"]
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
 
+# ---------------------------------------------------------------- tebing batu di kedua tanjung (pengguna, 8 Des 2026)
+# sama dengan bukit tebing Goa Langir: potongan lereng berjajar dari kaki (garis pantai, digeser ke darat) ke darat,
+# baris bawah bermuka lukisan tebing batu, pohon biasa di atasnya; kedua ujung tiap tebing melandai
+TT = GEO["tebingTanjung"]
+def resample(line, step):
+    out, sisa = [line[0]], 0.0
+    for a, b in zip(line, line[1:]):
+        d = jarak(a, b); t = step - sisa
+        while t <= d:
+            out.append([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d]); t += step
+        sisa = d - (t - step)
+    return out
+BUKIT = []
+for tj in TT["tanjung"]:
+    pusat = GEO[tj["pusat"]]
+    idx = [i for i, q in enumerate(LAUT) if jarak(q, pusat) <= tj["radius"]]
+    if len(idx) < 2: continue
+    kaki = resample(geser(LAUT[idx[0]: idx[-1] + 1], TT["geserDarat"]), TT["jarakKolom"])
+    n = len(kaki)
+    for i, q in enumerate(kaki):
+        a, b = kaki[max(0, i - 2)], kaki[min(n - 1, i + 2)]
+        dx, dy = (b[1] - a[1]) * M * COS, (b[0] - a[0]) * M
+        l = math.hypot(dx, dy) or 1
+        nx, ny = -dy / l, dx / l
+        landai = min(1, 0.35 + 0.65 * min(i, n - 1 - i) / TT["ujungLandai"])
+        for d in range(0, TT["dalam"] + 1, TT["jarakBaris"]):
+            p = [q[0] + ny * d / M, q[1] + nx * d / (M * COS)]
+            if not di_dalam(p[0], p[1]): continue
+            u = min(1, d / TT["dalam"])
+            h = (TT["tinggiKaki"] + (TT["tinggiPuncak"] - TT["tinggiKaki"]) * (1 - (1 - u) ** 2)) * landai
+            k = d // TT["jarakBaris"]
+            batu = (2 if k == TT["barisBatu"] - 1 else 1) if k < TT["barisBatu"] else 0
+            BUKIT.append([round(p[0], 6), round(p[1], 6), round(h), batu, round(nx, 2), round(ny, 2), 0])
+
 data = {
     "pulau": PULAU, "batas": BATAS,
     "zona": [
@@ -204,6 +238,8 @@ data = {
     "kapalNelayan": True,  # kapal & perahu memakai gambar kapal nelayan dari pengguna (tools/ilustrasi/gambar/nelayan*.png)
     "lautPulau": 560,  # teluk ±500 m: laut di dalam pulau cukup lebar agar seluruh teluk ikut tergambar
     "karang": [k for k in KARANG if len(k) >= 6],
+    "bukit": BUKIT,
+    "tepiPulauLukisan": True,  # sisi pulau = lukisan tebing cat air (tools/ilustrasi/gambar/tebing-pulau.jpg)
     "titik": titik,
 }
 js = f"""/*
@@ -222,7 +258,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Legon Pari. ", en: "Hello, I found {{nama}} on the Legon Pari Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp3" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp4" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Teluk Legon Pari", teks_en: "Legon Pari Bay", lokasi: [-6.9893, 106.3236], tipe: "alam", zoomMin: 16.5 }},
       {{ teks: "Karang Taraje", teks_en: "Karang Taraje", lokasi: {json.dumps(GEO["karangTaraje"])}, tipe: "alam", zoomMin: 17.25 }},

@@ -274,6 +274,14 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-wisata:focus-visible { outline: none; }
 .pin-wisata:focus-visible .iw-nama { outline: 2px solid var(--sw-biru-600); outline-offset: 2px; }
 .ktw { max-height: calc(100dvh - 172px - var(--tinggi-dw, 0px)); overflow-y: auto; overscroll-behavior: contain; } /* tidak tertutup deretan kartu wisata */
+/* kartu wisata peta besar lebih ringkas (pengguna, 8 Des 2026) */
+.popup-kartu .leaflet-popup-content:has(.ktw) { width: min(236px, calc(100vw - 56px)) !important; }
+.popup-kartu .ktw .kt-isi { padding: 12px 14px 14px; }
+.popup-kartu .ktw .kt-nama { margin: 0 0 4px; font-size: 16px; }
+.popup-kartu .ktw .kt-desk { font-size: 13px; line-height: 1.45; }
+.popup-kartu .ktw .tombol { min-height: 38px; font-size: 13px; gap: 6px; }
+.popup-kartu .ktw .tombol .ikon { width: 16px; height: 16px; }
+.popup-kartu .kt-aksi.ktw-aksi { margin: 12px -14px -14px; padding: 8px 14px 14px; }
 .ktw-gambar { position: relative; margin: 0; aspect-ratio: 2 / 1; display: grid; place-items: center; background: linear-gradient(180deg, #BFE3F5, #EAF6FC); }
 .ktw-gambar .iw-svg { z-index: 0; width: auto; height: 80%; filter: none; } /* Leaflet memberi svg di peta z-index 200 */
 .ktw-gambar img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid var(--sw-garis-gambar); outline-offset: -1px; }
@@ -476,10 +484,18 @@ body[data-mode="besar"] #peta-besar .leaflet-bottom { bottom: var(--tinggi-dw); 
 .popup-kartu .leaflet-popup-tip { box-shadow: none; }
 .popup-kartu a.leaflet-popup-close-button {
   top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 999px;
-  display: grid; place-items: center; padding: 0;
-  background: rgba(255, 255, 255, .92); color: var(--sw-tinta); font: 400 20px/1 var(--sw-font);
+  display: block; padding: 0; font-size: 0; color: var(--sw-tinta);
+  background: rgba(255, 255, 255, .92);
   box-shadow: 0 1px 3px oklch(0 0 0 / .2); z-index: 2;
 }
+/* tanda silang digambar dua garis tepat di tengah lingkaran (huruf "×" selalu sedikit meleset dari tengah) */
+.popup-kartu a.leaflet-popup-close-button span { display: none; }
+.popup-kartu a.leaflet-popup-close-button::before,
+.popup-kartu a.leaflet-popup-close-button::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px;
+  background: currentColor; translate: -50% -50%; rotate: 45deg;
+}
+.popup-kartu a.leaflet-popup-close-button::after { rotate: -45deg; }
 .kt-foto {
   position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden;
   background: var(--sw-pasir-terang);
