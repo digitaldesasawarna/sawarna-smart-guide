@@ -273,24 +273,28 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-wisata.dipilih .iw { scale: calc(var(--skala-iw, 1) * 1.1); }
 .pin-wisata:focus-visible { outline: none; }
 .pin-wisata:focus-visible .iw-nama { outline: 2px solid var(--sw-biru-600); outline-offset: 2px; }
-.ktw { max-height: calc(100dvh - 172px - var(--tinggi-dw, 0px)); overflow-y: auto; overscroll-behavior: contain; } /* tidak tertutup deretan kartu wisata */
-/* kartu wisata peta besar lebih ringkas (pengguna, 8 Des 2026) */
-.popup-kartu .leaflet-popup-content:has(.ktw) { width: min(236px, calc(100vw - 56px)) !important; }
-.popup-kartu .ktw .kt-isi { padding: 12px 14px 14px; }
+/* kartu wisata: foto & teks menggulir di dalam, tombol aksi tetap di bawah DI LUAR area gulir (pengguna, 8 Des 2026:
+   tombol melayang di atas teks yang digulir tampak aneh); tinggi maksimum agar tidak tertutup deretan kartu wisata */
+.ktw { display: flex; flex-direction: column; max-height: calc(100dvh - 172px - var(--tinggi-dw, 0px)); overflow: hidden; }
+.ktw > .ktw-gambar { flex: none; aspect-ratio: auto; height: 124px; } /* di kolom flex rasio 2:1 tidak berlaku */
+.ktw > .kt-isi { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: oklch(0.8 0.02 250) transparent; }
+/* kartu wisata peta besar ringkas (pengguna, 8 Des 2026) */
+.popup-kartu .leaflet-popup-content:has(.ktw) { width: min(264px, calc(100vw - 56px)) !important; }
+.popup-kartu .ktw .kt-isi { padding: 12px 14px 12px; }
 .popup-kartu .ktw .kt-nama { margin: 0 0 4px; font-size: 16px; }
 .popup-kartu .ktw .kt-desk { font-size: 13px; line-height: 1.45; }
-.popup-kartu .ktw .tombol { min-height: 38px; font-size: 13px; gap: 6px; }
+.popup-kartu .ktw .tombol { min-height: 38px; font-size: 13px; gap: 6px; white-space: nowrap; }
 .popup-kartu .ktw .tombol .ikon { width: 16px; height: 16px; }
-.popup-kartu .kt-aksi.ktw-aksi { margin: 12px -14px -14px; padding: 8px 14px 14px; }
+.popup-kartu .kt-aksi.ktw-aksi { padding: 10px 14px 14px; }
 .ktw-gambar { position: relative; margin: 0; aspect-ratio: 2 / 1; display: grid; place-items: center; background: linear-gradient(180deg, #BFE3F5, #EAF6FC); }
 .ktw-gambar .iw-svg { z-index: 0; width: auto; height: 80%; filter: none; } /* Leaflet memberi svg di peta z-index 200 */
 .ktw-gambar img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid var(--sw-garis-gambar); outline-offset: -1px; }
 .kw-info { margin-top: 8px; font-size: 13px; color: var(--sw-abu-700); }
 .kw-info b { display: block; font-size: 12px; font-weight: 600; color: var(--sw-abu-500); }
-/* tombol tetap terlihat di bawah kartu saat teks digulir */
+/* tombol aksi di bawah kartu, terpisah dari teks yang digulir oleh garis bayang tipis */
 .kt-aksi.ktw-aksi {
-  display: grid; grid-template-columns: 1fr; gap: 8px; position: sticky; z-index: 2; bottom: 0;
-  margin: 14px -16px -16px; padding: 10px 16px 16px; background: #fff; box-shadow: 0 -10px 12px -10px oklch(0.25 0.03 250 / .25);
+  display: grid; grid-template-columns: 1fr; gap: 8px; flex: none; position: relative; z-index: 2;
+  margin: 0; padding: 10px 16px 16px; background: #fff; box-shadow: 0 -8px 10px -10px oklch(0.25 0.03 250 / .3);
 }
 .kt-aksi.ktw-aksi .tombol { justify-content: center; text-align: center; min-width: 0; }
 .kt-aksi.ktw-aksi .tombol.utama { grid-column: 1 / -1; }
@@ -661,8 +665,9 @@ body[data-mode="besar"] #peta-besar .leaflet-bottom { bottom: var(--tinggi-dw); 
   .lembar-tempat .kt-isi { padding: 16px 56px 18px 16px; }
   .lembar-tempat .kt-foto ~ .kt-isi, .lembar-tempat .ktw-gambar ~ .kt-isi { padding-right: 16px; }
   .lembar-tempat .ktw { max-height: none; overflow: visible; }
-  .lembar-tempat .ktw-gambar { aspect-ratio: 5 / 2; }
-  .lembar-tempat .kt-aksi.ktw-aksi { margin: 14px -16px -18px; padding-bottom: 14px; }
+  .lembar-tempat .ktw > .kt-isi { overflow: visible; }
+  .lembar-tempat .ktw-gambar { height: 150px; }
+  .lembar-tempat .kt-aksi.ktw-aksi { position: sticky; bottom: 0; padding: 10px 16px 14px; }
 
   /* pop-up unduh: kartu kecil di bawah, tidak menghalangi peta */
   .lembar.unduh {
