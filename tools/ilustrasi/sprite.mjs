@@ -240,8 +240,12 @@ export function bukitHutan(id, w, h, varian = 0, batu = 0, nada = 0) {
     // lereng berhutan polos (pohonnya = gambar pohon biasa yang ditaruh generator di puncak tiap potongan)
     s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}L${f(R)} 0Z" fill="${["#3F6E2E", "#2C5022", "#4B7E36"][nada]}"/>`;
     s += `<path d="M${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}" stroke="${["#5A8F42", "#3F6A30", "#6A9F4C"][nada]}" stroke-width="2" fill="none"/>`;
-    for (let i = 0; i < Math.max(2, Math.round(h / 12)); i++)
-      s += `<path d="M${f(L + 3 + acak() * (w - 6))} ${f(-6 - acak() * (h - 12))}q${f(2 + acak() * 3)} 1 ${f(5 + acak() * 4)} 0" stroke="#24411B" stroke-width="1" fill="none" opacity=".35"/>`;
+    // semak rimbun di muka lereng (bukan pohon): gumpalan kecil bernada gelap agar lereng tidak tampak sebagai bidang datar
+    const semak = [["#36652A", "#2C5622", "#427A33"], ["#284B1F", "#22411A", "#30592A"], ["#457D35", "#3A6E2C", "#508A3D"]][nada];
+    for (let i = 0; i < Math.max(4, Math.round(h / 4)); i++) {
+      const x = L + 3 + acak() * (w - 6), y = -4 - acak() * (h - 8), r = 2.5 + acak() * 2.5;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${semak[i % 3]}"/>`;
+    }
   }
   return `<g id="${id}">${s}</g>`;
 }

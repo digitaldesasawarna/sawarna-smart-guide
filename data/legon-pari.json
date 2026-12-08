@@ -8,5 +8,8 @@
   "masukPantai": [-6.988046, 106.321271],
   "perahu": [-6.987772, 106.322208],
   "karangBeureum": [-6.991796, 106.319439],
-  "karangTaraje": [-6.990784, 106.326248]
+  "karangTaraje": [-6.990784, 106.326248],
+  "_tebingTanjung": "tebing batu berhutan di kedua tanjung pengapit teluk (pengguna, 8 Des 2026: tekstur lukisan tebing cat air): kaki = garis pantai OSM dalam radius (m) dari titik tanjung, digeser ke darat; batu di barisBatu baris bawah, pohon biasa di atas; tinggi dalam unit gambar (±0,55 m)",
+  "tebingTanjung": { "tanjung": [{ "pusat": "karangTaraje", "radius": 120 }, { "pusat": "karangBeureum", "radius": 95 }],
+                     "geserDarat": 4, "jarakKolom": 9, "jarakBaris": 9, "dalam": 45, "tinggiKaki": 44, "tinggiPuncak": 88, "barisBatu": 3, "ujungLandai": 3 }
 }

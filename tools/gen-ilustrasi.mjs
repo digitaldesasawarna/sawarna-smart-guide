@@ -1196,6 +1196,12 @@ const defsAwan = [
 // tebing tanah di bawah tepi pulau + awan di belakang/depan, untuk satu tampilan (proyektor P).
 // Tebing digambar SEBELUM permukaan pulau: bagian tebing yang jatuh di atas permukaan (lekuk garis tepi) tertutup.
 const cacheLapis = new Map();
+// sisi pulau berlukis (Legon Pari, pengguna 8 Des 2026): potongan lukisan tebing cat air, tinggi 170 unit
+const LUKIS_PULAU = PETA.tepiPulauLukisan || PETA.tebingTurun ? (() => {
+  const f = path.join(ROOT, "tools/ilustrasi/gambar/tebing-pulau.jpg"), b = fs.readFileSync(f);
+  const w = b.readUInt16BE(b.indexOf(Buffer.from([0xff, 0xc0])) + 7); // lebar JPEG dari penanda SOF0
+  return { w, defs: `<image id="tpl" width="${w}" height="170" href="data:image/jpeg;base64,${b.toString("base64")}"/><linearGradient id="gKakiPulau" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#2A221C" stop-opacity="0"/><stop offset="1" stop-color="#2A221C" stop-opacity=".55"/></linearGradient>` };
+})() : null;
 function lapisPulau(P) {
   if (cacheLapis.has(P)) return cacheLapis.get(P);
   const pp = pulau.map(([x, y]) => P(x, y)), n = pp.length;
@@ -1224,7 +1230,7 @@ function lapisPulau(P) {
   for (let i = 0; i < n; i++) { const w = air[i] ? "#6FB3E0" : "#5E4535";
     latarTanah += `<path d="${dd([pp[i], pp[(i + 1) % n], bawah[(i + 1) % n], bawah[i]])}" fill="${air[i] ? "url(#gAirTerjun)" : w}" stroke="${w}" stroke-width="${air[i] ? 0 : 1.5}"/>`; }
   latarTanah += `<path d="${dd(bawah.filter((_, i) => !titikAir(i)))}" fill="#5E4535"/>`;
-  let tebing = "", lapisan = "", akar = "", aliran = "", kabut = "", buih = "";
+  let tebing = "", lapisan = "", akar = "", aliran = "", kabut = "", buih = "", idLukis = 0;
   for (const f of muka) {
     if (air[f.i]) { // air terjun: tirai air bergradasi + garis aliran + buih di bibir + kabut di bawah
       tebing += `<path d="${dd([f.a, f.b, f.bb, f.ba])}" fill="url(#gAirTerjun)"/>`;
@@ -1237,6 +1243,16 @@ function lapisPulau(P) {
       buih += `M${f1(f.a[0])} ${f1(f.a[1])}L${f1(f.b[0])} ${f1(f.b[1])}`;
       const xm = (f.ba[0] + f.bb[0]) / 2, ym = (f.ba[1] + f.bb[1]) / 2;
       kabut += `<circle cx="${f1(xm + (acak(f.i, 13) - 0.5) * 10)}" cy="${f1(ym - 6)}" r="${f1(14 + 12 * acak(f.i, 14))}"/>`;
+      continue;
+    }
+    if (LUKIS_PULAU && PETA.tepiPulauLukisan) { // sisi pulau = lukisan tebing cat air (pengguna, 8 Des 2026): tekstur mengikuti panjang sisi, dipotong ke bidangnya
+      const L = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1]) || 1, ux = (f.b[0] - f.a[0]) / L, uy = (f.b[1] - f.a[1]) / L;
+      const vx = (f.ba[0] - f.a[0]) / 170, vy = (f.ba[1] - f.a[1]) / 170, geser = (f.i * 137) % LUKIS_PULAU.w, id = `cpl${idLukis++}`;
+      let isiF = "";
+      for (let k = -geser; k < L; k += LUKIS_PULAU.w)
+        isiF += `<use href="#tpl" transform="matrix(${f1(ux * 100) / 100} ${f1(uy * 100) / 100} ${f1(vx * 1000) / 1000} ${f1(vy * 1000) / 1000} ${f1(f.a[0] + ux * k)} ${f1(f.a[1] + uy * k)})"/>`;
+      tebing += `<clipPath id="${id}"><path d="${dd([f.a, f.b, f.bb, f.ba])}"/></clipPath><g clip-path="url(#${id})">${isiF}<path d="${dd([f.a, f.b, f.bb, f.ba])}" fill="url(#gKakiPulau)"/></g>`;
+      if (f.terang < 0) tebing += `<path d="${dd([f.a, f.b, f.bb, f.ba])}" fill="#1E1A16" opacity="${f1(-f.terang * 0.25)}"/>`;
       continue;
     }
     tebing += `<path d="${dd([f.a, f.b, f.bb, f.ba])}" fill="url(#gTebing)" stroke="url(#gTebing)" stroke-width="1.2"/>`;
@@ -1327,15 +1343,38 @@ for (const a of ARAH) {
       const [, b, hb] = o.id.match(/^bk(\d)_(\d+)_/), acak = Math.abs(Math.sin(o.x * 12.9898 + o.y * 78.233) * 43758.5453) % 1;
       if (b !== "1") {
         const idp = acak < 0.8 ? ids.pohon[Math.floor(acak * 1000) % ids.pohon.length] : ids.kelapa[Math.floor(acak * 1000) % ids.kelapa.length];
+        const idxPotong = isi.length - 1; let adaPohon = false;
         const pasang = (id2, x2, y2, urut) => {
           for (const idc of [id2, ids.semak[Math.floor(acak * 100) % ids.semak.length]]) // terlalu menutupi jalan → semak
-            if (!menutupiJalur({ id: idc }, x2, y2, sk)) { isi.push([Y + urut, `<use href="#${idc}" transform="translate(${f1(x2)} ${f1(y2)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]); return; }
+            if (!menutupiJalur({ id: idc }, x2, y2, sk)) { isi.push([Y + urut, `<use href="#${idc}" transform="translate(${f1(x2)} ${f1(y2)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]); adaPohon = true; return; }
         };
         const h0 = Number(hb) - (b === "2" ? 7 : 3);
         // pohon kedua di tengah lereng (hutan rapat di muka lereng), lalu pohon di puncak potongan
         if (b === "0" && h0 > 28) pasang(ids.pohon[Math.floor(acak * 7919) % ids.pohon.length], X - (acak - 0.5) * 10 * sk, Y - h0 * 0.5 * sk * kt, 0.005);
         pasang(idp, X + (acak - 0.5) * 8 * sk, Y - h0 * sk * kt, 0.01);
+        if (b === "0" && !adaPohon) isi.splice(idxPotong, 1); // lereng hutan tanpa pohon (pohonnya menutupi jalan/warung) = bidang hijau polos → tidak digambar
       }
+    }
+  }
+  // tebing turun (Karang Bokor): dari bibir dataran (garis pantai) menggantung ke laut, hanya sisi yang menghadap kamera;
+  // diurutkan bersama objek lain menurut bibir atasnya sehingga gazebo/pohon di dataran tetap di atas tebing
+  for (const tt of PETA.tebingTurun || []) {
+    const g = densify(pts(tt.garis), 6), Dh = tt.tinggi * kt;
+    let jalan = 0; // panjang layar kumulatif: tekstur bersambung antar-potongan (tanpa garis-garis tegak)
+    for (let i = 1; i < g.length; i++) {
+      const a = g[i - 1], b = g[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l; // garis pantai berarah dengan laut di kanan → normal ke laut
+      const A = P(a[0], a[1]), Bq = P(b[0], b[1]), N = P(mx + nx * 10, my + ny * 10), M0 = P(mx, my);
+      const sy = (N[1] - M0[1]) / (Math.hypot(N[0] - M0[0], N[1] - M0[1]) || 1);
+      if (sy <= -0.05) continue; // muka membelakangi kamera (tertutup dataran)
+      const quad = [A, Bq, [Bq[0], Bq[1] + Dh], [A[0], A[1] + Dh]];
+      const d = quad.map(([x, y], k) => `${k ? "L" : "M"}${f1(x)} ${f1(y)}`).join("") + "Z";
+      const L2 = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]) || 1, ux = (Bq[0] - A[0]) / L2, uy = (Bq[1] - A[1]) / L2, geser = jalan % LUKIS_PULAU.w, id = `ctt${i}_${Math.round(A[0])}_${Math.round(A[1])}`;
+      jalan += L2;
+      let isiF = "";
+      for (let k = -geser; k < L2; k += LUKIS_PULAU.w) isiF += `<use href="#tpl" transform="matrix(${f1(ux * 100) / 100} ${f1(uy * 100) / 100} 0 ${f1((Dh / 170) * 1000) / 1000} ${f1(A[0] + ux * k)} ${f1(A[1] + uy * k)})"/>`;
+      const gelap = Math.max(0, 0.35 - sy * 0.35);
+      isi.push([Math.max(A[1], Bq[1]) + 0.5, `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${isiF}<path d="${d}" fill="url(#gKakiPulau)"/><path d="${d}" fill="#1E1A16" opacity="${f1(gelap)}"/></g><path d="M${f1(A[0])} ${f1(A[1])}L${f1(Bq[0])} ${f1(Bq[1])}" stroke="#5E9A45" stroke-width="2.4" stroke-linecap="round"/>`]);
     }
   }
   // bangunan diekstrusi dari jejak asli
@@ -1350,7 +1389,7 @@ for (const a of ARAH) {
   const inti = semuaArah[kunci].inti;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <!-- Dibuat oleh tools/gen-ilustrasi.mjs (isometrik), jangan edit manual. Arah pandang ${a}°, sudut kamera ${pilihMiring.id}. -->
-<defs>${defs.join("\n")}${ISO.defsIso()}${defsAwan}${pulau ? `<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath>` : ""}</defs>
+<defs>${defs.join("\n")}${ISO.defsIso()}${defsAwan}${LUKIS_PULAU ? LUKIS_PULAU.defs : ""}${pulau ? `<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath>` : ""}</defs>
 ${pulau ? lapisPulau(P).belakang : `<rect width="${w}" height="${h}" fill="#3F86C4"/>`}
 ${pulau ? lapisPulau(P).tepi : ""}
 <g transform="matrix(${m.join(" ")})"${pulau ? ` clip-path="url(#cPulau)"` : ""}>${dasar}</g>

@@ -186,6 +186,9 @@ T = GEO["tebingTepi"]
 i0 = next(i for i, q in enumerate(LAUT) if q[1] >= T["dari"])
 i1 = max(i for i, q in enumerate(LAUT) if q[0] <= T["sampaiLintang"])
 rim = geser(LAUT[i0:i1 + 1], T["masuk"])
+# di bibir tebing tidak ada pantai berpasir: tepi dalam pasir = garis pantai + 1 m di sepanjang tebing
+for i in range(i0, i1 + 1): DALAM[i] = geser(LAUT, 1)[i]
+SPIT_LAUT, SPIT_DALAM = LAUT[:2], DALAM[:2]
 DINDING, sisa = [], 0.0
 for a, b in zip(rim, rim[1:]):
     d = jarak(a, b); t_ = sisa
@@ -210,7 +213,9 @@ data = {
     "jalurTerlihat": True,  # pohon yang menutupi jalur pintu masuk → ujung tanjung disingkirkan per arah pandang (agar mudah dibaca)
     "lautPulau": 230,
     "karangBokor": {"lokasi": BOKOR, "lebar": GEO["bokor"]["lebar"], "tinggi": GEO["bokor"]["tinggi"]},
-    "dindingTebing": DINDING, "warnaTebing": "karang", "tinggiDinding": 0.75,
+    # tebing TURUN dari bibir dataran ujung tanjung ke laut (pengguna, 8 Des 2026: tempat wisata ada DI ATAS tebing):
+    # muka tebing bertekstur lukisan tebing cat air, menggantung dari garis pantai ke bawah seperti sisi pulau
+    "tebingTurun": [{"garis": LAUT[i0:i1 + 1], "tinggi": T.get("tinggiTurun", 48)}],
     "dilarangBerenang": True,  # pantai berkarang, ombak besar: tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
@@ -231,7 +236,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Karang Bokor. ", en: "Hello, I found {{nama}} on the Karang Bokor Beach map. " }},
     }}),
     // tile di proyek Pages tile ketiga (repo digitaldesasawarna/sawarna-tiles-3): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb2" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb3" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Karang Bokor", teks_en: "Karang Bokor", lokasi: [-6.98025, 106.27965], tipe: "alam", zoomMin: 16.75 }},
       {{ teks: "Tanjung Karang Bokor", teks_en: "Karang Bokor headland", lokasi: [-6.9768, 106.2812], tipe: "alam", zoomMin: 16.5 }},
