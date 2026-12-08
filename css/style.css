@@ -401,6 +401,12 @@ body[data-mode="besar"] .lembar.unduh { bottom: calc(var(--tinggi-dw) + 12px); }
 .rt-peringatan summary { cursor: pointer; font-weight: 700; color: var(--sw-tinta); min-height: 32px; display: flex; align-items: center; }
 .rt-peringatan ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--sw-abu-700); }
 .rt-sumber { margin-top: 16px; font-size: 12px; color: var(--sw-abu-500); }
+/* tips wisatawan mancanegara (asal: bandara) */
+.rt-asing { background: var(--sw-biru-50); border-radius: 14px; padding: 12px 14px; }
+.rt-asing ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--sw-abu-700); }
+.rt-tautan { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.rt-tautan .tombol { flex: 1 1 160px; justify-content: center; background: #fff; }
+.rt-tautan .ikon { width: 14px; height: 14px; opacity: .8; }
 @media (min-width: 768px) and (min-height: 560px) { .lembar.rute { width: 420px; } }
 
 /* ---------- Pin ---------- */

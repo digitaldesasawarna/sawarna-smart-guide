@@ -38,6 +38,37 @@ window.RUTE = {
       ],
     },
     {
+      // wisatawan mancanegara (pengguna, 9 Des 2026): titik awal bandara; sewa mobil tanpa kisaran harga (di luar lingkup peta)
+      id: "bandara-cgk", nama: "Bandara Soekarno–Hatta", nama_en: "Soekarno–Hatta Airport (CGK)", mancanegara: true,
+      catatan: "Untuk wisatawan mancanegara yang tiba di Bandara Soekarno–Hatta (CGK). Ojek online (Grab/Gojek) umumnya tidak tersedia di Sawarna: atur juga kendaraan untuk pulang sejak awal.",
+      catatan_en: "For international visitors arriving at Soekarno–Hatta Airport (CGK). Ride-hailing apps (Grab/Gojek) are generally not available in Sawarna, so arrange your return transport in advance too.",
+      pribadi: {
+        judul: "Sewa mobil + sopir", judul_en: "Car with driver",
+        rute: "Paling mudah: sewa mobil beserta sopir dari bandara (pesan lewat agen perjalanan atau penginapan). Rute: Tol Jakarta–Merak arah Serang → Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna.",
+        rute_en: "Easiest option: hire a car with a driver from the airport (book through a travel agent or your accommodation). Route: Jakarta–Merak toll road towards Serang → Serang–Panimbang toll road, exit at Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna.",
+        waktu: "±5–6 jam · akhir pekan/libur panjang bisa 7 jam", waktu_en: "About 5–6 hours · up to 7 hours on weekends/long holidays",
+      },
+      umum: [
+        {
+          judul: "Kereta bandara + KRL + DAMRI", judul_en: "Airport train + commuter train + DAMRI",
+          langkah: [
+            ["Berangkat pagi. Kereta Bandara dari Bandara Soekarno–Hatta ke Stasiun Duri.", "Leave early in the morning. Airport train from Soekarno–Hatta Airport to Duri Station."],
+            ["KRL dari Duri ke Tanah Abang, lalu ganti KRL tujuan Rangkasbitung.", "Commuter train (KRL) from Duri to Tanah Abang, then change to the KRL bound for Rangkasbitung."],
+            ["Bus/Elf DAMRI KSPN dari luar Stasiun Rangkasbitung ke Bayah/Sawarna · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000.", "DAMRI KSPN bus/minibus from outside Rangkasbitung Station to Bayah/Sawarna · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000."],
+            ["Bila turun di Bayah: ojek atau angkot/Elf arah Cisolok ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "If you get off in Bayah: motorbike taxi (ojek) or minibus towards Cisolok to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+          ],
+        },
+        {
+          judul: "Taksi ke Terminal Kalideres + bus ke Bayah", judul_en: "Taxi to Kalideres Terminal + bus to Bayah",
+          langkah: [
+            ["Taksi dari bandara ke Terminal Kalideres (Jakarta Barat).", "Taxi from the airport to Kalideres Terminal (West Jakarta)."],
+            ["Bus PO Rudi (Rudi Jaya Kusumah) dari Terminal Kalideres ke Bayah · berangkat pagi–sore · 5–6 jam · Rp100.000–120.000.", "PO Rudi (Rudi Jaya Kusumah) bus from Kalideres Terminal to Bayah · departs morning–afternoon · 5–6 hours · IDR 100,000–120,000."],
+            ["Dari Bayah: ojek atau angkot/Elf ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "From Bayah: ojek or minibus to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+          ],
+        },
+      ],
+    },
+    {
       id: "rangkasbitung", nama: "Rangkasbitung", nama_en: "Rangkasbitung",
       pribadi: {
         rute: "Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna.",
@@ -108,6 +139,29 @@ window.RUTE = {
       ],
     },
   ],
+
+  // ---------------------------------------------------------------- tips wisatawan mancanegara (pengguna, 9 Des 2026)
+  // tampil di panel "Cara ke Sawarna" bila berangkat dari Bandara Soekarno–Hatta; pemandu & homestay = visitsawarna.com
+  mancanegara: {
+    tips: [
+      ["Bawa uang tunai Rupiah: tiket, parkir, warung, dan ojek umumnya dibayar tunai. ATM terdekat ada di Indomaret Sawarna (dekat Pintu Masuk Ciantir 1); sebaiknya tukar uang sebelum berangkat.",
+       "Bring Indonesian rupiah in cash: tickets, parking, food stalls and ojeks are usually paid in cash. The nearest ATM is at Indomaret Sawarna (near Ciantir Entrance 1); change money before you travel."],
+      ["Tarif tiket wisata untuk wisatawan mancanegara belum dipastikan; tanyakan langsung di loket tiap pantai.",
+       "Entrance fees for international visitors have not been confirmed yet; please ask at each beach's ticket booth."],
+      ["Ojek online (Grab/Gojek) umumnya tidak tersedia di Sawarna. Di desa ada ojek wisata lokal; atur kendaraan pulang sejak awal.",
+       "Ride-hailing apps (Grab/Gojek) are generally not available in Sawarna. Local tourist ojeks operate in the village; arrange your return transport in advance."],
+      ["Sinyal di pantai sering hilang: beli kartu SIM lokal di bandara dan unduh peta offline (tombol unduh di kiri atas peta) sebelum berangkat.",
+       "Phone signal at the beaches often drops: buy a local SIM card at the airport and download the offline map (download button at the top left of the map) before you leave."],
+      ["Menyewa motor memerlukan SIM internasional (IDP). Jalan menuju Sawarna berkelok dan menanjak.",
+       "Renting a motorbike requires an International Driving Permit (IDP). The roads to Sawarna are winding and steep."],
+      ["Hanya sedikit warga yang berbahasa Inggris; pemandu lokal bisa membantu. Pantai selatan berombak besar: patuhi bendera merah dan larangan berenang. Nomor darurat: 112.",
+       "Few residents speak English; a local guide can help. The south coast has big waves: obey red flags and no-swimming signs. Emergency number: 112."],
+    ],
+    tautan: [
+      { label: "Cari pemandu lokal", label_en: "Find a local guide", url: "https://visitsawarna.com/pemandu" },
+      { label: "Cari homestay", label_en: "Find a homestay", url: "https://visitsawarna.com/homestay" },
+    ],
+  },
 
   // ---------------------------------------------------------------- hal penting di perjalanan
   peringatan: [
