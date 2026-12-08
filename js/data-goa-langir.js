@@ -11,11 +11,11 @@
       id: "goa-langir", judul: "Pantai Goa Langir", judul_en: "Goa Langir Beach",
       pusat: [-6.975488, 106.292778],
       arahAwal: 0, // menghadap utara: pantai di depan, bukit tebing di belakang (seperti Google Earth; pengguna, 8 Des 2026)
-      sorot: [-6.975533, 106.29264], sorotZoom: 18.5, // animasi pembuka: ke area parkir (pintu masuk pantai)
+      sorot: [-6.974053, 106.296934], sorotZoom: 19, // animasi pembuka: ke gapura pintu masuk (pengguna, 8 Des 2026)
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Pantai Goa Langir. ", en: "Hello, I found {nama} on the Goa Langir Beach map. " },
     }),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: { tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{arah}/{z}/{x}/{y}.webp?v=gl6" }, // awalan: js/tile-dasar.js
+    ilustrasi: { tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{arah}/{z}/{x}/{y}.webp?v=gl7" }, // awalan: js/tile-dasar.js
     label: [
       { teks: "Goa Langir", teks_en: "Goa Langir cave", lokasi: [-6.97562, 106.29046], tipe: "alam", zoomMin: 17 },
       { teks: "Pantai Goa Langir", teks_en: "Goa Langir Beach", lokasi: [-6.9764, 106.2935], tipe: "alam", zoomMin: 16.5 },

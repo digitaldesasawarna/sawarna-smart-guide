@@ -237,19 +237,11 @@ export function bukitHutan(id, w, h, varian = 0, batu = 0, nada = 0) {
     for (let i = 0; i <= 5; i++) if (acak() < 0.5) s += `<circle cx="${f(L + (w * i) / 5 + (acak() - 0.5) * 3)}" cy="${f(-atas + 1)}" r="${f(2 + acak() * 2.2)}" fill="${hijau[(i + varian) % 4]}"/>`;
     if (batu === 1) return `<g id="${id}">${s}</g>`;
   } else {
-    s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 5)}Q0 ${f(-h - 3)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="${["#2F5A24", "#1F3F18", "#3A6E2C"][nada]}"/>`;
-    s += `<path d="M${f(R * 0.4)} 0L${f(R * 0.4)} ${f(-h + 3)}Q${f(R * 0.75)} ${f(-h + 1)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="#244A1C" opacity=".3"/>`;
-    const nMuka = Math.max(3, Math.round(h / 5));
-    for (let i = 0; i < nMuka; i++) {
-      const y = -6 - acak() * (h - 12), x = L + 4 + acak() * (w - 8), r = 3.5 + acak() * 3;
-      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[Math.floor(acak() * 3)]}" opacity="${f(0.55 + 0.4 * (-y / h))}"/>`;
-    }
-  }
-  // tajuk atas (kanopi), sorot terang di kiri atas
-  for (let i = 0; i < 4; i++) {
-    const x = L + 3 + (i + acak() * 0.6) * ((w - 6) / 3.6), r = 5 + acak() * 3, y = -h + 3 + acak() * 4;
-    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[(i + varian) % 4]}"/>`;
-    s += `<circle cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.35)}" r="${f(r * 0.45)}" fill="${sorot}" opacity=".7"/>`;
+    // lereng berhutan polos (pohonnya = gambar pohon biasa yang ditaruh generator di puncak tiap potongan)
+    s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}L${f(R)} 0Z" fill="${["#3F6E2E", "#2C5022", "#4B7E36"][nada]}"/>`;
+    s += `<path d="M${f(L + 1)} ${f(-h + 3)}Q0 ${f(-h - 1)} ${f(R - 1)} ${f(-h + 3)}" stroke="${["#5A8F42", "#3F6A30", "#6A9F4C"][nada]}" stroke-width="2" fill="none"/>`;
+    for (let i = 0; i < Math.max(2, Math.round(h / 12)); i++)
+      s += `<path d="M${f(L + 3 + acak() * (w - 6))} ${f(-6 - acak() * (h - 12))}q${f(2 + acak() * 3)} 1 ${f(5 + acak() * 4)} 0" stroke="#24411B" stroke-width="1" fill="none" opacity=".35"/>`;
   }
   return `<g id="${id}">${s}</g>`;
 }

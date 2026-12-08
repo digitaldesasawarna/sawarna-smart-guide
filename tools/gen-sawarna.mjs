@@ -146,23 +146,32 @@ for (const s of sungai) {
 }
 for (const s of anakSungai) L.push(`<path d="${smooth(s)}" stroke="#5FA3A5" stroke-width="20" fill="none" stroke-linecap="round" clip-path="url(#cDarat)"/>`);
 // jalan
-for (const j of [...jalan].sort((a, b) => (a.kelas === "tertiary") - (b.kelas === "tertiary"))) {
-  const lb = j.kelas === "tertiary" ? 44 : j.kelas === "unclassified" ? 30 : 22;
+// jalan desa tipis; jalan utama Sawarna–Bayah (tertiary) dipertegas (pengguna, 8 Des 2026): bayangan, tepi gelap tebal,
+// badan aspal terang, garis tengah kuning putus-putus — terbaca jelas dari zoom terjauh
+const utama = jalan.filter((j) => j.kelas === "tertiary"), lain = jalan.filter((j) => j.kelas !== "tertiary");
+for (const j of lain) {
+  const lb = j.kelas === "unclassified" ? 30 : 22;
   L.push(`<path d="${smooth(j.garis)}" stroke="#FFFFFF" stroke-width="${lb}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
   L.push(`<path d="${smooth(j.garis)}" stroke="#C7CCD1" stroke-width="${lb - 10}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
 }
+const garisUtama = (lebar, warna, ekstra = "") => utama.map((j) => `<path d="${smooth(j.garis)}" stroke="${warna}" stroke-width="${lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"${ekstra}/>`).join("");
+L.push(`<g opacity=".28" transform="translate(6 10)">${garisUtama(104, "#152638")}</g>`);
+L.push(garisUtama(96, "#34424F"));
+L.push(garisUtama(80, "#FFFFFF"));
+L.push(garisUtama(70, "#8E99A4"));
+L.push(garisUtama(6, "#F6C343", ` stroke-dasharray="30 30"`));
 
 // ---------------------------------------------------------------- objek berdiri (unit peta, digambar tegak di layar)
 const SK = 3.2; // pembesar objek agar terbaca dari jauh
 const objek = [];
 const tambah = (p, id, s) => objek.push({ x: p[0], y: p[1], id, s });
-const dekatJalan = (p, m) => jalan.some((j) => distLine(p, j.garis) < m);
+const dekatJalan = (p, m) => jalan.some((j) => distLine(p, j.garis) < m + (j.kelas === "tertiary" ? 30 : 0)); // jalan utama lebih lega
 const dekatSungai = (p, m) => sungai.some((s) => distLine(p, s) < m);
 // desa: sel 80 unit berisi bangunan OSM atau kelas permukiman → satu rumah kecil
 const sel = 85, isiDesa = new Map();
 for (const [la, ln] of DATA.bangunan) { const [x, y] = P([la, ln]); isiDesa.set(`${Math.floor(x / sel)},${Math.floor(y / sel)}`, [x, y]); }
 for (let j = 0; j < TP.h; j++) for (let i = 0; i < TP.w; i++) if (TP.g[j * TP.w + i] === 3) { const x = (i + 0.5) * TP.sel, y = (j + 0.5) * TP.sel, k = `${Math.floor(x / sel)},${Math.floor(y / sel)}`; if (!isiDesa.has(k) && kepadatan([x, y], 3) > 0.25) isiDesa.set(k, [x, y]); }
-const rumahDesa = [...isiDesa.values()].filter((p) => diPulau(p) && diDarat(p) && !dekatSungai(p, 50) && distLine(p, pantai) > 70);
+const rumahDesa = [...isiDesa.values()].filter((p) => diPulau(p) && diDarat(p) && !dekatSungai(p, 50) && !dekatJalan(p, 14) && distLine(p, pantai) > 70);
 for (const p of rumahDesa) tambah([p[0] + rr(-15, 15), p[1] + rr(-15, 15)], pick(ids.rumah), rr(1.9, 2.3));
 const terpakai = (p, r) => rumahDesa.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < r);
 // hutan & kebun
@@ -191,7 +200,17 @@ const t = ISO.matriks(ARAH, W, H, ISO.ISO_K);
 const Pr = ISO.proyektor(t.m);
 const air = pulau.map((q, i) => { const r = pulau[(i + 1) % pulau.length], m = [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; return !diDarat(m) || dekatSungai(m, 40); });
 const lapis = lapisPulau(pulau, Pr, { D: KEDALAMAN, air, skala: SKALA_PULAU });
-const isi = objek.filter((o) => diPulau([o.x, o.y])).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
+// jalan utama harus terbaca (pengguna, 8 Des 2026): objek yang gambarnya (tegak di layar, ±40 unit × skala) menutupi
+// jalan utama di layar disingkirkan. Titik jalan diproyeksikan, dikelompokkan per sel 40 px agar cepat.
+const SELJ = 40, selJalan = new Map();
+for (const j of utama) for (const q of densify(j.garis, 10)) { const [X, Y] = Pr(q[0], q[1]), k = `${Math.floor(X / SELJ)},${Math.floor(Y / SELJ)}`; (selJalan.get(k) || selJalan.set(k, []).get(k)).push([X, Y]); }
+const tutupJalan = (X, Y, sk) => {
+  const lb = 22 * sk, tg = 44 * sk, xa = X - lb, xb = X + lb, ya = Y - tg, yb = Y + 50; // kotak gambar + setengah lebar jalan
+  for (let cx = Math.floor(xa / SELJ); cx <= Math.floor(xb / SELJ); cx++) for (let cy = Math.floor(ya / SELJ); cy <= Math.floor(yb / SELJ); cy++)
+    for (const [x, y] of selJalan.get(`${cx},${cy}`) || []) if (x > xa && x < xb && y > ya && y < yb) return true;
+  return false;
+};
+const isi = objek.filter((o) => diPulau([o.x, o.y]) && !tutupJalan(...Pr(o.x, o.y), o.s * 0.85)).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}">
 <!-- Dibuat oleh tools/gen-sawarna.mjs, jangan edit manual. Peta besar Sawarna, arah 225°. -->
 <defs>${defs.join("\n")}<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath></defs>

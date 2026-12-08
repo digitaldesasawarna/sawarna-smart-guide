@@ -12,7 +12,7 @@
   const params = new URLSearchParams(location.search);
   const kurangiGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const VERSI_FOTO = "3"; // naikkan setiap foto wisata (assets/foto/wisata) diganti
-  const VERSI = "sw8"; // naikkan setiap tile peta besar dirender ulang
+  const VERSI = "sw9"; // naikkan setiap tile peta besar dirender ulang
 
   // ---------------------------------------------------------------- CRS isometrik peta besar (satu tampilan)
   const [A, B, C, D, E, F] = IS.m, det = A * D - C * B;

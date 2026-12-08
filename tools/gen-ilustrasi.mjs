@@ -705,7 +705,8 @@ for (const { p: pk, sudut } of daftarParkir) for (const lx of [-24, -12, 0, 12, 
   }
   if (rk) tambah(ke(rk.c, pintu, 0.55), "motor"); // Pintu 1 khusus motor: tidak ada mobil di jalan masuknya
   const [a, b] = jalurD;
-  tambah([pintu[0] + (b[0] - a[0]) * 1.4 + 12, pintu[1] + (b[1] - a[1]) * 1.4], "papan");
+  // papan info di awal jalur (Ciantir); peta bergapura sendiri (Goa Langir) tanpa papan ini (pengguna, 8 Des 2026)
+  if (!(PETA.bangunanKhusus || []).some((u) => u.jenis === "gapuraGL")) tambah([pintu[0] + (b[0] - a[0]) * 1.4 + 12, pintu[1] + (b[1] - a[1]) * 1.4], "papan");
   // Pintu Masuk Ciantir 2 (mobil & motor): papan informasi di tepi jalan
   const t2 = PETA.titik.find((t) => t.id === "pintu-masuk-2");
   if (t2) { const q = P([t2.lat, t2.lng]); tambah([q[0] + 12, q[1] + 4], "papan"); }
@@ -1320,6 +1321,22 @@ for (const a of ARAH) {
     if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "goalangir" ? [46, 60] : /^tbg/.test(o.id) ? [50, 120] : o.id === "karangbokor" ? [60, 70] : /^dtb/.test(o.id) ? [20, 50] : o.id === "gigihiu" ? [30, 50] : [12, 22];
       objekPenting.push([Math.round(X - b2[0] * sk), Math.round(Y - b2[1] * sk * kt), Math.round(X + b2[0] * sk), Math.round(Y + 2)]); }
     isi.push([Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]);
+    // pohon di atas bukit tebing = gambar pohon biasa (pengguna, 8 Des 2026), berdiri di puncak potongan lereng;
+    // potongan dinding batu polos (baris bawah) tanpa pohon. Pohon yang menutupi jalan/warung tetap disingkirkan.
+    if (o.bukit) {
+      const [, b, hb] = o.id.match(/^bk(\d)_(\d+)_/), acak = Math.abs(Math.sin(o.x * 12.9898 + o.y * 78.233) * 43758.5453) % 1;
+      if (b !== "1") {
+        const idp = acak < 0.8 ? ids.pohon[Math.floor(acak * 1000) % ids.pohon.length] : ids.kelapa[Math.floor(acak * 1000) % ids.kelapa.length];
+        const pasang = (id2, x2, y2, urut) => {
+          for (const idc of [id2, ids.semak[Math.floor(acak * 100) % ids.semak.length]]) // terlalu menutupi jalan → semak
+            if (!menutupiJalur({ id: idc }, x2, y2, sk)) { isi.push([Y + urut, `<use href="#${idc}" transform="translate(${f1(x2)} ${f1(y2)}) scale(${r2(sk)}${kt === 1 ? "" : ` ${r2(sk * kt)}`})"/>`]); return; }
+        };
+        const h0 = Number(hb) - (b === "2" ? 7 : 3);
+        // pohon kedua di tengah lereng (hutan rapat di muka lereng), lalu pohon di puncak potongan
+        if (b === "0" && h0 > 28) pasang(ids.pohon[Math.floor(acak * 7919) % ids.pohon.length], X - (acak - 0.5) * 10 * sk, Y - h0 * 0.5 * sk * kt, 0.005);
+        pasang(idp, X + (acak - 0.5) * 8 * sk, Y - h0 * sk * kt, 0.01);
+      }
+    }
   }
   // bangunan diekstrusi dari jejak asli
   // rumah biasa (1–2 lantai, beratap seng) = gambar rumah dari pengguna; bangunan khusus & usaha tetap diekstrusi
