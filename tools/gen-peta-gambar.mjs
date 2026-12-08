@@ -82,7 +82,8 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .judul img{height:140px}
 .judul h1{font-size:96px;font-weight:800;letter-spacing:-.01em;line-height:1.02;color:#244A7A}
 .judul p{font-size:40px;font-weight:600;color:#4A5D72;margin-top:8px}
-.judul .kanan{margin-left:auto;display:flex;align-items:center;gap:40px}
+.judul .kanan{margin-left:auto;display:flex;align-items:center;gap:48px;width:auto;flex:none}
+.judul .skala{white-space:nowrap}
 .pin{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;color:#fff;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
 .pin-kw{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(15,30,50,.35)}
 .pin-kw svg{width:32px;height:32px;stroke-width:2.2}
@@ -90,7 +91,12 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .pin-ikon{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid #fff;background:#6B7A8F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,30,50,.3)}
 .pin-ikon svg{width:22px;height:22px;stroke-width:2.2}
 .zona-label{position:absolute;transform:translate(-50%,-50%);font-size:30px;font-weight:800;letter-spacing:.06em;color:#fff;padding:8px 22px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 16px rgba(15,30,50,.3);white-space:nowrap}
-.kompas{width:170px;height:170px;border-radius:50%;background:#F4F8FC;flex:none}
+.kompas{position:absolute;left:46px;top:46px;width:330px;height:330px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 26px rgba(20,40,70,.22);z-index:1}
+.logo-kkn{display:flex;align-items:center;gap:22px}
+.logo-kkn img{height:150px}
+.logo-kkn div{display:flex;flex-direction:column;line-height:1.05}
+.logo-kkn b{font-size:52px;font-weight:800;color:#1F5A3A;letter-spacing:.01em;white-space:nowrap}
+.logo-kkn span{font-size:38px;font-weight:700;color:#244A7A;letter-spacing:.08em;margin-top:8px;white-space:nowrap}
 .skala{font-size:28px;font-weight:700;color:#33475B}
 .skala .bar{height:18px;border:5px solid #1C2B3A;border-top:0;margin:10px 0 6px}
 .skala .ang{display:flex;justify-content:space-between;font-size:28px}
@@ -124,11 +130,29 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .qr .tgl{margin-top:auto;font-size:21px;font-weight:600;color:#6B7A8F}
 .kredit{position:absolute;left:44px;bottom:8px;font-size:19px;color:#7A8796}
 `;
-function kompas(sudut, b) {
-  return `<div class="kompas"><svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="44" fill="none" stroke="#244A7A" stroke-opacity=".25" stroke-width="1.5"/>
-  <g transform="rotate(${sudut.toFixed(1)} 50 50)"><path d="M50 12l7 38H43z" fill="#C94545"/><path d="M50 88l7-38H43z" fill="#244A7A" fill-opacity=".45"/>
-  <text x="50" y="9" text-anchor="middle" font-size="13" font-weight="800" fill="#C94545" transform="rotate(${(-sudut).toFixed(1)} 50 5)">${KATA[b].utara}</text></g></svg></div>`;
+// mata angin mengambang di pojok kiri atas bingkai peta (di atas langit/laut, tidak menutupi daratan; pengguna 8 Des 2026):
+// lingkar derajat bergaris tiap 5°, angka tiap 45°, huruf arah utama & antara; seluruh piringan diputar sesuai arah utara.
+function kompas(sudut, b, bawah = false) {
+  const HURUF = { id: ["U", "TL", "T", "TG", "S", "BD", "B", "BL"], en: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }[b];
+  const titik = (deg, r) => { const t = ((deg + sudut) * Math.PI) / 180; return [100 + r * Math.sin(t), 100 - r * Math.cos(t)]; };
+  let s = `<circle cx="100" cy="100" r="95" fill="none" stroke="#244A7A" stroke-width="1.6"/><circle cx="100" cy="100" r="70" fill="none" stroke="#244A7A" stroke-opacity=".25" stroke-width="1"/>`;
+  for (let d = 0; d < 360; d += 5) { const [x1, y1] = titik(d, 95), [x2, y2] = titik(d, d % 45 === 0 ? 86 : d % 15 === 0 ? 89 : 91.5);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#244A7A" stroke-width="${d % 45 === 0 ? 2 : 1}"/>`; }
+  for (let d = 0; d < 360; d += 15) { const [x, y] = titik(d, 78.5); s += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="${d % 45 ? 6.5 : 8.5}" font-weight="${d % 45 ? 600 : 800}" fill="${d % 45 ? "#7A8796" : "#33475B"}">${d}°</text>`; }
+  // mawar angin: 4 jarum utama + 4 jarum antara, utara merah
+  const jarum = (deg, pj, lb, warna) => { const [ux, uy] = titik(deg, pj), [kx, ky] = titik(deg + 90, lb), [lx, ly] = titik(deg - 90, lb);
+    return `<path d="M${ux.toFixed(1)} ${uy.toFixed(1)}L${kx.toFixed(1)} ${ky.toFixed(1)}L100 100Z" fill="${warna}"/><path d="M${ux.toFixed(1)} ${uy.toFixed(1)}L${lx.toFixed(1)} ${ly.toFixed(1)}L100 100Z" fill="${warna}" fill-opacity=".7"/>`; };
+  for (const d of [45, 135, 225, 315]) s += jarum(d, 30, 5, "#8FA3B8");
+  for (const d of [90, 180, 270]) s += jarum(d, 46, 8, "#244A7A");
+  s += jarum(0, 46, 8, "#C94545") + `<circle cx="100" cy="100" r="5" fill="#fff" stroke="#244A7A" stroke-width="1.5"/>`;
+  // huruf arah: di luar lingkar tidak muat → di dalam, di antara angka derajat dan mawar angin
+  HURUF.forEach((h, i) => { const [x, y] = titik(i * 45, i % 2 ? 44 : 58);
+    s += `<text x="${x.toFixed(1)}" y="${(y + (i % 2 ? 3 : 5)).toFixed(1)}" text-anchor="middle" font-size="${i % 2 ? 8.5 : 14}" font-weight="800" fill="${i === 0 ? "#C94545" : "#1C2B3A"}">${h}</text>`; });
+  return `<div class="kompas"${bawah ? ` style="top:auto;bottom:46px"` : ""}><svg viewBox="0 0 200 200" width="330" height="330">${s}</svg></div>`;
 }
+// logo Universitas Bhayangkara & KKN Kelompok 42 + "KKN UBHARA 2026 / DESA SAWARNA" di pita judul (pengguna, 8 Des 2026)
+const LOGO_KKN = ["brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+const logoKkn = () => `<div class="logo-kkn">${LOGO_KKN.map((f) => `<img src="${url(f)}" alt="">`).join("")}<div><b>KKN UBHARA 2026</b><span>DESA SAWARNA</span></div></div>`;
 function skala(pxPerM, meter, b) {
   const w = meter * pxPerM;
   return `<div class="skala">${KATA[b].kSkala}<div class="bar" style="width:${w.toFixed(0)}px"></div><div class="ang" style="width:${w.toFixed(0)}px"><span>0</span><span>${meter >= 1000 ? meter / 1000 + " km" : meter + " m"}</span></div></div>`;
@@ -245,7 +269,7 @@ const LEGON_PARI = PETA_LEGON_PARI && ISO_LEGON_PARI && { PETA: PETA_LEGON_PARI,
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-penjaga-pantai"]] },
   ] };
 
-const GOA_LANGIR = PETA_GOA_LANGIR && ISO_GOA_LANGIR && { PETA: PETA_GOA_LANGIR, ISO: ISO_GOA_LANGIR, svg: "assets/ilustrasi/peta-goa-langir-0.svg", arah: "0", judul: "judulGoaLangir", pusatKompas: [-6.9752, 106.2935],
+const GOA_LANGIR = PETA_GOA_LANGIR && ISO_GOA_LANGIR && { PETA: PETA_GOA_LANGIR, ISO: ISO_GOA_LANGIR, svg: "assets/ilustrasi/peta-goa-langir-0.svg", arah: "0", judul: "judulGoaLangir", pusatKompas: [-6.9752, 106.2935], kompasBawah: true, // pojok kiri atas = hutan; kiri bawah = awan
   kelompok: (zU) => [
     { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
       ["gerbang-goa-langir", ["Gerbang dari jalan raya · ±940 m ke goa", "Gate from the main road · about 940 m to the cave"]],
@@ -342,8 +366,8 @@ function petaDetail(b, K) {
   <p class="catatan"><span class="ikon2"><span style="background:#6B7A8F">${ikon("toilet")}</span><span style="background:#7A7F22">${ikon("masjid")}</span></span><span>${KATA[b].catatanWarung}</span></p></div>`; // berlaku untuk semua peta detail
   return { judul: KATA[b][K.judul], html: `
   <div class="peta"><img src="${url(K.svg)}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(v.w * bk.s).toFixed(1)}px;height:${(v.h * bk.s).toFixed(1)}px">
-    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garisToilet}${garis}</svg>${toiletHtml}${kepala}
-    </div>${judul(KATA[b][K.judul], b, skala(pxPerM, 100, b) + kompas(sudut, b))}
+    <svg class="lapis" viewBox="0 0 ${W} ${PETA_T}">${zonaSvg}${garisToilet}${garis}</svg>${toiletHtml}${kepala}${kompas(sudut, b, K.kompasBawah)}
+    </div>${judul(KATA[b][K.judul], b, skala(pxPerM, 100, b) + logoKkn())}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
@@ -388,7 +412,7 @@ function petaSawarna(b) {
   </ul></div>`;
   return { html: `
   <div class="peta"><img src="${url("assets/ilustrasi/peta-sawarna.svg")}" style="left:${bk.ox.toFixed(1)}px;top:${bk.oy.toFixed(1)}px;width:${(IS.w * bk.s).toFixed(1)}px;height:${(IS.h * bk.s).toFixed(1)}px">
-    ${ikonHtml.join("")}</div>${judul(KATA[b].judulSawarna, b, skala(pxPerM, meter, b) + kompas(sudut, b))}
+    ${ikonHtml.join("")}${kompas(sudut, b)}</div>${judul(KATA[b].judulSawarna, b, skala(pxPerM, meter, b) + logoKkn())}
   <div class="panel">${ket}<div class="daftar">${kotak.join("")}</div>${panelKanan(b)}</div>
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
