@@ -209,7 +209,7 @@ window.RUTE = {
       sinyal: "Sinyal lemah di dalam area goa.", sinyal_en: "Weak signal inside the cave area.",
     },
     {
-      id: "karang-bokor", nama: "Pantai Karang Bokor", nama_en: "Karang Bokor Beach", lokasi: [-6.97797, 106.27875], // koordinat dari tim KKN
+      id: "karang-bokor", nama: "Pantai Karang Bokor", nama_en: "Karang Bokor Beach", lokasi: [-6.979955, 106.279764], // batu Karang Bokor di ujung tanjung (pengguna, 8 Des 2026; sebelumnya titik tim KKN -6.97797, 106.27875)
       peta: "karang-bokor", // punya peta detail
       deskripsi: "Pantai berkarang besar dengan deburan ombak, di tepi jalan raya Sawarna–Bayah.",
       deskripsi_en: "A beach of big rocks and crashing waves, right by the Sawarna–Bayah road.",

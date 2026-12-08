@@ -445,7 +445,7 @@ const JENIS_KW = {
 };
 // geser label (px di gambar 4000×1670) agar tidak saling menutupi; default: ke laut (bawah) untuk tepi pantai, ke atas untuk pedalaman
 const LABEL_KW = {
-  "pulo-manuk": [0, 168], "karang-bokor": [-200, 167], "tanjung-beruk": [-130, -215], "goa-sarah": [-200, -260], "goa-langir": [15, 196],
+  "pulo-manuk": [0, 168], "karang-bokor": [-250, 95], "tanjung-beruk": [-130, -215], "goa-sarah": [-200, -260], "goa-langir": [15, 196],
   "goa-seribu-candi": [130, -220], "bukit-cariang": [370, -89], "pantai-muara": [-174, 126], "ciantir": [-376, 58], "surfing-spot": [-434, 27],
   "tanjung-layar": [-372, -8], "karang-bodas": [-27, 168], "bukit-senyum": [171, -158], "karang-beureum": [2, 203], "legon-pari": [396, -19],
   "karang-taraje": [305, 79], "pasir-tangkil": [292, -48], "goa-lalay": [177, -106],
