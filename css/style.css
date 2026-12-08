@@ -275,8 +275,10 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .pin-wisata:focus-visible .iw-nama { outline: 2px solid var(--sw-biru-600); outline-offset: 2px; }
 /* kartu wisata: foto & teks menggulir di dalam, tombol aksi tetap di bawah DI LUAR area gulir (pengguna, 8 Des 2026:
    tombol melayang di atas teks yang digulir tampak aneh); tinggi maksimum agar tidak tertutup deretan kartu wisata */
-.ktw { display: flex; flex-direction: column; max-height: calc(100dvh - 172px - var(--tinggi-dw, 0px)); overflow: hidden; }
-.ktw > .ktw-gambar { flex: none; aspect-ratio: auto; height: 124px; } /* di kolom flex rasio 2:1 tidak berlaku */
+.ktw { --ktw-maks: calc(100dvh - 172px - var(--tinggi-dw, 0px)); display: flex; flex-direction: column; max-height: var(--ktw-maks); overflow: hidden; }
+/* di kolom flex rasio 2:1 tidak berlaku → tinggi tetap; di layar pendek (laptop 1366×768, pengguna 8 Des 2026: teks tinggal
+   sebaris) foto mengecil agar teks tetap punya ruang ±130 px: 124 px bila ruang cukup, paling kecil 64 px */
+.ktw > .ktw-gambar { flex: none; aspect-ratio: auto; height: clamp(64px, calc(var(--ktw-maks) - 250px), 124px); overflow: hidden; }
 .ktw > .kt-isi { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: oklch(0.8 0.02 250) transparent; }
 /* kartu wisata peta besar ringkas (pengguna, 8 Des 2026) */
 .popup-kartu .leaflet-popup-content:has(.ktw) { width: min(264px, calc(100vw - 56px)) !important; }
@@ -286,6 +288,12 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 .popup-kartu .ktw .tombol { min-height: 38px; font-size: 13px; gap: 6px; white-space: nowrap; }
 .popup-kartu .ktw .tombol .ikon { width: 16px; height: 16px; }
 .popup-kartu .kt-aksi.ktw-aksi { padding: 10px 14px 14px; }
+/* layar pendek: tombol & jarak lebih ringkas (setelah aturan dasar agar menang) */
+@media (max-height: 760px) {
+  .popup-kartu .ktw .kt-isi { padding-block: 10px; }
+  .popup-kartu .kt-aksi.ktw-aksi { gap: 6px; padding: 8px 14px 10px; }
+  .popup-kartu .ktw .tombol { min-height: 34px; }
+}
 .ktw-gambar { position: relative; margin: 0; aspect-ratio: 2 / 1; display: grid; place-items: center; background: linear-gradient(180deg, #BFE3F5, #EAF6FC); }
 .ktw-gambar .iw-svg { z-index: 0; width: auto; height: 80%; filter: none; } /* Leaflet memberi svg di peta z-index 200 */
 .ktw-gambar img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid var(--sw-garis-gambar); outline-offset: -1px; }
