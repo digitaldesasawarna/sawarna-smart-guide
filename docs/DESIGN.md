@@ -269,6 +269,11 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 ### 4.18g Tampilan laptop diperkecil 80% (8 Des 2026)
 - Atas permintaan pengguna, layar lebar (≥1024 px) memakai `html { zoom: 0.8 }` — sama dengan zoom 80% di Chrome: antarmuka lebih kecil, peta lebih lega. HP tetap 100%. Leaflet membaca skala ini sendiri (klik pin, geser, pop-up tetap tepat); ukuran yang diukur JS dari layar (tinggi deretan kartu `--tinggi-dw`) dibagi `currentCSSZoom`.
 
+### 4.18h Wisatawan mancanegara di "Cara ke Sawarna" (9 Des 2026)
+- Asal baru **Bandara Soekarno–Hatta (CGK)** (`mancanegara: true` di `js/rute.js`): **sewa mobil + sopir** (rute tol, waktu tempuh; **tanpa kisaran harga** — di luar lingkup peta) dan dua pilihan angkutan umum (Kereta Bandara → KRL → DAMRI KSPN; taksi ke Terminal Kalideres → bus PO Rudi). Bahasa Inggris → asal bawaan bandara.
+- Bila asal bandara dipilih, tampil kotak **"Tips untuk wisatawan mancanegara"**: uang tunai & ATM, tarif tiket mancanegara **belum dipastikan (tanya di loket)**, tanpa ojek online, SIM lokal & peta offline, SIM internasional untuk motor, bahasa & keselamatan; tombol **Cari pemandu lokal** → visitsawarna.com/pemandu dan **Cari homestay** → visitsawarna.com/homestay.
+- Klaim lama "tarif sama untuk wisatawan lokal & asing" dihapus (catatan bayar di kartu wisata & pin ATM Indomaret).
+
 ### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
 - Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
 - Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).

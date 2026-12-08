@@ -561,7 +561,8 @@
   // ================================================================ cara ke Sawarna (rute dari kota asal ke tiap wisata)
   const RUTE = window.RUTE;
   const dlgRute = $("panel-rute");
-  let ruteTujuan = RUTE?.tujuan[0].id, ruteAsal = RUTE?.asal[0].id, pemicuRute = null;
+  // bahasa Inggris → kemungkinan besar wisatawan mancanegara: asal bawaan = bandara (pengguna, 9 Des 2026)
+  let ruteTujuan = RUTE?.tujuan[0].id, ruteAsal = (window.I18N.bahasa === "en" && RUTE?.asal.find((x) => x.mancanegara)?.id) || RUTE?.asal[0].id, pemicuRute = null;
   const duaBahasa = (pasangan) => (window.I18N.bahasa === "en" && pasangan[1]) || pasangan[0];
   function buatRute() {
     if (!RUTE) return;
@@ -577,11 +578,14 @@
       <section class="aman-bagian"><h3 id="rt-h-asal">${t("ruteAsal")}</h3>
         <div class="rt-pilih" role="group" aria-labelledby="rt-h-asal">${RUTE.asal.map((x) => chip("data-rute-asal", x.id, d(x, "nama"), x.id === ruteAsal)).join("")}</div>
         ${as.catatan ? `<p class="rt-catatan">${esc(d(as, "catatan"))}</p>` : ""}</section>
-      <section class="aman-bagian"><h3>${ikon("arah")}${t("rutePribadi")}</h3>
+      <section class="aman-bagian"><h3>${ikon("arah")}${as.pribadi.judul ? esc(d(as.pribadi, "judul")) : t("rutePribadi")}</h3>
         <p>${esc(d(as.pribadi, "rute"))}</p><p class="rt-waktu">${ikon("jam")}<span>${esc(d(as.pribadi, "waktu"))}</span></p></section>
       <section class="aman-bagian"><h3>${ikon("bus")}${t("ruteUmum")}</h3>
         ${as.umum.map((o, i) => `<div class="rt-opsi"><h4>${as.umum.length > 1 ? `${t("ruteOpsi", { n: i + 1 })} · ` : ""}${esc(d(o, "judul"))}</h4>
           <ol>${o.langkah.map((l) => `<li>${esc(duaBahasa(l))}</li>`).join("")}</ol></div>`).join("")}</section>
+      ${as.mancanegara && RUTE.mancanegara ? `<section class="aman-bagian rt-asing"><h3>${t("ruteTipsAsing")}</h3>
+        <ul>${RUTE.mancanegara.tips.map((p) => `<li>${esc(duaBahasa(p))}</li>`).join("")}</ul>
+        <div class="rt-tautan">${RUTE.mancanegara.tautan.map((l) => `<a class="tombol garis" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(d(l, "label"))}${ikon("luar")}</a>`).join("")}</div></section>` : ""}
       <section class="aman-bagian"><h3>${t("ruteLokal", { x: d(tj, "nama") })}</h3>
         <dl class="rt-dl">${baris(t("rtAkses"), d(tj, "akses"))}${baris(t("rtParkir"), d(tj, "parkir"))}${baris(t("rtTiket"), d(tj, "tiket"))}${baris(t("rtWaktu"), d(tj, "waktu"))}${baris(t("rtKeamanan"), d(tj, "keamanan"))}${baris(t("rtSinyal"), d(tj, "sinyal"))}</dl>
         <a class="tombol utama rt-gmaps" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener" aria-describedby="rt-gmaps-ket">${ikon("lokasi")}<span>${t("ruteGmaps")}</span>${ikon("luar")}</a>
