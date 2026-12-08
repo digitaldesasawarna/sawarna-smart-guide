@@ -175,7 +175,7 @@ NAMA_KHUSUS = {  # nama di KML → (kategori, nama, nama_en, ikon) khusus Karang
     "SAPTA PESONA": None, "HIMBAUAN SAMPAH": None,
     "PINTU MASUK KARANG BOKOR": ("akses", "Pintu Masuk Karang Bokor", "Karang Bokor entrance", None),
     "LOKET TIKET": ("fasilitas", "Loket Tiket Karang Bokor", "Karang Bokor ticket booth", None),
-    "POS JAGA": ("fasilitas", "Pos Jaga & Loket", "Guard post & ticket booth", None),
+    "POS JAGA": None,  # diganti titik "loket tiket" (pengguna, 8 Des 2026): satu pin Loket Tiket Karang Bokor
     "PARKIRAN": ("fasilitas", "Parkiran", "Parking", None),
     "PARKIR MOTOR MOBIL": ("fasilitas", "Parkir Motor & Mobil", "Motorbike & car parking", None),
     "PINTU MASUK": ("akses", "Pintu Masuk Ujung Tanjung", "Entrance to the headland tip", None),
@@ -236,7 +236,7 @@ DESKRIPSI = {
                      "Big rocks on the west shore of the headland where waves break over the reef. Mind the slippery rocks and stay off them in big waves."),
     "pintu-masuk-karang-bokor": ("Pintu masuk dari jalan raya Sawarna–Bayah. Dari sini jalan setapak menembus hutan ke pos jaga, parkiran, dan ujung tanjung.",
                                  "Entrance from the Sawarna–Bayah main road. From here a path goes through the forest to the guard post, parking and the headland tip."),
-    "pos-jaga-loket": ("Pos jaga & loket tiket. Tiket Rp20.000/orang, sudah termasuk Jembatan Tanjung Beruk. Parkir mobil Rp5.000 · motor Rp3.000.",
+    "loket-tiket-karang-bokor": ("Loket tiket. Tiket Rp20.000/orang, sudah termasuk Jembatan Tanjung Beruk. Parkir mobil Rp5.000 · motor Rp3.000.",
                        "Guard post & ticket booth. Ticket IDR 20,000/person, including Tanjung Beruk Bridge. Parking: car IDR 5,000 · motorbike IDR 3,000."),
     "papan-peringatan-rawan-tsunami": ("Kawasan rawan tsunami. Bila terasa gempa kuat atau air laut surut tiba-tiba, segera naik ke tempat tinggi menjauhi pantai.",
                                        "Tsunami hazard zone. If you feel a strong earthquake or the sea suddenly recedes, move to high ground away from the shore at once."),
