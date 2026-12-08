@@ -1,12 +1,13 @@
 /*
  * "Cara ke Sawarna" — panduan rute dari kota asal ke tiap tempat wisata.
- * Sumber: keterangan warga setempat (survei KKN, November 2026). Waktu & ongkos adalah PERKIRAAN;
+ * Sumber: keterangan warga setempat (survei KKN, November 2026) & pengalaman pengunjung (ojek Bayah, DAMRI/Terminal Mandala, 9 Des 2026);
+ * info dari internet dicantumkan di kolom `sumber` tiap opsi angkutan umum (tampil sebagai tautan "Sumber"). Waktu & ongkos adalah PERKIRAAN;
  * periksa ulang sebelum rilis dan perbarui kolom `diperbarui`.
  * Teks dwibahasa: kolom biasa = Indonesia, akhiran _en = Inggris.
  * Deskripsi wisata: draf, perlu diperiksa tim/pokdarwis. Koordinat wisata: OpenStreetMap kecuali ditandai; `null` = belum ada → Google Maps mencari nama tempat.
  */
 window.RUTE = {
-  diperbarui: "2026-11-28",
+  diperbarui: "2026-12-09",
 
   // ---------------------------------------------------------------- kota asal → Desa Sawarna
   asal: [
@@ -22,17 +23,18 @@ window.RUTE = {
       umum: [
         {
           judul: "KRL + DAMRI (paling nyaman)", judul_en: "Commuter train + DAMRI (most comfortable)",
+          sumber: [{ label: "detik — jadwal KRL lintas Rangkasbitung", url: "https://news.detik.com/berita/d-8256988/ada-tambahan-jadwal-krl-lintas-rangkasbitung-mulai-besok-cek-infonya" }, { label: "Kontan — DAMRI Rangkasbitung–Sawarna (2024)", url: "https://industri.kontan.co.id/news/damri-layani-rute-ujung-kulon-pantai-sawarna-dari-rangkasbitung-cek-tarifnya" }, { label: "Kontan — layanan DAMRI ke Sawarna (2025)", url: "https://industri.kontan.co.id/news/hari-buruh-damri-luncurkan-layanan-mudah-ke-pantai-sarwana-dengan-tarif-terjangkau" }],
           langkah: [
             ["KRL ke Stasiun Rangkasbitung.", "Commuter train (KRL) to Rangkasbitung Station."],
-            ["Bus/Elf DAMRI KSPN dari luar Stasiun Rangkasbitung ke Bayah/Sawarna · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000.", "DAMRI KSPN bus/minibus from outside Rangkasbitung Station to Bayah/Sawarna · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000."],
-            ["Bila turun di Bayah: ojek atau angkot/Elf arah Cisolok ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "If you get off in Bayah: motorbike taxi (ojek) or minibus towards Cisolok to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+            ["Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna.", "DAMRI bus/minibus on the Rangkasbitung–Malingping–Bayah–Sawarna route, boarded right outside Rangkasbitung Station (the bus passes by) · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000–70,000. If you miss it: go to Mandala Terminal in Rangkasbitung and look for a DAMRI bus towards Sawarna."],
+            ["Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "If you get off in Bayah, continue to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
           ],
         },
         {
           judul: "Bus dari Terminal Kalideres", judul_en: "Bus from Kalideres Terminal",
           langkah: [
             ["Bus PO Rudi (Rudi Jaya Kusumah) dari Terminal Kalideres ke Bayah · berangkat pagi–sore · 5–6 jam · Rp100.000–120.000.", "PO Rudi (Rudi Jaya Kusumah) bus from Kalideres Terminal to Bayah · departs morning–afternoon · 5–6 hours · IDR 100,000–120,000."],
-            ["Dari Bayah: ojek atau angkot/Elf ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "From Bayah: ojek or minibus to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+            ["Dari Bayah ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "From Bayah to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
           ],
         },
       ],
@@ -40,8 +42,8 @@ window.RUTE = {
     {
       // wisatawan mancanegara (pengguna, 9 Des 2026): titik awal bandara; sewa mobil tanpa kisaran harga (di luar lingkup peta)
       id: "bandara-cgk", nama: "Bandara Soekarno–Hatta", nama_en: "Soekarno–Hatta Airport (CGK)", mancanegara: true,
-      catatan: "Untuk wisatawan mancanegara yang tiba di Bandara Soekarno–Hatta (CGK). Ojek online (Grab/Gojek) umumnya tidak tersedia di Sawarna: atur juga kendaraan untuk pulang sejak awal.",
-      catatan_en: "For international visitors arriving at Soekarno–Hatta Airport (CGK). Ride-hailing apps (Grab/Gojek) are generally not available in Sawarna, so arrange your return transport in advance too.",
+      catatan: "Untuk wisatawan mancanegara yang tiba di Bandara Soekarno–Hatta (CGK). Untuk Bayah–Sawarna, ojek online lewat aplikasi umumnya lebih murah daripada ojek pangkalan; sinyal di desa bisa lemah, jadi atur juga kendaraan untuk pulang sejak awal.",
+      catatan_en: "For international visitors arriving at Soekarno–Hatta Airport (CGK). Between Bayah and Sawarna, ride-hailing motorbikes booked in an app are usually cheaper than street ojeks; the village signal can be weak, so arrange your return transport in advance too.",
       pribadi: {
         judul: "Sewa mobil + sopir", judul_en: "Car with driver",
         rute: "Paling mudah: sewa mobil beserta sopir dari bandara (pesan lewat agen perjalanan atau penginapan). Rute: Tol Jakarta–Merak arah Serang → Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna.",
@@ -51,11 +53,12 @@ window.RUTE = {
       umum: [
         {
           judul: "Kereta bandara + KRL + DAMRI", judul_en: "Airport train + commuter train + DAMRI",
+          sumber: [{ label: "Metro TV — jadwal & tarif Kereta Bandara 2026", url: "https://www.metrotvnews.com/read/kELCn965-jadwal-rute-dan-tarif-lengkap-kereta-bandara-2026" }, { label: "detik — jadwal KRL lintas Rangkasbitung", url: "https://news.detik.com/berita/d-8256988/ada-tambahan-jadwal-krl-lintas-rangkasbitung-mulai-besok-cek-infonya" }, { label: "Kontan — DAMRI Rangkasbitung–Sawarna (2024)", url: "https://industri.kontan.co.id/news/damri-layani-rute-ujung-kulon-pantai-sawarna-dari-rangkasbitung-cek-tarifnya" }, { label: "Kontan — layanan DAMRI ke Sawarna (2025)", url: "https://industri.kontan.co.id/news/hari-buruh-damri-luncurkan-layanan-mudah-ke-pantai-sarwana-dengan-tarif-terjangkau" }],
           langkah: [
             ["Berangkat pagi. Kereta Bandara dari Bandara Soekarno–Hatta ke Stasiun Duri.", "Leave early in the morning. Airport train from Soekarno–Hatta Airport to Duri Station."],
             ["KRL dari Duri ke Tanah Abang, lalu ganti KRL tujuan Rangkasbitung.", "Commuter train (KRL) from Duri to Tanah Abang, then change to the KRL bound for Rangkasbitung."],
-            ["Bus/Elf DAMRI KSPN dari luar Stasiun Rangkasbitung ke Bayah/Sawarna · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000.", "DAMRI KSPN bus/minibus from outside Rangkasbitung Station to Bayah/Sawarna · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000."],
-            ["Bila turun di Bayah: ojek atau angkot/Elf arah Cisolok ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "If you get off in Bayah: motorbike taxi (ojek) or minibus towards Cisolok to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+            ["Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna.", "DAMRI bus/minibus on the Rangkasbitung–Malingping–Bayah–Sawarna route, boarded right outside Rangkasbitung Station (the bus passes by) · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000–70,000. If you miss it: go to Mandala Terminal in Rangkasbitung and look for a DAMRI bus towards Sawarna."],
+            ["Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "If you get off in Bayah, continue to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
           ],
         },
         {
@@ -63,7 +66,7 @@ window.RUTE = {
           langkah: [
             ["Taksi dari bandara ke Terminal Kalideres (Jakarta Barat).", "Taxi from the airport to Kalideres Terminal (West Jakarta)."],
             ["Bus PO Rudi (Rudi Jaya Kusumah) dari Terminal Kalideres ke Bayah · berangkat pagi–sore · 5–6 jam · Rp100.000–120.000.", "PO Rudi (Rudi Jaya Kusumah) bus from Kalideres Terminal to Bayah · departs morning–afternoon · 5–6 hours · IDR 100,000–120,000."],
-            ["Dari Bayah: ojek atau angkot/Elf ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "From Bayah: ojek or minibus to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+            ["Dari Bayah ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "From Bayah to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
           ],
         },
       ],
@@ -77,10 +80,11 @@ window.RUTE = {
       },
       umum: [
         {
-          judul: "DAMRI KSPN atau shuttle", judul_en: "DAMRI KSPN or shuttle",
+          judul: "DAMRI atau shuttle", judul_en: "DAMRI or shuttle",
+          sumber: [{ label: "Kontan — DAMRI Rangkasbitung–Sawarna (2024)", url: "https://industri.kontan.co.id/news/damri-layani-rute-ujung-kulon-pantai-sawarna-dari-rangkasbitung-cek-tarifnya" }, { label: "Kontan — layanan DAMRI ke Sawarna (2025)", url: "https://industri.kontan.co.id/news/hari-buruh-damri-luncurkan-layanan-mudah-ke-pantai-sarwana-dengan-tarif-terjangkau" }, { label: "Easybook — PT Banten Tour Mandiri (BTM)", url: "https://www.easybook.com/bus/operator/pt-banten-tour-mandiri" }],
           langkah: [
-            ["Bus/Elf DAMRI KSPN dari luar Stasiun Rangkasbitung · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000. Alternatif: shuttle BTM rute Rangkasbitung–Bayah (pesan lewat situs/aplikasi resmi BTM).", "DAMRI KSPN bus/minibus from outside Rangkasbitung Station · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000. Alternative: BTM shuttle on the Rangkasbitung–Bayah route (book via BTM's official site/app)."],
-            ["Dari Bayah: ojek atau angkot/Elf ke Sawarna · 20–30 menit · ojek Rp20.000–30.000.", "From Bayah: ojek or minibus to Sawarna · 20–30 min · ojek IDR 20,000–30,000."],
+            ["Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna. Alternatif: shuttle BTM (Banten Tour Mandiri) yang singgah di Rangkasbitung, Malingping, dan Bayah (pesan lewat situs/aplikasi resmi BTM).", "DAMRI bus/minibus on the Rangkasbitung–Malingping–Bayah–Sawarna route, boarded right outside Rangkasbitung Station (the bus passes by) · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000–70,000. If you miss it: go to Mandala Terminal in Rangkasbitung and look for a DAMRI bus towards Sawarna. Alternative: BTM (Banten Tour Mandiri) shuttle stopping at Rangkasbitung, Malingping and Bayah (book via BTM's official site/app)."],
+            ["Dari Bayah ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "From Bayah to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
           ],
         },
       ],
@@ -95,6 +99,7 @@ window.RUTE = {
       umum: [
         {
           judul: "Lewat Pelabuhan Ratu", judul_en: "Via Pelabuhan Ratu",
+          sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
           langkah: [
             ["Elf/L300 atau bus jurusan Bogor–Pelabuhan Ratu dari Terminal Baranangsiang.", "Minibus (Elf/L300) or bus to Pelabuhan Ratu from Baranangsiang Terminal."],
             ["Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000.", "Pelabuhan Ratu–Sawarna minibus · 1–2 trips a day around 10:00–12:00 · about 1.5–2 hours · IDR 25,000–35,000."],
@@ -113,6 +118,7 @@ window.RUTE = {
       umum: [
         {
           judul: "Bus + Elf lewat Sukabumi", judul_en: "Bus + minibus via Sukabumi",
+          sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
           langkah: [
             ["Bus Bandung–Sukabumi (mis. MGI).", "Bus from Bandung to Sukabumi (e.g. MGI)."],
             ["Bus Sukabumi–Pelabuhan Ratu.", "Bus from Sukabumi to Pelabuhan Ratu."],
@@ -131,6 +137,7 @@ window.RUTE = {
       umum: [
         {
           judul: "Elf dari Terminal Pelabuhan Ratu", judul_en: "Minibus from Pelabuhan Ratu Terminal",
+          sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
           langkah: [
             ["Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000.", "Pelabuhan Ratu–Sawarna minibus · 1–2 trips a day around 10:00–12:00 · about 1.5–2 hours · IDR 25,000–35,000."],
             ["Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00.", "If you miss it: minibus towards Bayah, get off at Simpang Ciawi/Cisolok, then ojek. Minibuses usually stop after 15:00–16:00."],
@@ -148,8 +155,8 @@ window.RUTE = {
        "Bring Indonesian rupiah in cash: tickets, parking, food stalls and ojeks are usually paid in cash. The nearest ATM is at Indomaret Sawarna (near Ciantir Entrance 1); change money before you travel."],
       ["Tarif tiket wisata untuk wisatawan mancanegara belum dipastikan; tanyakan langsung di loket tiap pantai.",
        "Entrance fees for international visitors have not been confirmed yet; please ask at each beach's ticket booth."],
-      ["Ojek online (Grab/Gojek) umumnya tidak tersedia di Sawarna. Di desa ada ojek wisata lokal; atur kendaraan pulang sejak awal.",
-       "Ride-hailing apps (Grab/Gojek) are generally not available in Sawarna. Local tourist ojeks operate in the village; arrange your return transport in advance."],
+      ["Dari/ke Bayah, pesan ojek online lewat aplikasi (±Rp15.000–25.000); ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Di desa juga ada ojek wisata lokal.",
+       "To or from Bayah, book a ride-hailing motorbike in an app (about IDR 15,000–25,000); street ojeks may charge up to IDR 100,000, so agree on the price first. Local tourist ojeks also operate in the village."],
       ["Sinyal di pantai sering hilang: beli kartu SIM lokal di bandara dan unduh peta offline (tombol unduh di kiri atas peta) sebelum berangkat.",
        "Phone signal at the beaches often drops: buy a local SIM card at the airport and download the offline map (download button at the top left of the map) before you leave."],
       ["Menyewa motor memerlukan SIM internasional (IDP). Jalan menuju Sawarna berkelok dan menanjak.",

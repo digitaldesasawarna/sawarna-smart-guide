@@ -393,6 +393,8 @@ body[data-mode="besar"] .lembar.unduh { bottom: calc(var(--tinggi-dw) + 12px); }
 .rt-opsi + .rt-opsi { margin-top: 14px; }
 .rt-opsi h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--sw-tinta); }
 .rt-opsi ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--sw-abu-700); }
+.rt-sumber-web { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--sw-abu-700); overflow-wrap: anywhere; }
+.rt-sumber-web a { color: var(--sw-biru-700); text-underline-offset: 2px; }
 .rt-dl { margin: 0; display: grid; gap: 10px; }
 .rt-dl dt { font-size: 12px; font-weight: 600; color: var(--sw-abu-500); }
 .rt-dl dd { margin: 2px 0 0; color: var(--sw-abu-700); }

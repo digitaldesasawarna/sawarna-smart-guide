@@ -13,7 +13,7 @@ Aturan (pengguna, 4 Des 2026):
   - wilayah: gang masuk / parkir mobil sampai Karang Taraje; Karang Beureum & Karang Taraje = spot wisata
   - warung & penginapan: pin KECIL per tempat (bukan hanya kawasan); kawasan UMKM tetap diwarnai
   - toilet, musholla, keselamatan, parkir, akses, info, spot = pin biasa
-  - "Penanda letak tanpa judul" & "Tanda Titik Kumpul" dihapus; "Tempat Minum2" = UMKM; bendera merah dilewati
+  - "Penanda letak tanpa judul" & "Tanda Titik Kumpul" dihapus; "Tempat Minum2" dihapus (9 Des 2026); bendera merah dilewati
   - animasi pembuka ke pintu awal masuk (gang gerbang awal); ikon khas = perahu nelayan
 """
 import heapq, json, math, pathlib, re, sys
@@ -113,7 +113,7 @@ NAMA_KHUSUS = {  # nama di KML → (kategori, nama, nama_en, ikon) khusus Legon 
     "PAPAN ASAL USUL KARANG TARAJE": ("info", "Papan Asal-usul Karang Taraje", "Karang Taraje history board", None),
     "JEMBATAN MINI": ("akses", "Jembatan Kecil", "Small footbridge", None),
     "SEWA TENDA DAN TOILET UMUM": ("sewa", "Sewa Tenda & Toilet Umum", "Tent rental & public toilet", None),
-    "TEMPAT MINUM2": ("kuliner", "Tempat Minum", "Drinks stall", None),
+    "TEMPAT MINUM2": None,  # dihapus (pengguna, 9 Des 2026)
     "BENSIN": ("kuliner", "Bensin Eceran", "Fuel (retail)", None),
 }
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -258,7 +258,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Legon Pari. ", en: "Hello, I found {{nama}} on the Legon Pari Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp4" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "legon-pari/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=lp5" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Teluk Legon Pari", teks_en: "Legon Pari Bay", lokasi: [-6.9893, 106.3236], tipe: "alam", zoomMin: 16.5 }},
       {{ teks: "Karang Taraje", teks_en: "Karang Taraje", lokasi: {json.dumps(GEO["karangTaraje"])}, tipe: "alam", zoomMin: 17.25 }},
