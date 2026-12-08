@@ -111,13 +111,13 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
 NOMOR["j9ka"] = NOMOR.pop("j9ga")  # "9 jalan jembatan gazebo" = titik 9 jembatan kanan
 N = lambda *ks: [NOMOR[k] for k in ks]
 JALUR = N(*[str(i) for i in range(1, 21)], "pertigaan", *[str(i) for i in range(21, 30)], "31a", *[str(i) for i in range(31, 36)], "36")
-CABANG = [N("31a", "30"),  # ke pintu masuk jembatan (dari sini tangga kayu menurun ke kaki tebing)
+CABANG = [N("31a", "30", "tangga jembatan"),  # jalan biasa ke tangga jembatan (jembatan di atas tanah dipotong, pengguna 8 Des 2026)
           {"garis": [NOMOR["pertigaan"]] + [r6(q) for q in GEO["cabang"][1][3:]], "gaya": "tanah"},  # kiri: parkiran tanah & ujung tanjung
           {"garis": N("j15ka", "j16ka", "j17ka", "j19ka", "j20ka"), "gaya": "tanah"}]  # ujung jembatan kanan: sudah jalan tanah
 KANAN = ["pertigaan jembatan"] + [f"j{i}ka" for i in range(1, 16)]
 JEMBATAN = [
     {"garis": N("36", "j1", "j2", "j3", "j4", "Gazebo Jembatan"), "tinggi": [0, 3, 3, 3, 3, 3], "tangga": [0, 1], "karang": True},
-    {"garis": N("30", "tangga jembatan", "pertigaan jembatan"), "tinggi": [0, 1.5, 3], "tangga": [0, 2]},
+    {"garis": N("tangga jembatan", "pertigaan jembatan"), "tinggi": [0, 3], "tangga": [0, 1]},
     {"garis": N("pertigaan jembatan", "j1ki", "j2ki", "j3ki", "j4ki", "gazebo kiri"), "tinggi": [3] * 6, "karang": True},
     {"garis": N(*KANAN[:11]), "tinggi": [3] * 11, "karang": True},
     # tangga kayu naik tebing 10 → 14, lalu jembatan landai turun ke tanah di 15
@@ -238,6 +238,8 @@ DESKRIPSI = {
                                  "Entrance from the Sawarna–Bayah main road. From here a path goes through the forest to the guard post, parking and the headland tip."),
     "loket-tiket-karang-bokor": ("Loket tiket. Tiket Rp20.000/orang, sudah termasuk Jembatan Tanjung Beruk. Parkir mobil Rp5.000 · motor Rp3.000.",
                        "Guard post & ticket booth. Ticket IDR 20,000/person, including Tanjung Beruk Bridge. Parking: car IDR 5,000 · motorbike IDR 3,000."),
+    "fotografer-karang-bokor": ("Jasa foto Pantai Karang Bokor (papan di bawah pohon besar): 1 foto Rp5.000. Info: 0877-3426-8923.",
+                                "Karang Bokor Beach photo service (sign under the big tree): IDR 5,000 per photo. Info: 0877-3426-8923."),
     "papan-peringatan-rawan-tsunami": ("Kawasan rawan tsunami. Bila terasa gempa kuat atau air laut surut tiba-tiba, segera naik ke tempat tinggi menjauhi pantai.",
                                        "Tsunami hazard zone. If you feel a strong earthquake or the sea suddenly recedes, move to high ground away from the shore at once."),
 }
@@ -310,7 +312,7 @@ PARKIR = [[-6.97830, 106.27994], [-6.97828, 106.28024], [-6.97852, 106.28027], [
 cari = lambda nama: next(t for t in titik if t["nama"] == nama)
 MUSHOLA, TOILET, WARUNG, GERBANG = (LL([cari(n)["lat"], cari(n)["lng"]]) for n in ("Musholla", "Toilet", "Warung Mamah Ayang", "Pintu Masuk Ujung Tanjung"))
 TULISAN = LL([cari("Tulisan Karang Bokor (Area Foto)")["lat"], cari("Tulisan Karang Bokor (Area Foto)")["lng"]])
-MEJA = [[-6.97884, 106.27997], [-6.97889, 106.27990], [-6.97893, 106.27998], [-6.97898, 106.27991], [-6.97903, 106.27999], [-6.97907, 106.27992]]
+MEJA = []  # meja-bangku kayu tidak digambar (pengguna, 8 Des 2026: terlalu banyak, tidak perlu)
 KENDARAAN = [[-6.97836, 106.27999, "m2"], [-6.97839, 106.28013, "m1"], [-6.97834, 106.28006, "m4"]] +             [[-6.978535 - 0.000004 * (i % 2), 106.28009 + 0.000035 * i, "motor"] for i in range(5)] + [[-6.97851, 106.27995, "motor"], [-6.97853, 106.27999, "motor"]]
 LAHAN = [{"poly": PARKIR, "warna": "#C6A47B"}, {"poly": lingkar([-6.97843, 106.28007], 9, 5, putar=0.3), "warna": "#8E8A84", "kerikil": True},
          {"poly": lingkar([-6.97893, 106.28003], 11, 16), "warna": "#BE9D74", "opacity": 0.7},
@@ -361,7 +363,9 @@ data = {
     "pagarTebing": PAGAR,
     "bayangTebing": [geser(g, -5) for g in TEBING_DALAM],  # bayang undakan di dataran rendah, terlihat dari semua arah
     "batuKarang": BATU,
-    "objekTambahan": [[q[0], q[1], q[2], 1, 6] for q in KENDARAAN] + [[q[0], q[1], "mejakayu", 1, 7] for q in MEJA],
+    # Spot Foto Jembatan Kayu (titik 12; foto pengguna): tangga kayu turun di celah dua batu karang gelap menjulang
+    "objekTambahan": [[q[0], q[1], q[2], 1, 6] for q in KENDARAAN] + [[q[0], q[1], "mejakayu", 1, 7] for q in MEJA]
+                     + [[-6.97763, 106.27780, "bkd2", 3.9, 8], [-6.97752, 106.27785, "bkd1", 3.4, 8]],
     "tulisan": [{"lat": TULISAN[0], "lng": TULISAN[1], "teks": "Karang Bokor", "panjang": 24, "lebar": 6, "gaya": "kb"}],
     # dekorasi yang kini jatuh di laut/kaki tebing (ayunan di dekat tangga jembatan) tidak digambar
     "dekorasi": [k for k in dekorasi if not (k["jenis"] == "gazebo" and any(jarak([k["lat"], k["lng"]], z["lokasi"]) < 11 for z in GAZEBO_J)) and sisi_pantai([k["lat"], k["lng"]], LAUT) > 0.5],
@@ -376,7 +380,8 @@ data = {
     # tebing TURUN dari bibir dataran ujung tanjung ke laut (pengguna, 8 Des 2026: tempat wisata ada DI ATAS tebing):
     # muka tebing bertekstur lukisan tebing cat air, menggantung dari garis pantai ke bawah seperti sisi pulau
     "tebingTurun": TEBING_TURUN,
-    "dilarangBerenang": True,  # pantai berkarang, ombak besar: tanpa perenang & peselancar di gambar
+    "dilarangBerenang": True,
+    "tanpaKapal": True,  # laut Karang Bokor tanpa kapal & perahu (pengguna, 8 Des 2026)  # pantai berkarang, ombak besar: tanpa perenang & peselancar di gambar
     "karang": [k for k in KARANG if len(k) >= 6],
     "titik": titik,
 }
@@ -396,7 +401,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Karang Bokor. ", en: "Hello, I found {{nama}} on the Karang Bokor Beach map. " }},
     }}),
     // tile di proyek Pages tile ketiga (repo digitaldesasawarna/sawarna-tiles-3): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb7" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb10" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Karang Bokor", teks_en: "Karang Bokor", lokasi: [-6.98025, 106.27965], tipe: "alam", zoomMin: 16.75 }},
       {{ teks: "Tanjung Karang Bokor", teks_en: "Karang Bokor headland", lokasi: [-6.9768, 106.2812], tipe: "alam", zoomMin: 16.5 }},

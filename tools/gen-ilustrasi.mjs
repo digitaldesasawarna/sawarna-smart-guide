@@ -1139,7 +1139,7 @@ if (PETA.karangBokor) {
   spriteLaut.push({ x: q[0], y: q[1], id: "karangbokor", s: 1 });
 }
 // kapal/perahu laut yang jatuh di darat (garis laut jauh bisa memotong tanjung, mis. Karang Bokor) dibuang
-for (let j = spriteLaut.length - 1; j >= 0; j--) if (/^(kapal|perahu2)$/.test(spriteLaut[j].id) && inside([spriteLaut[j].x, spriteLaut[j].y], daratan)) spriteLaut.splice(j, 1);
+for (let j = spriteLaut.length - 1; j >= 0; j--) if (/^(kapal|perahu2)$/.test(spriteLaut[j].id) && (PETA.tanpaKapal || inside([spriteLaut[j].x, spriteLaut[j].y], daratan))) spriteLaut.splice(j, 1);
 // objek laut (kapal, batu, camar) yang menimpa jembatan kayu di kaki tebing dibuang
 for (let j = spriteLaut.length - 1; j >= 0; j--) { const o = spriteLaut[j]; if (o.id !== "karangbokor" && (JEMBATAN_KAYU.some((jk) => distLine([o.x, o.y], jk.g) < (/^(kapal|perahu2|nel)/.test(o.id) ? 40 : 12)) || GAZEBO_JEMBATAN.some((z) => Math.hypot(o.x - z.c[0], o.y - z.c[1]) < 14))) spriteLaut.splice(j, 1); }
 // Legon Pari: kapal & perahu di laut memakai gambar kapal nelayan dari pengguna
@@ -1180,7 +1180,7 @@ if (pulau) {
   }
   for (const [x, y] of along(offset(garisPantai, LAUT_PULAU - 35), 170, 60)) {
     const p = [x + rr(-20, 20), y + rr(-12, 12)];
-    if (diPulau(p) && !inside(p, daratan)) spriteLaut.push({ x: p[0], y: p[1], id: rnd() < 0.45 ? "kapal" : "perahu2", s: rr(0.95, 1.15) });
+    if (diPulau(p) && !inside(p, daratan) && !PETA.tanpaKapal) spriteLaut.push({ x: p[0], y: p[1], id: rnd() < 0.45 ? "kapal" : "perahu2", s: rr(0.95, 1.15) });
   }
 }
 const KEDALAMAN_TEBING = 170; // unit layar pada sudut kamera bawaan

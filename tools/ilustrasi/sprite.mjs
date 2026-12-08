@@ -292,7 +292,10 @@ export function defsBatuKarang(tinggi = 9) {
     const png = fs.readFileSync(new URL(n, DIR_BATU)), iw = png.readUInt32BE(16), ih = png.readUInt32BE(20);
     const h = tinggi * (i === 5 ? 0.6 : i === 3 ? 0.8 : 1), w = (h * iw) / ih, f = (v) => Math.round(v * 10) / 10;
     return `<g id="bk${i}"><ellipse cx="${f(w * 0.05)}" cy="0" rx="${f(w * 0.46)}" ry="${f(Math.max(1.2, w * 0.12))}" fill="#152638" opacity=".2"/><image x="${f(-w / 2)}" y="${f(-h * 0.96)}" width="${f(w)}" height="${f(h)}" href="data:image/png;base64,${png.toString("base64")}"/></g>`;
-  }).join("");
+  }).join("")
+  // batu karang gelap menjulang (celah tangga kayu Spot Foto Jembatan Kayu, foto pengguna): batu yang sama digelapkan
+  + `<filter id="fBatuGelap"><feColorMatrix type="matrix" values=".42 .08 .05 0 0  .06 .44 .05 0 0  .05 .07 .44 0 0  0 0 0 1 0"/></filter>`
+  + [1, 2].map((i) => `<g id="bkd${i}" filter="url(#fBatuGelap)"><use href="#bk${i}"/></g>`).join("");
 }
 // meja & bangku kayu piknik (foto pengguna, ujung tanjung Karang Bokor)
 export const mejaKayu = (id) => `<g id="${id}"><ellipse cx="1" cy="1" rx="9" ry="2.6" fill="#152638" opacity=".2"/>
