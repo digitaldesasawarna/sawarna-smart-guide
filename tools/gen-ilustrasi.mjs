@@ -173,6 +173,14 @@ const zHome = pts(PETA.zona.find((z) => z.id === "zona-homestay")?.koordinat || 
 const jalur = pts(PETA.jalur.koordinat);                     // Pintu Masuk Ciantir 1 → pantai (motor)
 // bagian jalur yang digambar sebagai jalan (Goa Langir: hanya gerbang → bibir pantai; selebihnya pasir pantai, pengguna 8 Des 2026)
 const jalurAspal = PETA.jalurAspal ? pts(PETA.jalurAspal) : jalur;
+const jalurCabang = (PETA.jalurCabang || []).map(pts); // cabang jalur setapak (Karang Bokor: ke tangga jembatan, ke ujung tanjung)
+// jembatan kayu panggung & gazebo jembatan (Karang Bokor, KML tim KKN 8 Des 2026)
+const JEMBATAN_KAYU = (PETA.jembatanKayu || []).map((j) => ({ ...j, g: pts(j.garis) }));
+const GAZEBO_JEMBATAN = (PETA.gazeboJembatan || []).map((z) => {
+  const c = P(z.lokasi); let m = Infinity, sudut = 0;
+  for (const j of JEMBATAN_KAYU) for (let i = 1; i < j.g.length; i++) { const dd = distSeg(c, j.g[i - 1], j.g[i]); if (dd < m) { m = dd; sudut = Math.atan2(j.g[i][1] - j.g[i - 1][1], j.g[i][0] - j.g[i - 1][0]); } }
+  return { c, sudut, z: z.tinggi ?? 3 };
+});
 const jalur2 = PETA.jalur2 ? pts(PETA.jalur2.koordinat) : null; // Pintu Masuk Ciantir 2 → pantai (mobil & motor)
 
 const garisPantai = densify([...spitLaut, ...laut], 30);   // barat → selatan; laut di kanan
@@ -511,6 +519,7 @@ const ruasJalan = [
   // jalur ke pantai bergaya sama dengan jalan lain (abu-abu, bertepi putih), sedikit lebih lebar agar terbaca
   ...(jalur2 ? [{ g: jalur2, lebar: 26, isi: "#C3C8CE", marka: true, jalur: true }] : []),
   { g: jalurAspal, lebar: 20, isi: "#CDD1D5", jalur: true },
+  ...jalurCabang.map((g) => ({ g, lebar: 16, isi: "#CDD1D5", jalur: true })),
 ];
 const jalanD = (r) => smooth(r.g);
 L.push(`<g opacity=".16" filter="url(#b4)" transform="translate(3 4)">${ruasJalan.map((r) => `<path d="${jalanD(r)}" stroke="#152638" stroke-width="${r.lebar + 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
@@ -522,6 +531,15 @@ for (const r of ruasJalan.filter((x) => x.jalur)) {
   L.push(`<path d="${jalanD(r)}" stroke="${r.isi}" stroke-width="${r.lebar - (r.tepiDalam ? 7 : 5)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
 }
 L.push(`<g>${ruasJalan.filter((r) => r.marka).map((r) => `<path d="${jalanD(r)}" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-dasharray="10 12" stroke-linecap="round" opacity=".9"/>`).join("")}</g>`);
+
+// hamparan karang & genangan air laut di bawah jembatan kayu (foto pengguna: jembatan melintas di atas karang pasang-surut)
+for (const j of JEMBATAN_KAYU.filter((x) => x.karang)) {
+  const dd = smooth(j.g);
+  L.push(`<path d="${dd}" stroke="#7D7466" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  L.push(`<path d="${dd}" stroke="#9A917F" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4 9 3"/>`);
+  L.push(`<path d="${dd}" stroke="#3F86A8" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 7 9 11" opacity=".85"/>`);
+  L.push(`<path d="${dd}" stroke="#8ECBE0" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="7 16 4 23" opacity=".7"/>`);
+}
 
 // parkir mobil (survei: Parkir Mobil 1 & 2 di jalur Pintu 2, dekat lapangan): pelataran berpaving searah jalur 2
 const sudutDekatJalur2 = (p) => { if (!jalur2) return 0; let m = Infinity, k = 1; for (let i = 1; i < jalur2.length; i++) { const dd = distSeg(p, jalur2[i - 1], jalur2[i]); if (dd < m) { m = dd; k = i; } } return Math.atan2(jalur2[k][1] - jalur2[k - 1][1], jalur2[k][0] - jalur2[k - 1][0]); };
@@ -706,7 +724,7 @@ for (const { p: pk, sudut } of daftarParkir) for (const lx of [-24, -12, 0, 12, 
   if (rk) tambah(ke(rk.c, pintu, 0.55), "motor"); // Pintu 1 khusus motor: tidak ada mobil di jalan masuknya
   const [a, b] = jalurD;
   // papan info di awal jalur (Ciantir); peta bergapura sendiri (Goa Langir) tanpa papan ini (pengguna, 8 Des 2026)
-  if (!(PETA.bangunanKhusus || []).some((u) => u.jenis === "gapuraGL")) tambah([pintu[0] + (b[0] - a[0]) * 1.4 + 12, pintu[1] + (b[1] - a[1]) * 1.4], "papan");
+  if (!(PETA.bangunanKhusus || []).some((u) => /^gapura(GL|KB)$/.test(u.jenis))) tambah([pintu[0] + (b[0] - a[0]) * 1.4 + 12, pintu[1] + (b[1] - a[1]) * 1.4], "papan");
   // Pintu Masuk Ciantir 2 (mobil & motor): papan informasi di tepi jalan
   const t2 = PETA.titik.find((t) => t.id === "pintu-masuk-2");
   if (t2) { const q = P([t2.lat, t2.lng]); tambah([q[0] + 12, q[1] + 4], "papan"); }
@@ -895,7 +913,7 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
     }
   }
   let sudut = 0, dMin = Infinity;
-  const khusus = jenis === "posTiket" || jenis === "gapuraGL"; // searah jalur masuk (bukan jalan raya di dekatnya)
+  const khusus = jenis === "posTiket" || jenis === "gapuraGL" || jenis === "gapuraKB"; // searah jalur masuk (bukan jalan raya di dekatnya)
   for (const g of khusus ? [jalur] : [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
     for (let i = 1; i < g.length; i++) { const dd = distSeg(c, g[i - 1], g[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(g[i][1] - g[i - 1][1], g[i][0] - g[i - 1][0]); } }
   // papan huruf peta lain: sejajar garis pantai terdekat (huruf menghadap darat, batu/laut di belakangnya)
@@ -914,7 +932,7 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
   if (jenis === "masjid") posisiSurvei.push({ t, g: { poly, c, masjid: true } }); // pin masjid ikut ke bangunannya
   daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang,
     ...(ekstra ? { teks: ekstra.teks, subteks: ekstra.subteks } : {}) });
-  if (jenis !== "gapuraGL") L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
+  if (jenis !== "gapuraGL" && jenis !== "gapuraKB") L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
 }
 
 // Poskespan (Pos Kesehatan Pantai, titik survei): bangunannya digambar sebagai pos kesehatan (dinding putih, palang merah),
@@ -952,7 +970,8 @@ for (const g of daftarGedung.filter((x) => OSM_PINTU.includes(x.osm))) {
   for (let i = sprite.length - 1; i >= 0; i--) {
     const o = sprite[i];
     if (bolehDiJalan(o.id)) continue;
-    if (ruasJalan.some((r) => distLine([o.x, o.y], r.g) < r.lebar / 2 + 2)) { sprite.splice(i, 1); n++; }
+    if (ruasJalan.some((r) => distLine([o.x, o.y], r.g) < r.lebar / 2 + 2) || JEMBATAN_KAYU.some((j) => distLine([o.x, o.y], j.g) < 8)
+      || GAZEBO_JEMBATAN.some((z) => Math.hypot(o.x - z.c[0], o.y - z.c[1]) < 14)) { sprite.splice(i, 1); n++; }
   }
   console.log(`jalan rapi: ${n} objek di atas jalan dibuang`);
 }
@@ -1313,7 +1332,8 @@ for (const a of ARAH) {
   const SEL = 24, selTerlihat = new Map();
   const lindungi = (q) => { if (!diPulau(q)) return; const [x, y] = P(q[0], q[1]), k = `${Math.floor(x / SEL)},${Math.floor(y / SEL)}`;
     (selTerlihat.get(k) || selTerlihat.set(k, []).get(k)).push([x, y]); };
-  for (const gr of [jalur, ...(jalur2 ? [jalur2] : []), ...jalanNyata.map((j) => j.garis), ...(NY ? [] : jalanDesa)]) for (const q of densify(gr, 4)) lindungi(q);
+  for (const gr of [jalur, ...(jalur2 ? [jalur2] : []), ...jalurCabang, ...JEMBATAN_KAYU.map((j) => j.g), ...jalanNyata.map((j) => j.garis), ...(NY ? [] : jalanDesa)]) for (const q of densify(gr, 4)) lindungi(q);
+  for (const z of GAZEBO_JEMBATAN) for (const [u, v] of [[0, 0], [-6, -6], [6, -6], [6, 6], [-6, 6]]) lindungi([z.c[0] + u, z.c[1] + v]);
   for (const gd of daftarGedung) if (gd.survei) { lindungi(gd.c); for (const q of densify([...gd.poly, gd.poly[0]], 4)) lindungi(q); }
   const menutupiJalur = (o, X, Y, sk) => {
     const u = ukuranTumbuhan[o.id]; if (!u) return false;
@@ -1384,6 +1404,9 @@ for (const a of ARAH) {
   if (jembatan && diPulau(jembatan.a)) isi.push(...ISO.jembatanBusur(jembatan.a, jembatan.b, P, { tinggi: 22 * kt, warna: WARNA_JEMBATAN }));
   // pagar jembatan kecil (abu-abu, rendah)
   for (const jk of jembatanKecil) if (diPulau([(jk.a[0] + jk.b[0]) / 2, (jk.a[1] + jk.b[1]) / 2])) isi.push(...ISO.jembatanBusur(jk.a, jk.b, P, { lebar: jk.lebar, tinggi: 0, ruas: 8, warna: ["#E9EDF0", "#7D8792"] }));
+  // jembatan kayu panggung & gazebo di atasnya
+  for (const j of JEMBATAN_KAYU) if (diPulau(j.g[0])) isi.push(...ISO.jembatanKayu(j.g, j.tinggi, P, kt, { tangga: j.tangga }));
+  for (const z of GAZEBO_JEMBATAN) if (diPulau(z.c)) isi.push(ISO.gazeboJembatan(z.c, z.sudut, P, kt, { z: z.z }));
   console.log(`  ${a}°: ${disingkirkan} pohon/semak penutup jalan & bangunan usaha disingkirkan`);
   isi.sort((u, v) => u[0] - v[0]);
   const inti = semuaArah[kunci].inti;

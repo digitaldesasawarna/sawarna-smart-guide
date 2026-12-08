@@ -249,29 +249,18 @@ export function bukitHutan(id, w, h, varian = 0, batu = 0, nada = 0) {
   }
   return `<g id="${id}">${s}</g>`;
 }
-// Karang Bokor: bongkah batu karang besar terpisah dari daratan, berbentuk bokor (wadah cekung bertepi lebar),
-// ditumbuhi tanaman pantai di atasnya ("Tanah Lot-nya Banten"), dikelilingi buih ombak. Pangkal (0,0) = permukaan laut.
-export function karangBokor(id, w = 110, h = 70) {
-  const f = (v) => Math.round(v * 10) / 10, r = w / 2;
-  let s = `<ellipse cx="0" cy="2" rx="${f(r * 1.18)}" ry="${f(r * 0.32)}" fill="#fff" opacity=".55"/><ellipse cx="0" cy="2" rx="${f(r * 1.05)}" ry="${f(r * 0.26)}" fill="#3F6F86" opacity=".35"/>`;
-  // badan batu: pangkal agak menyempit (tergerus ombak), melebar ke atas, bibir lebar
-  const badan = `M${f(-r * 0.62)} 2Q${f(-r * 0.8)} ${f(-h * 0.35)} ${f(-r)} ${f(-h * 0.72)}L${f(-r * 0.92)} ${f(-h * 0.8)}L${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z`;
-  s += `<path d="${badan}" fill="#7E7462"/>`;
-  s += `<path d="M${f(r * 0.15)} 2Q${f(r * 0.5)} ${f(-h * 0.4)} ${f(r * 0.94)} ${f(-h * 0.8)}L${f(r)} ${f(-h * 0.7)}Q${f(r * 0.82)} ${f(-h * 0.3)} ${f(r * 0.6)} 2Z" fill="#544B3F"/>`;
-  s += `<path d="M${f(-r * 0.62)} 2Q${f(-r * 0.7)} ${f(-h * 0.2)} ${f(-r * 0.75)} ${f(-h * 0.35)}L${f(r * 0.7)} ${f(-h * 0.33)}Q${f(r * 0.66)} ${f(-h * 0.15)} ${f(r * 0.6)} 2Z" fill="#2E2822" opacity=".55"/>`;
-  for (let i = 0; i < 7; i++) { const x = -r * 0.8 + i * r * 0.27; s += `<path d="M${f(x)} ${f(-h * 0.74)}l${f(2 - (i % 3))} ${f(h * (0.22 + (i % 3) * 0.08))}" stroke="#4A4136" stroke-width="1" opacity=".7"/>`; }
-  // bibir & cekungan bokor di atas
-  s += `<ellipse cx="0" cy="${f(-h * 0.8)}" rx="${f(r * 0.96)}" ry="${f(r * 0.24)}" fill="#A79B84"/>`;
-  s += `<ellipse cx="0" cy="${f(-h * 0.79)}" rx="${f(r * 0.72)}" ry="${f(r * 0.16)}" fill="#5F7F48"/>`;
-  // tanaman pantai: pandan & semak di dalam cekungan, satu pohon kelapa kecil
-  [[-0.55, 0.9], [-0.3, 1.2], [0, 1.4], [0.3, 1.1], [0.55, 0.85], [-0.12, 1], [0.16, 0.95]].forEach(([x, k], i) => {
-    const cx = x * r, cy = -h * 0.8 - 2, rr = 5 * k + 3;
-    s += `<circle cx="${f(cx)}" cy="${f(cy - rr * 0.6)}" r="${f(rr)}" fill="${i % 2 ? "#4C7D31" : "#62983F"}"/>`;
-  });
-  s += `<path d="M${f(r * 0.1)} ${f(-h * 0.82)}Q${f(r * 0.14)} ${f(-h * 1.05)} ${f(r * 0.05)} ${f(-h * 1.22)}" stroke="#7A5634" stroke-width="1.6" fill="none"/>`;
-  s += `<path d="M${f(r * 0.05)} ${f(-h * 1.22)}q-9 2 -14 8M${f(r * 0.05)} ${f(-h * 1.22)}q9 1 14 7M${f(r * 0.05)} ${f(-h * 1.22)}q-2 -6 -10 -8M${f(r * 0.05)} ${f(-h * 1.22)}q4 -6 12 -6" stroke="#4E8A36" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  // buih ombak memecah di kaki batu
-  s += `<path d="M${f(-r * 1.1)} 3Q${f(-r * 0.6)} -3 ${f(-r * 0.2)} 3T${f(r * 0.6)} 3T${f(r * 1.15)} 2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>`;
+// Karang Bokor: bongkah batu karang besar terpisah dari daratan, dinding batu kelabu bertajuk hutan pantai rimbun
+// = gambar dari pengguna (8 Des 2026; tools/ilustrasi/gambar/karang-bokor.png, latar transparan). Pangkal (0,0) =
+// permukaan laut: bagian bawah gambar (dasar batu) terpotong garis air, buih ombak memecah di kakinya.
+const BERKAS_BOKOR = new URL("./gambar/karang-bokor.png", import.meta.url);
+export function karangBokor(id, w = 110) {
+  const f = (v) => Math.round(v * 10) / 10, png = fs.readFileSync(BERKAS_BOKOR);
+  const iw = png.readUInt32BE(16), ih = png.readUInt32BE(20), W = w * 1.25, H = (W * ih) / iw, r = W / 2;
+  const atas = -H * 0.84; // ±84% tinggi gambar di atas air
+  let s = `<ellipse cx="0" cy="2" rx="${f(r * 1.1)}" ry="${f(r * 0.22)}" fill="#fff" opacity=".5"/><ellipse cx="0" cy="1" rx="${f(r * 0.95)}" ry="${f(r * 0.16)}" fill="#2F5E73" opacity=".45"/>`;
+  s += `<clipPath id="${id}Air"><rect x="${f(-r - 2)}" y="${f(atas - 2)}" width="${f(W + 4)}" height="${f(-atas + 3)}"/></clipPath>`;
+  s += `<image x="${f(-r)}" y="${f(atas)}" width="${f(W)}" height="${f(H)}" clip-path="url(#${id}Air)" href="data:image/png;base64,${png.toString("base64")}"/>`;
+  s += `<path d="M${f(-r * 1.05)} 3Q${f(-r * 0.6)} -2 ${f(-r * 0.2)} 3T${f(r * 0.5)} 3T${f(r * 1.05)} 2" stroke="#fff" stroke-width="2.6" fill="none" opacity=".9"/>`;
   return `<g id="${id}">${s}</g>`;
 }
 // papan penunjuk arah di pertigaan (Ciantir lurus, Tanjung Layar belok kiri): tiang kayu + dua papan panah

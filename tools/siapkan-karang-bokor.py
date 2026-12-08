@@ -23,7 +23,7 @@ from golongan_survei import golongkan  # aturan bersama peta Ciantir, Tanjung La
 
 GEO = json.loads((ROOT / "data" / "karang-bokor.json").read_text(encoding="utf-8"))
 SAW = json.loads((ROOT / "data" / "sawarna.json").read_text(encoding="utf-8"))
-KML = (ROOT / "data" / "survei-earth-v2.kml").read_text(encoding="utf-8")
+KML = (ROOT / "data" / "survei-earth-v3.kml").read_text(encoding="utf-8")  # "Ciantir map project.kml" terbaru (8 Des 2026)
 OUT = ROOT / "js" / "data-karang-bokor.js"
 B = GEO["batasGambar"]
 COS = math.cos(math.radians(-6.977))
@@ -90,14 +90,51 @@ TEMPAT = {}
 for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
     n = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
     if "<LineString" in p or "<Polygon" in p: TEMPAT.setdefault(n, koordinat(p))
-# jalur (perkiraan lewat titik survei): pintu masuk → pos jaga → parkiran → Karang Bokor, lalu kembali ke parkiran → ujung tanjung
-JALUR = [r6(q) for q in GEO["jalur"] + GEO["cabang"][0][1:] + GEO["cabang"][0][::-1][1:] + GEO["cabang"][1][1:]]
-panjang_jalur = sum(jarak(a, b) for a, b in zip(GEO["jalur"], GEO["jalur"][1:])) + sum(jarak(a, b) for c in GEO["cabang"] for a, b in zip(c, c[1:]))
+# ---------------------------------------------------------------- jalur & jembatan dari titik bernomor tim KKN (8 Des 2026)
+# Jalan dari jalan raya (titik 1) lewat gerbang sampai "36 batas jalanan", lalu jembatan kayu "1–4 jalan jembatan" ke gazebo
+# jembatan. Di titik 31a belok ke titik 30 → "tangga jembatan": jembatan bercabang di "pertigaan jembatan" — kiri (1–4 kiri)
+# ke gazebo, kanan (1–9 kanan, spot foto perahu, gazebo di 8 & 9), tangga kayu naik tebing 10–14, jembatan landai sampai 15,
+# lalu 15–17 (dan 19–20) sudah tanah. Di "pertigaan" (antara titik 20 & 21) cabang kiri ke kawasan ujung tanjung Karang Bokor.
+NOMOR = {}
+for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
+    if "<Point" not in p: continue
+    n = " ".join(re.search(r"<name>(.*?)</name>", p, re.S).group(1).split())
+    lng, lat = map(float, re.search(r"<coordinates>\s*(.*?)\s*</coordinates>", p, re.S).group(1).split(",")[:2])
+    if not di_dalam(lat, lng): continue
+    m = re.match(r"^(\d+a?)( batas jalanan)?$", n) or re.match(r"^(\d+) jalan jembatan( kiri| kanan| gazebo)?", n)
+    if m: kunci = m.group(1) if n[len(m.group(1)):].strip() in ("", "batas jalanan") else f"j{m.group(1)}{(m.group(2) or '').strip()[:2]}"
+    elif n in ("tangga jembatan", "pertigaan jembatan", "Gazebo Jembatan") or n.startswith("pertigaan,"): kunci = n.split(",")[0]
+    elif n == "Gazebo" and abs(lat + 6.978233) < 2e-5 and abs(lng - 106.27909) < 2e-5: kunci = "gazebo kiri"
+    elif n == "gazebo": kunci = "gazebo tangga"
+    else: continue
+    NOMOR[kunci] = r6([lat, lng])
+NOMOR["j9ka"] = NOMOR.pop("j9ga")  # "9 jalan jembatan gazebo" = titik 9 jembatan kanan
+N = lambda *ks: [NOMOR[k] for k in ks]
+JALUR = N(*[str(i) for i in range(1, 21)], "pertigaan", *[str(i) for i in range(21, 30)], "31a", *[str(i) for i in range(31, 36)], "36")
+CABANG = [N("31a", "30", "tangga jembatan"),  # ke tangga jembatan
+          [NOMOR["pertigaan"]] + [r6(q) for q in GEO["cabang"][1][3:]],  # kiri: kawasan ujung tanjung (parkir, gazebo, area foto)
+          N("j15ka", "j16ka", "j17ka", "j19ka", "j20ka")]  # ujung jembatan kanan: sudah jalan tanah
+KANAN = ["pertigaan jembatan"] + [f"j{i}ka" for i in range(1, 16)]
+JEMBATAN = [
+    {"garis": N("36", "j1", "j2", "j3", "j4", "Gazebo Jembatan"), "tinggi": [0, 2.5, 3, 3, 3, 3], "karang": True},
+    {"garis": N("tangga jembatan", "pertigaan jembatan"), "tinggi": [0, 3], "tangga": [0, 1]},
+    {"garis": N("pertigaan jembatan", "j1ki", "j2ki", "j3ki", "j4ki", "gazebo kiri"), "tinggi": [3] * 6, "karang": True},
+    {"garis": N(*KANAN[:11]), "tinggi": [3] * 11, "karang": True},
+    # tangga kayu naik tebing 10 → 14, lalu jembatan landai turun ke tanah di 15
+    {"garis": N(*KANAN[10:]), "tinggi": [3, 6.5, 10, 13, 15, 0], "tangga": [0, 4]},
+    # gazebo di kanan titik 8 & gazebo dekat tangga (titik "gazebo") disambung papan pendek dari jembatan
+    {"garis": [NOMOR["j8ka"], r6([NOMOR["j8ka"][0] + 6 / M, NOMOR["j8ka"][1] - 1 / (M * COS)])], "tinggi": [3, 3]},
+    {"garis": N("j11ka", "gazebo tangga"), "tinggi": [6.5, 6.5]},
+]
+GAZEBO_J = [{"lokasi": NOMOR["Gazebo Jembatan"]}, {"lokasi": NOMOR["gazebo kiri"]}, {"lokasi": JEMBATAN[5]["garis"][1]},
+            {"lokasi": NOMOR["j9ka"]}, {"lokasi": NOMOR["gazebo tangga"], "tinggi": 6.5}]
+panjang_jalur = sum(jarak(a, b) for a, b in zip(JALUR, JALUR[1:]))
 tengah_poly = lambda poly: r6([sum(q[0] for q in poly[:-1]) / (len(poly) - 1), sum(q[1] for q in poly[:-1]) / (len(poly) - 1)])
 
 NAMA_KHUSUS = {  # nama di KML → (kategori, nama, nama_en, ikon) khusus Karang Bokor; None = tidak dipakai
     "SAPTA PESONA": None, "HIMBAUAN SAMPAH": None,
     "PINTU MASUK KARANG BOKOR": ("akses", "Pintu Masuk Karang Bokor", "Karang Bokor entrance", None),
+    "LOKET TIKET": ("fasilitas", "Loket Tiket Karang Bokor", "Karang Bokor ticket booth", None),
     "POS JAGA": ("fasilitas", "Pos Jaga & Loket", "Guard post & ticket booth", None),
     "PARKIRAN": ("fasilitas", "Parkiran", "Parking", None),
     "PARKIR MOTOR MOBIL": ("fasilitas", "Parkir Motor & Mobil", "Motorbike & car parking", None),
@@ -126,6 +163,8 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
     nama = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
     lng, lat = map(float, re.search(r"<coordinates>\s*(.*?)\s*</coordinates>", p, re.S).group(1).split(",")[:2])
     if not di_dalam(lat, lng): continue
+    if re.match(r"^\d+a?\b", nama) or re.match(r"(?i)^(tangga jembatan|pertigaan|gazebo jembatan|penanda letak tanpa judul|pintu masuk jemvatan)", nama): continue
+    if nama.lower() == "gazebo" and any(jarak([lat, lng], z["lokasi"]) < 11 for z in GAZEBO_J): continue  # = gazebo jembatan
     kunci = " ".join(nama.replace("&amp;", "&").upper().split())
     if kunci in NAMA_KHUSUS:
         g = NAMA_KHUSUS[kunci]
@@ -147,6 +186,10 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML, re.S):
 # Karang Bokor sendiri (bongkah karang besar di pantai barat tanjung, koordinat tim KKN)
 titik.append({"id": "karang-bokor", "kategori": "spot", "nama": "Karang Bokor", "nama_en": "Karang Bokor rocks", "lat": GEO["karangBokor"][0], "lng": GEO["karangBokor"][1], "aktif": True})
 hitung["spot"] = hitung.get("spot", 0) + 1
+# spot foto di jembatan kanan titik 12 (di puncak tangga kayu, KML tim KKN 8 Des 2026)
+titik.append({"id": "spot-foto-jembatan-kayu", "kategori": "spot", "nama": "Spot Foto Jembatan Kayu", "nama_en": "Boardwalk photo spot",
+              "lat": NOMOR["j12ka"][0], "lng": NOMOR["j12ka"][1], "survei": True, "aktif": True})
+hitung["spot"] += 1
 
 DESKRIPSI = {
     "karang-bokor": ("Bongkah karang besar di pantai barat tanjung; ombak memecah di hamparan karang. Hati-hati licin dan jangan turun ke karang saat ombak besar.",
@@ -204,7 +247,12 @@ data = {
          "deskripsi_en": "The wooded headland tip: food stalls, gazebos, swings and photo areas facing the open sea and a small rock island.", "koordinat": zU},
     ],
     "jalur": {"nama": "Jalur dari pintu masuk ke Karang Bokor", "nama_en": "Path from the entrance to Karang Bokor", "koordinat": JALUR},
-    "dekorasi": dekorasi,
+    "jalurCabang": CABANG,
+    "jembatanKayu": JEMBATAN,
+    "gazeboJembatan": GAZEBO_J,
+    # gerbang "Wilujeng Sumping di Karang Bokor Sawarna" (foto pengguna, 8 Des 2026) di titik pintu masuk
+    "bangunanKhusus": [{"titik": "pintu-masuk-karang-bokor", "jenis": "gapuraKB", "panjang": 4, "lebar": 24, "bebasPohon": 22}],
+    "dekorasi": [k for k in dekorasi if not (k["jenis"] == "gazebo" and any(jarak([k["lat"], k["lng"]], z["lokasi"]) < 11 for z in GAZEBO_J))],
     "geografi": {"batasGambar": B, "pantaiLaut": LAUT[1:], "pantaiDalam": DALAM[1:], "pantaiSpitLaut": SPIT_LAUT, "pantaiSpitDalam": SPIT_DALAM,
                  "sawah": [], "sawahUtara": [], "hutan": [], "lapangan": []},
     "tutupan": "data/tutupan-karang-bokor.json",
@@ -236,7 +284,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Karang Bokor. ", en: "Hello, I found {{nama}} on the Karang Bokor Beach map. " }},
     }}),
     // tile di proyek Pages tile ketiga (repo digitaldesasawarna/sawarna-tiles-3): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb3" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_3 || "assets/tiles/") + "karang-bokor/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=kb4" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Karang Bokor", teks_en: "Karang Bokor", lokasi: [-6.98025, 106.27965], tipe: "alam", zoomMin: 16.75 }},
       {{ teks: "Tanjung Karang Bokor", teks_en: "Karang Bokor headland", lokasi: [-6.9768, 106.2812], tipe: "alam", zoomMin: 16.5 }},
