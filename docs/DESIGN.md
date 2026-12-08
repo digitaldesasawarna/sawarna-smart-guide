@@ -266,6 +266,9 @@ Masukan uji di Samsung A12 (Chrome): lanskap tidak nyaman, tombol arah ikut ke p
 ### 4.18f Muat ulang otomatis bila situs diperbarui (8 Des 2026)
 - Tab HP yang dibiarkan terbuka sering dipulihkan dari memori tanpa memuat ulang, sehingga versi lama tetap tampil. `tools/versi-aset.mjs` kini juga menulis **versi situs** (gabungan semua `?v=`) ke `<meta name="versi-situs">` dan `versi.json`; `js/perbarui-versi.js` membandingkannya (tanpa cache) setiap halaman dibuka/kembali aktif dan **memuat ulang sekali** bila berbeda (dijaga `sessionStorage` agar tidak berulang).
 
+### 4.18g Tampilan laptop diperkecil 80% (8 Des 2026)
+- Atas permintaan pengguna, layar lebar (≥1024 px) memakai `html { zoom: 0.8 }` — sama dengan zoom 80% di Chrome: antarmuka lebih kecil, peta lebih lega. HP tetap 100%. Leaflet membaca skala ini sendiri (klik pin, geser, pop-up tetap tepat); ukuran yang diukur JS dari layar (tinggi deretan kartu `--tinggi-dw`) dibagi `currentCSSZoom`.
+
 ### 4.19 Hosting tile terpisah (Cloudflare Pages kedua, 3 Des 2026)
 - Batas Cloudflare Pages 20.000 file **per proyek**. Tile peta dipindah ke proyek Pages kedua (repo `digitaldesasawarna/sawarna-tiles`, tanpa build, gratis, tanpa kartu); situs utama hanya halaman, data, ikon, JPG (±300 file). Bukan redirect: peta memuat gambar tile langsung dari alamat proyek kedua.
 - Susunan folder repo tile = `assets/tiles` (Ciantir di akar, `tanjung-layar/`, `sawarna/`), `_headers` cache 1 tahun. Situs memilih sumber lewat `js/tile-dasar.js` (`window.TILE_DASAR`).

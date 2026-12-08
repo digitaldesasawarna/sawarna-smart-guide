@@ -310,6 +310,9 @@ body[data-mode="besar"] #filter, body[data-mode="besar"] #btn-kompas, body[data-
 
 /* ---------- Peta besar: deretan kartu foto wisata (js/sawarna.js) ----------
  * Menempel di bawah layar; tombol "Cara ke Sawarna", tombol kanan, dan atribusi peta naik di atasnya. */
+/* tampilan laptop/desktop diperkecil seperti zoom 80% di Chrome (pengguna, 8 Des 2026): seluruh antarmuka & peta lebih lega.
+   Hanya layar lebar; HP tetap 100% agar teks tetap terbaca. Leaflet membaca skala ini sendiri (klik & geser tetap tepat). */
+@media (min-width: 1024px) { html { zoom: 0.8; } }
 :root { --tinggi-dw: 0px; } /* tinggi deretan, diukur js/sawarna.js (hanya di mode peta besar) */
 .daftar-wisata {
   position: fixed; z-index: 790; left: 0; right: 0; bottom: 0;
