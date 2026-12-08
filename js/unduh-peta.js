@@ -8,10 +8,10 @@
 (function () {
   const { t } = window.I18N;
   const $ = (id) => document.getElementById(id);
-  const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg");
+  const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg"), unduhKw = $("unduh-kawasan");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "19"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "20"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";
@@ -24,13 +24,24 @@
       label: t(detail ? ({ "tanjung-layar": "unduhTanjungLayar", "legon-pari": "unduhLegonPari", "goa-langir": "unduhGoaLangir", "karang-bokor": "unduhKarangBokor" }[nama] || "unduhCiantir") : "unduhSawarna"),
     };
   }
+  // peta besar: dua pilihan unduhan — peta ilustrasi (7 pantai berpeta detail) & peta kawasan 2D (18 wisata, gaya peta
+  // kawasan Desa Sawarna; pengguna 8 Des 2026). Tombol unduh di header membuka kartu pilihan, bukan langsung mengunduh.
+  const besar = () => document.body.dataset.mode !== "detail";
   function perbarui() {
-    const f = berkas();
+    const f = berkas(), b = window.I18N.bahasa === "en" ? "en" : "id";
     for (const a of [btn, unduhDlg]) { a.href = f.href; a.setAttribute("download", f.simpan); }
     btn.innerHTML = window.ikon("unduh");
-    btn.setAttribute("aria-label", f.label); btn.title = f.label;
-    unduhDlg.innerHTML = `${window.ikon("unduh")}<span>${t("unduhJpg")}</span>`;
-    $("unduh-teks").textContent = t(document.body.dataset.mode === "detail" ? "unduhTeksCiantir" : "unduhTeksSawarna"); // teks sama untuk semua peta detail
+    const label = besar() ? t("unduhPilih") : f.label;
+    btn.setAttribute("aria-label", label); btn.title = label;
+    unduhDlg.innerHTML = `${window.ikon("unduh")}<span>${t(besar() ? "unduhIlustrasi" : "unduhJpg")}</span>`;
+    if (unduhKw) {
+      unduhKw.hidden = !besar();
+      unduhKw.href = `assets/unduh/peta-kawasan-sawarna-${b}.jpg?v=${VERSI}`;
+      unduhKw.setAttribute("download", b === "en" ? "Sawarna-Area-Map.jpg" : "Peta-Kawasan-Desa-Wisata-Sawarna.jpg");
+      unduhKw.innerHTML = `${window.ikon("unduh")}<span>${t("unduhKawasan")}</span>`;
+    }
+    $("unduh-nanti").hidden = besar() && dlg.dataset.pilih === "1";
+    $("unduh-teks").textContent = t(besar() ? "unduhTeksPilih" : "unduhTeksCiantir"); // teks sama untuk semua peta detail
   }
   window.I18N.onChange(perbarui);
   new MutationObserver(perbarui).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
@@ -50,6 +61,16 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   $("unduh-nanti").addEventListener("click", () => dlg.close());
   unduhDlg.addEventListener("click", () => setTimeout(() => dlg.close(), 300));
+  unduhKw?.addEventListener("click", () => setTimeout(() => dlg.close(), 300));
+  // di peta besar tombol header membuka pilihan peta
+  btn.addEventListener("click", (e) => {
+    if (!besar()) return;
+    e.preventDefault();
+    if (dlg.open) { dlg.close(); return; }
+    dlg.dataset.pilih = "1"; perbarui(); dlg.show();
+    unduhDlg.focus({ preventScroll: true });
+  });
+  dlg.addEventListener("close", () => { delete dlg.dataset.pilih; $("unduh-nanti").hidden = false; });
   dlg.addEventListener("close", () => btn.focus({ preventScroll: true }));
   if (!sudah) {
     // tunggu pengunjung berada di peta pantai (mode detail) ±8 detik tanpa kartu/lembar/dialog lain yang terbuka
