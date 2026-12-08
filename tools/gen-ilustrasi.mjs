@@ -291,6 +291,17 @@ S.PAYUNG.forEach((t, i) => { defs.push(SP.payung(`u${i}`, t)); ids.payung.push(`
 const ukuranTumbuhan = {};
 const tumbuhan = (id, nama, t) => { const gb = PG.GAMBAR[nama], w = (gb.w * t) / gb.h, turun = (gb.pangkal || 0) * t;
   ukuranTumbuhan[id] = { x0: -gb.dasar * w, x1: (1 - gb.dasar) * w, y0: turun - t, y1: turun }; return PG.sprite(id, nama, t); };
+// bukit tebing berhutan (Goa Langir): potongan lereng per kelas tinggi (8 unit), 2 varian, polos & bermuka batu;
+// dicatat di ukuranTumbuhan agar potongan yang menutupi jalan/warung pada suatu arah pandang disingkirkan
+const TINGGI_BUKIT = [];
+if (PETA.bukit) {
+  if (!PETA.tebing && !PETA.dindingTebing) defs.push(SP.gradTebing);
+  for (let h = 16; h <= 160; h += 8) TINGGI_BUKIT.push(h);
+  for (const h of TINGGI_BUKIT) for (const b of [0, 1]) for (const v of [0, 1]) for (const n of [0, 1, 2]) {
+    const id = `bk${b}_${h}_${v}_${n}`; defs.push(SP.bukitHutan(id, 30, h, v, !!b, n));
+    ukuranTumbuhan[id] = { x0: -15, x1: 15, y0: -h - 4, y1: 0 };
+  }
+}
 [0, 1, 2].forEach((i) => [28, 34, 40].forEach((t, j) => { defs.push(tumbuhan(`p${i}_${j}`, PG.POHON[i], t)); ids.pohon.push(`p${i}_${j}`); }));
 [40, 36, 44].forEach((t, i) => { defs.push(tumbuhan(`c${i}`, PG.KELAPA[i % 2], t)); ids.kelapa.push(`c${i}`); });
 defs.push(SP.pisang("pisang", R), tumbuhan("cemara", "pinus", 42));
@@ -1041,6 +1052,27 @@ if (PETA.tebing || PETA.dindingTebing) {
         sprite.push({ x: q[0], y: q[1], id: `dtb${i % 4}`, s: 1 });
       });
     }
+// bukit tebing berhutan (Goa Langir, pengguna 8 Des 2026): tiap potongan menyimpan tinggi, muka batu & arah darat;
+// tinggi yang digambar dipilih per arah pandang (lihat penulisan). Pohon di tapak bukit dibuang (tajuknya sudah di bukit).
+if (PETA.bukit) {
+  const goa = (PETA.landmark || []).filter((k) => k.jenis === "goa-langir").map((k) => P([k.lat, k.lng]));
+  const bukit = [];
+  for (const [lat, lng, h, batu, nx, ny, nada] of PETA.bukit) {
+    const q = P([lat, lng]);
+    if (goa.some((g) => Math.hypot(g[0] - q[0], g[1] - q[1]) < 20)) continue; // mulut goa tetap terlihat
+    bukit.push({ x: q[0], y: q[1], id: "bk0_16_0_0", s: 1, bukit: { h, batu, nx, ny: -ny, nada: nada || 0 } });
+  }
+  const sel = new Map(), kunciSel = (x, y) => `${Math.floor(x / 14)},${Math.floor(y / 14)}`;
+  for (const b of bukit) { const k = kunciSel(b.x, b.y); (sel.get(k) || sel.set(k, []).get(k)).push(b); }
+  for (let j = sprite.length - 1; j >= 0; j--) {
+    const o = sprite[j], cx = Math.floor(o.x / 14), cy = Math.floor(o.y / 14);
+    let kena = false;
+    for (let dx = -1; dx <= 1 && !kena; dx++) for (let dy = -1; dy <= 1 && !kena; dy++)
+      kena = (sel.get(`${cx + dx},${cy + dy}`) || []).some((b) => Math.hypot(b.x - o.x, b.y - o.y) < 12);
+    if (kena) sprite.splice(j, 1);
+  }
+  sprite.push(...bukit);
+}
 if (PETA.karangBokor) {
   const q = P(PETA.karangBokor.lokasi);
   for (let j = spriteLaut.length - 1; j >= 0; j--) if (Math.hypot(spriteLaut[j].x - q[0], spriteLaut[j].y - q[1]) < PETA.karangBokor.lebar * 0.7) spriteLaut.splice(j, 1);
@@ -1219,6 +1251,18 @@ function lapisPulau(P) {
   return hasil;
 }
 
+// tinggi bukit per arah pandang: bila darat (lereng) berada di BELAKANG pantai (kamera di sisi laut, seperti Google Earth)
+// bukit digambar setinggi aslinya; bila lereng berada di DEPAN pantai (kamera di sisi darat) bukit dipendekkan agar
+// pantai, jalan & warung tetap terbaca; muka batu hanya bila menghadap kamera.
+const pilihBukit = (o, X, Y, P) => {
+  const [X2, Y2] = P(o.x + o.bukit.nx * 10, o.y + o.bukit.ny * 10);
+  const sy = (Y2 - Y) / (Math.hypot(X2 - X, Y2 - Y) || 1); // < 0: darat menjauh dari kamera
+  const t = Math.min(1, Math.max(0, (0.3 - sy) / 0.6)), batas = 30;
+  const h = o.bukit.h <= batas ? o.bukit.h : batas + (o.bukit.h - batas) * t;
+  const hb = TINGGI_BUKIT.reduce((m, v) => (Math.abs(v - h) < Math.abs(m - h) ? v : m), TINGGI_BUKIT[0]);
+  const v = Math.abs(Math.round(o.x * 7 + o.y * 3)) % 2;
+  return `bk${o.bukit.batu && t > 0.4 ? 1 : 0}_${hb}_${v}_${o.bukit.nada}`;
+};
 for (const a of ARAH) {
   const kunci = ISO.kunciTampilan(a, pilihMiring.k);
   const { m, w, h } = semuaArah[kunci];
@@ -1245,11 +1289,12 @@ for (const a of ARAH) {
   const objekPenting = []; // kotak layar objek yang tidak boleh ditutup penanda JPG (payung, perahu, kios, batu layar, …)
   const PENTING = /^(u\d+|k\d+|perahu2|kapal|nel\d|batulayar|gigihiu|goalangir|tbg\d|dtb\d|karangbokor|gazebo|ayunan|selancar|bus2?|m\d)$/;
   // objek berdiri (pohon, orang, payung, kendaraan, perahu…) tetap tegak di layar; hanya yang di pulau
-  for (const o of [...spriteLaut, ...sprite]) {
+  for (let o of [...spriteLaut, ...sprite]) {
     if (!diPulau([o.x, o.y])) continue;
     if (karangPoly.length && /^(selancar|kapal|perahu2|renang\d+|banana)$/.test(o.id) && karangPoly.some((kp) => inside([o.x, o.y], kp))) continue;
     const [X, Y] = P(o.x, o.y);
     const sk = o.s * 0.85, r2 = (v) => Math.round(v * 100) / 100;
+    if (o.bukit) o = { ...o, id: pilihBukit(o, X, Y, P) };
     if (menutupiJalur(o, X, Y, sk)) { disingkirkan++; continue; }
     if (PENTING.test(o.id)) { const b2 = o.id === "batulayar" ? [40, 110] : o.id === "goalangir" ? [46, 60] : /^tbg/.test(o.id) ? [50, 120] : o.id === "karangbokor" ? [60, 70] : /^dtb/.test(o.id) ? [20, 50] : o.id === "gigihiu" ? [30, 50] : [12, 22];
       objekPenting.push([Math.round(X - b2[0] * sk), Math.round(Y - b2[1] * sk * kt), Math.round(X + b2[0] * sk), Math.round(Y + 2)]); }
