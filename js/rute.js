@@ -237,7 +237,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "tanjung-beruk", foto: false, geserGambar: [198, -192], geserIkon: [45, -75], jenis: "spot", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977394, 106.279592], // pintu masuk, satu pintu dengan Karang Bokor
+      id: "tanjung-beruk", geserGambar: [198, -192], geserIkon: [45, -75], jenis: "spot", nama: "Jembatan Tanjung Beruk", nama_en: "Tanjung Beruk Bridge", lokasi: [-6.977394, 106.279592], // pintu masuk, satu pintu dengan Karang Bokor
       deskripsi: "Spot tebing karang di sebelah kanan Karang Bokor, menghadap langsung ke Samudra Hindia. Jalur jembatan kayu dan spot pandang di tepi tebing menawarkan panorama laut lepas dan deretan pantai Sawarna; satu jalur eksplorasi dengan Karang Bokor.",
       deskripsi_en: "A rocky cliff spot to the right of Karang Bokor, facing the Indian Ocean. Its wooden boardwalk and cliff-edge viewpoints look out over the open sea and Sawarna's beaches; explored together with Karang Bokor.",
       akses: "Satu pintu masuk dengan Karang Bokor dari jalan raya Sawarna–Bayah; dari pintu masuk jembatan, jalan menurun ke jembatan kayu di kaki tebing.",
