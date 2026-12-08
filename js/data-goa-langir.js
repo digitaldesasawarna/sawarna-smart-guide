@@ -10,6 +10,7 @@
     config: Object.assign({}, C.config, {
       id: "goa-langir", judul: "Pantai Goa Langir", judul_en: "Goa Langir Beach",
       pusat: [-6.975488, 106.292778],
+      arahAwal: 0, // menghadap utara: pantai di depan, bukit tebing di belakang (seperti Google Earth; pengguna, 8 Des 2026)
       sorot: [-6.975533, 106.29264], sorotZoom: 18.5, // animasi pembuka: ke area parkir (pintu masuk pantai)
       pesanWhatsApp: { id: "Halo, saya lihat {nama} dari Peta Pantai Goa Langir. ", en: "Hello, I found {nama} on the Goa Langir Beach map. " },
     }),

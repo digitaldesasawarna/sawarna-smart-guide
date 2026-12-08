@@ -1341,7 +1341,7 @@ ${pulau ? lapisPulau(P).depan : ""}
   fs.writeFileSync(path.join(DIR, `${AWALAN}${kunci}.json`), JSON.stringify({ arah: a, miring: pilihMiring.id, m, w, h, inti, peta: ID_PETA }));
   // hambatan (unit layar gambar ini) untuk peta unduhan JPG (tools/gen-peta-gambar.mjs): penanda bernomor dijauhkan dari
   // jalan & bangunan agar keduanya tetap terlihat. jalan = [lebar, titik…]; gedung = kotak [x0, y0, x1, y1] termasuk atapnya.
-  if (kunci === "225") {
+  if (kunci === "225" || kunci === String(PETA.config?.arahAwal ?? 225)) { // tampilan peta unduhan JPG
     const r = (v) => Math.round(v);
     const jalan = [jalur, ...(jalur2 ? [jalur2] : []), ...jalanNyata.map((j) => j.garis)].map((gr, i) => {
       const lebar = i === 0 || (jalur2 && i === 1) ? 20 : jalanNyata[i - (jalur2 ? 2 : 1)]?.lebar || 14;

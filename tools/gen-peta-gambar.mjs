@@ -245,7 +245,7 @@ const LEGON_PARI = PETA_LEGON_PARI && ISO_LEGON_PARI && { PETA: PETA_LEGON_PARI,
     { nama: ["Keselamatan", "Safety"], warna: "#C94545", isi: [["pos-penjaga-pantai"]] },
   ] };
 
-const GOA_LANGIR = PETA_GOA_LANGIR && ISO_GOA_LANGIR && { PETA: PETA_GOA_LANGIR, ISO: ISO_GOA_LANGIR, svg: "assets/ilustrasi/peta-goa-langir-225.svg", judul: "judulGoaLangir", pusatKompas: [-6.9752, 106.2935],
+const GOA_LANGIR = PETA_GOA_LANGIR && ISO_GOA_LANGIR && { PETA: PETA_GOA_LANGIR, ISO: ISO_GOA_LANGIR, svg: "assets/ilustrasi/peta-goa-langir-0.svg", arah: "0", judul: "judulGoaLangir", pusatKompas: [-6.9752, 106.2935],
   kelompok: (zU) => [
     { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
       ["gerbang-goa-langir", ["Gerbang dari jalan raya · ±940 m ke goa", "Gate from the main road · about 940 m to the cave"]],
@@ -273,7 +273,7 @@ const KARANG_BOKOR = PETA_KARANG_BOKOR && ISO_KARANG_BOKOR && { PETA: PETA_KARAN
 const dalamLL = (tt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [yi, xi] = poly[i], [yj, xj] = poly[j]; if ((yi > tt.lat) !== (yj > tt.lat) && tt.lng < ((xj - xi) * (tt.lat - yi)) / (yj - yi) + xi) c = !c; } return c; };
 function petaDetail(b, K) {
   const { PETA, ISO } = K;
-  const v = ISO.arah["225"], P = proyektor(ISO, v.m);
+  const v = ISO.arah[K.arah || "225"], P = proyektor(ISO, v.m); // arah gambar = arah bawaan peta (Goa Langir 0°)
   const pulau = PETA.pulau.map(P);
   const box = [Math.min(...pulau.map((q) => q[0])) - 25, Math.min(...pulau.map((q) => q[1])) - 18, Math.max(...pulau.map((q) => q[0])) + 25, Math.max(...pulau.map((q) => q[1])) + 105];
   const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });

@@ -302,6 +302,7 @@ js = f"""/*
     config: Object.assign({{}}, C.config, {{
       id: "goa-langir", judul: "Pantai Goa Langir", judul_en: "Goa Langir Beach",
       pusat: {json.dumps(tengah([(t['lat'], t['lng']) for t in titik]))},
+      arahAwal: 0, // menghadap utara: pantai di depan, bukit tebing di belakang (seperti Google Earth; pengguna, 8 Des 2026)
       sorot: {json.dumps(GEO["parkir"])}, sorotZoom: 18.5, // animasi pembuka: ke area parkir (pintu masuk pantai)
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Goa Langir. ", en: "Hello, I found {{nama}} on the Goa Langir Beach map. " }},
     }}),
