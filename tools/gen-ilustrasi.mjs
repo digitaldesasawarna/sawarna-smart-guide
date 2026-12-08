@@ -171,6 +171,8 @@ const batas = pts(PETA.batas);
 const zUmkm = pts(PETA.zona.find((z) => z.id === "zona-umkm").koordinat);
 const zHome = pts(PETA.zona.find((z) => z.id === "zona-homestay")?.koordinat || []); // Legon Pari: penginapan cukup pin kecil, tanpa kawasan
 const jalur = pts(PETA.jalur.koordinat);                     // Pintu Masuk Ciantir 1 → pantai (motor)
+// bagian jalur yang digambar sebagai jalan (Goa Langir: hanya gerbang → bibir pantai; selebihnya pasir pantai, pengguna 8 Des 2026)
+const jalurAspal = PETA.jalurAspal ? pts(PETA.jalurAspal) : jalur;
 const jalur2 = PETA.jalur2 ? pts(PETA.jalur2.koordinat) : null; // Pintu Masuk Ciantir 2 → pantai (mobil & motor)
 
 const garisPantai = densify([...spitLaut, ...laut], 30);   // barat → selatan; laut di kanan
@@ -296,9 +298,10 @@ const tumbuhan = (id, nama, t) => { const gb = PG.GAMBAR[nama], w = (gb.w * t) /
 const TINGGI_BUKIT = [];
 if (PETA.bukit) {
   if (!PETA.tebing && !PETA.dindingTebing) defs.push(SP.gradTebing);
+  defs.push(SP.defsTebingGambar());
   for (let h = 16; h <= 160; h += 8) TINGGI_BUKIT.push(h);
-  for (const h of TINGGI_BUKIT) for (const b of [0, 1]) for (const v of [0, 1]) for (const n of [0, 1, 2]) {
-    const id = `bk${b}_${h}_${v}_${n}`; defs.push(SP.bukitHutan(id, 30, h, v, !!b, n));
+  for (const h of TINGGI_BUKIT) for (const b of [0, 1, 2]) for (const v of [0, 1, 2]) for (const n of [0, 1, 2]) {
+    const id = `bk${b}_${h}_${v}_${n}`; defs.push(SP.bukitHutan(id, 30, h, v, b, n));
     ukuranTumbuhan[id] = { x0: -15, x1: 15, y0: -h - 4, y1: 0 };
   }
 }
@@ -489,7 +492,17 @@ for (const k of kaliNyata) {
   L.push(`<path d="${smooth(k)}" stroke="#4E8EC2" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" clip-path="${cDarat}"/>`);
   L.push(`<path d="${smooth(k)}" stroke="#7DB8E2" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" clip-path="${cDarat}"/>`);
 }
-const daftarJalan = NY ? [...jalanNyata].sort((a, b) => a.lebar - b.lebar) : jalanDesa.map((g) => ({ kelas: "residential", lebar: 14, garis: g }));
+const daftarJalan0 = NY ? [...jalanNyata].sort((a, b) => a.lebar - b.lebar) : jalanDesa.map((g) => ({ kelas: "residential", lebar: 14, garis: g }));
+// Goa Langir (pengguna, 8 Des 2026): di pasir pantai tidak ada jalan — ruas jalan OSM yang berada di pasir dipotong
+const pasirPoly = [...laut, ...[...dalam].reverse()];
+const daftarJalan = !PETA.tanpaJalanDiPasir ? daftarJalan0 : daftarJalan0.flatMap((j) => {
+  const ruas = []; let kini = [];
+  for (const q of densify(j.garis, 4)) { if (inside(q, pasirPoly)) { if (kini.length > 1) ruas.push(kini); kini = []; } else kini.push(q); }
+  if (kini.length > 1) ruas.push(kini);
+  // jalan setapak/track OSM di kawasan pantai (barat ujung jalan beton) juga dibuang: di sana sudah pasir
+  const ujung = jalurAspal[jalurAspal.length - 1], setapak = /^(track|path|footway)$/.test(j.kelas);
+  return ruas.filter((g) => !(setapak && g.every((q) => q[0] < ujung[0] + 10))).map((g) => ({ ...j, garis: g }));
+});
 // Jalan digambar BERLAPIS untuk semua ruas sekaligus (bayangan → tepi putih → isi → marka), sehingga di simpang
 // isi jalan menyatu tanpa garis tepi yang memotong. Jalur ke pantai dari koordinat Google Maps diberi warna sendiri
 // dengan gaya yang sama dengan jalan lain (jalur 1 Pintu 1 khusus motor, jalur 2 Pintu 2 mobil & motor bermarka).
@@ -497,7 +510,7 @@ const ruasJalan = [
   ...daftarJalan.map((j) => ({ g: j.garis, lebar: j.lebar, isi: j.kelas === "track" || j.kelas === "path" || j.kelas === "footway" ? "#E8DCC0" : j.lebar >= 20 ? "#C3C8CE" : "#CDD1D5", marka: j.lebar >= 20 })),
   // jalur ke pantai bergaya sama dengan jalan lain (abu-abu, bertepi putih), sedikit lebih lebar agar terbaca
   ...(jalur2 ? [{ g: jalur2, lebar: 26, isi: "#C3C8CE", marka: true, jalur: true }] : []),
-  { g: jalur, lebar: 20, isi: "#CDD1D5", jalur: true },
+  { g: jalurAspal, lebar: 20, isi: "#CDD1D5", jalur: true },
 ];
 const jalanD = (r) => smooth(r.g);
 L.push(`<g opacity=".16" filter="url(#b4)" transform="translate(3 4)">${ruasJalan.map((r) => `<path d="${jalanD(r)}" stroke="#152638" stroke-width="${r.lebar + 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
@@ -667,7 +680,7 @@ for (const p of poisson(zHome, 30, (p) => bebas(p) && kosong(p, 24)).filter(() =
 
 }
 // jalur utama: lampu, umbul-umbul, pejalan kaki, gapura di pintu masuk
-const jalurD = densify(jalur, 10);
+const jalurD = densify(jalurAspal, 10);
 for (const [g, jarakLampu] of [[jalurD, 11], ...(jalur2 ? [[densify(jalur2, 10), 16]] : [])])
   for (const [x, y, ang] of along(g, 48, 24)) {
     const a = (ang * Math.PI) / 180, nx = -Math.sin(a), ny = Math.cos(a), sisi = Math.round(x + y) % 2 ? 1 : -1;
@@ -794,15 +807,19 @@ if (NY) {
     g.survei = true;
   };
   let cocok = 0, baru = 0; const lewat = [], log = [];
+  // satu titik = satu bangunan (pengguna, 8 Des 2026): bangunan yang sudah dipakai titik lain tidak dipakai lagi,
+  // kecuali bangunan besar (1 titik per ±60 m²); titik berdempetan diberi bangunan sendiri di sebelahnya
+  const terpakai = new Map(), muat = (b) => (terpakai.get(b) || 0) < Math.max(1, Math.floor((luasPoly(b.poly) * 0.3) / 60));
+  const tandai = (b) => terpakai.set(b, (terpakai.get(b) || 0) + 1);
   // pohon & objek berdiri di dalam/sekitar bangunan dibuang agar bangunan usaha terlihat (tajuk pohon tidak menutupinya)
   const bersihkan = (poly, c) => { const luas = poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.6, c[1] + (y - c[1]) * 1.6]);
     for (let i = sprite.length - 1; i >= 0; i--) { const q = [sprite[i].x, sprite[i].y]; if (inside(q, luas) || distLine(q, [...poly, poly[0]]) < 14) sprite.splice(i, 1); } };
   // toilet: hanya titik bernama toilet/WC (bukan mis. kamar bilas di kolam); masjid utama Ciantir punya gambar sendiri
   for (const t of PETA.titik.filter((x) => x.survei && JENIS[x.kategori] && !(x.kategori === "dasar" && !/toilet|wc/i.test(x.id)) && x.id !== "masjid")) {
     let c = P([t.lat, t.lng]); const jenis = JENIS[t.kategori];
-    let g = daftarGedung.find((b) => inside(c, b.poly)), m = 10;
-    if (!g) for (const b of daftarGedung) { const dd = Math.hypot(b.c[0] - c[0], b.c[1] - c[1]); if (dd < m) { m = dd; g = b; } }
-    if (g) { pakai(g, jenis); bersihkan(g.poly, g.c); posisiSurvei.push({ t, g }); log.push(`${t.nama}: OSM ${g.osm} → ${g.jenis}`); cocok++; continue; }
+    let g = daftarGedung.find((b) => inside(c, b.poly) && muat(b)), m = 10;
+    if (!g) for (const b of daftarGedung) { const dd = Math.hypot(b.c[0] - c[0], b.c[1] - c[1]); if (dd < m && muat(b)) { m = dd; g = b; } }
+    if (g) { pakai(g, jenis); tandai(g); bersihkan(g.poly, g.c); posisiSurvei.push({ t, g }); log.push(`${t.nama}: OSM ${g.osm} → ${g.jenis}`); cocok++; continue; }
     let sudut = 0, dMin = Infinity;
     for (const j of [...jalanNyata.map((x) => x.garis), jalur, ...(jalur2 ? [jalur2] : [])])
       for (let i = 1; i < j.length; i++) { const dd = distSeg(c, j[i - 1], j[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(j[i][1] - j[i - 1][1], j[i][0] - j[i - 1][0]); } }
@@ -821,17 +838,18 @@ if (NY) {
     // masih di atas jalan (mis. di simpang): cari tempat kosong terdekat di pinggir jalan (lingkar 6–60 unit), tidak
     // menimpa jalan maupun bangunan lain (pengguna, 5 Des 2026: titik di jalan tetap diberi bangunan di pinggir jalan)
     const kenaGedung = (q) => daftarGedung.some((b) => q.some((v) => inside(v, b.poly)) || b.poly.some((v) => inside(v, q)));
-    if (kenaJalur(poly)) {
+    const kenaPenuh = (q) => daftarGedung.some((b) => !muat(b) && (q.some((v) => inside(v, b.poly)) || b.poly.some((v) => inside(v, q))));
+    if (kenaJalur(poly) || kenaPenuh(poly)) {
       cari: for (let r = 6; r <= 60; r += 3) for (let i = 0; i < 24; i++) {
         const s2 = (i / 24) * Math.PI * 2, q = [c[0] + Math.cos(s2) * r, c[1] + Math.sin(s2) * r], kq = kotak(q);
         if (!kenaJalur(kq) && !kenaGedung(kq)) { c = q; poly = kq; break cari; }
       }
     }
-    const tumpang = daftarGedung.find((b) => poly.some((q) => inside(q, b.poly)) || b.poly.some((q) => inside(q, poly)));
-    if (tumpang) { pakai(tumpang, jenis); bersihkan(tumpang.poly, tumpang.c); posisiSurvei.push({ t, g: tumpang }); log.push(`${t.nama}: menempel OSM ${tumpang.osm} → ${tumpang.jenis}`); cocok++; continue; } // menempel bangunan lain: pakai bangunan itu
+    const tumpang = daftarGedung.find((b) => muat(b) && (poly.some((q) => inside(q, b.poly)) || b.poly.some((q) => inside(q, poly))));
+    if (tumpang) { pakai(tumpang, jenis); tandai(tumpang); bersihkan(tumpang.poly, tumpang.c); posisiSurvei.push({ t, g: tumpang }); log.push(`${t.nama}: menempel OSM ${tumpang.osm} → ${tumpang.jenis}`); cocok++; continue; } // menempel bangunan lain: pakai bangunan itu
     if (kenaJalur(poly)) { lewat.push(t.nama); continue; } // jangan menutup jalur utama
     const gb = { id: daftarGedung.length + 20000, osm: t.id, poly, c, jenis, atap: "terakota", survei: true };
-    daftarGedung.push(gb); posisiSurvei.push({ t, g: gb });
+    daftarGedung.push(gb); tandai(gb); posisiSurvei.push({ t, g: gb });
     bersihkan(poly, c); log.push(`${t.nama}: baru ${jenis}`);
     baru++;
   }
@@ -1260,8 +1278,8 @@ const pilihBukit = (o, X, Y, P) => {
   const t = Math.min(1, Math.max(0, (0.3 - sy) / 0.6)), batas = 30;
   const h = o.bukit.h <= batas ? o.bukit.h : batas + (o.bukit.h - batas) * t;
   const hb = TINGGI_BUKIT.reduce((m, v) => (Math.abs(v - h) < Math.abs(m - h) ? v : m), TINGGI_BUKIT[0]);
-  const v = Math.abs(Math.round(o.x * 7 + o.y * 3)) % 2;
-  return `bk${o.bukit.batu && t > 0.4 ? 1 : 0}_${hb}_${v}_${o.bukit.nada}`;
+  const v = Math.abs(Math.round(o.x * 7 + o.y * 3)) % 3;
+  return `bk${t > 0.4 ? o.bukit.batu : 0}_${hb}_${v}_${o.bukit.nada}`;
 };
 for (const a of ARAH) {
   const kunci = ISO.kunciTampilan(a, pilihMiring.k);

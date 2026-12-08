@@ -1,3 +1,4 @@
+import fs from "node:fs";
 /*
  * Sprite 2.5D: objek "berdiri" menghadap penonton (dinding depan + samping terlihat).
  * Titik (0,0) = titik pijak di tanah (tengah bawah). Arah atas layar = -y.
@@ -209,32 +210,40 @@ export const gradTebing = `<linearGradient id="gTebing" x1="0" y1="0" x2="0" y2=
 // berjajar dari kaki ke darat (makin tinggi), jadi yang tampak = tajuk pohon bertingkat seperti lereng terjal. batu = baris
 // paling depan: muka tebing batu kapur (abu-krem-cokelat, coreng hitam) di bawah, hutan menggantung di atasnya.
 // Pangkal (0,0) = kaki potongan; lebar w & tinggi h dalam unit gambar.
-export function bukitHutan(id, w, h, varian = 0, batu = false, nada = 0) {
-  let a = 4242 + varian * 7919 + h * 31 + (batu ? 101 : 0);
+// tekstur muka tebing: potongan lukisan cat air dari pengguna, tiap berkas disematkan sekali (base64) di <defs>
+const DIR_TEBING = new URL("./gambar/tebing/", import.meta.url);
+const BERKAS_TEBING = fs.existsSync(DIR_TEBING) ? fs.readdirSync(DIR_TEBING).filter((n) => n.endsWith(".jpg")).sort() : [];
+export const JUMLAH_TEBING = BERKAS_TEBING.length;
+export const defsTebingGambar = () => BERKAS_TEBING.map((n, i) => `<image id="ts${i}" width="1" height="1" preserveAspectRatio="none" href="data:image/jpeg;base64,${fs.readFileSync(new URL(n, DIR_TEBING)).toString("base64")}"/>`).join("")
+  + `<linearGradient id="gKakiTebing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A221C" stop-opacity="0"/><stop offset="1" stop-color="#2A221C" stop-opacity=".45"/></linearGradient>`;
+export function bukitHutan(id, w, h, varian = 0, batu = 0, nada = 0) {
+  // batu: 0 = lereng berhutan, 1 = dinding batu kapur (tanpa pohon), 2 = dinding batu dengan tajuk pohon di bibir atasnya
+  let a = 4242 + varian * 7919 + h * 31 + batu * 101 + nada * 13;
   const acak = () => ((a = (a * 16807) % 2147483647) / 2147483647);
   const f = (v) => Math.round(v * 10) / 10, L = -w / 2, R = w / 2;
   // nada 0 = lereng biasa, 1 = lembah berbayang (gelap), 2 = punggungan tersinar (terang)
   const hijau = [["#3E7230", "#4A8037", "#35652A", "#548A3B"], ["#2C5622", "#34622A", "#264B1D", "#3B6B2E"], ["#4F8A3A", "#5C9A42", "#47803A", "#66A24A"]][nada];
   const sorot = ["#6FA650", "#4E8A3C", "#86BF62"][nada];
-  let s = `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 5)}Q0 ${f(-h - 3)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="${["#2F5A24", "#1F3F18", "#3A6E2C"][nada]}"/>`;
-  s += `<path d="M${f(R * 0.4)} 0L${f(R * 0.4)} ${f(-h + 3)}Q${f(R * 0.75)} ${f(-h + 1)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="#244A1C" opacity=".3"/>`;
-  // tajuk pohon di muka lereng (makin ke bawah makin gelap)
-  const nMuka = Math.max(3, Math.round(h / 5));
-  for (let i = 0; i < nMuka; i++) {
-    const y = -6 - acak() * (h - 12), x = L + 4 + acak() * (w - 8), r = 3.5 + acak() * 3;
-    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[Math.floor(acak() * 3)]}" opacity="${f(0.55 + 0.4 * (-y / h))}"/>`;
-  }
+  let s = "";
   if (batu) {
-    // muka tebing batu kapur: tepi atas sangat tidak rata (tersela semak), warna krem/abu berganti per varian,
-    // lapisan mendatar & sedikit retak miring, coreng hitam rembesan; semak besar menutup sebagian bibirnya
-    const tb = Math.min(h * 0.6, 34), tepi = [];
-    for (let i = 0; i <= 6; i++) tepi.push([L + (w * i) / 6, -tb * (0.45 + acak() * 0.55)]);
-    const d = `M${f(L)} 0` + tepi.map(([x, y], i) => (i ? `Q${f(x - w / 12)} ${f(y - tb * 0.15)} ${f(x)} ${f(y)}` : `L${f(x)} ${f(y)}`)).join("") + `L${f(R)} 0Z`;
-    s += `<path d="${d}" fill="${varian % 2 ? "#BDB09A" : "#C9B892"}"/><path d="${d}" fill="url(#gTebing)" opacity=".9"/>`;
-    for (let i = 1; i <= 2; i++) s += `<path d="M${f(L + 2)} ${f(-tb * i * 0.28)}q${f(w / 3)} ${f(-1.5)} ${f(w - 4)} ${f(1)}" stroke="#7D6C57" stroke-width=".7" fill="none" opacity=".45"/>`;
-    const x = L + 5 + acak() * (w - 10);
-    s += `<path d="M${f(x)} ${f(-tb * 0.4)}q2 ${f(tb * 0.25)} ${f(1)} ${f(tb * 0.4)}q-2.5 -${f(tb * 0.2)} -${f(1)} -${f(tb * 0.4)}Z" fill="#26201B" opacity=".45"/>`;
-    tepi.forEach(([x2, y], i) => { if (i % 3 !== 2) s += `<circle cx="${f(x2)}" cy="${f(y - 1)}" r="${f(3.5 + acak() * 3)}" fill="${hijau[(i + varian) % 4]}"/>`; });
+    // muka tebing = potongan lukisan cat air dari pengguna (8 Des 2026; tools/ilustrasi/gambar/tebing/*.jpg,
+    // didefinisikan sekali lewat defsTebingGambar), diregang ke ukuran potongan; lembah digelapkan, punggungan diterangkan.
+    const atas = batu === 2 ? h - 8 : h, k = (varian * 5 + Math.round(h / 8) * 3 + nada * 7) % JUMLAH_TEBING;
+    s += `<use href="#ts${k}" transform="translate(${f(L)} ${f(-atas)}) scale(${f(w)} ${f(atas)})"/>`;
+    if (nada === 1) s += `<rect x="${f(L)}" y="${f(-atas)}" width="${f(w)}" height="${f(atas)}" fill="#1E2A1A" opacity=".3"/>`;
+    if (nada === 2) s += `<rect x="${f(L)}" y="${f(-atas)}" width="${f(w)}" height="${f(atas)}" fill="#FFF6E0" opacity=".12"/>`;
+    s += `<rect x="${f(L)}" y="${f(-atas * 0.25)}" width="${f(w)}" height="${f(atas * 0.25)}" fill="url(#gKakiTebing)"/>`;
+    // semak di bibir/teras batu
+    for (let i = 0; i <= 5; i++) if (acak() < 0.5) s += `<circle cx="${f(L + (w * i) / 5 + (acak() - 0.5) * 3)}" cy="${f(-atas + 1)}" r="${f(2 + acak() * 2.2)}" fill="${hijau[(i + varian) % 4]}"/>`;
+    if (batu === 1) return `<g id="${id}">${s}</g>`;
+  } else {
+    s += `<path d="M${f(L)} 0L${f(L + 1)} ${f(-h + 5)}Q0 ${f(-h - 3)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="${["#2F5A24", "#1F3F18", "#3A6E2C"][nada]}"/>`;
+    s += `<path d="M${f(R * 0.4)} 0L${f(R * 0.4)} ${f(-h + 3)}Q${f(R * 0.75)} ${f(-h + 1)} ${f(R - 1)} ${f(-h + 5)}L${f(R)} 0Z" fill="#244A1C" opacity=".3"/>`;
+    const nMuka = Math.max(3, Math.round(h / 5));
+    for (let i = 0; i < nMuka; i++) {
+      const y = -6 - acak() * (h - 12), x = L + 4 + acak() * (w - 8), r = 3.5 + acak() * 3;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${hijau[Math.floor(acak() * 3)]}" opacity="${f(0.55 + 0.4 * (-y / h))}"/>`;
+    }
   }
   // tajuk atas (kanopi), sorot terang di kiri atas
   for (let i = 0; i < 4; i++) {

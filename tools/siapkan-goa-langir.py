@@ -23,8 +23,9 @@ from golongan_survei import golongkan  # aturan bersama peta Ciantir, Tanjung La
 
 GEO = json.loads((ROOT / "data" / "goa-langir.json").read_text(encoding="utf-8"))
 SAW = json.loads((ROOT / "data" / "sawarna.json").read_text(encoding="utf-8"))
-KML = (ROOT / "data" / "survei-earth-v3.kml").read_text(encoding="utf-8")       # jalur & titik 1–30 (bentuk bukit)
-KML_TITIK = (ROOT / "data" / "survei-earth-v2.kml").read_text(encoding="utf-8")  # titik usaha & fasilitas (pin)
+KML = (ROOT / "data" / "survei-earth-v3.kml").read_text(encoding="utf-8")       # proyek terbaru: jalur, titik usaha & fasilitas, titik 1–30
+KML_TITIK = KML
+KML_LAMA = (ROOT / "data" / "survei-earth-v2.kml").read_text(encoding="utf-8")   # nama cadangan untuk titik tanpa nama, poligon lama
 OUT = ROOT / "js" / "data-goa-langir.js"
 B = GEO["batasGambar"]
 COS = math.cos(math.radians(-6.975))
@@ -86,7 +87,7 @@ SPIT_LAUT, SPIT_DALAM = LAUT[:2], DALAM[:2]
 def koordinat(p):
     return [[float(y), float(x)] for x, y, *_ in (c.split(",") for c in re.search(r"<coordinates>(.*?)</coordinates>", p, re.S).group(1).split())]
 TEMPAT = {}  # garis & poligon; poligon Parkiran hanya ada di proyek lama (v2), sisanya dari proyek terbaru (v3)
-for sumber in (KML, KML_TITIK):
+for sumber in (KML, KML_LAMA):
     for p in re.findall(r"<Placemark.*?</Placemark>", sumber, re.S):
         n = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
         if "<LineString" in p or "<Polygon" in p: TEMPAT.setdefault(n, koordinat(p))
@@ -152,11 +153,13 @@ for i, q in enumerate(KAKI):
         p = [q[0] + ny * d / M, q[1] + nx * d / (M * COS)]
         if not di_dalam(p[0], p[1]): continue
         h = tinggi(q, d) * min(1, 0.35 + 0.65 * (len(KAKI) - 1 - i) / BK["ujungLandai"])  # ujung dekat loket melandai
-        batu = d == 0 and any(a <= q[1] <= b for a, b in BK["batu"])
+        # muka batu: baris dari kaki sampai barisBatu (1 = batu polos, 2 = baris batu teratas: tajuk pohon di bibirnya)
+        k = d // BK["jarakBaris"]
+        batu = (2 if k == BK["barisBatu"] - 1 else 1) if k < BK["barisBatu"] and any(a <= q[1] <= b for a, b in BK["batu"]) else 0
         # nada: 2 = punggungan (terang tersinar), 1 = lembah/teluk (gelap berbayang, seperti di Google Earth), 0 = lereng biasa
         bobot = lambda daftar: max([math.exp(-(((q[1] - x["lng"]) * M * COS) / (x["lebar"] / 2)) ** 2) for x in daftar] or [0])
         nada = 2 if bobot(BK["punggung"]) > 0.45 else 1 if bobot(BK["lembah"]) > 0.35 else 0
-        BUKIT.append([round(p[0], 6), round(p[1], 6), round(h), 1 if batu else 0, round(nx, 2), round(ny, 2), nada])
+        BUKIT.append([round(p[0], 6), round(p[1], 6), round(h), batu, round(nx, 2), round(ny, 2), nada])
 
 # pasir di ujung barat naik sampai kaki bukit (teluk goa & teluk tikar)
 DALAM = geser(LAUT, lebar_pasir)
@@ -178,6 +181,13 @@ NAMA_KHUSUS = {  # nama di KML → (kategori, nama, nama_en, ikon) khusus Goa La
     "TENDA & ATV": ("sewa", "Sewa Tenda & ATV", "Tent & ATV rental", None),
     "PENGINAPAMN SAGARA PUTRA 1 + PARKIR MOTOR": ("penginapan", "Penginapan Sagara Putra 1 & Parkir Motor", "Sagara Putra 1 guesthouse & motorbike parking", None),
     "PENGREREUHAN GOA LANGIR": ("kuliner", "Pangreureuhan Goa Langir", "Pangreureuhan Goa Langir (rest stop)", None),
+    # proyek KML terbaru (8 Des 2026)
+    "CAMPING AREA": None,  # sudah ada pin dari poligon Camp Area
+    "PANTAI GOA LANGIR": None,  # nama pantai = label peta
+    "TEMPAT PENYEWAAN OUTDOOR, ATV, CROSS, LENSA": ("sewa", "Sewa Alat Outdoor, ATV, Motor Cross & Lensa", "Outdoor gear, ATV, dirt bike & lens rental", None),
+    "TEMPAT PARKIR MOBIL": ("fasilitas", "Tempat Parkir Mobil", "Car park", None),
+    "PENGINAPAMN SAGARA PUTRA 1 + PARKIR MOTOR/MOBIL": ("penginapan", "Penginapan Sagara Putra 1 & Parkir Motor/Mobil", "Sagara Putra 1 guesthouse & motorbike/car parking", None),
+    "PINTU MASUK LOKET TIKET GOA LANGIR": ("fasilitas", "Loket Tiket Goa Langir", "Goa Langir ticket booth", None),
 }
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def rapi(nama):
@@ -185,12 +195,21 @@ def rapi(nama):
     n = n.title() if n.isupper() else n[:1].upper() + n[1:]
     return re.sub(r" (Dan|Dll)\b", lambda m: " " + m.group(1).lower(), n)
 
+# titik tanpa nama di proyek terbaru: pakai nama titik di koordinat yang sama pada proyek lama (mis. Mie Ayam & Bakso Jabat)
+NAMA_LAMA = {}
+for p in re.findall(r"<Placemark.*?</Placemark>", KML_LAMA, re.S):
+    if "<Point" not in p: continue
+    n = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
+    lng, lat = map(float, re.search(r"<coordinates>\s*(.*?)\s*</coordinates>", p, re.S).group(1).split(",")[:2])
+    if not n.lower().startswith("untitled"): NAMA_LAMA[(round(lat, 6), round(lng, 6))] = n
 titik, dekorasi, dipakai, hitung = [], [], {}, {}
 for p in re.findall(r"<Placemark.*?</Placemark>", KML_TITIK, re.S):
     if "<Point" not in p: continue
     nama = re.search(r"<name>(.*?)</name>", p, re.S).group(1).strip()
     lng, lat = map(float, re.search(r"<coordinates>\s*(.*?)\s*</coordinates>", p, re.S).group(1).split(",")[:2])
     if not di_dalam(lat, lng): continue
+    if nama.isdigit(): continue  # titik 1–30 = titik bantu bentuk bukit & jalur (bukan tempat)
+    if nama.lower().startswith("untitled"): nama = NAMA_LAMA.get((round(lat, 6), round(lng, 6)), nama)
     kunci = " ".join(nama.replace("&amp;", "&").upper().split())
     if kunci in NAMA_KHUSUS:
         g = NAMA_KHUSUS[kunci]
@@ -210,8 +229,7 @@ for p in re.findall(r"<Placemark.*?</Placemark>", KML_TITIK, re.S):
     if kat in ("kuliner", "penginapan", "sewa"): t["kecil"] = True  # pin kecil per warung / penginapan (pengguna)
     titik.append(t)
 # area dari poligon KML (tim KKN): parkir mobil di tengah pantai & area camping
-for nama_kml, t in [("Parkiran", {"id": "parkiran", "kategori": "fasilitas", "nama": "Parkiran", "nama_en": "Parking"}),
-                    ("Camp Area", {"id": "area-camping", "kategori": "spot", "nama": "Area Camping", "nama_en": "Camping area"})]:
+for nama_kml, t in [("Camp Area", {"id": "area-camping", "kategori": "spot", "nama": "Area Camping", "nama_en": "Camping area"})]:
     la, ln = tengah_poly(TEMPAT[nama_kml]); titik.append(dict(t, lat=la, lng=ln, survei=True, aktif=True))
     hitung[t["kategori"]] = hitung.get(t["kategori"], 0) + 1
 
@@ -246,6 +264,8 @@ KARANG = [pita(potong_dekat(LAUT, GEO["goa"], 120), -4, -38)]
 warung = [(t["lat"], t["lng"]) for t in titik if t["kategori"] == "kuliner"]
 tengah = lambda pts: [round(sorted(p[0] for p in pts)[len(pts) // 2], 6), round(sorted(p[1] for p in pts)[len(pts) // 2], 6)]
 
+pasir_poly = LAUT + DALAM[::-1]
+JALUR_PASIR = next(i for i, q in enumerate(JALUR) if di_dalam(q[0], q[1], pasir_poly))  # titik jalur pertama di pasir
 data = {
     "pulau": PULAU, "batas": BATAS,
     "zona": [
@@ -254,6 +274,9 @@ data = {
          "deskripsi_en": "Rows of food stalls, grilled fish, noodles, coffee and guesthouses along the sand of Goa Langir Beach, from the car park to near the cave.", "koordinat": zU},
     ],
     "jalur": {"nama": "Jalur dari gerbang ke Pantai Goa Langir", "nama_en": "Path from the gate to Goa Langir Beach", "koordinat": JALUR},
+    # jalan beton hanya dari gerbang sampai bibir pantai; di pasir pantai tidak digambar jalan (pengguna, 8 Des 2026)
+    "jalurAspal": JALUR[:JALUR_PASIR + 1],
+    "tanpaJalanDiPasir": True,  # ruas jalan OSM (track) yang melintas di pasir juga tidak digambar
     "dekorasi": dekorasi,
     "geografi": {"batasGambar": B, "pantaiLaut": LAUT[1:], "pantaiDalam": DALAM[1:], "pantaiSpitLaut": SPIT_LAUT, "pantaiSpitDalam": SPIT_DALAM,
                  "sawah": [], "sawahUtara": [], "hutan": [], "lapangan": []},
@@ -283,7 +306,7 @@ js = f"""/*
       pesanWhatsApp: {{ id: "Halo, saya lihat {{nama}} dari Peta Pantai Goa Langir. ", en: "Hello, I found {{nama}} on the Goa Langir Beach map. " }},
     }}),
     // tile di proyek Pages kedua (repo digitaldesasawarna/sawarna-tiles-2): batas 20.000 file per proyek
-    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl3" }}, // awalan: js/tile-dasar.js
+    ilustrasi: {{ tiles: (window.TILE_DASAR_2 || "assets/tiles/") + "goa-langir/{{arah}}/{{z}}/{{x}}/{{y}}.webp?v=gl4" }}, // awalan: js/tile-dasar.js
     label: [
       {{ teks: "Goa Langir", teks_en: "Goa Langir cave", lokasi: [-6.97562, 106.29046], tipe: "alam", zoomMin: 17 }},
       {{ teks: "Pantai Goa Langir", teks_en: "Goa Langir Beach", lokasi: [-6.9764, 106.2935], tipe: "alam", zoomMin: 16.5 }},
