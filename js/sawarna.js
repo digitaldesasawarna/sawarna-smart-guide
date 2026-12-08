@@ -55,7 +55,7 @@
     const s0 = map.getSize();
     ukuranStabil = s0.x !== ukuranStabil.x ? { x: s0.x, y: s0.y } : { x: s0.x, y: Math.max(ukuranStabil.y, s0.y) };
     const s = ukuranStabil;
-    const z = 18 + Math.log2((Math.min(s.x / IS.w, s.y / IS.h) * 1.05) / IS.S0);
+    const z = 18 + Math.log2((Math.min(s.x / IS.w, s.y / IS.h) * 0.7) / IS.S0); // boleh zoom out sampai seluruh gambar terlihat berbingkai langit (pengguna, 8 Des 2026)
     map.setMinZoom(Math.max(12, Math.ceil(z * 4) / 4));
   }
   function jagaBatas() {
@@ -198,7 +198,7 @@
   function keBesar() {
     aturMode("besar", true);
     const ciantir = wisata.find((w) => w.peta === (window.PETA_AKTIF_ID || "ciantir")) || wisata.find((w) => w.peta);
-    if (ciantir) map.setView(ciantir.lokasi, Math.max(map.getZoom(), 15), { animate: false });
+    if (ciantir) map.setView(ciantir.lokasi, Math.max(map.getZoom(), 14.5), { animate: false });
   }
   $("btn-kembali").addEventListener("click", keBesar);
   addEventListener("popstate", (e) => aturMode(e.state?.mode || (new URLSearchParams(location.search).has("peta") ? "detail" : "besar"), false));
@@ -222,7 +222,7 @@
     // mulai di sekitar Ciantir–Tanjung Layar; HP sedikit lebih dekat (geser kiri-kanan menyusuri pantai)
     const awal = wisata.filter((w) => w.id === "ciantir" || w.id === "tanjung-layar");
     const tengah = awal.length ? [awal.reduce((s, w) => s + w.lokasi[0], 0) / awal.length, awal.reduce((s, w) => s + w.lokasi[1], 0) / awal.length] : pusat;
-    map.setView(innerWidth < 768 ? tengah : pusat, Math.max(map.getMinZoom(), innerWidth < 768 ? 14.75 : 14.5), { animate: false });
+    map.setView(innerWidth < 768 ? tengah : pusat, Math.max(map.getMinZoom(), innerWidth < 768 ? 14.25 : 14), { animate: false });
   }
   map.on("resize", aturZoomMin);
   aturSkalaIkon();
