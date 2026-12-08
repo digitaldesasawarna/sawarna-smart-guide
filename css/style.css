@@ -581,18 +581,6 @@ body[data-mode="besar"] .lembar.unduh { bottom: calc(var(--tinggi-dw) + 12px); }
 .pembuka-isi { display: grid; justify-items: center; gap: 6px; animation: muncul 450ms ease-out both; }
 .pembuka-isi img { width: 200px; height: auto; }
 .pembuka-isi p { font-size: 13px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--sw-abu-500); }
-.pembuka-isi .pembuka-dev { margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: var(--sw-oranye-50, #FDF1E4); color: var(--sw-oranye-800, #8A4B12); font-size: 11px; letter-spacing: .12em; }
-
-/* ---------- Pemberitahuan versi pengembangan ---------- */
-.info-dev {
-  position: fixed; z-index: 900; left: 16px; right: 16px; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 60px);
-  max-width: 420px; margin-inline: auto; padding: 14px 16px; display: grid; gap: 8px;
-}
-.info-dev[hidden] { display: none; }
-.info-dev-label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--sw-oranye-800, #8A4B12); }
-.info-dev-isi { font-size: 14px; color: var(--sw-abu-700); text-wrap: pretty; }
-.info-dev .tombol { justify-self: start; }
-.atrib-dev { font-weight: 700; color: var(--sw-oranye-800, #8A4B12); }
 .pembuka-ombak { position: absolute; left: 0; right: 0; bottom: 18%; width: 100%; height: 24px; color: var(--sw-biru-300); opacity: .6; }
 .pembuka.selesai { opacity: 0; pointer-events: none; }
 @keyframes muncul { from { opacity: 0; } to { opacity: 1; } }
