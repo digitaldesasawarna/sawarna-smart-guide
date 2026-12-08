@@ -54,6 +54,8 @@ const bayangBidang = (warna, nx, ny) => {
 export function gedung(g, P, TENDA, kt = 1) {
   if (g.jenis === "panggung") return panggung(g, P, kt);
   if (g.jenis === "papanNama") return papanNama(g, P, kt);
+  if (g.jenis === "posTiket") return posTiket(g, P, kt);
+  if (g.jenis === "gapuraGL") return gapuraGL(g, P, kt);
   const r = hashAngka(g.id);
   const base = g.poly.map(([x, y]) => P(x, y));
   const n = base.length;
@@ -249,6 +251,97 @@ function papanNama(g, P, kt) {
   const huruf = (dx, dy, warna) => `<text transform="${bidang(A[0] + dx, A[1] - hp - hd + dy)}" x="50" y="0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="${f1(hh * 1.25)}" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" fill="${warna}">${g.teks || "PANTAI CIANTIR"}</text>`;
   const papan = `<g transform="${bidang(A[0], A[1] - hp - hd * 0.45)}"><rect x="38" y="-2.2" width="24" height="3.4" fill="#fff" stroke="#3F6FB5" stroke-width=".5"/><text x="50" y=".5" font-family="Arial, Helvetica, sans-serif" font-size="2.2" font-weight="700" text-anchor="middle" fill="#3F6FB5">${g.subteks || "DESA SAWARNA"}</text></g>`;
   s += dinding + papan + huruf(1.2, 0.8, "#A8323B") + huruf(0, 0, "#E5525C");
+  return s;
+}
+
+/*
+ * Bangun 3D sederhana di ruang lokal jejak (s sepanjang tepi 0→1, t sepanjang tepi 0→3, z tinggi unit):
+ * balok-balok digambar dari yang terjauh ke terdekat, bidang samping hanya yang menghadap kamera, lalu atasnya.
+ */
+function ruang3D(g, P, kt) {
+  const [p0, p1, , p3] = g.poly;
+  const W = (s, t) => [p0[0] + (p1[0] - p0[0]) * s + (p3[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * s + (p3[1] - p0[1]) * t];
+  const Q = (s, t, z) => { const [x, y] = P(...W(s, t)); return [x, y - z * kt]; };
+  const dalam = (s, t) => P(...W(s, t))[1];
+  // menghadap kamera bila arah normal (di peta) turun di layar
+  const menghadap = (s, t, ds, dt) => dalam(s + ds * 0.01, t + dt * 0.01) - dalam(s, t) > 0;
+  const balok = (s0, s1, t0, t1, z0, z1, warna, atas = null, garis = true) => {
+    const G = garis ? GARIS : "";
+    const sisi = [[[s0, t0], [s1, t0], 0, -1], [[s1, t0], [s1, t1], 1, 0], [[s1, t1], [s0, t1], 0, 1], [[s0, t1], [s0, t0], -1, 0]];
+    let out = "";
+    for (const [[as, at], [bs, bt], ds, dt] of sisi) {
+      if (!menghadap((as + bs) / 2, (at + bt) / 2, ds, dt)) continue;
+      const pts = [Q(as, at, z0), Q(bs, bt, z0), Q(bs, bt, z1), Q(as, at, z1)];
+      const [m0, m1] = [Q((as + bs) / 2, (at + bt) / 2, z0), Q((as + bs) / 2 + ds * 0.05, (at + bt) / 2 + dt * 0.05, z0)];
+      out += `<path d="${d(pts)}" fill="${bayangBidang(warna, m1[0] - m0[0], m1[1] - m0[1])}" ${G}/>`;
+    }
+    out += `<path d="${d([Q(s0, t0, z1), Q(s1, t0, z1), Q(s1, t1, z1), Q(s0, t1, z1)])}" fill="${atas || terang(warna, 0.12)}" ${G}/>`;
+    return { svg: out, dalam: dalam((s0 + s1) / 2, (t0 + t1) / 2) };
+  };
+  const urut = (daftar) => daftar.sort((a, b) => a.dalam - b.dalam).map((o) => o.svg).join("");
+  return { W, Q, dalam, menghadap, balok, urut };
+}
+// teks di bidang tegak antara titik layar A (kiri bawah) & B (kanan bawah), sumbu y tegak
+const teksBidang = (A, B, y, teks, ukuran, warna, berat = 800, panjang = 88) => {
+  if (B[0] < A[0]) [A, B] = [B, A];
+  const ux = (B[0] - A[0]) / 100, uy = (B[1] - A[1]) / 100;
+  return `<text transform="matrix(${f1(ux * 100) / 100} ${f1(uy * 100) / 100} 0 1 ${f1(A[0])} ${f1(A[1] + y)})" x="50" y="0" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="${berat}" font-size="${f1(ukuran)}" text-anchor="middle" textLength="${panjang}" lengthAdjust="spacingAndGlyphs" fill="${warna}">${teks}</text>`;
+};
+const BIRU_GL = "#2C9AD6", PUTIH_GL = "#F4F6F7";
+
+// Pos Tiket Wisata Goa Langir (foto pengguna, 8 Des 2026): pendopo terbuka beratap pelana berlis biru, tiang putih
+// bergaris biru, bilik loket putih di tengah, dinding rendah biru, tulisan merah "POS TIKET WISATA" di bawah atap
+function posTiket(g, P, kt) {
+  const R = ruang3D(g, P, kt), { Q, balok, menghadap } = R;
+  let s = `<path d="${d([Q(-0.02, -0.04, 0), Q(1.02, -0.04, 0), Q(1.02, 1.04, 0), Q(-0.02, 1.04, 0)].map(([x, y]) => [x + 3, y + 2]))}" fill="#152638" opacity=".14"/>`;
+  s += balok(0, 1, 0, 1, 0, 0.8, "#C9CDD0", "#ECEEEF").svg;
+  const isi = [];
+  for (const ss of [0.03, 0.5, 0.92]) for (const tt of [0.05, 0.89]) {
+    isi.push(balok(ss, ss + 0.05, tt, tt + 0.06, 0.8, 9.5, PUTIH_GL, "#FFFFFF", false));
+    for (const zb of [3, 6]) isi.push({ ...balok(ss - 0.004, ss + 0.054, tt - 0.004, tt + 0.064, zb, zb + 0.6, BIRU_GL, null, false), dalam: R.dalam(ss + 0.025, tt + 0.03) + 0.01 });
+  }
+  isi.push(balok(0.36, 0.7, 0.36, 0.82, 0.8, 7, "#F1F1EE", "#DDE3E8"));
+  isi.push({ ...balok(0.36, 0.7, 0.36, 0.82, 6.2, 7, BIRU_GL), dalam: R.dalam(0.53, 0.59) + 0.02 });
+  isi.push(balok(0.72, 0.96, 0.72, 0.94, 0.8, 2.6, BIRU_GL));
+  s += R.urut(isi);
+  // atap pelana: bubungan sepanjang s di t = .5, lis biru
+  const eave = 9.5, puncak = 13, s0 = -0.08, s1 = 1.08, ta = -0.1, tb = 1.1;
+  const gable = (ss) => [Q(ss, ta, eave), Q(ss, tb, eave), Q(ss, 0.5, puncak)];
+  for (const [ss, ds] of [[s0, -1], [s1, 1]]) if (menghadap(ss, 0.5, ds, 0)) {
+    s += `<path d="${d(gable(ss))}" fill="#F5F5F2" stroke="${BIRU_GL}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    const A = Q(ss, 0.22, eave + 0.6), B = Q(ss, 0.78, eave + 0.6);
+    s += `<path d="${d([A, B, [B[0], B[1] - 1.6 * kt], [A[0], A[1] - 1.6 * kt]])}" fill="#FFFFFF"/>` + teksBidang(A, B, -0.3 * kt, "POS TIKET WISATA", 1.3 * kt, "#D63A3A", 800, 92);
+  }
+  const bidang = [[ta, -1], [tb, 1]].map(([tt, dt]) => ({ tt, dt, depan: menghadap(0.5, tt, 0, dt) }));
+  bidang.sort((a, b) => a.depan - b.depan);
+  for (const { tt } of bidang) {
+    const pts = [Q(s0, tt, eave), Q(s1, tt, eave), Q(s1, 0.5, puncak), Q(s0, 0.5, puncak)];
+    s += `<path d="${d(pts)}" fill="#E3E8EC" ${GARIS}/><path d="M${f1(pts[0][0])} ${f1(pts[0][1])}L${f1(pts[1][0])} ${f1(pts[1][1])}" stroke="${BIRU_GL}" stroke-width="1.8"/>`;
+    s += `<path d="M${f1(pts[0][0])} ${f1(pts[0][1])}L${f1(pts[3][0])} ${f1(pts[3][1])}M${f1(pts[1][0])} ${f1(pts[1][1])}L${f1(pts[2][0])} ${f1(pts[2][1])}" stroke="${BIRU_GL}" stroke-width="1.4"/>`;
+  }
+  return s;
+}
+
+// Gapura "Selamat Datang Di Wisata Goa Langir" (foto pengguna, 8 Des 2026): sepasang tiang putih bergaris biru
+// berkaki batu di tiap sisi jalan, balok papan putih bertulisan merah, tutup & lis biru
+function gapuraGL(g, P, kt) {
+  const R = ruang3D(g, P, kt), { Q, balok, menghadap } = R;
+  const isi = [];
+  for (const [t0, t1] of [[0, 0.09], [0.1, 0.19], [0.81, 0.9], [0.91, 1]]) {
+    isi.push(balok(0.1, 0.9, t0, t1, 0, 1.6, "#A7ACAF", null, false));
+    isi.push({ ...balok(0.15, 0.85, t0 + 0.005, t1 - 0.005, 1.6, 10, PUTIH_GL, "#FFFFFF", false), dalam: R.dalam(0.5, (t0 + t1) / 2) + 0.01 });
+    for (const zb of [4, 7]) isi.push({ ...balok(0.14, 0.86, t0 + 0.002, t1 - 0.002, zb, zb + 0.35, BIRU_GL, null, false), dalam: R.dalam(0.5, (t0 + t1) / 2) + 0.02 });
+  }
+  let s = R.urut(isi);
+  s += balok(-0.05, 1.05, -0.04, 1.04, 9.6, 10.2, BIRU_GL).svg;
+  s += balok(0, 1, -0.02, 1.02, 10.2, 13.6, PUTIH_GL).svg;
+  s += balok(-0.25, 1.25, -0.08, 1.08, 13.6, 14.5, BIRU_GL, "#5BB3E3").svg;
+  // tulisan pada muka balok yang menghadap kamera
+  for (const [ss, ds] of [[0, -1], [1, 1]]) if (menghadap(ss, 0.5, ds, 0)) {
+    const A = Q(ss, 0.04, 10.2), B = Q(ss, 0.96, 10.2);
+    s += teksBidang(A, B, -2.45 * kt, "Selamat Datang Di", 0.95 * kt, "#1F4E8C", 700, 40);
+    s += teksBidang(A, B, -0.65 * kt, "WISATA GOA LANGIR", 1.7 * kt, "#D63A3A", 900, 90);
+  }
   return s;
 }
 

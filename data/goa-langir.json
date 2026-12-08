@@ -5,6 +5,8 @@
   "plang": [-6.975605, 106.292682],
   "parkir": [-6.975533, 106.29264],
   "goa": [-6.975127, 106.29043],
+  "_ujungJalan": "jalan digambar dari gerbang sampai belokan di Toilet Umum (pengguna, 8 Des 2026: 6°58'31.35\"S 106°17'28.44\"E); ke barat dari situ pasir pantai",
+  "ujungJalan": [-6.975375, 106.291233],
   "koreksiTutupan": [
     { "_catatan": "bukit hutan lebat di utara pantai: kanopi terang & berbayang terbaca sawah/tanah", "dari": [0, 2, 3], "ke": 1,
       "poly": [[-6.9716, 106.2882], [-6.9716, 106.2949], [-6.9745, 106.2949], [-6.9751, 106.2938], [-6.97505, 106.2926], [-6.97495, 106.2912], [-6.9749, 106.2898], [-6.9751, 106.2882]] }
@@ -17,12 +19,13 @@
              [-6.97504, 106.29240], [-6.97508, 106.29262]],
     "kakiJarak": [[106.2930, 28], [106.2950, 24], [106.2965, 20]],
     "jarakKolom": 9, "jarakBaris": 9, "dalam": 81,
-    "tinggiKaki": 40, "tinggiPuncak": 110,
-    "jalan": { "dari": 106.2948, "tinggiKaki": 30, "tinggiPuncak": 80 },
+    "tinggiKaki": 58, "tinggiPuncak": 120,
+    "jalan": { "dari": 106.2948, "tinggiKaki": 38, "tinggiPuncak": 85 },
     "punggung": [{ "lng": 106.29000, "lebar": 50, "tambah": 50 }, { "lng": 106.29057, "lebar": 24, "tambah": 46 }, { "lng": 106.29112, "lebar": 30, "tambah": 50 }],
     "_lembah": "teluk di antara punggungan = lembah/jurang bukit (lebih rendah, gelap di Google Earth): kurang = bagian tinggi yang hilang",
     "lembah": [{ "lng": 106.29036, "lebar": 20, "kurang": 0.6 }, { "lng": 106.29085, "lebar": 30, "kurang": 0.55 }],
-    "batu": [[106.2880, 106.29145], [106.2950, 106.2990]],
+    "_batu": "selayaknya tebing (pengguna, 8 Des 2026): bagian bawah lereng = dinding batu, pohon baru di atasnya; barisBatu = jumlah baris dari kaki yang bermuka batu",
+    "batu": [[106.2880, 106.2990]], "barisBatu": 5,
     "ujungLandai": 6
   },
   "lebarPasir": [[106.2884, 4], [106.2899, 5], [106.2905, 9], [106.2912, 34], [106.2920, 58], [106.2932, 72], [106.2945, 95], [106.2960, 118], [106.2975, 130], [106.2990, 135]]
