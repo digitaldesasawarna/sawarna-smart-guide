@@ -143,7 +143,9 @@
   }
   // tinggi deretan → --tinggi-dw: tombol "Cara ke Sawarna", tombol kanan & atribusi peta naik di atasnya
   const elDw = $("daftar-wisata");
-  const ukurDw = () => document.body.style.setProperty("--tinggi-dw", document.body.dataset.mode === "besar" ? `${Math.ceil(innerHeight - elDw.getBoundingClientRect().top)}px` : "0px");
+  // ukuran layar (getBoundingClientRect/innerHeight) dibagi skala zoom halaman (CSS zoom 80% di laptop) agar jadi px CSS
+  const skalaZoom = () => elDw.currentCSSZoom || parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  const ukurDw = () => document.body.style.setProperty("--tinggi-dw", document.body.dataset.mode === "besar" ? `${Math.ceil((innerHeight - elDw.getBoundingClientRect().top) / skalaZoom())}px` : "0px");
   new ResizeObserver(ukurDw).observe(elDw); addEventListener("resize", ukurDw);
   new MutationObserver(ukurDw).observe(document.body, { attributes: true, attributeFilter: ["data-mode"] });
   // deretan bisa disembunyikan (peta lebih lega); pilihan diingat per perangkat
