@@ -282,3 +282,22 @@ export function gapura(id, teks = "PANTAI CIANTIR") {
   return `<g id="${id}">${s}</g>`;
 }
 export const batu = (id) => `<g id="${id}"><ellipse cx="2" cy="1" rx="8" ry="2" fill="#152638" opacity=".25" filter="url(#b2)"/><path d="M-7 0Q-8 -5 -3 -7Q2 -9 6 -5Q8 -2 7 0Z" fill="#8E8A82"/><path d="M-3 -7Q2 -9 6 -5Q3 -5 0 -4Q-2 -5 -3 -7Z" fill="#B3AEA4"/></g>`;
+
+// Batu karang di dataran atas tebing Karang Bokor = lukisan batu cat air dari pengguna (8 Des 2026;
+// tools/ilustrasi/gambar/batu-karang/batu{0..5}.png, latar transparan). Pangkal (0,0) = tanah, tinggi = tinggi gambar (unit).
+const DIR_BATU = new URL("./gambar/batu-karang/", import.meta.url);
+export const BATU_KARANG = fs.existsSync(DIR_BATU) ? fs.readdirSync(DIR_BATU).filter((n) => /^batu\d\.png$/.test(n)).sort() : [];
+export function defsBatuKarang(tinggi = 9) {
+  return BATU_KARANG.map((n, i) => {
+    const png = fs.readFileSync(new URL(n, DIR_BATU)), iw = png.readUInt32BE(16), ih = png.readUInt32BE(20);
+    const h = tinggi * (i === 5 ? 0.6 : i === 3 ? 0.8 : 1), w = (h * iw) / ih, f = (v) => Math.round(v * 10) / 10;
+    return `<g id="bk${i}"><ellipse cx="${f(w * 0.05)}" cy="0" rx="${f(w * 0.46)}" ry="${f(Math.max(1.2, w * 0.12))}" fill="#152638" opacity=".2"/><image x="${f(-w / 2)}" y="${f(-h * 0.96)}" width="${f(w)}" height="${f(h)}" href="data:image/png;base64,${png.toString("base64")}"/></g>`;
+  }).join("");
+}
+// meja & bangku kayu piknik (foto pengguna, ujung tanjung Karang Bokor)
+export const mejaKayu = (id) => `<g id="${id}"><ellipse cx="1" cy="1" rx="9" ry="2.6" fill="#152638" opacity=".2"/>
+  <path d="M-8 -1.5V0.5M8 -1.5V0.5M-8 4V5.6M8 4V5.6" stroke="#5E4630" stroke-width="1"/>
+  <path d="M-9 -3.2L7 -3.2L9 -1.5L-7 -1.5Z" fill="#9C7A52"/><path d="M-9 -3.2L-7 -1.5V-0.8L-9 -2.5Z" fill="#6E5233"/>
+  <path d="M-5.5 -4.3V0.5M5.5 -4.3V0.5M-3 -4.3V-1.4M7 -4.3V-1.4" stroke="#5E4630" stroke-width="1.1"/>
+  <path d="M-7.5 -7L6.5 -7L8.8 -4.3L-5.2 -4.3Z" fill="#B08C5E"/><path d="M-7.5 -7L-5.2 -4.3V-3.4L-7.5 -6.1Z" fill="#6E5233"/><path d="M-5.2 -4.3H8.8V-3.4H-5.2Z" fill="#7E6142"/>
+  <path d="M-10 2.2L6 2.2L8.2 4L-7.8 4Z" fill="#9C7A52"/><path d="M-7.8 4H8.2V4.8H-7.8Z" fill="#6E5233"/></g>`;

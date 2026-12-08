@@ -173,7 +173,7 @@ const zHome = pts(PETA.zona.find((z) => z.id === "zona-homestay")?.koordinat || 
 const jalur = pts(PETA.jalur.koordinat);                     // Pintu Masuk Ciantir 1 → pantai (motor)
 // bagian jalur yang digambar sebagai jalan (Goa Langir: hanya gerbang → bibir pantai; selebihnya pasir pantai, pengguna 8 Des 2026)
 const jalurAspal = PETA.jalurAspal ? pts(PETA.jalurAspal) : jalur;
-const jalurCabang = (PETA.jalurCabang || []).map(pts); // cabang jalur setapak (Karang Bokor: ke tangga jembatan, ke ujung tanjung)
+const jalurCabang = (PETA.jalurCabang || []).map((c) => (Array.isArray(c) ? { g: pts(c) } : { g: pts(c.garis), tanah: c.gaya === "tanah" })); // cabang jalur setapak (Karang Bokor: ke tangga jembatan, ke ujung tanjung)
 // jembatan kayu panggung & gazebo jembatan (Karang Bokor, KML tim KKN 8 Des 2026)
 const JEMBATAN_KAYU = (PETA.jembatanKayu || []).map((j) => ({ ...j, g: pts(j.garis) }));
 const GAZEBO_JEMBATAN = (PETA.gazeboJembatan || []).map((z) => {
@@ -326,6 +326,7 @@ defs.push(PG.sprite("bus", "bus", 20), PG.sprite("bus2", "bus", 20, true));
 // kapal nelayan bergambar (Legon Pari): lima gambar, masing-masing juga versi cermin
 const idsNelayan = [];
 if (PETA.kapalNelayan) for (let i = 1; i <= 5; i++) [false, true].forEach((c, j) => { const id = `nel${i}${j ? "c" : ""}`; defs.push(PG.sprite(id, `nelayan${i}`, i === 1 ? 30 : 26, c)); idsNelayan.push(id); });
+if (PETA.batuKarang) defs.push(SP.defsBatuKarang(), SP.mejaKayu("mejakayu"), `<pattern id="pKerikil" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#5E5A55"/><circle cx="4" cy="2.5" r=".6" fill="#ECE6DA"/><circle cx="2.5" cy="4.6" r=".7" fill="#77726B"/><circle cx="5.2" cy="5.2" r=".5" fill="#4A4744"/></pattern>`);
 defs.push(SP.motor("motor"), SP.lampu("lampu2"), SP.umbul("umbul"), SP.batu("batu2"), PG.sprite("selancar", "peselancar", 17), PG.sprite("kapal", "kapal-biru", 34), PG.sprite("perahu2", "kapal-kayu", 26), SP.camar("camar"));
 // perenang = gambar dari pengguna (5 gaya renang), panjang badan ±18 unit, juga versi cermin
 const idsRenang = [];
@@ -495,6 +496,17 @@ for (const side of [1, -1]) for (const [x, y] of along(offset(sungai, side * (LS
   gelagah += `<path d="M${f1(x)} ${f1(y)}l${f1(rr(-2, 2))} ${f1(rr(-5, -2))}M${f1(x + 2)} ${f1(y)}l${f1(rr(-1, 3))} ${f1(rr(-6, -3))}"/>`;
 L.push(`<g stroke="#5E9A4A" stroke-width="1.2" stroke-linecap="round" opacity=".85">${gelagah}</g>`);
 
+// lahan tanah/kerikil (Karang Bokor: pelataran parkir tanah bertambal kerikil, tanah gundul di ujung tanjung; foto pengguna)
+for (const lh of PETA.lahanTanah || []) {
+  const dd = smooth(pts(lh.poly), true);
+  L.push(`<path d="${dd}" fill="${lh.warna || "#C4A27A"}" opacity="${lh.opacity ?? 1}"/>`);
+  if (lh.kerikil) L.push(`<path d="${dd}" fill="url(#pKerikil)" opacity=".8"/>`);
+}
+// bayang undakan tebing darat di dataran rendah (Karang Bokor) + bibir rumput terang di dataran atas
+for (const gb of (PETA.bayangTebing || []).map(pts)) {
+  L.push(`<path d="${smooth(gb)}" stroke="#16301A" stroke-width="30" fill="none" stroke-linecap="round" opacity=".42" filter="url(#b4)"/>`);
+  L.push(`<path d="${smooth(offset(gb, -9))}" stroke="#C7E48A" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>`);
+}
 // 8. jalan desa & jalur utama
 for (const k of kaliNyata) {
   L.push(`<path d="${smooth(k)}" stroke="#4E8EC2" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" clip-path="${cDarat}"/>`);
@@ -519,11 +531,12 @@ const ruasJalan = [
   // jalur ke pantai bergaya sama dengan jalan lain (abu-abu, bertepi putih), sedikit lebih lebar agar terbaca
   ...(jalur2 ? [{ g: jalur2, lebar: 26, isi: "#C3C8CE", marka: true, jalur: true }] : []),
   { g: jalurAspal, lebar: 20, isi: "#CDD1D5", jalur: true },
-  ...jalurCabang.map((g) => ({ g, lebar: 16, isi: "#CDD1D5", jalur: true })),
+  // jalan tanah (Karang Bokor: dari pertigaan ke parkiran & ujung tanjung, foto pengguna) = cokelat tanah bertepi gelap
+  ...jalurCabang.map(({ g, tanah }) => ({ g, lebar: 16, isi: tanah ? "#C9A67A" : "#CDD1D5", tepi: tanah ? "#AE8B5E" : null, jalur: true })),
 ];
 const jalanD = (r) => smooth(r.g);
 L.push(`<g opacity=".16" filter="url(#b4)" transform="translate(3 4)">${ruasJalan.map((r) => `<path d="${jalanD(r)}" stroke="#152638" stroke-width="${r.lebar + 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
-L.push(`<g>${ruasJalan.map((r) => `<path d="${jalanD(r)}" stroke="#FFFFFF" stroke-width="${r.lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
+L.push(`<g>${ruasJalan.map((r) => `<path d="${jalanD(r)}" stroke="${r.tepi || "#FFFFFF"}" stroke-width="${r.lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
 L.push(`<g>${ruasJalan.filter((r) => !r.jalur).map((r) => `<path d="${jalanD(r)}" stroke="${r.isi}" stroke-width="${r.lebar - 5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`);
 // jalur ke pantai di atas jalan desa (warna sama, digambar terakhir agar simpangnya menyatu)
 for (const r of ruasJalan.filter((x) => x.jalur)) {
@@ -913,15 +926,15 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
     }
   }
   let sudut = 0, dMin = Infinity;
-  const khusus = jenis === "posTiket" || jenis === "gapuraGL" || jenis === "gapuraKB"; // searah jalur masuk (bukan jalan raya di dekatnya)
-  for (const g of khusus ? [jalur] : [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
+  const khusus = /^(posTiket|gapuraGL|gapuraKB|gerbangKayu|musholaKB|toiletKB|warungKB)$/.test(jenis); // searah jalur masuk (bukan jalan raya di dekatnya)
+  for (const g of khusus ? [jalur, ...jalurCabang.map((c) => c.g)] : [...jalanNyata.map((j) => j.garis), jalur, ...(jalur2 ? [jalur2] : [])])
     for (let i = 1; i < g.length; i++) { const dd = distSeg(c, g[i - 1], g[i]); if (dd < dMin) { dMin = dd; sudut = Math.atan2(g[i][1] - g[i - 1][1], g[i][0] - g[i - 1][0]); } }
   // papan huruf peta lain: sejajar garis pantai terdekat (huruf menghadap darat, batu/laut di belakangnya)
   if (ekstra) { let m = Infinity; for (let i = 1; i < garisPantai.length; i++) { const dd = distSeg(c, garisPantai[i - 1], garisPantai[i]); if (dd < m) { m = dd; sudut = Math.atan2(garisPantai[i][1] - garisPantai[i - 1][1], garisPantai[i][0] - garisPantai[i - 1][0]); } } }
   const ca = Math.cos(sudut), sa = Math.sin(sudut), hp = panjang / 2, hl = lebar / 2;
   const poly = [[-hp, -hl], [hp, -hl], [hp, hl], [-hp, hl]].map(([x, y]) => [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca]);
   const dalam = (q, m = 0) => { const dx = q[0] - c[0], dy = q[1] - c[1], u = dx * ca + dy * sa, v = -dx * sa + dy * ca; return Math.abs(u) <= hp + m && Math.abs(v) <= hl + m; };
-  for (let i = daftarGedung.length - 1; i >= 0; i--) { const g = daftarGedung[i]; if (OSM_PINTU.includes(g.osm)) continue; if (dalam(g.c, 4) || g.poly.some((q) => dalam(q, 1))) daftarGedung.splice(i, 1); }
+  for (let i = daftarGedung.length - 1; i >= 0; i--) { const g = daftarGedung[i]; if (OSM_PINTU.includes(g.osm) || g.khusus) continue; if (dalam(g.c, 4) || g.poly.some((q) => dalam(q, 1))) daftarGedung.splice(i, 1); }
   for (let i = sprite.length - 1; i >= 0; i--) if (dalam([sprite[i].x, sprite[i].y], bebasPohon)) sprite.splice(i, 1); // halaman bebas pohon agar bangunan terlihat
   // panggung: dinding latar di tepi yang paling dekat ke Gedung TIC (panggung menghadap lapangan);
   // tulisan: dinding huruf di tepi yang paling dekat ke laut (huruf menghadap ke darat, seperti di foto)
@@ -930,9 +943,9 @@ for (const [idTitik, jenis, panjang, lebar, bebasPohon, ekstra] of [["masjid", "
   const belakang = (ekstra ? [0, 2] : [0, 1, 2, 3]).reduce((m, i) => { const u = poly[i], v = poly[(i + 1) % 4], w = poly[m], z = poly[(m + 1) % 4];
     return Math.hypot((u[0] + v[0]) / 2 - pt[0], (u[1] + v[1]) / 2 - pt[1]) < Math.hypot((w[0] + z[0]) / 2 - pt[0], (w[1] + z[1]) / 2 - pt[1]) ? i : m; }, 0);
   if (jenis === "masjid") posisiSurvei.push({ t, g: { poly, c, masjid: true } }); // pin masjid ikut ke bangunannya
-  daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang,
-    ...(ekstra ? { teks: ekstra.teks, subteks: ekstra.subteks } : {}) });
-  if (jenis !== "gapuraGL" && jenis !== "gapuraKB") L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
+  daftarGedung.push({ id: daftarGedung.length + 10000, osm: typeof idTitik === "string" ? idTitik : jenis, poly, c, jenis, atap: "terakota", belakang, khusus: true,
+    ...(ekstra ? { teks: ekstra.teks, subteks: ekstra.subteks, gaya: ekstra.gaya } : {}) });
+  if (!/^(gapuraGL|gapuraKB|gerbangKayu|musholaKB|toiletKB|warungKB)$/.test(jenis) && !(ekstra && ekstra.gaya === "kb")) L.push(`<path d="${dz(poly.map(([x, y]) => [c[0] + (x - c[0]) * 1.25, c[1] + (y - c[1]) * 1.25]))}" fill="#E4DCC8"/>`); // halaman berpaving
 }
 
 // Poskespan (Pos Kesehatan Pantai, titik survei): bangunannya digambar sebagai pos kesehatan (dinding putih, palang merah),
@@ -1053,6 +1066,12 @@ luar.push(`<g clip-path="url(#cLuarDarat)"><g filter="url(#b20)">${bukit}</g></g
     for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < (id === "gazebo" ? 16 : 10)) sprite.splice(i, 1);
     sprite.push({ x: p[0], y: p[1], id, s: k.jenis === "duduk" ? 0.7 : 1 });
   }
+  // objek tambahan dari data (kendaraan di parkiran, meja piknik, pohon besar) & batu karang tersebar (Karang Bokor)
+  for (const [lat, lng, id, sk = 1, r = 8] of [...(PETA.objekTambahan || []), ...(PETA.batuKarang || []).map(([la, ln, k, sk]) => [la, ln, `bk${k}`, sk, 7])]) {
+    const p = P([lat, lng]);
+    for (let i = sprite.length - 1; i >= 0; i--) if (Math.hypot(sprite[i].x - p[0], sprite[i].y - p[1]) < r && !/^(bk\d|mejakayu|m\d|motor)$/.test(sprite[i].id)) sprite.splice(i, 1);
+    sprite.push({ x: p[0], y: p[1], id, s: sk });
+  }
   for (const kar of PETA.karang || []) {
     const poly = pts(kar);
     for (const [x, y] of poisson(poly, 46, () => rnd() < 0.4)) spriteLaut.push({ x, y, id: "batu2", s: rr(0.7, 1.1) });
@@ -1119,6 +1138,10 @@ if (PETA.karangBokor) {
   for (let j = spriteLaut.length - 1; j >= 0; j--) if (Math.hypot(spriteLaut[j].x - q[0], spriteLaut[j].y - q[1]) < PETA.karangBokor.lebar * 0.7) spriteLaut.splice(j, 1);
   spriteLaut.push({ x: q[0], y: q[1], id: "karangbokor", s: 1 });
 }
+// kapal/perahu laut yang jatuh di darat (garis laut jauh bisa memotong tanjung, mis. Karang Bokor) dibuang
+for (let j = spriteLaut.length - 1; j >= 0; j--) if (/^(kapal|perahu2)$/.test(spriteLaut[j].id) && inside([spriteLaut[j].x, spriteLaut[j].y], daratan)) spriteLaut.splice(j, 1);
+// objek laut (kapal, batu, camar) yang menimpa jembatan kayu di kaki tebing dibuang
+for (let j = spriteLaut.length - 1; j >= 0; j--) { const o = spriteLaut[j]; if (o.id !== "karangbokor" && (JEMBATAN_KAYU.some((jk) => distLine([o.x, o.y], jk.g) < (/^(kapal|perahu2|nel)/.test(o.id) ? 40 : 12)) || GAZEBO_JEMBATAN.some((z) => Math.hypot(o.x - z.c[0], o.y - z.c[1]) < 14))) spriteLaut.splice(j, 1); }
 // Legon Pari: kapal & perahu di laut memakai gambar kapal nelayan dari pengguna
 if (idsNelayan.length) for (const o of spriteLaut) if (o.id === "kapal" || o.id === "perahu2") o.id = pick(idsNelayan);
 const spriteDalam = sprite; // semua objek berdiri ditampilkan (dalam & luar kawasan)
@@ -1332,9 +1355,9 @@ for (const a of ARAH) {
   const SEL = 24, selTerlihat = new Map();
   const lindungi = (q) => { if (!diPulau(q)) return; const [x, y] = P(q[0], q[1]), k = `${Math.floor(x / SEL)},${Math.floor(y / SEL)}`;
     (selTerlihat.get(k) || selTerlihat.set(k, []).get(k)).push([x, y]); };
-  for (const gr of [jalur, ...(jalur2 ? [jalur2] : []), ...jalurCabang, ...JEMBATAN_KAYU.map((j) => j.g), ...jalanNyata.map((j) => j.garis), ...(NY ? [] : jalanDesa)]) for (const q of densify(gr, 4)) lindungi(q);
+  for (const gr of [jalur, ...(jalur2 ? [jalur2] : []), ...jalurCabang.map((c) => c.g), ...JEMBATAN_KAYU.map((j) => j.g), ...jalanNyata.map((j) => j.garis), ...(NY ? [] : jalanDesa)]) for (const q of densify(gr, 4)) lindungi(q);
   for (const z of GAZEBO_JEMBATAN) for (const [u, v] of [[0, 0], [-6, -6], [6, -6], [6, 6], [-6, 6]]) lindungi([z.c[0] + u, z.c[1] + v]);
-  for (const gd of daftarGedung) if (gd.survei) { lindungi(gd.c); for (const q of densify([...gd.poly, gd.poly[0]], 4)) lindungi(q); }
+  for (const gd of daftarGedung) if (gd.survei || gd.khusus) { lindungi(gd.c); for (const q of densify([...gd.poly, gd.poly[0]], 4)) lindungi(q); }
   const menutupiJalur = (o, X, Y, sk) => {
     const u = ukuranTumbuhan[o.id]; if (!u) return false;
     // ruangPohon (unit layar, bawaan 9): Tanjung Layar lebih lega (permintaan pengguna, 4 Des 2026)
@@ -1404,6 +1427,13 @@ for (const a of ARAH) {
   if (jembatan && diPulau(jembatan.a)) isi.push(...ISO.jembatanBusur(jembatan.a, jembatan.b, P, { tinggi: 22 * kt, warna: WARNA_JEMBATAN }));
   // pagar jembatan kecil (abu-abu, rendah)
   for (const jk of jembatanKecil) if (diPulau([(jk.a[0] + jk.b[0]) / 2, (jk.a[1] + jk.b[1]) / 2])) isi.push(...ISO.jembatanBusur(jk.a, jk.b, P, { lebar: jk.lebar, tinggi: 0, ruas: 8, warna: ["#E9EDF0", "#7D8792"] }));
+  // pagar kayu di bibir tebing (tidak di ruas yang bertemu jembatan kayu)
+  for (const gp of (PETA.pagarTebing || []).map(pts)) {
+    let ruas = [];
+    const tulis = () => { if (ruas.length > 1) isi.push(...ISO.pagarKayu(ruas, P, kt)); ruas = []; };
+    for (const q of densify(gp, 6)) { if (!diPulau(q) || JEMBATAN_KAYU.some((j) => distLine(q, j.g) < 10)) tulis(); else ruas.push(q); }
+    tulis();
+  }
   // jembatan kayu panggung & gazebo di atasnya
   for (const j of JEMBATAN_KAYU) if (diPulau(j.g[0])) isi.push(...ISO.jembatanKayu(j.g, j.tinggi, P, kt, { tangga: j.tangga }));
   for (const z of GAZEBO_JEMBATAN) if (diPulau(z.c)) isi.push(ISO.gazeboJembatan(z.c, z.sudut, P, kt, { z: z.z }));
