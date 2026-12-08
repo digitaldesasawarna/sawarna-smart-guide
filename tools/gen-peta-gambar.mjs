@@ -128,6 +128,17 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .qr p{font-size:24px;font-weight:700;margin-top:10px;line-height:1.25}
 .qr .situs{font-size:18px;font-weight:700;color:#375F95;white-space:nowrap}
 .qr .tgl{margin-top:auto;font-size:21px;font-weight:600;color:#6B7A8F}
+.kw-label{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:7px 22px 7px 7px;border-radius:999px;background:#fff;border:5px solid var(--w);box-shadow:0 8px 20px rgba(15,30,50,.28);white-space:nowrap}
+.kw-label .kw-foto{width:84px;height:84px;border-radius:50%;overflow:hidden;flex:none;background:#EAF5FC;display:flex;align-items:center;justify-content:center}
+.kw-label .kw-foto img{width:100%;height:100%;object-fit:cover}
+.kw-label .kw-no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--w);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.kw-label b{font-size:32px;font-weight:800;color:#1C2B3A}
+.kw-daftar{flex:1;min-width:0}
+.kw-daftar ol{list-style:none;padding:16px 24px;columns:4;column-gap:30px;font-size:26px;line-height:1.22;font-weight:700}
+.kw-daftar li{display:flex;gap:12px;margin-bottom:14px;break-inside:avoid}
+.kw-daftar li b{flex:none;min-width:42px;height:42px;border-radius:50%;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.kw-daftar li em{font-style:normal;font-size:17px;font-weight:700;color:#fff;background:#244A7A;border-radius:6px;padding:1px 8px;vertical-align:3px}
+.kw-daftar li small{display:block;font-weight:500;font-size:21px;color:#4A5D72;margin-top:3px}
 .kredit{position:absolute;left:44px;bottom:8px;font-size:19px;color:#7A8796}
 `;
 // mata angin mengambang di pojok kiri atas bingkai peta (di atas langit/laut, tidak menutupi daratan; pengguna 8 Des 2026):
@@ -375,7 +386,7 @@ function petaDetail(b, K) {
 // ================================================================ Peta besar Desa Sawarna
 function petaSawarna(b) {
   const IS = ISO_SAWARNA, P = proyektor(IS, IS.m);
-  const wisata = RUTE.tujuan.filter((w) => w.lokasi);
+  const wisata = RUTE.tujuan.filter((w) => w.lokasi && w.peta); // gambar ilustrasi: 7 pantai berpeta detail (wisata tambahan ada di peta kawasan)
   const pp = wisata.map((w) => P(w.lokasi));
   const box = [Math.min(...pp.map((q) => q[0])) - 650, Math.min(...pp.map((q) => q[1])) - 900, Math.max(...pp.map((q) => q[0])) + 650, Math.max(...pp.map((q) => q[1])) + 650];
   const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
@@ -417,6 +428,94 @@ function petaSawarna(b) {
   <p class="kredit">${KATA[b].kredit}</p>` };
 }
 
+
+// ================================================================ Peta kawasan Desa Wisata Sawarna (2D, tampak atas, utara di atas)
+// Konsep dari peta kawasan Pemerintah Desa Sawarna (2016), digambar ulang dengan gaya situs (pengguna, 8 Des 2026): daratan,
+// laut, sungai & jalan dari OpenStreetMap (data/sawarna.json); 18 titik wisata dari js/rute.js (7 berpeta detail + 11 tambahan)
+// berlabel foto/ikon & nomor; logo Universitas Bhayangkara & KKN di pita judul; daftar wisata bernomor + info singkat di panel bawah.
+const GEO_SW = JSON.parse(fs.readFileSync(path.join(ROOT, "data/sawarna.json"), "utf8"));
+const JENIS_KW = {
+  pantai: { warna: "#2E7DBA", id: "Pantai & karang", en: "Beaches & rocks" },
+  goa: { warna: "#9A6A3E", id: "Gua", en: "Caves" },
+  bukit: { warna: "#3F8F5A", id: "Bukit & panorama", en: "Hills & viewpoints" },
+  spot: { warna: "#D9603F", id: "Spot wisata", en: "Attractions" },
+};
+// geser label (px di gambar 4000×1670) agar tidak saling menutupi; default: ke laut (bawah) untuk tepi pantai, ke atas untuk pedalaman
+const LABEL_KW = {
+  "pulo-manuk": [0, 168], "karang-bokor": [-200, 167], "tanjung-beruk": [-130, -215], "goa-sarah": [-200, -260], "goa-langir": [15, 196],
+  "goa-seribu-candi": [130, -220], "bukit-cariang": [370, -89], "pantai-muara": [-174, 126], "ciantir": [-376, 58], "surfing-spot": [-434, 27],
+  "tanjung-layar": [-372, -8], "karang-bodas": [-27, 168], "bukit-senyum": [171, -158], "karang-beureum": [2, 203], "legon-pari": [396, -19],
+  "karang-taraje": [305, 79], "pasir-tangkil": [292, -48], "goa-lalay": [177, -106],
+};
+function petaKawasan(b) {
+  const B = { barat: 106.2525, timur: 106.3415, utara: -6.9675, selatan: -7.0045 };
+  const kx = W / (B.timur - B.barat), ky = PETA_T / (B.utara - B.selatan);
+  const ke = ([la, ln]) => [(ln - B.barat) * kx, (B.utara - la) * ky];
+  const d = (g) => g.map((q, i) => { const [x, y] = ke(q); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join("");
+  // daratan: garis pantai barat→timur (dua garis OSM disambung) ditutup jauh ke utara
+  const pantai = [...GEO_SW.pantai[0], ...GEO_SW.pantai[2].slice(1)].filter((q) => q[1] > B.barat - 0.01 && q[1] < B.timur + 0.01);
+  const darat = `${d(pantai)}L${ke([-6.90, pantai.at(-1)[1]]).map((v) => v.toFixed(1)).join(" ")}L${ke([-6.90, pantai[0][1]]).map((v) => v.toFixed(1)).join(" ")}Z`;
+  const pulauKecil = GEO_SW.pantai[1];
+  const jalan = GEO_SW.jalan.map((j) => ({ ...j, dd: d(j.garis) }));
+  const air = GEO_SW.air.map((a) => `<path d="${d(a.garis)}" stroke="#7CB9E0" stroke-width="${a.kelas === "river" ? 9 : 5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  let svg = `<defs><linearGradient id="kwLaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE2F5"/><stop offset="1" stop-color="#8CC8EC"/></linearGradient>
+    <pattern id="kwOmbak" width="220" height="90" patternUnits="userSpaceOnUse"><path d="M10 30q25-14 50 0t50 0M120 72q25-14 50 0t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/></pattern>
+    <clipPath id="kwDarat"><path d="${darat}"/></clipPath>
+    <filter id="kwBayang" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1B3A55" flood-opacity=".25"/></filter></defs>
+    <rect width="${W}" height="${PETA_T}" fill="url(#kwLaut)"/><rect width="${W}" height="${PETA_T}" fill="url(#kwOmbak)"/>
+    <path d="${darat}" fill="#F3E6C8" filter="url(#kwBayang)"/>
+    <g clip-path="url(#kwDarat)"><path d="${d(pantai)}" stroke="#FBF3DF" stroke-width="34" fill="none" stroke-linejoin="round"/>
+      <path d="${d(pantai)}" stroke="#E9D3A6" stroke-width="4" fill="none" transform="translate(0 -17)" opacity=".0"/>${air}</g>
+    <path d="${d(pantai)}" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".9"/>
+    <path d="${d(pulauKecil)}Z" fill="#B9AE98" stroke="#fff" stroke-width="3"/>`;
+  // jalan: desa tipis putih bertepi krem, jalan raya Sawarna–Bayah tebal bertepi gelap
+  const kelasRaya = (j) => j.kelas === "tertiary";
+  svg += `<g clip-path="url(#kwDarat)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    ${jalan.filter((j) => !kelasRaya(j)).map((j) => `<path d="${j.dd}" stroke="#D9C49B" stroke-width="9"/>`).join("")}
+    ${jalan.filter((j) => !kelasRaya(j)).map((j) => `<path d="${j.dd}" stroke="#FFFDF7" stroke-width="5"/>`).join("")}
+    ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#5B4A36" stroke-width="20"/>`).join("")}
+    ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#FFFFFF" stroke-width="14"/>`).join("")}
+    ${jalan.filter(kelasRaya).map((j) => `<path d="${j.dd}" stroke="#F2C14E" stroke-width="2.4" stroke-dasharray="18 16"/>`).join("")}</g>`;
+  // nama tempat umum
+  const teksPeta = (ll, teks, uk, warna, gaya = "") => { const [x, y] = ke(ll); return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle" font-size="${uk}" font-weight="800" fill="${warna}" letter-spacing=".12em" ${gaya}>${teks}</text>`; };
+  svg += teksPeta([-7.0005, 106.2820], b === "en" ? "INDIAN OCEAN" : "SAMUDRA HINDIA", 64, "#FFFFFF", `opacity=".85" font-style="italic"`);
+  svg += teksPeta([-6.9715, 106.3135], b === "en" ? "SAWARNA VILLAGE" : "DESA SAWARNA", 46, "#8A7350", `opacity=".75"`);
+  svg += teksPeta([-6.9712, 106.2725], b === "en" ? "Sawarna–Bayah road" : "Jalan Raya Sawarna–Bayah", 30, "#5B4A36", `opacity=".8" font-style="italic"`);
+
+  // titik wisata: nomor barat → timur (utara di atas)
+  const wisata = RUTE.tujuan.filter((w) => w.lokasi).map((w) => ({ w, j: JENIS_KW[w.jenis || "pantai"], p: ke(w.lokasi) })).sort((a, c) => a.p[0] - c.p[0]);
+  const label = [];
+  wisata.forEach(({ w, j, p }, i) => {
+    const no = i + 1, [x, y] = p, [dx, dy] = LABEL_KW[w.id] || [0, -180], lx = x + dx, ly = y + dy;
+    svg += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${lx.toFixed(0)} ${ly.toFixed(0)}" stroke="${j.warna}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="17" fill="${j.warna}" stroke="#fff" stroke-width="6"/>`;
+    const foto = w.foto === false ? "" : `assets/foto/wisata/${w.id}.webp`;
+    const gambar = foto && fs.existsSync(path.join(ROOT, foto)) ? `<img src="${url(foto)}" alt="">` : ikonWisata(w.id).replace('class="iw-svg"', 'width="84" height="84"');
+    label.push(`<div class="kw-label" style="left:${lx.toFixed(0)}px;top:${ly.toFixed(0)}px;--w:${j.warna}"><span class="kw-foto">${gambar}</span><span class="kw-no">${no}</span><b>${esc(nm(w, b))}</b></div>`);
+  });
+  // kompas (utara tepat ke atas) di laut kiri bawah, skala
+  const pxPerM = kx / (111320 * Math.cos((6.98 * Math.PI) / 180));
+  const kompasKw = kompas(0, b).replace('class="kompas"', 'class="kompas" style="top:auto;bottom:46px;left:46px"');
+  // panel: keterangan + daftar bernomor (nama, kategori, info singkat)
+  const bi = b === "en" ? "_en" : "";
+  const singkat = (s) => { s = String(s || "").trim(); if (!s) return ""; const m = s.split(/(?<=[.;])\s/)[0]; return m.replace(/[.;]$/, ""); };
+  const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
+    ${Object.values(JENIS_KW).map((j) => `<li><i><svg width="44" height="44"><circle cx="22" cy="22" r="14" fill="${j.warna}" stroke="#fff" stroke-width="5"/></svg></i>${j[b]}</li>`).join("")}
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#5B4A36" stroke-width="14"/><path d="M2 15H52" stroke="#fff" stroke-width="9"/><path d="M4 15H50" stroke="#F2C14E" stroke-width="2" stroke-dasharray="7 6"/></svg></i>${b === "en" ? "Sawarna–Bayah main road" : "Jalan Raya Sawarna–Bayah"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#D9C49B" stroke-width="9"/><path d="M2 15H52" stroke="#FFFDF7" stroke-width="5"/></svg></i>${b === "en" ? "Village road / path" : "Jalan desa / setapak"}</li>
+    <li><i><svg width="54" height="30"><path d="M2 20Q15 6 28 16T52 10" stroke="#7CB9E0" stroke-width="7" fill="none" stroke-linecap="round"/></svg></i>${b === "en" ? "River" : "Sungai"}</li>
+  </ul></div>`;
+  const daftar = `<div class="kotak kw-daftar"><h2 style="background:#244A7A">${b === "en" ? "ATTRACTIONS (WEST → EAST)" : "DAFTAR WISATA (BARAT → TIMUR)"}</h2><ol>${wisata.map(({ w, j }, i) => {
+    let info = singkat(w["tiket" + bi] || w.tiket) || singkat(w["waktu" + bi] || w.waktu) || singkat(w["akses" + bi] || w.akses);
+    if (info.length > 78) info = info.slice(0, info.lastIndexOf(" ", 76)) + "…";
+    return `<li><b style="background:${j.warna}">${i + 1}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}<small>${esc(info)}</small></span></li>`; }).join("")}</ol></div>`;
+  return { html: `
+  <div class="peta"><svg class="lapis" viewBox="0 0 ${W} ${PETA_T}" style="width:${W}px;height:${PETA_T}px">${svg}</svg>${label.join("")}${kompasKw}</div>
+  ${judul(b === "en" ? "SAWARNA TOURIST VILLAGE AREA MAP" : "PETA KAWASAN DESA WISATA SAWARNA", b, skala(pxPerM, 500, b) + logoKkn())}
+  <div class="panel">${ket}${daftar}${panelKanan(b)}</div>
+  <p class="kredit">${b === "en" ? "KKN UBHARA 2026 · Sawarna Village · map based on OpenStreetMap data & the 2016 Sawarna Village area map; some attraction positions are approximate" : "KKN UBHARA 2026 · Desa Sawarna · peta berdasarkan data OpenStreetMap & peta kawasan Desa Sawarna 2016; sebagian posisi wisata perkiraan"}</p>` };
+}
+
 // ---------------------------------------------------------------- Chrome headless (sama dengan tools/render-tiles.mjs)
 const kandidat = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
@@ -445,7 +544,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const sementara = fs.mkdtempSync(path.join(os.tmpdir(), "peta-gambar-html-"));
 // node tools/gen-peta-gambar.mjs [nama…]: hanya peta tertentu (ciantir, sawarna, tanjung-layar, legon-pari, goa-langir, karang-bokor); tanpa argumen = semua
 const PILIH = process.argv.slice(2);
-for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : []), ...(GOA_LANGIR ? [["goa-langir", petaGoaLangir]] : []), ...(KARANG_BOKOR ? [["karang-bokor", petaKarangBokor]] : [])].filter(([n]) => !PILIH.length || PILIH.includes(n))) {
+for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], ["kawasan-sawarna", petaKawasan], ...(TANJUNG_LAYAR ? [["tanjung-layar", petaTanjungLayar]] : []), ...(LEGON_PARI ? [["legon-pari", petaLegonPari]] : []), ...(GOA_LANGIR ? [["goa-langir", petaGoaLangir]] : []), ...(KARANG_BOKOR ? [["karang-bokor", petaKarangBokor]] : [])].filter(([n]) => !PILIH.length || PILIH.includes(n))) {
   for (const b of ["id", "en"]) {
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);

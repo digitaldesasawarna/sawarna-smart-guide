@@ -49,6 +49,62 @@
       <path d="M30 44q4-6 10-4" stroke="#5E9A45" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M82 66q8-12 4-22q8 8 6 22zM78 56l3-6" fill="#fff" stroke="#fff" stroke-width="1.5" opacity=".95"/>
       <path d="M18 80q8-4 14 0q12-5 24 0q8-4 14 0q8-4 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    // ---------------------------------------------------------------- wisata tambahan (8 Des 2026)
+    // pulau kecil berpohon di depan pantai pasir putih, burung kuntul
+    "pulo-manuk": `${laut(74, 44, 16)}${ombak(72)}
+      <path d="M8 76q40 22 84 0q-10 12-42 13q-32-1-42-13z" fill="#F7EACB" ${G}/>
+      <path d="M44 66q-2-14 12-18q14-2 16 14q2 6-4 6h-20q-4 0-4-2z" fill="#7D8C5A" ${G}/><circle cx="52" cy="50" r="7" fill="#4E8A3A"/><circle cx="62" cy="48" r="6" fill="#5E9A45"/>
+      <path d="M22 36q4-4 8 0q4-4 8 0M70 28q3-3 6 0q3-3 6 0" stroke="#33475B" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    // tebing karang dengan jembatan kayu berpagar di kakinya
+    "tanjung-beruk": `${laut(78, 44, 14)}${ombak(78)}
+      <path d="M8 80V44q10-10 22-6q8-12 20-8v50z" fill="#8F7E6C" ${G}/><path d="M10 44q12-8 20-4q8-10 18-6" stroke="#5E9A45" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M48 66h44" stroke="#B59C77" stroke-width="5"/><path d="M50 66v12M62 66v12M74 66v12M86 66v12" stroke="#6E5233" stroke-width="2"/>
+      <path d="M48 58h44M50 58v8M58 58v8M66 58v8M74 58v8M82 58v8M90 58v8" stroke="#8A6B47" stroke-width="1.6"/>`,
+    // mulut gua di tebing kars, pantai berpasir di depannya
+    "goa-sarah": `${laut(80, 44, 12)}${ombak(80)}
+      <path d="M6 74q20 10 88 0v6q-44 8-88 0z" fill="#F7EACB" ${G}/>
+      <path d="M10 74V40q14-16 40-14q26 2 40 16v32z" fill="#9C8C78" ${G}/><path d="M16 42q16-12 34-10" stroke="#BCAD97" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M36 74q0-20 16-20q16 0 16 20z" fill="#2E2A26" ${G}/>
+      <path d="M14 34q14-14 32-10q16-6 36 8" stroke="#4E8A3A" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    // gua dengan pilar-pilar batu menyerupai candi
+    "goa-seribu-candi": `<path d="M8 82V40q16-18 42-16q26 2 42 18v40z" fill="#A08C74" ${G}/>
+      <path d="M22 82q0-34 28-34q28 0 28 34z" fill="#3A332D" ${G}/>
+      <path d="M32 82V66l3-6 3 6v16zM45 82V60l5-8 5 8v22zM62 82V66l3-6 3 6v16z" fill="#C8B79E" ${G}/>
+      <path d="M12 38q16-16 38-14q22 0 38 14" stroke="#4E8A3A" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    // bukit hijau dengan gardu pandang menghadap laut & pantai
+    "bukit-cariang": `${laut(80, 44, 12)}<path d="M8 80q20-12 84 0" fill="#F7EACB"/>
+      <path d="M6 80q8-40 40-48q30-6 48 48z" fill="#6FAE4E" ${G}/><path d="M18 64q12-18 30-22" stroke="#8CC46A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M46 34v-12M40 22h12l-6-6z" stroke="#7A5634" stroke-width="2" fill="#E0674F" stroke-linejoin="round"/>
+      ${kelapa(74, 66, 0.8)}`,
+    // muara: sungai bertemu laut, matahari terbenam
+    "pantai-muara": `<circle cx="50" cy="44" r="13" fill="#F6B04B"/><circle cx="50" cy="44" r="19" fill="#F6B04B" opacity=".25"/>
+      ${laut(74, 44, 16)}${ombak(72)}<path d="M8 72q18-8 34 0l-8 12q-14-2-26-12z" fill="#F7EACB" ${G}/>
+      <path d="M58 70q14-6 34 0l-6 12q-16 0-28-12z" fill="#F7EACB" ${G}/><path d="M40 64q10 8 20 0" stroke="#7DB8E2" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    // ombak besar menggulung & papan selancar
+    "surfing-spot": `${laut(78, 44, 14)}
+      <path d="M8 78q6-40 46-40q26 2 32 22q-14-12-28-4q-10 6-4 18q-24 6-46 4z" fill="#2E7DBA" ${G}/><path d="M54 38q26 2 32 22q-12-8-24-6" fill="#fff" opacity=".9"/>
+      <path d="M14 76q8-30 40-34" stroke="#7DC2EA" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g transform="translate(70 70) rotate(-30)"><ellipse cx="0" cy="0" rx="4.5" ry="15" fill="#F2C14E" ${G}/><path d="M0-14V14" stroke="#E0674F" stroke-width="1.6"/></g>`,
+    // karang putih di ujung selatan, matahari terbit
+    "karang-bodas": `<circle cx="74" cy="40" r="11" fill="#F7C25B"/><circle cx="74" cy="40" r="16" fill="#F7C25B" opacity=".25"/>
+      ${laut(76, 44, 15)}${ombak(78)}
+      <path d="M14 78q-2-16 12-20q10-4 16 4q8-8 18-2q12 6 10 18z" fill="#E9E5DA" ${G}/><path d="M22 62q8-4 14 2M46 58q8-2 12 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M16 80q8-4 14 0q12-5 24 0q8-4 14 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    // bukit dengan jalur setapak berkelok & bangku pandang
+    "bukit-senyum": `${laut(82, 40, 10)}
+      <path d="M8 82q10-44 42-50q30-2 42 50z" fill="#5E9A45" ${G}/><path d="M30 82q10-14 20-18q8-6 2-18" stroke="#E8D7B2" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M40 52q10 8 20 0" stroke="#F2C14E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M46 36h12M48 36v5M56 36v5" stroke="#7A5634" stroke-width="2" stroke-linecap="round"/>`,
+    // perbukitan kars kapur di atas petak sawah
+    "pasir-tangkil": `<path d="M6 84q44 10 88 0v-14H6z" fill="#9CC26A" ${G}/><path d="M10 76h80M10 81h80M30 70v14M60 70v14" stroke="#C3DC8E" stroke-width="1.4"/>
+      <path d="M6 72q4-30 16-34q10-2 14 14q6-26 18-28q14 0 16 22q6-14 14-10q8 6 10 36z" fill="#B8B3A2" ${G}/>
+      <path d="M16 44q6-6 10 0M42 30q8-8 16 0M74 48q4-4 8 0" stroke="#5E9A45" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    // mulut gua di kaki bukit kars, kelelawar
+    "goa-lalay": `<path d="M6 84q44 8 88 0v-10H6z" fill="#9CC26A" ${G}/>
+      <path d="M8 78V48q14-24 42-24q28 0 42 24v30z" fill="#A8A190" ${G}/><path d="M30 78q0-24 20-24q20 0 20 24z" fill="#2B2825" ${G}/>
+      <path d="M40 78q4-6 10-6q6 0 10 6" fill="#5FA8D8" opacity=".8"/>
+      <path d="M12 46q18-22 38-20q20 0 38 20" stroke="#4E8A3A" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M40 40l4-3 2 2 2-2 4 3-4-1-2 2-2-2zM58 32l3-2 1.5 1.5L64 30l3 2-3-.6-1.5 1.5-1.5-1.5z" fill="#2B2825"/>`,
   };
   window.ikonWisata = (id) => `<svg class="iw-svg" viewBox="0 0 100 100" aria-hidden="true">${IKON[id] || IKON.ciantir}</svg>`;
 })();

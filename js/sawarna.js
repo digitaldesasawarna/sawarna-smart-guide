@@ -89,7 +89,7 @@
     const ke = `${w.lokasi[0]},${w.lokasi[1]}`;
     const info = (label, isi) => (isi ? `<p class="kw-info"><b>${label}</b> ${esc(isi)}</p>` : "");
     return `<article class="kartu kt ktw" aria-label="${esc(d(w, "nama"))}">
-      <figure class="ktw-gambar">${window.ikonWisata(w.id)}<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async" onerror="this.remove()"></figure>
+      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async" onerror="this.remove()">`}</figure>
       <div class="kt-isi">
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
@@ -138,7 +138,7 @@
   const dwIsi = $("dw-isi");
   function buatDaftar() {
     dwIsi.innerHTML = wisata.map((w) => `<li><button type="button" class="dw-kartu" data-wisata="${esc(w.id)}">
-      <span class="dw-foto">${window.ikonWisata(w.id)}<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="" width="240" height="120" loading="lazy" decoding="async" onerror="this.remove()"></span>
+      <span class="dw-foto">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="" width="240" height="120" loading="lazy" decoding="async" onerror="this.remove()">`}</span>
       <span class="dw-nama">${esc(d(w, "nama"))}</span></button></li>`).join("");
   }
   // tinggi deretan → --tinggi-dw: tombol "Cara ke Sawarna", tombol kanan & atribusi peta naik di atasnya
