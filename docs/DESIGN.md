@@ -159,7 +159,7 @@ Seperti sebelumnya: titik biru berdenyut; toast kapsul gelap 2–3 detik; teks "
   | Karang Bokor | Bongkah karang besar dengan ombak memecah |
 
 - Ikon membesar halus saat disorot (1,06×) dan saat terpilih (1,1×). Ikon bisa difokus dengan keyboard (Enter/Spasi membuka pop-up).
-- **Pop-up wisata** (kartu seperti §4.5; diringkas pengguna 8 Des 2026: lebar 236 px, judul 16 px, deskripsi & tombol 13 px, tombol 38 px; tombol tutup × = dua garis CSS tepat di tengah lingkaran, berlaku untuk semua kartu pop-up):
+- **Pop-up wisata** (kartu seperti §4.5; diringkas pengguna 8 Des 2026: lebar 264 px, foto setinggi 124 px, judul 16 px, deskripsi & tombol 13 px, tombol 38 px berlabel satu baris; foto & teks menggulir di dalam kartu dengan scrollbar tipis, **tombol aksi di bawah kartu di luar area gulir** (tidak melayang di atas teks); tombol tutup × = dua garis CSS tepat di tengah lingkaran, berlaku untuk semua kartu pop-up):
   1. **Foto asli** 2:1 di atas (ikon ilustrasi tampil sebagai cadangan bila foto gagal dimuat).
   2. Nama (17 px, 700) → **deskripsi utuh** (tidak dipotong) → info kecil: **Tiket masuk** · **Waktu terbaik**.
   3. Tombol: utama penuh lebar **"Petunjuk arah dari lokasi Anda"**; di bawahnya dua tombol bergaris berdampingan **"Cara ke Sawarna"** dan (bila ada) **"Lihat peta detail"**.
