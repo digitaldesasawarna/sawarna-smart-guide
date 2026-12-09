@@ -11,8 +11,8 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const kurangiGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const VERSI_FOTO = "4"; // naikkan setiap foto wisata (assets/foto/wisata) diganti
-  const VERSI = "sw9"; // naikkan setiap tile peta besar dirender ulang
+  const VERSI_FOTO = "5"; // naikkan setiap foto wisata (assets/foto/wisata) diganti
+  const VERSI = "sw10"; // naikkan setiap tile peta besar dirender ulang
 
   // ---------------------------------------------------------------- CRS isometrik peta besar (satu tampilan)
   const [A, B, C, D, E, F] = IS.m, det = A * D - C * B;
@@ -35,6 +35,7 @@
   });
 
   const wisata = RUTE.tujuan.filter((w) => w.lokasi);
+  const penting = (RUTE.penting || []).filter((w) => w.lokasi).map((w) => ({ ...w, penting: true }));
   const pusat = [wisata.reduce((s, w) => s + w.lokasi[0], 0) / wisata.length, wisata.reduce((s, w) => s + w.lokasi[1], 0) / wisata.length];
   const map = L.map("peta-besar", {
     crs, center: pusat, zoom: 15, zoomSnap: 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 110, minZoom: 13, maxZoom: 17.5,
@@ -99,7 +100,7 @@
       </div>
       <div class="kt-aksi ktw-aksi">
         <a class="tombol utama" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
-        ${w.peta ? `<button type="button" class="tombol garis" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>`
+        ${w.penting ? "" : w.peta ? `<button type="button" class="tombol garis" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>`
           : `<button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>`}
       </div>
     </article>`;
@@ -112,11 +113,12 @@
   }
   function buatIkon() {
     lapisIkon.clearLayers();
-    for (const w of wisata) {
+    // titik penting non-wisata (Kantor Desa, …): ikon & kartu yang sama, tanpa deretan kartu wisata/rute
+    for (const w of [...wisata, ...penting]) {
       const nama = d(w, "nama");
       const mk = L.marker(w.lokasi, {
         title: nama, alt: nama, riseOnHover: true, keyboard: true,
-        icon: L.divIcon({ className: "pin-wisata", iconSize: [0, 0], html: htmlIkon(w, nama) }),
+        icon: L.divIcon({ className: w.penting ? "pin-wisata pin-penting" : "pin-wisata", iconSize: [0, 0], html: htmlIkon(w, nama) }),
       }).bindPopup(() => kartuWisata(w), opsiPopup);
       // dipasang sebelum addTo agar peristiwa "add" pertama ikut tertangkap (label aksesibel & keyboard)
       mk.on("add", () => {

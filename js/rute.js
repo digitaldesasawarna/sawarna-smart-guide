@@ -182,6 +182,20 @@ window.RUTE = {
      "Tourist ojeks wait in front of the village football field or near the main entrance bridge · one way IDR 15,000–25,000 · full-day tour of the 4 main beaches IDR 100,000–150,000 per motorbike."],
   ],
 
+  // ---------------------------------------------------------------- titik penting non-wisata (pengguna, 9 Des 2026)
+  // tampil di peta besar & peta unduhan dengan ikon sendiri, tetapi tidak masuk daftar wisata/rute. Lokasi: Google Maps
+  // ("Kantor DESA SAWARNA"), ±12 m dari Jalan Raya Sawarna–Bayah; foto dari pengguna.
+  penting: [
+    {
+      id: "kantor-desa", jenis: "kantor", nama: "Kantor Desa Sawarna", nama_en: "Sawarna Village Office", lokasi: [-6.979288, 106.314807],
+      namaPendek: "Kantor Desa", namaPendek_en: "Village Office",
+      deskripsi: "Kantor Pemerintahan Desa Sawarna (Kecamatan Bayah, Kabupaten Lebak): layanan administrasi warga dan informasi desa.",
+      deskripsi_en: "The Sawarna village government office (Bayah District, Lebak Regency): residents' administrative services and village information.",
+      akses: "Di tepi Jalan Raya Sawarna–Bayah: bangunan biru berpagar biru dengan papan nama merah \"Kantor Desa Sawarna\".",
+      akses_en: "On the Sawarna–Bayah main road: a blue building with a blue fence and a red \"Kantor Desa Sawarna\" sign.",
+    },
+  ],
+
   // ---------------------------------------------------------------- dari Desa Sawarna ke tiap wisata
   tujuan: [
     {

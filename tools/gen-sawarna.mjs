@@ -123,6 +123,22 @@ defs.push(PG.defsGambar()); // pohon, kelapa, rumah bergambar (gambar dari pengg
 [0, 1, 2].forEach((i) => { defs.push(PG.sprite(`p${i}`, PG.POHON[i], 36)); ids.pohon.push(`p${i}`); });
 [0, 1].forEach((i) => { defs.push(PG.sprite(`c${i}`, PG.KELAPA[i], 40)); ids.kelapa.push(`c${i}`); });
 ["terakota", "genteng", "merah", "seng", "cokelat"].forEach((a, i) => { defs.push(PG.sprite(`r${i}`, ["rumah-kecil", "rumah-gudang", "rumah-panjang", "rumah-kecil", "rumah-besar"][i], [24, 26, 22, 24, 26][i])); ids.rumah.push(`r${i}`); });
+// Kantor Desa Sawarna (foto pengguna, 9 Des 2026): dinding biru, atap genteng cokelat-merah, pagar & tiang biru bertopi merah,
+// papan nama merah "KANTOR DESA SAWARNA", menara antena. Digambar tegak di layar, alas di (0,0), ±120 unit lebar.
+defs.push(`<g id="kantorDesa" stroke="#1C2B38" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round">
+  <ellipse cx="0" cy="4" rx="70" ry="16" fill="#152638" opacity=".22" stroke="none"/>
+  <path d="M30-118v86M38-118v86M30-112l8 12M38-112l-8 12M30-96l8 12M38-96l-8 12M30-80l8 12M38-80l-8 12" stroke="#9AA6B1" stroke-width="2" fill="none"/>
+  <path d="M-58-6v-44l36-14 0 44z" fill="#1E86B3"/><path d="M-22-20v-44h80v44z" fill="#29A9D8"/>
+  <path d="M-64-48l34-28h86l12 14-34 14z" fill="#A4573E"/><path d="M-64-48l42-16v-6l-34-6z" fill="#7E3F2C"/><path d="M-22-64h80l-34 14h-80z" fill="#8E4A35" opacity=".0"/>
+  <path d="M-30-76h86l12 14h-86z" fill="#B5634A"/><path d="M-24-70h76" stroke="#7E3F2C" stroke-opacity=".7"/>
+  <path d="M-12-50h14v14h-14zM34-50h14v14h-14z" fill="#DDF2FA"/><path d="M12-48h14v28h-14z" fill="#1B5E80"/>
+  <path d="M-50-44l10-4v12l-10 4z" fill="#DDF2FA"/>
+  <path d="M-66 2v-22h8v22zM62 2v-22h8v22z" fill="#29A9D8"/><path d="M-67-20l5-6 5 6zM61-20l5-6 5 6z" fill="#E0674F"/>
+  <path d="M-58-6h120v-8h-120z" fill="#29A9D8"/>
+  <rect x="-40" y="-14" width="66" height="18" rx="2" fill="#C0392B"/><rect x="-36" y="-11" width="58" height="12" rx="1" fill="#5B4A3E" stroke="none"/>
+  <path d="M-31-5h48" stroke="#F6C343" stroke-width="3" stroke-dasharray="6 2" stroke-opacity="1"/>
+  <path d="M44-6v-40" stroke="#8A97A3" stroke-width="2"/><path d="M44-46h14v6h-14z" fill="#E0463C" stroke="none"/><path d="M44-40h14v6h-14z" fill="#fff" stroke="none"/>
+</g>`);
 defs.push(PG.sprite("kapal", "kapal-biru", 34), PG.sprite("perahu", "kapal-kayu", 26), PG.sprite("selancar", "peselancar", 17)); // gambar dari pengguna
 
 // ---------------------------------------------------------------- lapisan tanah (unit peta)
@@ -210,7 +226,19 @@ const tutupJalan = (X, Y, sk) => {
     for (const [x, y] of selJalan.get(`${cx},${cy}`) || []) if (x > xa && x < xb && y > ya && y < yb) return true;
   return false;
 };
-const isi = objek.filter((o) => diPulau([o.x, o.y]) && !tutupJalan(...Pr(o.x, o.y), o.s * 0.85)).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
+const RUTE_DATA = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(ROOT, "js/rute.js"), "utf8"))(w); return w.RUTE; })();
+const kantor = (RUTE_DATA.penting || []).find((x) => x.id === "kantor-desa");
+let posKantor = null;
+if (kantor) {
+  // digeser menjauhi jalan utama agar gedung tidak menutupi jalan (titik aslinya ±12 m dari jalan)
+  const q = P(kantor.lokasi); let terdekat = null, dmin = Infinity;
+  for (const j of utama) for (let i = 1; i < j.garis.length; i++) { const [ax, ay] = j.garis[i - 1], [bx, by] = j.garis[i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1, tt = Math.max(0, Math.min(1, ((q[0] - ax) * dx + (q[1] - ay) * dy) / l)), c = [ax + dx * tt, ay + dy * tt], dd = Math.hypot(q[0] - c[0], q[1] - c[1]); if (dd < dmin) { dmin = dd; terdekat = c; } }
+  const ux = (q[0] - terdekat[0]) / (dmin || 1), uy = (q[1] - terdekat[1]) / (dmin || 1);
+  posKantor = [terdekat[0] + ux * 95, terdekat[1] + uy * 95];
+}
+const dekatKantor = (o) => posKantor && Math.hypot(o.x - posKantor[0], o.y - posKantor[1]) < 150;
+const isi = objek.filter((o) => diPulau([o.x, o.y]) && !dekatKantor(o) && !tutupJalan(...Pr(o.x, o.y), o.s * 0.85)).map((o) => { const [X, Y] = Pr(o.x, o.y); return [Y, `<use href="#${o.id}" transform="translate(${f1(X)} ${f1(Y)}) scale(${Math.round(o.s * 0.85 * 100) / 100})"/>`]; }).sort((a, b) => a[0] - b[0]);
+if (posKantor) { const [X, Y] = Pr(...posKantor); isi.push([Y, `<use href="#kantorDesa" transform="translate(${f1(X)} ${f1(Y)}) scale(1.15)"/>`]); isi.sort((u, v) => u[0] - v[0]); }
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${t.w} ${t.h}" width="${t.w}" height="${t.h}">
 <!-- Dibuat oleh tools/gen-sawarna.mjs, jangan edit manual. Peta besar Sawarna, arah 225°. -->
 <defs>${defs.join("\n")}<clipPath id="cPulau"><path d="${smooth(pulau, true)}"/></clipPath></defs>

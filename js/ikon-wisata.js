@@ -100,6 +100,16 @@
       <path d="M6 72q4-30 16-34q10-2 14 14q6-26 18-28q14 0 16 22q6-14 14-10q8 6 10 36z" fill="#B8B3A2" ${G}/>
       <path d="M16 44q6-6 10 0M42 30q8-8 16 0M74 48q4-4 8 0" stroke="#5E9A45" stroke-width="5" fill="none" stroke-linecap="round"/>`,
     // mulut gua di kaki bukit kars, kelelawar
+    // Kantor Desa Sawarna (foto pengguna): bangunan biru beratap genteng cokelat-merah, pagar & tiang biru bertopi merah,
+    // papan nama merah, tiang bendera
+    "kantor-desa": `<ellipse cx="50" cy="86" rx="44" ry="9" fill="#152638" opacity=".16"/><path d="M6 84q44 8 88 0v-6H6z" fill="#9CC26A" ${G}/>
+      <path d="M16 46h68v32H16z" fill="#29A9D8" ${G}/><path d="M16 46h68v5H16z" fill="#1E86B3"/>
+      <path d="M10 47l12-16h56l12 16z" fill="#A4573E" ${G}/><path d="M16 39h68" stroke="#7E3F2C" stroke-width="1.4" opacity=".6"/>
+      <path d="M24 56h10v12H24zM66 56h10v12H66z" fill="#DDF2FA" ${G}/><path d="M43 58h14v20H43z" fill="#1B5E80" ${G}/>
+      <path d="M74 18v28" stroke="#8A97A3" stroke-width="1.6"/><path d="M74 18h12v7H74z" fill="#E0463C"/><path d="M74 25h12v6H74z" fill="#fff" ${G}/>
+      <path d="M8 70h6v16H8zM86 70h6v16h-6z" fill="#29A9D8" ${G}/><path d="M7 68l4-4 4 4zM85 68l4-4 4 4z" fill="#E0674F"/>
+      <rect x="22" y="70" width="56" height="15" rx="1.5" fill="#C0392B" ${G}/><rect x="25" y="72.5" width="50" height="10" rx="1" fill="#5B4A3E"/>
+      <path d="M31 77.5h38" stroke="#F6C343" stroke-width="2.4" stroke-dasharray="5 2"/>`,
     "goa-lalay": `<path d="M6 84q44 8 88 0v-10H6z" fill="#9CC26A" ${G}/>
       <path d="M8 78V48q14-24 42-24q28 0 42 24v30z" fill="#A8A190" ${G}/><path d="M30 78q0-24 20-24q20 0 20 24z" fill="#2B2825" ${G}/>
       <path d="M40 78q4-6 10-6q6 0 10 6" fill="#5FA8D8" opacity=".8"/>
