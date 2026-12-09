@@ -412,12 +412,19 @@ function petaSawarna(b) {
     if (info.length > 78) info = info.slice(0, info.lastIndexOf(" ", 76)) + "…";
     kotak.push(`<li><b style="background:${warna}">${no}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}<small>${esc(info)}</small></span></li>`);
   });
+  // titik penting non-wisata (Kantor Desa Sawarna): gedungnya sudah tergambar di ilustrasi; di sini label biru tua tanpa nomor
+  for (const w of (RUTE.penting || []).filter((x) => x.lokasi)) {
+    const [x, y] = ke(w.lokasi);
+    ikonHtml.push(`<svg class="lapis" style="pointer-events:none" viewBox="0 0 ${W} ${PETA_T}"><rect x="${(x - 13).toFixed(0)}" y="${(y - 13).toFixed(0)}" width="26" height="26" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="4"/></svg>
+      <div class="zona-label" style="left:${x.toFixed(0)}px;top:${(y + 40).toFixed(0)}px;background:${WARNA_PENTING};font-size:28px;display:flex;align-items:center;gap:8px">${IKON_KANTOR}${esc(nm(w, b))}</div>`);
+  }
   const c = urut[Math.floor(urut.length / 2)].ll, [ax, ay] = ke(c), [nx, ny] = ke([c[0] + 0.01, c[1]]), [ex, ey] = ke([c[0], c[1] + 0.01]);
   const sudut = (Math.atan2(nx - ax, -(ny - ay)) * 180) / Math.PI;
   const pxPerM = (Math.hypot(nx - ax, ny - ay) / 1106 + Math.hypot(ex - ax, ey - ay) / (1113.2 * Math.cos((c[0] * Math.PI) / 180))) / 2;
   const meter = pxPerM * 1000 > 500 ? 500 : 1000;
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
     <li><i><span class="pin" style="position:static;margin:0;width:50px;height:50px;font-size:24px;border-width:4px;background:#2E5E9E">1</span></i>${KATA[b].kWisata}</li>
+    <li><i><svg width="44" height="44"><rect x="8" y="8" width="28" height="28" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="4"/></svg></i>${b === "en" ? "Village office" : "Kantor desa"}</li>
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
   </ul></div>`;
   return { html: `
@@ -442,6 +449,10 @@ const JENIS_KW = {
   bukit: { warna: "#3F8F5A", id: "Bukit & panorama", en: "Hills & viewpoints" },
   spot: { warna: "#D9603F", id: "Spot wisata", en: "Attractions" },
 };
+const WARNA_PENTING = "#244A7A";
+// ikon gedung kecil (putih) untuk penanda kantor desa di label
+const IKON_KANTOR = `<svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3 2 8v2h20V8z"/><path d="M4 11h2.5v7H4zM10.75 11h2.5v7h-2.5zM17.5 11H20v7h-2.5zM2 19.5h20V22H2z"/></svg>`;
+const namaLabel = (w, b) => (b === "en" ? w.namaPendek_en || w.namaPendek : w.namaPendek) || nm(w, b);
 function petaKawasan(b) {
   const B = { barat: 106.2525, timur: 106.3415, utara: -6.9675, selatan: -7.0045 };
   const kx = W / (B.timur - B.barat), ky = PETA_T / (B.utara - B.selatan);
@@ -495,6 +506,8 @@ function petaKawasan(b) {
 
   // titik wisata: nomor barat → timur (utara di atas)
   const wisata = RUTE.tujuan.filter((w) => w.lokasi).map((w) => ({ w, j: JENIS_KW[w.jenis || "pantai"], p: ke(w.lokasi) })).sort((a, c) => a.p[0] - c.p[0]);
+  // titik penting non-wisata (Kantor Desa Sawarna, pengguna 9 Des 2026): penanda persegi biru tua tanpa nomor, tidak masuk daftar wisata
+  const pentingKw = (RUTE.penting || []).filter((w) => w.lokasi).map((w) => ({ w: { ...w, penting: true }, j: { warna: WARNA_PENTING }, p: ke(w.lokasi) }));
   // Label (foto, nomor, nama) TIDAK boleh menutupi rute & isi peta (pengguna, 9 Des 2026): ditempatkan otomatis, laut diutamakan.
   // Daratan dirasterkan (sel 10 px); tiap label dicari posisi bebas terdekat dari titiknya — seluruh kotaknya di laut,
   // tidak menimpa label lain, mata angin, maupun tulisan "Samudra Hindia". Di darat hanya titik kecil & garis penunjuk.
@@ -517,7 +530,7 @@ function petaKawasan(b) {
   for (const a of GEO_SW.air) coret(a.garis, a.kelas === "river" ? 10 : 8);
   for (const g of [...garisRute, ...putus]) coret(g, 14);
   coret(pantai, 12);
-  for (const { p: [x, y] } of wisata) tandai(x - 26, y - 26, x + 26, y + 26);
+  for (const { p: [x, y] } of [...wisata, ...pentingKw]) tandai(x - 26, y - 26, x + 26, y + 26);
   const garisTerisi = terisi.slice(); // untuk menghitung garis penunjuk yang memotong rute/jalan/titik lain
   for (const [ll, lebar] of [[[-6.9715, 106.3135], 520], [[-6.9712, 106.2725], 560]]) { const [tx, ty] = ke(ll); tandai(tx - lebar / 2, ty - 50, tx + lebar / 2, ty + 16); }
   tandai(30, PETA_T - 392, 392, PETA_T - 30); // mata angin
@@ -534,7 +547,7 @@ function petaKawasan(b) {
   // pergeseran pusat label, terurut dari yang terdekat (pencarian berhenti bila tak mungkin lebih baik)
   const GES = []; for (let dy = -PETA_T; dy <= PETA_T; dy += 15) for (let dx = -W; dx <= W; dx += 15) GES.push([dx, dy, Math.hypot(dx, dy)]);
   GES.sort((u, v) => u[2] - v[2]);
-  const titikLabel = wisata.map((o, i) => ({ ...o, no: i + 1, lw: Math.round((72 + 10 + 40 + 10 + 29 + nm(o.w, b).length * 16.8) * 1.06) }));
+  const titikLabel = [...wisata.map((o, i) => ({ ...o, no: i + 1 })), ...pentingKw.map((o, i) => ({ ...o, no: `k${i}` }))].map((o) => ({ ...o, lw: o.w.penting ? Math.round((10 + 40 + 10 + 29 + namaLabel(o.w, b).length * 16.8) * 1.06) : Math.round((72 + 10 + 40 + 10 + 29 + nm(o.w, b).length * 16.8) * 1.06) }));
   // Kandidat posisi tiap label (bebas dari rute/jalan/sungai/pantai/titik/tulisan), lalu kombinasi terbaik dicari dengan
   // simulated annealing: label tak boleh bertumpuk; garis penunjuk yang bersilangan atau menembus label lain dihukum.
   const KMAX = 150, KAND = titikLabel.map((t2) => {
@@ -578,11 +591,12 @@ function petaKawasan(b) {
   if (process.env.LOG_POSISI) { let tot = 0; for (let i = 0; i < N; i++) { tot += KAND[i][pilih[i]].skor; for (let k = i + 1; k < N; k++) tot += pasang(i, KAND[i][pilih[i]], k, KAND[k][pilih[k]]); } console.log(`label peta kawasan: biaya ${Math.round(tot)}`); }
   label.sort((u, v) => u.no - v.no);
   svg += label.map(({ j, x, y, nx, ny }) => `<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${nx.toFixed(0)} ${ny.toFixed(0)}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/><path d="M${x.toFixed(0)} ${y.toFixed(0)}L${nx.toFixed(0)} ${ny.toFixed(0)}" stroke="${j.warna}" stroke-width="4" stroke-linecap="round"/>`).join("")
-    + label.map(({ j, x, y }) => `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="${j.warna}" stroke="#fff" stroke-width="5"/>`).join("");
+    + label.map(({ w, j, x, y }) => w.penting ? `<rect x="${(x - 15).toFixed(0)}" y="${(y - 15).toFixed(0)}" width="30" height="30" rx="5" fill="${j.warna}" stroke="#fff" stroke-width="5"/>` : `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="${j.warna}" stroke="#fff" stroke-width="5"/>`).join("");
   const labelHtml = label.map(({ w, j, no, cx, cy }) => {
+    if (w.penting) return `<div class="kw-label" style="left:${cx.toFixed(0)}px;top:${cy.toFixed(0)}px;--w:${j.warna};padding-left:10px"><span class="kw-no">${IKON_KANTOR}</span><b>${esc(namaLabel(w, b))}</b></div>`;
     const foto = w.foto === false ? "" : `assets/foto/wisata/${w.id}.webp`;
     const gambar = foto && fs.existsSync(path.join(ROOT, foto)) ? `<img src="${url(foto)}" alt="">` : ikonWisata(w.id).replace('class="iw-svg"', 'width="72" height="72"');
-    return `<div class="kw-label" style="left:${cx.toFixed(0)}px;top:${cy.toFixed(0)}px;--w:${j.warna}"><span class="kw-foto">${gambar}</span><span class="kw-no">${no}</span><b>${esc(nm(w, b))}</b></div>`;
+    return `<div class="kw-label" style="left:${cx.toFixed(0)}px;top:${cy.toFixed(0)}px;--w:${j.warna}"><span class="kw-foto">${gambar}</span><span class="kw-no">${w.penting ? IKON_KANTOR : no}</span><b>${esc(nm(w, b))}</b></div>`;
   });
   // kompas (utara tepat ke atas) di laut kiri bawah, skala
   const pxPerM = kx / (111320 * Math.cos((6.98 * Math.PI) / 180));
@@ -592,6 +606,7 @@ function petaKawasan(b) {
   const singkat = (s) => { s = String(s || "").trim(); if (!s) return ""; const m = s.split(/(?<=[.;])\s/)[0]; return m.replace(/[.;]$/, ""); };
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
     ${Object.values(JENIS_KW).map((j) => `<li><i><svg width="44" height="44"><circle cx="22" cy="22" r="14" fill="${j.warna}" stroke="#fff" stroke-width="5"/></svg></i>${j[b]}</li>`).join("")}
+    <li><i><svg width="44" height="44"><rect x="7" y="7" width="30" height="30" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="5"/></svg></i>${b === "en" ? "Village office" : "Kantor desa"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#5B4A36" stroke-width="14"/><path d="M2 15H52" stroke="#fff" stroke-width="9"/><path d="M4 15H50" stroke="#F2C14E" stroke-width="2" stroke-dasharray="7 6"/></svg></i>${b === "en" ? "Sawarna–Bayah main road" : "Jalan Raya Sawarna–Bayah"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#fff" stroke-width="15"/><path d="M2 15H52" stroke="#E2573A" stroke-width="9"/></svg></i>${b === "en" ? "Route to the attraction" : "Rute ke objek wisata"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#E2573A" stroke-width="7" stroke-dasharray="12 9"/></svg></i>${b === "en" ? "Approximate route (not yet on OSM)" : "Rute perkiraan (belum ada di OSM)"}</li>
