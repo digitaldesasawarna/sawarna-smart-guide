@@ -2,8 +2,8 @@
  * Unduh peta (JPG) untuk dipakai tanpa sinyal (docs/DESIGN.md "Peta unduhan").
  * - Tombol unduh di header selalu ada: peta besar → peta Desa Sawarna, peta detail → peta Pantai Ciantir,
  *   mengikuti bahasa aktif (file dibuat tools/gen-peta-gambar.mjs → assets/unduh/peta-{ciantir|sawarna}-{id|en}.jpg).
- * - Pop-up tawaran unduh muncul SEKALI per perangkat, setelah pengunjung ±8 detik melihat salah satu peta pantai
- *   (bukan saat pertama membuka situs: pengunjung baru belum memilih tujuan dan tidak perlu dua pop-up beruntun).
+ * - Pop-up tawaran unduh muncul SEKALI per perangkat, begitu pengunjung baru masuk peta (setelah layar pembuka
+ *   selesai), selagi masih ada sinyal — di tempat wisata sinyal sering hilang (pengguna, 9 Des 2026).
  */
 (function () {
   const { t } = window.I18N;
@@ -11,7 +11,7 @@
   const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg"), unduhKw = $("unduh-kawasan");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "25"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "26"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";
@@ -73,14 +73,14 @@
   dlg.addEventListener("close", () => { delete dlg.dataset.pilih; $("unduh-nanti").hidden = false; });
   dlg.addEventListener("close", () => btn.focus({ preventScroll: true }));
   if (!sudah) {
-    // tunggu pengunjung berada di peta pantai (mode detail) ±8 detik tanpa kartu/lembar/dialog lain yang terbuka
+    // tunggu layar pembuka selesai (#pembuka dihapus) lalu ±1,2 detik tanpa kartu/lembar/dialog lain yang terbuka
     // (kartu "Sedang dikembangkan" #info-dev hanya ada di branch main sebelum rilis)
     let lama = 0;
     const jeda = setInterval(() => {
-      const lain = document.querySelector("dialog[open]") || !$("lembar-tempat")?.hidden || ($("info-dev") && !$("info-dev").hidden);
-      lama = document.body.dataset.mode === "detail" && !lain ? lama + 500 : 0;
-      if (lama >= 8000) { clearInterval(jeda); tawarkan(); }
+      const lain = $("pembuka") || document.querySelector("dialog[open]") || !$("lembar-tempat")?.hidden || ($("info-dev") && !$("info-dev").hidden);
+      lama = lain ? 0 : lama + 400;
+      if (lama >= 1200) { clearInterval(jeda); tawarkan(); }
       if (sudah) clearInterval(jeda);
-    }, 500);
+    }, 400);
   }
 })();

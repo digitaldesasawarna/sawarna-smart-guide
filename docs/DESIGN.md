@@ -172,7 +172,8 @@ Hasil tinjauan dengan sudut pandang orang tua yang awam teknologi dan wisatawan 
 - **Tombol + / − juga di HP** (tidak semua pengunjung bisa mencubit layar), di peta besar dan peta detail.
 - **Tombol keselamatan bertulisan "Darurat" / "Emergency"** (ikon pelampung saja tidak dipahami); nama aksesibel diawali teks yang terlihat.
 - Tombol kartu wisata **"Lihat warung, toilet & parkir"** menggantikan istilah "Lihat peta detail"; "Cara ke sini dari kota Anda" menjadi tautan di isi kartu, sehingga kaki kartu cukup dua tombol satu kolom.
-- **Tawaran unduh JPG** tidak lagi muncul saat pertama membuka situs (bertumpuk dengan pemberitahuan lain), tetapi setelah pengunjung ±8 detik melihat salah satu peta pantai tanpa kartu/dialog lain terbuka (tetap sekali per perangkat).
+- **Tawaran unduh JPG** muncul sekali per perangkat begitu pengunjung baru masuk peta: ±1,2 detik setelah layar pembuka selesai, bila tidak ada kartu/dialog lain terbuka; teks mengajak menyimpan peta selagi masih ada sinyal (pengguna, 9 Des 2026).
+- **Tombol pop-up wisata berpeta detail**: "Lihat warung, toilet & parkir" di atas sebagai tombol utama (biru), "Petunjuk arah dari lokasi Anda" di bawahnya sebagai tombol garis (pengguna, 9 Des 2026).
 
 ### 4.14c Titik nyata, bangunan, pohon & penanda (4 Des 2026, permintaan pengguna)
 - **Semua titik nyata dari KML terbaru** ("Ciantir map project.kml" = `data/survei-earth-v2.kml`) dipakai di ketiga peta detail (Ciantir lewat `tools/titik-survei.py`, termasuk warung & penginapan; penginapan Google Maps hanya pelengkap bila tidak ada titik KML ±10 m). Warung, penginapan & jasa = **pin kecil per tempat** di Ciantir, Tanjung Layar, Legon Pari.

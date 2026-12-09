@@ -108,6 +108,7 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .kotak li b{flex:none;min-width:44px;height:44px;border-radius:50%;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin-top:-4px}
 .kotak li span small{display:block;font-weight:500;font-size:25px;color:#4A5D72;margin-top:4px}
 .ket{width:560px;flex:none}
+.ket-rapat li{margin-bottom:5px}
 .catatan{margin:auto 18px 18px;padding:14px 16px;border-radius:14px;background:#EEF4FB;color:#244A7A;font-size:24px;font-weight:600;line-height:1.3;display:flex;gap:12px;align-items:flex-start}
 .catatan .ikon2{flex:none;display:flex;gap:4px;margin-top:2px}
 .catatan .ikon2 span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
@@ -139,6 +140,8 @@ body{width:${W}px;height:${H}px;font-family:"Plus Jakarta Sans",system-ui,sans-s
 .kw-daftar li b{flex:none;min-width:42px;height:42px;border-radius:50%;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
 .kw-daftar li em{font-style:normal;font-size:17px;font-weight:700;color:#fff;background:#244A7A;border-radius:6px;padding:1px 8px;vertical-align:3px}
 .kw-daftar li small{display:block;font-weight:500;font-size:21px;color:#4A5D72;margin-top:3px}
+.kw-daftar li small.poin{position:relative;padding-left:18px;margin-top:2px}
+.kw-daftar li small.poin::before{content:"";position:absolute;left:3px;top:.55em;width:7px;height:7px;border-radius:50%;background:#8A9AAD}
 .kredit{position:absolute;left:44px;bottom:8px;font-size:19px;color:#7A8796}
 `;
 // mata angin mengambang di pojok kiri atas bingkai peta (di atas langit/laut, tidak menutupi daratan; pengguna 8 Des 2026):
@@ -449,6 +452,27 @@ const JENIS_KW = {
   bukit: { warna: "#3F8F5A", id: "Bukit & panorama", en: "Hills & viewpoints" },
   spot: { warna: "#D9603F", id: "Spot wisata", en: "Attractions" },
 };
+// poin ringkas daftar wisata di JPG peta kawasan (pengguna, 9 Des 2026: tanpa teks terpotong "…"); [id, en], maks. 2 poin
+const POIN_KW = {
+  "ciantir": [["Tiket Rp10.000/orang", "Mobil lewat Pintu Masuk 2"], ["Ticket IDR 10,000/person", "Cars use Entrance 2"]],
+  "tanjung-layar": [["Tiket Rp10.000 (satu pintu Ciantir)", "Datang saat air surut"], ["Ticket IDR 10,000 (via Ciantir)", "Visit at low tide"]],
+  "legon-pari": [["Tiket Rp10.000/orang", "Mobil parkir sebelum jembatan"], ["Ticket IDR 10,000/person", "Cars park before the bridge"]],
+  "karang-beureum": [["Jalur Legon Pari, ±250 m"], ["Via Legon Pari path, ~250 m"]],
+  "karang-taraje": [["Ujung timur teluk Legon Pari"], ["East end of Legon Pari bay"]],
+  "goa-langir": [["Tiket Rp10.000 · camping Rp35.000", "Mulut goa aman saat surut"], ["Ticket IDR 10,000 · camping 35,000", "Cave mouth safe at low tide"]],
+  "karang-bokor": [["Tiket Rp20.000 (+ Tanjung Beruk)", "Parkir di tepi jalan raya"], ["Ticket IDR 20,000 (+ Tanjung Beruk)", "Parking by the main road"]],
+  "pulo-manuk": [["Motor Rp5.000 · mobil Rp20.000", "Ke pulau hanya saat surut"], ["Motorbike IDR 5,000 · car 20,000", "Island only at low tide"]],
+  "tanjung-beruk": [["Termasuk tiket Karang Bokor", "Pagi atau sore saat cerah"], ["Included in Karang Bokor ticket", "Morning or late afternoon"]],
+  "goa-sarah": [["Tiket ±Rp10.000 (Goa Langir)", "Saat surut & cerah"], ["Ticket ~IDR 10,000 (Goa Langir)", "At low tide, clear weather"]],
+  "goa-seribu-candi": [["Tiket ±Rp10.000 (Goa Langir)", "Jalur masuk sulit"], ["Ticket ~IDR 10,000 (Goa Langir)", "Difficult access path"]],
+  "bukit-cariang": [["Buka 09.00–16.00 WIB", "Di tepi jalan raya"], ["Open 09:00–16:00 WIB", "By the main road"]],
+  "pantai-muara": [["Retribusi ±Rp5.000–10.000", "±3 menit jalan kaki"], ["Fee ~IDR 5,000–10,000", "~3 min walk"]],
+  "surfing-spot": [["Termasuk tiket Ciantir", "Musim Mei–Oktober"], ["Included in Ciantir ticket", "Season May–October"]],
+  "karang-bodas": [["±27 menit jalan kaki", "Matahari terbit, saat surut"], ["~27 min walk", "Sunrise, at low tide"]],
+  "bukit-senyum": [["±17 menit jalan kaki, menanjak", "Sebaiknya dengan pemandu"], ["~17 min uphill walk", "Best with a local guide"]],
+  "pasir-tangkil": [["Gua ±Rp5.000 · senter ±Rp5.000", "±30 menit jalan kaki"], ["Cave ~IDR 5,000 · torch ~5,000", "~30 min walk"]],
+  "goa-lalay": [["Tiket ±Rp5.000 · buka 07.00–17.30", "Helm & senter ±Rp10.000"], ["Ticket ~IDR 5,000 · 07:00–17:30", "Helmet & torch ~IDR 10,000"]],
+};
 const WARNA_PENTING = "#244A7A";
 // ikon gedung kecil (putih) untuk penanda kantor desa di label
 const IKON_KANTOR = `<svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3 2 8v2h20V8z"/><path d="M4 11h2.5v7H4zM10.75 11h2.5v7h-2.5zM17.5 11H20v7h-2.5zM2 19.5h20V22H2z"/></svg>`;
@@ -602,9 +626,7 @@ function petaKawasan(b) {
   const pxPerM = kx / (111320 * Math.cos((6.98 * Math.PI) / 180));
   const kompasKw = kompas(0, b).replace('class="kompas"', 'class="kompas" style="top:auto;bottom:46px;left:46px"');
   // panel: keterangan + daftar bernomor (nama, kategori, info singkat)
-  const bi = b === "en" ? "_en" : "";
-  const singkat = (s) => { s = String(s || "").trim(); if (!s) return ""; const m = s.split(/(?<=[.;])\s/)[0]; return m.replace(/[.;]$/, ""); };
-  const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
+  const ket = `<div class="kotak ket ket-rapat"><h2>${KATA[b].keterangan}</h2><ul>
     ${Object.values(JENIS_KW).map((j) => `<li><i><svg width="44" height="44"><circle cx="22" cy="22" r="14" fill="${j.warna}" stroke="#fff" stroke-width="5"/></svg></i>${j[b]}</li>`).join("")}
     <li><i><svg width="44" height="44"><rect x="7" y="7" width="30" height="30" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="5"/></svg></i>${b === "en" ? "Village office" : "Kantor desa"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#5B4A36" stroke-width="14"/><path d="M2 15H52" stroke="#fff" stroke-width="9"/><path d="M4 15H50" stroke="#F2C14E" stroke-width="2" stroke-dasharray="7 6"/></svg></i>${b === "en" ? "Sawarna–Bayah main road" : "Jalan Raya Sawarna–Bayah"}</li>
@@ -615,9 +637,9 @@ function petaKawasan(b) {
     <li><i><svg width="54" height="30"><path d="M2 20Q15 6 28 16T52 10" stroke="#7CB9E0" stroke-width="7" fill="none" stroke-linecap="round"/></svg></i>${b === "en" ? "River" : "Sungai"}</li>
   </ul></div>`;
   const daftar = `<div class="kotak kw-daftar"><h2 style="background:#244A7A">${b === "en" ? "ATTRACTIONS (WEST → EAST)" : "DAFTAR WISATA (BARAT → TIMUR)"}</h2><ol>${wisata.map(({ w, j }, i) => {
-    let info = singkat(w["tiket" + bi] || w.tiket) || singkat(w["waktu" + bi] || w.waktu) || singkat(w["akses" + bi] || w.akses);
-    if (info.length > 78) info = info.slice(0, info.lastIndexOf(" ", 76)) + "…";
-    return `<li><b style="background:${j.warna}">${i + 1}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}<small>${esc(info)}</small></span></li>`; }).join("")}</ol></div>`;
+    const poin = POIN_KW[w.id]?.[b === "en" ? 1 : 0];
+    if (!poin) throw new Error(`POIN_KW belum ada untuk ${w.id}`);
+    return `<li><b style="background:${j.warna}">${i + 1}</b><span>${esc(nm(w, b))}${w.peta ? ` <em>${b === "en" ? "detail map" : "peta detail"}</em>` : ""}${poin.map((t) => `<small class="poin">${esc(t)}</small>`).join("")}</span></li>`; }).join("")}</ol></div>`;
   return { html: `
   <div class="peta"><svg class="lapis" viewBox="0 0 ${W} ${PETA_T}" style="width:${W}px;height:${PETA_T}px">${svg}</svg>${labelHtml.join("")}${kompasKw}</div>
   ${judul(b === "en" ? "SAWARNA TOURIST VILLAGE AREA MAP" : "PETA KAWASAN DESA WISATA SAWARNA", b, skala(pxPerM, 500, b) + logoKkn())}
