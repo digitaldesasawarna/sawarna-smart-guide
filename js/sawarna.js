@@ -99,9 +99,9 @@
         ${w.peta ? `<button type="button" class="kw-tautan" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSini")}</span></button>` : ""}
       </div>
       <div class="kt-aksi ktw-aksi">
-        <a class="tombol utama" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
-        ${w.penting ? "" : w.peta ? `<button type="button" class="tombol garis" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>`
-          : `<button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>`}
+        ${!w.penting && w.peta ? `<button type="button" class="tombol utama" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>` : ""}
+        <a class="tombol ${!w.penting && w.peta ? "garis" : "utama"}" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
+        ${w.penting || w.peta ? "" : `<button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>`}
       </div>
     </article>`;
   }

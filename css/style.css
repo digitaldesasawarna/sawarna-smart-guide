@@ -90,6 +90,8 @@ h1, h2, p { margin: 0; }
 .tombol-unduh .ikon { width: 20px; height: 20px; stroke-width: 2.2; }
 .tombol-unduh:active { scale: .96; }
 @media (hover: hover) { .tombol-unduh:hover { background: var(--sw-biru-700); } }
+/* dialog unduh dibuka non-modal (show()): di atas tombol mengambang (.tumpuk 1000, .tombol-rute 800), di bawah toast */
+.lembar.unduh { z-index: 1050; }
 .lembar.unduh .unduh-teks { margin-top: 10px; color: var(--sw-abu-700); text-wrap: pretty; }
 @media (min-width: 768px) and (min-height: 560px) { .lembar.unduh { width: 380px; inset: auto auto 24px 50%; translate: -50% 0; border-radius: 16px; } .lembar.unduh::before { display: none; } }
 .bahasa { margin-left: auto; display: flex; padding: 3px; border-radius: 10px; background: var(--sw-abu-100); }
