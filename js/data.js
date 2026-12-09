@@ -15,8 +15,8 @@ window.PETA = {
     arahAwal: 225, // menghadap pantai (Barat Daya) — PRD F9
     visitSawarna: "https://visitsawarna.com",
     pesanWhatsApp: {
-      id: "Halo, saya lihat {nama} dari Peta Pantai Ciantir. ",
-      en: "Hello, I found {nama} on the Pantai Ciantir map. ",
+      id: "Halo, saya lihat {nama} dari Peta Desa Wisata Sawarna. ",
+      en: "Hello, I found {nama} on the Sawarna Tourist Village map. ",
     },
   },
 

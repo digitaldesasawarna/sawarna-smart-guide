@@ -30,6 +30,7 @@
       unduhIlustrasi: "Peta ilustrasi 3D (18 wisata)", unduhKawasan: "Peta kawasan 2D + rute", unduhPilih: "Pilih peta Desa Sawarna untuk diunduh",
       caraKeSawarna: "Cara ke Sawarna",
       judulBesar: "Desa Wisata Sawarna",
+      judulTab: "Peta Desa Wisata Sawarna",
       lihatPetaDetail: "Lihat warung, toilet & parkir", caraKeSini: "Cara ke sini dari kota Anda",
       infoBayar: "Bayar tunai. Tarif untuk wisatawan mancanegara belum dipastikan; tanyakan di loket. ATM: Indomaret Sawarna (dekat Pintu Masuk Ciantir 1).",
       dwJudul: "Pilih tempat wisata", dwSembunyikan: "Sembunyikan", dwTampilkan: "Tampilkan tempat wisata",
@@ -107,6 +108,7 @@
       unduhIlustrasi: "3D illustrated map (18 attractions)", unduhKawasan: "2D area map + routes", unduhPilih: "Choose a Sawarna village map to download",
       caraKeSawarna: "Getting to Sawarna",
       judulBesar: "Sawarna Tourist Village",
+      judulTab: "Sawarna Tourist Village Map",
       lihatPetaDetail: "See food stalls, toilets & parking", caraKeSini: "How to get here from your city",
       infoBayar: "Pay in cash. Fees for international visitors are not confirmed yet; please ask at the ticket booth. ATM: Indomaret Sawarna (near Ciantir Entrance 1).",
       dwJudul: "Choose a place to visit", dwSembunyikan: "Hide", dwTampilkan: "Show places to visit",
@@ -168,6 +170,8 @@
   if (bahasaUrl === "id" || bahasaUrl === "en") { bahasa = bahasaUrl; try { localStorage.setItem("sw-bahasa", bahasa); } catch {} } // tetap saat pindah peta
 
   const pendengar = [];
+  // judul tab & label peta mengikuti bahasa (pengguna, 9 Des 2026: "Peta Desa Wisata Sawarna", bukan lagi "Peta Pantai Ciantir")
+  const pasangJudul = () => { document.title = TEKS[bahasa].judulTab; const m = document.getElementById("map"); if (m) m.setAttribute("aria-label", TEKS[bahasa].judulTab); };
   window.I18N = {
     get bahasa() { return bahasa; },
     set(b) {
@@ -175,6 +179,7 @@
       bahasa = b;
       try { localStorage.setItem("sw-bahasa", b); } catch {}
       document.documentElement.lang = b;
+      pasangJudul();
       pendengar.forEach((f) => f(b));
     },
     onChange(f) { pendengar.push(f); },
@@ -191,4 +196,6 @@
     },
   };
   document.documentElement.lang = bahasa;
+  pasangJudul();
+  document.addEventListener("DOMContentLoaded", pasangJudul);
 })();
