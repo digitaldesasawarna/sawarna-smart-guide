@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="versi-situs" content="a5e7b1b7f3">
+  <meta name="versi-situs" content="2fc5ec4cdb">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Peta Desa Wisata Sawarna</title>
   <meta name="description" content="Peta interaktif Desa Wisata Sawarna, Lebak, Banten: pantai, goa, bukit, rute, dan info wisata.">
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.min.css?v=0">
   <link rel="stylesheet" href="brand/tokens.css?v=iso50">
   <script src="js/perbarui-versi.js?v=03ecbcfd"></script>
-  <link rel="stylesheet" href="css/style.css?v=f07eae07">
+  <link rel="stylesheet" href="css/style.css?v=0ffb191e">
 </head>
 <body>
   <!-- Layar pembuka: logo memudar ±1 detik (DESIGN §4.1) -->
@@ -49,8 +49,9 @@
   <div class="atas">
     <header class="kartu header">
       <button type="button" class="kembali" id="btn-kembali" hidden></button>
-      <img class="header-logo" src="brand/logo/sawarna-mark-web.png" alt="Sawarna" width="28" height="22">
+      <button type="button" class="logo-tombol" id="btn-tentang-logo" aria-haspopup="dialog"><img class="header-logo" src="brand/logo/sawarna-mark-web.png" alt="" width="28" height="22"></button>
       <h1 data-t="judul">Pantai Ciantir</h1>
+      <button type="button" class="tombol-tentang" id="btn-tentang" aria-haspopup="dialog"></button>
       <span id="tanda-offline" class="tanda-offline" hidden></span>
       <div class="bahasa" role="group" aria-label="Bahasa">
         <button type="button" data-bahasa="id" aria-pressed="true">ID</button>
@@ -130,6 +131,17 @@
     </div>
   </dialog>
 
+  <!-- Panel Tentang: profil Desa Sawarna, peta wilayah, kontak, tim KKN (js/tentang.js) -->
+  <dialog id="panel-tentang" class="lembar tentang" aria-labelledby="tentang-judul">
+    <div class="lembar-isi">
+      <header class="panel-kepala">
+        <h2 id="tentang-judul" class="lembar-judul">Tentang</h2>
+        <button type="button" class="tutup" data-tutup="panel-tentang"></button>
+      </header>
+      <div id="tentang-isi"></div>
+    </div>
+  </dialog>
+
   <!-- Pop-up unduh peta JPG (sekali per perangkat, js/unduh-peta.js) -->
   <dialog id="dialog-unduh" class="lembar unduh" aria-labelledby="unduh-judul" aria-describedby="unduh-teks">
     <div class="lembar-isi">
@@ -179,5 +191,6 @@
   <script src="js/ikon-wisata.js?v=22cbbfa2"></script>
   <script src="js/sawarna.js?v=07640bb7"></script>
   <script src="js/unduh-peta.js?v=2af50042"></script>
+  <script src="js/tentang.js?v=c1b8a580"></script>
 </body>
 </html>

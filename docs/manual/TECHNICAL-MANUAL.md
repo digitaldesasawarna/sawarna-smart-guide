@@ -140,6 +140,7 @@ Berkas berikut berisi komentar *"Dibuat oleh … Jangan disunting"* dan akan ter
 | `js/unduh-peta.js` | Tombol & pop-up unduh JPG |
 | `js/pilih-peta.js` | Memilih peta detail dari `?peta=` |
 | `js/perbarui-versi.js` | Muat ulang otomatis bila versi baru tayang |
+| `js/tentang.js` | Panel Tentang: profil desa, peta wilayah, kontak, tim KKN |
 
 ---
 
@@ -226,6 +227,10 @@ Edit `js/i18n.js`. Setiap kunci harus ada di `TEKS.id` **dan** `TEKS.en` (dicek 
 - **Foto titik:** simpan di `assets/foto/titik/<peta>/<id-titik>.webp`, lalu `python tools/foto-titik.py`.
 - Bangunan titik ikut tergambar di ilustrasi → **render ulang tile peta itu** (Bab 7).
 - Nomor WhatsApp usaha **hanya dengan izin pemiliknya**.
+
+### 4.7 Panel Tentang
+
+`js/tentang.js`: teks profil desa, kontak, dan tim (`TEKS`, `TIM`, `KELOMPOK`, `INSTAGRAM`) dalam ID & EN. Foto sampul `assets/foto/tentang/sawarna.webp` (1200×675), foto tim `assets/foto/tim/NN-nama.webp` (400×500, latar putih); naikkan `VERSI_FOTO` di berkas itu bila foto diganti. Peta wilayah memakai sematan Google Maps (`/maps/embed?pb=…`, pusat & cakupan di variabel `sematan`) yang baru dimuat saat panel dibuka.
 
 ### 4.5 Nomor darurat
 

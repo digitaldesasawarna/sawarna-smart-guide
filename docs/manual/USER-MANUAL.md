@@ -167,7 +167,18 @@ Berisi arti bendera pantai, cara selamat dari arus balik, petunjuk evakuasi tsun
 
 Nomor lokal: **Pos Balawista Ciantir +62 877-7279-4909**. ⚠️ Nomor **Puskesmas terdekat** masih "Nomor menyusul" — segera serahkan nomor resminya ke relawan teknis (lihat Lampiran L2).
 
-### 1.7 Peta offline (JPG)
+### 1.7 Tentang
+
+Tombol **ⓘ** di samping judul (di laptop juga logo Sawarna) membuka panel **Tentang**:
+
+1. Foto & profil singkat Desa Sawarna, plus ringkasan isi peta.
+2. **Peta wilayah** (Google Maps) dan tautan "Buka di Google Maps".
+3. **Kontak**: Kantor Desa Sawarna (alamat, buka Senin–Jumat, petunjuk arah) dan Instagram KKN.
+4. **Tentang website ini**: tim KKN pembuat peta beserta foto dan perannya.
+
+Isi panel ini diubah oleh relawan teknis (Technical Manual 4.7).
+
+### 1.8 Peta offline (JPG)
 
 Tombol unduh (②, Bagian 1.2) menyimpan gambar peta resolusi tinggi (±3–5 MB) yang:
 
