@@ -1,0 +1,14 @@
+// Templat Google Sheets "Info wisata" dari data bawaan js/rute.js → docs/manual/templat-info-wisata.csv
+// Impor ke Google Sheets (File → Impor → Unggah → Ganti spreadsheet). Judul kolom harus sama dengan js/info-sheet.js.
+// Pakai: node tools/templat-sheet.mjs
+import fs from "node:fs";
+const window = {};
+new Function("window", fs.readFileSync("js/rute.js", "utf8"))(window);
+const R = window.RUTE;
+const KOLOM = [["deskripsi", "Deskripsi"], ["tiket", "Tiket"], ["parkir", "Parkir"], ["waktu", "Waktu terbaik / jam buka"], ["akses", "Akses"], ["keamanan", "Keamanan"], ["sinyal", "Sinyal"]];
+const judul = ["id", "Nama tempat (jangan diubah)", ...KOLOM.flatMap(([, j]) => [j, `${j} (EN)`]), "Diperbarui (tgl-bln-thn)"];
+const [y, m, d] = R.diperbarui.split("-");
+const baris = [...R.tujuan, ...(R.penting || [])].map((w) => [w.id, w.nama, ...KOLOM.flatMap(([k]) => [w[k] || "", w[k + "_en"] || ""]), `${d}-${m}-${y}`]);
+const sel = (s) => (/[",\n\r]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : String(s));
+fs.writeFileSync("docs/manual/templat-info-wisata.csv", [judul, ...baris].map((r) => r.map(sel).join(",")).join("\r\n") + "\r\n");
+console.log(`docs/manual/templat-info-wisata.csv: ${baris.length} baris, ${judul.length} kolom`);

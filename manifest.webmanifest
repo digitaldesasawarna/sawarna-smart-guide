@@ -1,0 +1,16 @@
+{
+  "name": "Peta Desa Wisata Sawarna",
+  "short_name": "Peta Sawarna",
+  "description": "Peta interaktif Desa Wisata Sawarna, Lebak, Banten: pantai, goa, bukit, rute, dan info wisata.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7FBFC",
+  "theme_color": "#F7FBFC",
+  "icons": [
+    { "src": "brand/ikon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/ikon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "brand/ikon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
