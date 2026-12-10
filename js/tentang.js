@@ -12,7 +12,7 @@
   const VERSI_FOTO = "1"; // naikkan bila foto tentang/tim diganti
 
   // nama kelompok di satu tempat agar mudah dikoreksi
-  const KELOMPOK = { id: "Kelompok 45 KKN UBHARA Jaya 2026", en: "Group 45, KKN UBHARA Jaya 2026" };
+  const KELOMPOK = { id: "Kelompok 42 KKN UBHARA Jaya 2026", en: "Group 42, KKN UBHARA Jaya 2026" };
   const INSTAGRAM = "kkn42sawarna";
   const TIM = [
     ["assets/foto/tim/01-rasim.webp", "Rasim, S.T., M.Kom.", "Dosen Pembimbing Lapangan", "Field Supervisor"],
