@@ -162,9 +162,9 @@ th{background:#f8f9fa;color:#555;font-weight:400}tr:nth-child(2) td{font-weight:
 .gh{font-family:-apple-system,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2328}.gh-atas{background:#f6f8fa;border-bottom:1px solid #d1d9e0;padding:14px 24px;display:flex;gap:10px;align-items:center}
 .gh-crumb{font-size:18px}.gh-crumb b{color:#0969da;font-weight:600}.btn{border:1px solid #d1d9e0;border-radius:6px;padding:5px 14px;background:#f6f8fa;font-weight:600;display:inline-block}
 .lbl{z-index:100000}.btn-hijau{background:#1f883d;color:#fff;border-color:#1a7f37}.kotak{border:1px solid #d1d9e0;border-radius:6px}`;
-async function mock(nama, isi, tanda, tinggi) {
+async function mock(nama, isi, tanda, tinggi, label = "Ilustrasi") {
   const f = path.join(fs.mkdtempSync(path.join(AKAR, "docs/manual/.tmp-")), "m.html");
-  fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${pathToFileURL(path.join(AKAR, "vendor/font/plus-jakarta-sans.css")).href}"><style>${CSS_MOCK}</style></head><body><div id="kanvas" style="position:relative">${isi}<span class="lbl">Ilustrasi</span></div></body></html>`);
+  fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${pathToFileURL(path.join(AKAR, "vendor/font/plus-jakarta-sans.css")).href}"><style>${CSS_MOCK}</style></head><body><div id="kanvas" style="position:relative">${isi}<span class="lbl">${label}</span></div></body></html>`);
   await page("Emulation.setDeviceMetricsOverride", { width: 1400, height: tinggi, deviceScaleFactor: 1.5, mobile: false });
   await page("Emulation.setTouchEmulationEnabled", { enabled: false });
   await page("Page.navigate", { url: pathToFileURL(f).href });
@@ -223,6 +223,65 @@ adegan["um-16-github-centang"] = () => mock("um-16-github-centang.png", `<div cl
    <div style="padding:12px 16px;display:flex;gap:10px"><span id="gagal" style="color:#d1242f;font-weight:700">✗</span><span>Ganti foto Pantai Muara</span><span style="margin-left:auto;color:#59636e">Periksa peta — gagal · <b style="color:#0969da">Details</b></span></div></div>
   <div id="detail" class="kotak" style="margin-top:16px;background:#0d1117;color:#e6edf3;font:13px/1.6 Consolas,monospace;padding:14px">3. Data wisata (js/rute.js)<br><span style="color:#ff7b72">  ✗ pantai-muara: foto assets/foto/wisata/pantai-muara.webp tidak ada</span><br><br>TIDAK AMAN: 1 masalah (lihat ✗ di atas).<br><span style="color:#8b949e"># contoh: nama berkas terunggah "Pantai Muara.jpg" — harus "pantai-muara.webp"</span></div></div>`,
   `[[document.getElementById("ok"), "✓", "kanan"], [document.getElementById("gagal"), "✗", "kanan"], [document.getElementById("detail"), "!"]]`, 360);
+
+// ---------------------------------------------------------------- diagram & gambar Technical Manual
+const CSS_DG = `<style>.dg{position:relative;font-family:'Plus Jakarta Sans',sans-serif;color:#1C2B3A}.dg .b{position:absolute;border-radius:14px;padding:12px 14px;border:2px solid #4677B4;background:#fff;font-size:14px;line-height:1.35;box-shadow:0 2px 6px rgba(20,40,70,.12)}
+.dg .b h4{font-size:15px;margin-bottom:4px}.dg .b small{color:#4A5D72;font-size:12.5px;display:block}.dg .biru{background:#EAF2FB}.dg .hijau{border-color:#2E8B57;background:#EAF6EE}.dg .oranye{border-color:#DF9232;background:#FDF3E4}.dg .abu{border-color:#8A9AAD;background:#F4F6F8}
+.dg svg{position:absolute;inset:0;overflow:visible}.dg .lbl-panah{position:absolute;font-size:12px;color:#4A5D72;background:#fff;padding:0 4px}.dg .judul{position:absolute;left:24px;top:14px;font-size:20px;font-weight:800}</style>`;
+const kotak = (x, y, w, h, cls, judul, isi) => `<div class="b ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><h4>${judul}</h4><small>${isi}</small></div>`;
+const panah = (d, warna = "#4677B4", putus = false) => `<path d="${d}" stroke="${warna}" stroke-width="2.5" fill="none" marker-end="url(#ujung)" ${putus ? 'stroke-dasharray="7 6"' : ""}/>`;
+const SVGDEF = `<defs><marker id="ujung" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4677B4"/></marker></defs>`;
+adegan["tm-01-arsitektur"] = () => mock("tm-01-arsitektur.png", `${CSS_DG}<div class="dg" style="height:620px">
+  <div class="judul">Arsitektur Peta Desa Wisata Sawarna</div>
+  ${kotak(40, 70, 260, 86, "abu", "Pengunjung", "HP / laptop · browser · tanpa aplikasi")}
+  ${kotak(420, 60, 380, 120, "biru", "sawarna-smart-guide.pages.dev", "Cloudflare Pages · situs statis tanpa build<br>index.html, js/, css/, vendor/, assets/foto, assets/unduh (JPG), versi.json")}
+  ${kotak(920, 40, 420, 74, "biru", "sawarna-tiles.pages.dev", "tile peta besar, Ciantir, Tanjung Layar")}
+  ${kotak(920, 128, 420, 62, "biru", "sawarna-tiles-2.pages.dev", "tile Legon Pari, Goa Langir")}
+  ${kotak(920, 204, 420, 62, "biru", "sawarna-tiles-3.pages.dev", "tile Karang Bokor")}
+  ${kotak(420, 250, 380, 92, "hijau", "Google Sheets \"Info Wisata Sawarna\"", "CSV publikasi · dibaca js/info-sheet.js setiap peta dibuka · gagal → data bawaan js/rute.js")}
+  ${kotak(40, 400, 360, 150, "oranye", "GitHub · organisasi digitaldesasawarna", "sawarna-smart-guide (main = tayang)<br>sawarna-tiles, -2, -3<br>GitHub Actions: tools/periksa.mjs di setiap push")}
+  ${kotak(470, 420, 330, 110, "oranye", "Laptop pengembang", "Node ≥ 22, Python 3 + Pillow, Chrome/Edge<br>tools/*.py, tools/*.mjs → data, ilustrasi, tile, JPG")}
+  ${kotak(920, 420, 420, 110, "abu", "Sumber data (saat membuat ulang saja)", "OpenStreetMap (ODbL) · citra satelit Esri (tutupan lahan, tidak disimpan) · survei Google Earth tim KKN")}
+  <svg>${SVGDEF}${panah("M300 113 L412 113")}${panah("M800 100 L912 78")}${panah("M800 120 L912 159")}${panah("M800 140 L912 235")}
+   ${panah("M610 250 L610 188", "#2E8B57")}${panah("M150 400 L150 230 L412 160", "#DF9232")}${panah("M400 420 L880 380 L912 262", "#DF9232", true)}${panah("M470 475 L408 475", "#DF9232")}${panah("M920 475 L808 475", "#8A9AAD", true)}</svg>
+  <span class="lbl-panah" style="left:318px;top:92px">membuka</span><span class="lbl-panah" style="left:832px;top:62px">memuat tile</span>
+  <span class="lbl-panah" style="left:618px;top:208px">CSV</span><span class="lbl-panah" style="left:30px;top:300px">push main →<br>deploy otomatis</span>
+  <span class="lbl-panah" style="left:600px;top:330px;display:none"></span><span class="lbl-panah" style="left:560px;top:372px">push repo tile → deploy</span>
+  <span class="lbl-panah" style="left:416px;top:452px">git push</span><span class="lbl-panah" style="left:826px;top:452px">unduh data</span>
+</div>`, null, 640, "Diagram");
+adegan["tm-02-alur-rilis"] = () => mock("tm-02-alur-rilis.png", `${CSS_DG}<div class="dg" style="height:430px">
+  <div class="judul">Alur rilis (setiap perubahan kode/data)</div>
+  ${[["1. Ubah", "data js/*.js, kode, foto, teks", "biru"], ["2. Periksa", "node tools/versi-aset.mjs<br>node tools/periksa.mjs → AMAN", "biru"], ["3. Uji lokal", "server lokal + browser<br>HP 375 px · mendatar · laptop · ID & EN", "biru"], ["4. Commit & push main", "git commit · git push origin main<br>(= langsung tayang)", "oranye"], ["5. Cloudflare deploy", "otomatis ±1–3 menit<br>GitHub Actions ✓ / ✗", "hijau"], ["6. Verifikasi live", "versi.json live = lokal<br>buka situs, cek konsol", "hijau"]]
+    .map(([j, isi, c], i) => kotak(24 + i * 228, 80, 200, 120, c, j, isi)).join("")}
+  ${kotak(252, 260, 656, 120, "oranye", "Bila tile/ilustrasi berubah (sisipkan di antara langkah 2 dan 4)", "gen-ilustrasi / gen-sawarna → render-tiles → bash tools/salin-tile.sh → git push di repo tile yang berubah → tunggu deploy tile → naikkan versi tile (?v= / VERSI) → node tools/cek-tile.mjs harus AMAN")}
+  ${kotak(940, 260, 420, 120, "abu", "Bila JPG unduhan perlu diperbarui", "node tools/gen-peta-gambar.mjs [nama…] → naikkan VERSI di js/unduh-peta.js → periksa gambar ID & EN")}
+  <svg>${SVGDEF}${[0, 1, 2, 3, 4].map((i) => panah(`M${224 + i * 228} 140 L${248 + i * 228} 140`)).join("")}${panah("M580 260 L580 206", "#DF9232", true)}${panah("M1150 260 L1150 206", "#8A9AAD", true)}</svg>
+</div>`, null, 450, "Diagram");
+adegan["tm-03-alur-gambar"] = () => mock("tm-03-alur-gambar.png", `${CSS_DG}<div class="dg" style="height:470px">
+  <div class="judul">Alur pembuatan gambar peta</div>
+  ${kotak(24, 80, 250, 130, "abu", "Sumber", "OpenStreetMap · citra satelit (tutupan lahan) · KML survei Google Earth · koordinat Google Maps (titik saja)")}
+  ${kotak(310, 80, 270, 130, "biru", "Penyiapan data (Python)", "siapkan-sawarna.py · siapkan-&lt;pantai&gt;.py · tutupan-lahan.py · titik-survei.py · pulau-sawarna.py")}
+  ${kotak(616, 80, 260, 130, "biru", "Data", "data/*.json · js/data*.js · js/posisi-survei*.js · js/rute.js")}
+  ${kotak(912, 40, 450, 100, "oranye", "Ilustrasi SVG (Node)", "gen-sawarna.mjs → peta besar · gen-ilustrasi.mjs --peta &lt;id&gt; → peta pantai (8 arah) → assets/ilustrasi/ (tidak di-commit)")}
+  ${kotak(912, 170, 450, 100, "oranye", "Tile WebP (Chrome headless)", "render-tiles.mjs [sawarna | --peta &lt;id&gt; &lt;arah&gt;] → assets/tiles/ (tidak di-commit) → salin-tile.sh → repo sawarna-tiles(-2,-3)")}
+  ${kotak(912, 300, 450, 100, "hijau", "JPG unduhan (Chrome headless)", "gen-peta-gambar.mjs [sawarna kawasan-sawarna ciantir …] → assets/unduh/peta-*-{id,en}.jpg (di-commit)")}
+  ${kotak(310, 300, 566, 100, "abu", "Pustaka gambar", "tools/ilustrasi/ (simbol tanah, sprite bangunan, pohon, orang) · tools/peta-gambar/ (QR) · js/ikon-wisata.js (ikon tiap wisata)")}
+  <svg>${SVGDEF}${panah("M274 145 L302 145")}${panah("M580 145 L608 145")}${panah("M876 130 L904 92")}${panah("M876 150 L904 220")}${panah("M876 170 L904 340")}${panah("M1137 140 L1137 162", "#DF9232")}${panah("M876 350 L904 350", "#8A9AAD", true)}</svg>
+</div>`, null, 490, "Diagram");
+adegan["tm-04-periksa"] = () => mock("tm-04-periksa.png", `<div style="padding:20px 24px"><div style="background:#0d1117;color:#e6edf3;font:15px/1.55 Consolas,'Courier New',monospace;padding:18px 22px;border-radius:10px;white-space:pre"><span style="color:#8b949e">$ node tools/periksa.mjs</span>
+${esc(fs.readFileSync(process.env.PERIKSA_TXT || path.join(AKAR, "docs/manual/.periksa.txt"), "utf8")).replace(/✓/g, '<span style="color:#3fb950">✓</span>').replace(/(AMAN:[^\n]*)/, '<b style="color:#3fb950">$1</b>')}</div></div>`, null, 520, "Keluaran asli");
+adegan["tm-05-sheet-publikasi"] = () => mock("tm-05-sheet-publikasi.png", `<div style="display:flex;gap:28px;padding:24px;font-family:Arial,sans-serif;font-size:14px">
+  <div class="kotak" style="width:420px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.15)">
+   <div id="menu-bagi" style="padding:8px 10px;background:#e8f0fe;border-radius:4px">File → Bagikan → <b>Publikasikan ke web</b></div>
+   <div style="font-size:20px;margin:18px 0 10px">Publikasikan ke web</div>
+   <div style="display:flex;gap:10px"><span id="pilih-lembar" class="kotak" style="padding:8px 12px">Lembar1 ▾</span><span id="pilih-format" class="kotak" style="padding:8px 12px">Nilai yang dipisahkan koma (.csv) ▾</span></div>
+   <div id="tombol-pub" style="margin-top:16px;background:#1a73e8;color:#fff;border-radius:4px;padding:9px 18px;display:inline-block;font-weight:600">Publikasikan</div>
+   <div style="margin-top:14px;color:#5f6368">☑ Publikasikan ulang secara otomatis jika ada perubahan</div></div>
+  <div style="flex:1"><div style="font-size:16px;margin-bottom:8px">Setelah dipublikasikan:</div>
+   <div id="tautan" class="kotak" style="padding:10px 12px;font-family:Consolas,monospace;font-size:13px;word-break:break-all">https://docs.google.com/spreadsheets/d/e/2PACX-…/pub?output=csv</div>
+   <div style="margin-top:18px;font-size:16px;margin-bottom:8px">Tempel di js/info-sheet.js:</div>
+   <div id="kode" style="background:#0d1117;color:#e6edf3;font:13px/1.5 Consolas,monospace;padding:12px;border-radius:8px">const ALAMAT_CSV = "https://docs.google.com/…/pub?output=csv";</div></div></div>`,
+  `[[document.getElementById("menu-bagi"), "1"], [document.getElementById("pilih-format"), "2"], [document.getElementById("tombol-pub"), "3"], [document.getElementById("tautan"), "4"], [document.getElementById("kode"), "5"]]`, 330);
 
 // ---------------------------------------------------------------- jalankan
 try {
