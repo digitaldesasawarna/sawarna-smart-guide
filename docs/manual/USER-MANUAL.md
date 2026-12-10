@@ -365,6 +365,19 @@ Catat dan serahkan ke relawan teknis:
 
 Foto diganti lewat **Google Drive + Sheet yang sama** — tanpa GitHub, tanpa memotong atau mengecilkan foto, tanpa aturan nama berkas. Peta memotong & mengecilkan foto secara otomatis.
 
+> 💡 **Foto yang sudah tampil di peta tidak perlu diunggah ke Drive.** Foto itu sudah tersimpan di dalam peta sebagai **foto bawaan** dan tetap dipakai selama kolom *Foto (tautan Drive)* di barisnya **kosong**. Drive hanya dipakai untuk:
+>
+> - **mengganti** foto lama dengan foto yang lebih bagus, atau
+> - **menambah** foto untuk tempat yang belum punya foto (bertanda ➕ di Lampiran L1).
+>
+> Mengunggah ulang foto lama justru membuat salinan ganda dan membuat foto bergantung pada Drive.
+
+| Isi kolom *Foto (tautan Drive)* | Yang tampil di peta |
+|---|---|
+| **Kosong** | Foto bawaan (yang sudah ada sekarang) — atau ikon bila tempat itu belum punya foto |
+| **Link foto Drive** | Foto dari Drive |
+| **`-`** | Tanpa foto, hanya ikon |
+
 ### 5.1 Persiapan sekali saja (pemegang akun desa)
 
 1. Di Google Drive akun desa, buat folder **"Foto Wisata Sawarna"**.

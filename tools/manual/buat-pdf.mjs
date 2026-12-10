@@ -103,9 +103,10 @@ const USER = [
     ${kartu(langkah([["**Unggah foto** ke folder Drive **Foto Wisata Sawarna**", "foto langsung dari kamera HP boleh"], ["Titik tiga (⋮) di foto → **Bagikan** → **Salin link**", "link **file foto**, bukan link folder"], ["Tempel di kolom **Foto (tautan Drive)** baris tempatnya", "isi juga **Foto oleh**, mis. Budi, Pokdarwis"]]))}
     ${penting("Tunggu **±5 menit** → foto tampil di kartu dengan nama pemotret di pojoknya.")}` },
   { bab: "05", kicker: "ganti foto · 2", judul: "Aturan foto", sub: "Peta yang memotong & mengecilkan. Anda cukup memilih foto yang bagus.", isi: `
+    ${penting("Foto yang **sudah tampil** di peta **tidak perlu** diunggah ke Drive — sel kosong = foto bawaan tetap dipakai. Drive hanya untuk **mengganti** atau **menambah** foto.")}
     ${kartu(cek([["**Milik sendiri / tim**, atau **izin pemotret**"], ["Sebaiknya **mendatar**", "HP dimiringkan saat memotret"], ["Terang, tajam, menampilkan ciri tempat", "hindari wajah orang tanpa izin"]]), "syarat")}
     ${awas("HATI-HATI", "Foto dari Google / Instagram **tanpa izin** tidak boleh dipakai.")}
-    ${tabel(["Ingin…", "Isi sel Foto (tautan Drive)"], [["Kembali ke foto lama", "**kosongkan** sel"], ["Hanya ikon, tanpa foto", "tulis **`-`**"], ["Ganti foto lain", "tempel **link baru**"], ["Foto tak muncul", "cek link file (bukan folder) & foto ada di folder bersama"]])}
+    ${tabel(["Ingin…", "Isi sel Foto (tautan Drive)"], [["Pakai foto yang sudah ada / kembali ke foto lama", "**biarkan / kosongkan** sel"], ["Hanya ikon, tanpa foto", "tulis **`-`**"], ["Ganti foto lain", "tempel **link baru**"], ["Foto tak muncul", "cek link file (bukan folder) & foto ada di folder bersama"]])}
     ${kartu(langkah([["Buat folder **Foto Wisata Sawarna** di Drive akun desa"], ["Bagikan → Akses umum: **Siapa saja yang memiliki link · Pelihat**"], ["Undang pengelola sebagai **Editor** folder"]]), "!sekali saja · pemegang akun")}` },
   { bab: "06", kicker: "kalau ada masalah", judul: "Gejala & tindakan", sub: "Kebanyakan masalah selesai dengan memuat ulang.", isi: tabel(["Gejala", "Coba dulu", "Hubungi teknis bila"], [
     ["Peta putih / kosong", "Sinyal bagus, coba HP lain", "Masih kosong 1 jam kemudian"], ["Hanya langit, pulau tak muncul", "Muat ulang halaman", "Terjadi di semua HP"],
