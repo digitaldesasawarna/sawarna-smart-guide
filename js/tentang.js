@@ -34,7 +34,6 @@
         "Desa Sawarna berada di Kecamatan Bayah, Kabupaten Lebak, Banten, di pesisir selatan Pulau Jawa yang menghadap Samudra Hindia.",
         "Desa wisata ini dikenal dengan pantai berpasir putih dan ombak yang digemari peselancar, batu karang Tanjung Layar, gua karst seperti Goa Langir dan Goa Lalay, serta bukit dengan panorama laut. Warga menyambut wisatawan dengan homestay, warung, dan kuliner laut khas pesisir.",
       ],
-      angka: [["18", "tempat wisata"], ["5", "peta pantai"], ["2", "bahasa"]],
       petaJudul: "Peta wilayah", petaBuka: "Buka di Google Maps",
       kontakJudul: "Kontak",
       kantor: "Kantor Desa Sawarna", alamat: "Jl. Raya Sawarna–Bayah, Desa Sawarna, Kec. Bayah, Kab. Lebak, Banten",
@@ -53,7 +52,6 @@
         "Sawarna Village lies in Bayah District, Lebak Regency, Banten, on the south coast of Java facing the Indian Ocean.",
         "The tourist village is known for its white-sand beaches and surf-friendly waves, the Tanjung Layar sail rocks, karst caves such as Goa Langir and Goa Lalay, and hills with ocean views. Residents welcome visitors with homestays, food stalls and coastal seafood.",
       ],
-      angka: [["18", "attractions"], ["5", "beach maps"], ["2", "languages"]],
       petaJudul: "Village area map", petaBuka: "Open in Google Maps",
       kontakJudul: "Contact",
       kantor: "Sawarna Village Office", alamat: "Jl. Raya Sawarna–Bayah, Sawarna Village, Bayah, Lebak, Banten",
@@ -81,8 +79,7 @@
     isi.innerHTML = `
       <figure class="tt-sampul"><img src="assets/foto/tentang/sawarna.webp?v=${VERSI_FOTO}" alt="${esc(T.profilJudul)}" width="1200" height="675" decoding="async">
         <figcaption><b>${esc(T.profilJudul)}</b><span>${esc(T.tempat)}</span></figcaption></figure>
-      <div class="tt-atas"><section class="tt-bagian">${T.profil.map((p) => `<p>${esc(p)}</p>`).join("")}
-        <ul class="tt-angka">${T.angka.map(([n, k]) => `<li><b>${n}</b><span>${esc(k)}</span></li>`).join("")}</ul></section>
+      <div class="tt-atas"><section class="tt-bagian">${T.profil.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
       <section class="tt-bagian"><h3>${esc(T.petaJudul)}</h3>
         <div class="tt-peta"><iframe src="${esc(sematan)}" title="${esc(T.petaJudul)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         <a class="tt-tautan" href="${esc(peta)}" target="_blank" rel="noopener">${ikon("luar")}<span>${esc(T.petaBuka)}</span></a></section></div>
@@ -93,7 +90,7 @@
       <section class="tt-bagian"><h3>${esc(T.webJudul)}</h3>
         <div class="tt-logo"><img src="brand/logo/logo-lebak.png" alt="Kabupaten Lebak" height="56"><img src="brand/logo/logo-ubhara.png" alt="Universitas Bhayangkara Jakarta Raya" height="56"><img src="brand/logo/logo-kkn-42.png" alt="KKN" height="56"><img src="brand/logo/sawarna-mark-web.png" alt="Desa Wisata Sawarna" height="44"></div>
         <p>${esc(ganti(T.web, { k: KELOMPOK[b] }))}</p>
-        <div class="tt-dpl"><img src="${dpl[0]}?v=${VERSI_FOTO}" alt="" width="400" height="500" loading="lazy" decoding="async"><div><span class="tt-peran">${esc(T.dpl)}</span><b>${esc(dpl[1])}</b></div></div>
+        <ul class="tt-tim tt-tim-dpl"><li><img src="${dpl[0]}?v=${VERSI_FOTO}" alt="" width="400" height="500" loading="lazy" decoding="async"><b>${esc(dpl[1])}</b><span>${esc(T.dpl)}</span></li></ul>
         <h4 class="tt-subjudul">${esc(T.tim)}</h4>
         <ul class="tt-tim">${anggota.map(([f, n, id, en]) => `<li><img src="${f}?v=${VERSI_FOTO}" alt="" width="400" height="500" loading="lazy" decoding="async"><b>${esc(n)}</b><span>${esc(b === "en" ? en : id)}</span></li>`).join("")}</ul></section>
       <p class="tt-kaki">${esc(T.kredit)}${tgl ? ` · ${esc(ganti(T.diperbarui, { x: tgl }))}` : ""}</p>`;

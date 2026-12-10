@@ -854,3 +854,7 @@ dialog.lembar.tentang .lembar-isi { max-height: min(92dvh, 1000px); padding: 16p
   .tt-tim b { font-size: 14px; padding: 0; align-self: end; }
   .tt-tim span { font-size: 12.5px; padding: 2px 0 0; align-self: start; }
 }
+/* kartu Dosen Pembimbing Lapangan: bingkai sama dengan kartu mahasiswa, di tengah */
+.tt-tim-dpl { margin-top: 12px; grid-template-columns: minmax(0, calc((100% - 12px) / 3)); justify-content: center; }
+@media (min-width: 768px) { .tt-tim-dpl { grid-template-columns: minmax(0, calc((100% - 28px) / 3)); } }
+@media (max-width: 559px) { .tt-tim-dpl { grid-template-columns: 1fr; } }
