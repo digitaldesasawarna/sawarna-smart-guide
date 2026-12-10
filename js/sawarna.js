@@ -35,7 +35,7 @@
   });
 
   const wisata = RUTE.tujuan.filter((w) => w.lokasi);
-  const penting = (RUTE.penting || []).filter((w) => w.lokasi).map((w) => ({ ...w, penting: true }));
+  const penting = (RUTE.penting || []).filter((w) => w.lokasi).map((w) => Object.assign(w, { penting: true })); // objek asli: ikut diperbarui js/info-sheet.js
   const pusat = [wisata.reduce((s, w) => s + w.lokasi[0], 0) / wisata.length, wisata.reduce((s, w) => s + w.lokasi[1], 0) / wisata.length];
   const map = L.map("peta-besar", {
     crs, center: pusat, zoom: 15, zoomSnap: 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 110, minZoom: 13, maxZoom: 17.5,

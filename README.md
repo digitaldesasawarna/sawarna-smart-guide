@@ -28,6 +28,7 @@ lalu buka http://localhost:5173
 | `tools/render-tiles.mjs` | SVG → tile WebP `assets/tiles/{arah}/{z}/{x}/{y}.webp` (salinan lokal; diterbitkan lewat repo tile) |
 | `tools/ilustrasi/` | Pustaka simbol tanah & sprite 2.5D |
 | `js/rute.js` | Data "Cara ke Sawarna": rute kota asal → Desa Sawarna, dan info lokal tiap wisata (akses, parkir, tiket, waktu terbaik, sinyal). Perkiraan dari keterangan warga; perbarui `diperbarui` setiap kali diubah |
+| `js/info-sheet.js` | Info wisata dari **Google Sheets** pengelola desa (CSV publikasi, `ALAMAT_CSV`): menimpa teks tiket/parkir/jam/akses di `js/rute.js`; gagal/kosong → data bawaan. Templat: `node tools/templat-sheet.mjs` → `docs/manual/templat-info-wisata.csv` |
 | `js/iso.js` | Parameter proyeksi isometrik per arah (dibuat `gen-ilustrasi.mjs`) |
 | `js/tile-dasar.js` | **Alamat tile peta** (`TILE_DASAR`): proyek Pages tile terpisah |
 | `js/data-tanjung-layar.js` | Data peta Tanjung Layar (dibuat `tools/siapkan-tanjung-layar.py`) |

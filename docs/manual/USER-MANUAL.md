@@ -18,7 +18,7 @@ _Tabel tingkat pekerjaan & siapa yang mengerjakan:_
 | Tingkat | Contoh | Siapa | Bab |
 |---|---|---|---|
 | A. Harian | Bagikan QR, bantu pengunjung, cek situs hidup | Semua pengelola | 1–2 |
-| B. Bulanan/ringan | Ubah harga tiket, jam buka, kontak, ganti foto | Pengelola yang bisa memakai laptop | 3–5 |
+| B. Bulanan/ringan | Ubah harga tiket, jam buka, akses di Google Sheets; ganti foto | Pengelola (HP/laptop) | 3–6 |
 | C. Teknis | Titik wisata baru, ilustrasi, tile, JPG unduhan | Relawan teknis | → Technical Manual |
 
 ### 0.3 Istilah yang dipakai
@@ -50,34 +50,37 @@ _Tangkapan layar HP & laptop, satu sub-bab per fitur:_
 
 ## Bagian II — Memperbarui Informasi (Tingkat B)
 
+> Info wisata diubah lewat **Google Sheets "Info Wisata Sawarna"** milik akun desa — tanpa GitHub, tanpa kode.
+> Peta membaca Sheet itu setiap dibuka; salah isi tidak merusak peta (peta kembali ke data bawaan).
+
 ### 3. Persiapan sekali saja
-- 3.1 Masuk ke akun GitHub desa & membuka repo `digitaldesasawarna/sawarna-smart-guide`
-- 3.2 Mengenal halaman GitHub: daftar file, tombol edit (ikon pensil), "Commit changes"
-- 3.3 **Aturan emas mengedit data** (jangan hapus tanda kutip `"`, koma `,`, kurung `[ ] { }`; selalu isi versi Indonesia & Inggris)
-- 3.4 Peta lokasi data: info apa ada di file mana _(tabel: tiket/akses/waktu wisata → js/rute.js `tujuan`; angkutan umum → js/rute.js; titik warung/toilet/parkir → js/data*.js; teks tombol → js/i18n.js)_
+- 3.1 Membuka Spreadsheet "Info Wisata Sawarna" (tautan & siapa yang diundang sebagai editor)
+- 3.2 Mengenal isi Sheet: satu baris = satu tempat; kolom **id** & **Nama tempat** jangan diubah
+- 3.3 Kolom yang bisa diubah: Deskripsi, Tiket, Parkir, Waktu terbaik / jam buka, Akses, Keamanan, Sinyal — masing-masing versi Indonesia & (EN)
+- 3.4 **Aturan pengisian:** sel kosong = pakai teks bawaan · tulis `-` = sembunyikan info itu · selalu isi versi Indonesia **dan** Inggris · maks. ±600 huruf · jangan menaruh data pribadi (Sheet dapat dibaca umum)
+- 3.5 Mengisi kolom "Diperbarui (tgl-bln-thn)", contoh `10-12-2026`
 
 ### 4. Mengubah info wisata
-_Setiap sub-bab: langkah bernomor + tangkapan layar + contoh sebelum → sesudah + cara cek hasil._
+_Setiap sub-bab: langkah bernomor + tangkapan layar Sheet & peta + contoh sebelum → sesudah._
 - 4.1 Harga tiket & parkir
 - 4.2 Jam buka & waktu terbaik berkunjung
 - 4.3 Keterangan akses & deskripsi wisata
-- 4.4 Nomor kontak (hanya dengan izin pemilik)
-- 4.5 Info angkutan umum (ojek, DAMRI, bus) & mencantumkan sumber
-- 4.6 Memperbarui tanggal "diperbarui"
-- 4.7 Yang **tidak** ikut berubah otomatis: JPG peta unduhan → minta bantuan teknis (Technical Manual bab 7)
+- 4.4 Info keamanan & sinyal
+- 4.5 Menyembunyikan info yang sudah tidak berlaku (`-`) dan mengembalikannya (kosongkan sel)
+- 4.6 Yang **belum** bisa lewat Sheet → minta bantuan teknis: info angkutan umum (Cara ke Sawarna), titik wisata baru, nama tempat, foto, ikon; JPG peta unduhan tidak ikut berubah otomatis (Technical Manual bab 7)
 
 ### 5. Mengganti foto wisata
+_(lewat GitHub, dibantu relawan teknis bila perlu)_
 - 5.1 Syarat foto: rasio 2:1, lebar 960 px, format WebP/JPG, izin pemilik foto
 - 5.2 Memotong & mengubah ukuran foto (aplikasi gratis / Squoosh)
 - 5.3 Nama file harus sama dengan id wisata (daftar id)
-- 5.4 Mengunggah lewat GitHub (Upload files → timpa file lama)
-- 5.5 Foto tidak langsung berganti di HP? → naikkan nomor versi foto (satu angka) _(js/sawarna.js `VERSI_FOTO`)_
+- 5.4 Mengunggah lewat GitHub (Upload files → timpa file lama) & menaikkan nomor versi foto _(js/sawarna.js `VERSI_FOTO`)_
 
 ### 6. Memastikan perubahan sudah tayang
-- 6.1 Alur: simpan di GitHub → Cloudflare memasang otomatis (±1–3 menit) _(cabang mana yang tayang: lihat 6.3)_
-- 6.2 Cara mengecek di HP (muat ulang, mode penyamaran)
-- 6.3 Cabang `main` = yang tayang; kapan perlu bantuan teknis
-- 6.4 Membatalkan perubahan yang salah (History → kembalikan versi sebelumnya)
+- 6.1 Perubahan di Sheet tampil saat peta dibuka ulang (±1–5 menit, waktu Google memperbarui tautan publikasi)
+- 6.2 Cara mengecek di HP: buka peta di jendela penyamaran / muat ulang
+- 6.3 Membatalkan perubahan yang salah: Sheet → File → Histori versi → pulihkan
+- 6.4 Kalau perubahan tidak muncul sama sekali: cek kolom id tidak berubah, tautan publikasi masih aktif → Bab 7
 
 ---
 
@@ -86,7 +89,7 @@ _Setiap sub-bab: langkah bernomor + tangkapan layar + contoh sebelum → sesudah
 ### 7. Gejala & tindakan
 _Tabel gejala → kemungkinan penyebab → yang bisa dilakukan pengelola → kapan hubungi teknis:_
 - Peta kosong / putih
-- Setelah mengedit, peta tidak mau terbuka (salah ketik data)
+- Perubahan di Sheet tidak muncul di peta (id berubah, publikasi dimatikan, sel di versi EN kosong)
 - Foto tidak muncul / masih foto lama
 - Gambar peta (ilustrasi) tidak muncul, hanya langit
 - Situs tidak bisa dibuka sama sekali
@@ -100,7 +103,7 @@ _Tabel nama, peran, kontak relawan teknis / dosen pembimbing / tim KKN; diperbar
 ## Bagian IV — Akun & Serah Terima
 
 ### 9. Akun yang menghidupkan peta
-- 9.1 Daftar akun: GitHub organisasi `digitaldesasawarna`, Cloudflare Pages (4 proyek: situs + 3 tile), email pemulihan
+- 9.1 Daftar akun: Google (pemilik Spreadsheet Info Wisata), GitHub organisasi `digitaldesasawarna`, Cloudflare Pages (4 proyek: situs + 3 tile), email pemulihan
 - 9.2 Siapa memegang apa (minimal 2 admin dari desa), verifikasi dua langkah
 - 9.3 Kata sandi **tidak** ditulis di manual — disimpan terpisah oleh pemegang akun
 - 9.4 Lembar serah terima (formulir: akun, pemegang, kontak, tanggal, tanda tangan) _(dari tabel serah terima README)_

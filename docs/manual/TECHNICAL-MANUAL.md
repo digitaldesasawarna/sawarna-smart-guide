@@ -34,6 +34,14 @@
 - 4.4 Tambah/ubah titik layanan di peta detail (warung, toilet, parkir) & data survei Google Earth (`titik-survei.py`, `siapkan-<pantai>.py`)
 - 4.5 Selalu: `node tools/versi-aset.mjs` sebelum commit
 
+## 4A. Info wisata dari Google Sheets
+- 4A.1 Cara kerja js/info-sheet.js: CSV publikasi Sheet → menimpa kolom teks `RUTE.tujuan`/`RUTE.penting` (deskripsi, tiket, parkir, waktu, akses, keamanan, sinyal + `_en`); js/rute.js = data bawaan/cadangan
+- 4A.2 Pengaman: batas waktu 6 detik, CSV tanpa kolom `id` ditolak, id/kolom tak dikenal diabaikan, sel kosong = bawaan, `-` = sembunyikan, potong 600 huruf, cache localStorage `sw-info-sheet`, teks di-escape saat tampil
+- 4A.3 Membuat Sheet dari templat: `node tools/templat-sheet.mjs` → docs/manual/templat-info-wisata.csv → impor ke Google Sheets akun desa → kunci kolom id & nama (Data → Lindungi rentang) → Publikasikan ke web (CSV) → isi `ALAMAT_CSV` di js/info-sheet.js → versi-aset → rilis
+- 4A.4 Menguji lokal: `?infocsv=/jalur/berkas.csv` (hanya berlaku di localhost); `window.INFO_SHEET` menunjukkan status ("sheet" / "bawaan" + alasan)
+- 4A.5 Menambah kolom baru ke Sheet (KOLOM di js/info-sheet.js & tools/templat-sheet.mjs harus sama)
+- 4A.6 Menyelaraskan data bawaan dengan Sheet secara berkala (salin isi Sheet ke js/rute.js) & membuat ulang JPG unduhan; rencana otomatisasi di bab 12
+
 ## 5. Resep: menambah titik wisata baru
 - 5.1 Entri `tujuan` di js/rute.js (id, nama/nama_en, lokasi, jenis, deskripsi, tiket, akses, waktu)
 - 5.2 Ikon khas di js/ikon-wisata.js & foto di assets/foto/wisata/
@@ -85,7 +93,7 @@ _Tabel gejala → penyebab → perbaikan:_
 - 11.3 Lembar serah terima _(diselaraskan dengan User Manual bab 9)_
 
 ## 12. Rencana pengembangan lanjutan
-- 12.1 Data yang sering berubah dipindah ke JSON tervalidasi atau Google Sheets (agar pengelola aman mengedit)
+- 12.1 Perluasan Sheet: info angkutan umum (Cara ke Sawarna), foto lewat tautan; GitHub Actions menyalin Sheet ke js/rute.js setiap hari & membuat ulang JPG unduhan
 - 12.2 Pemeriksa otomatis (GitHub Actions) untuk sintaks data & cek-tile sebelum tayang
 - 12.3 Peta pantai berikutnya & pola penambahannya
 
