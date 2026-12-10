@@ -1,9 +1,30 @@
+# ---------------------------------------------------------------- alat & pengaturan pribadi pengembang
+# Claude Code (skills, worktree, pengaturan lokal) & RTK (peringkas keluaran terminal)
 .claude/
+.rtk/
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------- hasil buatan yang bisa dibuat ulang
 node_modules/
+__pycache__/
+*.pyc
 # bahan ilustrasi (dibuat ulang oleh tools/gen-ilustrasi.mjs); situs memakai assets/tiles
 assets/peta-ilustrasi.svg
 assets/ilustrasi/
-
-# tile peta dilayani dari proyek Pages terpisah (repo digitaldesasawarna/sawarna-tiles, js/tile-dasar.js);
+# tile peta dilayani dari proyek Pages terpisah (repo digitaldesasawarna/sawarna-tiles*, js/tile-dasar.js);
 # salinan lokal tetap dibuat tools/render-tiles.mjs lalu disalin dengan tools/salin-tile.sh
 assets/tiles/
+# halaman & tangkapan layar pemeriksaan visual sementara
+verifikasi/
+
+# ---------------------------------------------------------------- berkas sistem, sementara & rahasia
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+~$*
+.env
+.env.*
