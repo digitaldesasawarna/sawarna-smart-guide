@@ -14,7 +14,7 @@
 (function () {
   // Alamat CSV Sheet yang dipublikasikan: File → Bagikan → Publikasikan ke web → (lembar) → Nilai yang dipisahkan koma (.csv)
   // Kosong = fitur mati, peta hanya memakai js/rute.js.
-  const ALAMAT_CSV = "";
+  const ALAMAT_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRS3gH1s30aG2sH9bMxmU0nntwdtTfkRopkAHKIRzRzxszWiByR8tT5dtcaMVP2MMIiA6OTVyJqoY8R/pub?output=csv";
 
   const RUTE = window.RUTE;
   if (!RUTE) return;

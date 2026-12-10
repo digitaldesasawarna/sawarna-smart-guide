@@ -646,7 +646,9 @@ function petaKawasan(b) {
   <div class="peta"><svg class="lapis" viewBox="0 0 ${W} ${PETA_T}" style="width:${W}px;height:${PETA_T}px">${svg}</svg>${labelHtml.join("")}${kompasKw}</div>
   ${judul(b === "en" ? "SAWARNA TOURIST VILLAGE AREA MAP" : "PETA KAWASAN DESA WISATA SAWARNA", b, skala(pxPerM, 500, b) + logoKkn())}
   <div class="panel">${ket}${daftar}${panelKanan(b)}</div>
-  <p class="kredit">${b === "en" ? "KKN UBHARA 2026 · Sawarna Village · map based on OpenStreetMap data & the 2016 Sawarna Village area map; some attraction positions are approximate" : "KKN UBHARA 2026 · Desa Sawarna · peta berdasarkan data OpenStreetMap & peta kawasan Desa Sawarna 2016; sebagian posisi wisata perkiraan"}</p>` };
+  <p class="kredit">${b === "en" ? "KKN UBHARA 2026 · Sawarna Village · map based on OpenStreetMap data & the 2016 Sawarna Village area map; some attraction positions are approximate" : "KKN UBHARA 2026 · Desa Sawarna · peta berdasarkan data OpenStreetMap & peta kawasan Desa Sawarna 2016; sebagian posisi wisata perkiraan"}${
+    // foto dari sumber terbuka (CC) wajib mencantumkan pemotret & lisensi (js/rute.js `kredit`)
+    wisata.filter(({ w }) => w.kredit && w.foto !== false).map(({ w }) => ` · ${b === "en" ? "Photo" : "Foto"} ${nm(w, b)}: ${w.kredit.nama} (${w.kredit.lisensi})`).join("")}</p>` };
 }
 
 // ---------------------------------------------------------------- Chrome headless (sama dengan tools/render-tiles.mjs)
@@ -682,7 +684,7 @@ for (const [nama, buat] of [["ciantir", petaCiantir], ["sawarna", petaSawarna], 
     const { html } = buat(b);
     const file = path.join(sementara, `${nama}-${b}.html`);
     fs.writeFileSync(file, `<!doctype html><html lang="${b}"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>${html}</body></html>`);
+<link href="${url("vendor/font/plus-jakarta-sans.css")}" rel="stylesheet"><style>${CSS}</style></head><body>${html}</body></html>`);
     await page("Page.navigate", { url: pathToFileURL(file).href });
     const { result } = await page("Runtime.evaluate", {
       expression: `new Promise(async (r) => { await new Promise((s) => (document.readyState === "complete" ? s() : addEventListener("load", s)));

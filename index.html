@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="versi-situs" content="aacdbe89cd">
+  <meta name="versi-situs" content="d59117e68c">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Peta Desa Wisata Sawarna</title>
   <meta name="description" content="Peta interaktif Desa Wisata Sawarna, Lebak, Banten: pantai, goa, bukit, rute, dan info wisata.">
@@ -21,13 +21,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <!-- pustaka & fon disimpan di repo (vendor/), tidak bergantung pada Google Fonts/cdnjs -->
+  <link rel="preload" href="vendor/font/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/font/plus-jakarta-sans.css?v=0">
+  <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.min.css?v=0">
   <link rel="stylesheet" href="brand/tokens.css?v=iso50">
   <script src="js/perbarui-versi.js?v=03ecbcfd"></script>
-  <link rel="stylesheet" href="css/style.css?v=a022a176">
+  <link rel="stylesheet" href="css/style.css?v=f07eae07">
 </head>
 <body>
   <!-- Layar pembuka: logo memudar ±1 detik (DESIGN §4.1) -->
@@ -148,7 +148,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="vendor/leaflet-1.9.4/leaflet.min.js?v=0"></script>
   <script src="js/tile-dasar.js?v=c999e801"></script>
   <script src="js/data.js?v=45d9489e"></script>
   <script src="js/posisi-survei.js?v=0e502964"></script>
@@ -168,16 +168,16 @@
   <script src="js/iso-karang-bokor.js?v=355466ec"></script>
   <script src="js/foto-titik.js?v=40e38469"></script>
   <script src="js/pilih-peta.js?v=f3960ba0"></script>
-  <script src="js/rute.js?v=223d713a"></script>
-  <script src="js/info-sheet.js?v=7bff8180"></script>
-  <script src="js/i18n.js?v=ae445612"></script>
+  <script src="js/rute.js?v=7141a57c"></script>
+  <script src="js/info-sheet.js?v=6c7eda4a"></script>
+  <script src="js/i18n.js?v=1ea02013"></script>
   <script src="js/ikon.js?v=5f266498"></script>
   <script src="js/popup.js?v=8628f718"></script>
   <script src="js/hp.js?v=96b93613"></script>
   <script src="js/app.js?v=91f537f1"></script>
   <script src="js/iso-sawarna.js?v=6fd30f63"></script>
   <script src="js/ikon-wisata.js?v=22cbbfa2"></script>
-  <script src="js/sawarna.js?v=5441f5bf"></script>
-  <script src="js/unduh-peta.js?v=5c7e2804"></script>
+  <script src="js/sawarna.js?v=9bb2f2e7"></script>
+  <script src="js/unduh-peta.js?v=80785191"></script>
 </body>
 </html>

@@ -368,7 +368,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "surfing-spot", foto: false, geserGambar: [78, -236], geserIkon: [10, -85], jenis: "spot", nama: "Surfing Spot Sawarna", nama_en: "Sawarna Surf Spot", lokasi: [-6.9895, 106.3080], // perkiraan: karang Ciantir, antara Pasir Putih & Tanjung Layar
+      id: "surfing-spot", kredit: { nama: "Pesona Sawarna", lisensi: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Surfing_Sawarna,_2017.jpg" }, geserGambar: [78, -236], geserIkon: [10, -85], jenis: "spot", nama: "Surfing Spot Sawarna", nama_en: "Sawarna Surf Spot", lokasi: [-6.9895, 106.3080], // perkiraan: karang Ciantir, antara Pasir Putih & Tanjung Layar
       deskripsi: "Ombak karang (reef break) kiri yang panjang di depan Pantai Ciantir, konsisten ±150 hari setahun dengan tinggi sepinggang hingga 3× tinggi badan. Favorit peselancar menengah hingga mahir; sewa papan & pelatih ada di kawasan Ciantir.",
       deskripsi_en: "A long left-hand reef break off Ciantir Beach, consistent about 150 days a year, from waist-high to triple overhead. A favourite of intermediate to advanced surfers; board rental and coaches in the Ciantir area.",
       akses: "Lewat Pantai Ciantir (Pintu Masuk 1 atau 2).", akses_en: "Via Ciantir Beach (Entrance 1 or 2).",

@@ -90,7 +90,8 @@
     const ke = `${w.lokasi[0]},${w.lokasi[1]}`;
     const info = (label, isi) => (isi ? `<p class="kw-info"><b>${label}</b> ${esc(isi)}</p>` : "");
     return `<article class="kartu kt ktw" aria-label="${esc(d(w, "nama"))}">
-      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async" onerror="this.remove()">`}</figure>
+      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async" onerror="this.remove()">`}${w.kredit && w.foto !== false
+        ? `<figcaption class="ktw-kredit">${t("fotoOleh")} <a href="${esc(w.kredit.url)}" target="_blank" rel="noopener">${esc(w.kredit.nama)}</a> · ${esc(w.kredit.lisensi)}</figcaption>` : ""}</figure>
       <div class="kt-isi">
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
