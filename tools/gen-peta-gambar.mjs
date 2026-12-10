@@ -27,7 +27,9 @@ const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const W = 4000, H = 2667, PETA_H = 1900; // kanvas & batas bawah area peta (sisanya panel keterangan)
 // pita judul di atas peta (judul tidak lagi menutupi ilustrasi); area peta = di antara pita judul dan panel
 const JUDUL_H = 230, PETA_T = PETA_H - JUDUL_H;
-const DIPERBARUI = { id: "Diperbarui 1 Desember 2026", en: "Updated 1 December 2026" };
+// tanggal pembuatan gambar (WIB), otomatis — dulu ditulis tetap dan tertinggal saat data berubah
+const tglBuat = (loc) => new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date());
+const DIPERBARUI = { id: `Diperbarui ${tglBuat("id-ID")}`, en: `Updated ${tglBuat("en-GB")}` };
 const SITUS = "sawarna-smart-guide.pages.dev";
 
 // ---------------------------------------------------------------- data situs

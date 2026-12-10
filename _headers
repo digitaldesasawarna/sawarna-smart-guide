@@ -1,0 +1,5 @@
+# Cloudflare Pages: header untuk semua halaman situs.
+# Peta boleh dipasang (embed) di website lain lewat <iframe> (docs/EMBED.md), jadi framing TIDAK diblokir.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

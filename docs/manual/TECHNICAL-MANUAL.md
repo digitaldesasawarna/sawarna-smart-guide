@@ -12,7 +12,8 @@
 - 1.2 Diagram arsitektur: repo situs (statis, tanpa build) + 3 repo tile → 4 proyek Cloudflare Pages; halaman memuat tile langsung dari situs tile _(README "Hosting", tools/repo-tile.json, js/tile-dasar.js)_
 - 1.3 Cabang & alur rilis: cabang kerja `eksperimen-1-legonpari` → gabung ke `main` → tayang
 - 1.4 Cache & versi: `versi.json`, tanda `?v=` skrip/CSS (`versi-aset.mjs`), versi tile (`VERSI` di js/sawarna.js, `?v=` di js/data*.js), versi foto (`VERSI_FOTO`), versi unduhan (`VERSI` di js/unduh-peta.js), js/perbarui-versi.js
-- 1.5 Pustaka & layanan luar: Leaflet, Plus Jakarta Sans, OpenStreetMap (ODbL), Google Maps (hanya tautan petunjuk arah)
+- 1.5 Pustaka & layanan luar: Leaflet (cdnjs), Plus Jakarta Sans (Google Fonts), OpenStreetMap (ODbL), Google Maps (hanya tautan petunjuk arah), Google Sheets (info wisata)
+- 1.6 Berkas pendukung situs: manifest.webmanifest (pasang sebagai aplikasi), meta og:* + assets/og-sawarna.jpg (pratinjau tautan, alamat lengkap — ganti bila domain berubah), _headers (header keamanan Cloudflare Pages)
 
 ## 2. Struktur repo
 - 2.1 Peta folder: `index.html`, `css/`, `js/`, `data/`, `assets/{foto,ilustrasi,tiles,unduh}`, `tools/`, `brand/`, `docs/`
@@ -64,7 +65,7 @@
 - 7.4 Pemeriksaan visual ID & EN sebelum rilis
 
 ## 8. Rilis ke situs tayang
-- 8.1 Daftar periksa sebelum rilis (versi-aset, cek-tile, cek tampilan 375 px / HP mendatar / 800 px / 1280 px, ID & EN)
+- 8.1 Daftar periksa sebelum rilis: `node tools/periksa.mjs` (juga otomatis di GitHub Actions, .github/workflows/periksa.yml), versi-aset, cek-tile, cek tampilan 375 px / HP mendatar / 800 px / 1280 px, ID & EN
 - 8.2 Langkah: push cabang → gabung ke `main` (worktree sementara) → versi-aset → push `main`
 - 8.3 Memastikan tayang: bandingkan `versi.json` live dengan lokal, cek berkas yang berubah
 - 8.4 Membatalkan rilis (revert di `main`)
@@ -94,7 +95,7 @@ _Tabel gejala → penyebab → perbaikan:_
 
 ## 12. Rencana pengembangan lanjutan
 - 12.1 Perluasan Sheet: info angkutan umum (Cara ke Sawarna), foto lewat tautan; GitHub Actions menyalin Sheet ke js/rute.js setiap hari & membuat ulang JPG unduhan
-- 12.2 Pemeriksa otomatis (GitHub Actions) untuk sintaks data & cek-tile sebelum tayang
+- 12.2 Pemeriksa otomatis sudah ada (tools/periksa.mjs + GitHub Actions, hanya memberi peringatan); lanjutan: jadikan wajib lolos sebelum `main` (branch protection) & tambahkan cek tile jarak jauh
 - 12.3 Peta pantai berikutnya & pola penambahannya
 
 ## Lampiran
