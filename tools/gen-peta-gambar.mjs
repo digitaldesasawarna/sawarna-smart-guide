@@ -167,7 +167,8 @@ function kompas(sudut, b, bawah = false) {
   return `<div class="kompas"${bawah ? ` style="top:auto;bottom:46px"` : ""}><svg viewBox="0 0 200 200" width="330" height="330">${s}</svg></div>`;
 }
 // logo Universitas Bhayangkara & KKN Kelompok 42 + "KKN UBHARA 2026 / DESA SAWARNA" di pita judul (pengguna, 8 Des 2026)
-const LOGO_KKN = ["brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+// lambang Kabupaten Lebak di kiri logo Universitas Bhayangkara (pengguna, 10 Des 2026)
+const LOGO_KKN = ["brand/logo/logo-lebak.png", "brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
 const logoKkn = () => `<div class="logo-kkn">${LOGO_KKN.map((f) => `<img src="${url(f)}" alt="">`).join("")}<div><b>KKN UBHARA 2026</b><span>DESA SAWARNA</span></div></div>`;
 function skala(pxPerM, meter, b) {
   const w = meter * pxPerM;

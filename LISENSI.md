@@ -8,7 +8,7 @@ Proyek ini berisi beberapa jenis karya dengan lisensi berbeda. Ringkasnya:
 | **Ilustrasi peta, tile, peta unduhan (JPG), dan teks info wisata** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.id) | Cantumkan: "© Tim KKN UBHARA 2026 Desa Sawarna · data © kontributor OpenStreetMap". |
 | **Data peta dasar** (garis pantai, jalan, sungai, bangunan) | [ODbL](https://opendatacommons.org/licenses/odbl/) © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright) | Atribusi OpenStreetMap wajib tetap tampil di peta & JPG. |
 | **Foto wisata & foto titik** | Lisensi per foto — lihat [Kredit foto](#kredit-foto) | Foto milik pemotretnya; jangan diubah lisensinya tanpa izin pemilik. |
-| **Logo** Desa Wisata Sawarna, Universitas Bhayangkara, KKN | Hak milik masing-masing | Tidak termasuk lisensi terbuka di atas; pakai hanya untuk proyek ini. |
+| **Logo** Desa Wisata Sawarna, lambang Kabupaten Lebak, Universitas Bhayangkara, KKN | Hak milik masing-masing | Tidak termasuk lisensi terbuka di atas; pakai hanya untuk proyek ini. |
 | **Leaflet 1.9.4** (`vendor/leaflet-1.9.4/`) | [BSD 2-Clause](vendor/leaflet-1.9.4/LICENSE) | © Volodymyr Agafonkin & kontributor Leaflet. |
 | **Plus Jakarta Sans** (`vendor/font/`) | [SIL Open Font License 1.1](vendor/font/OFL.txt) | © The Plus Jakarta Sans Project Authors. |
 
