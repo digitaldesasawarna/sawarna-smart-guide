@@ -1,7 +1,8 @@
 # Sawarna Smart Guide — Peta Interaktif Pantai Ciantir
 
 ## Acuan wajib
-- Baca `docs/PRD.md` (apa & mengapa) dan `docs/DESIGN.md` (bagaimana tampil) sebelum merencanakan atau membangun fitur. Folder `docs/` di-commit dan **berbeda per branch** (eksperimen-1: peta isometrik 2.5D; eksperimen-2: peta 2D); perbarui dokumen di branch yang sedang dikerjakan.
+- Baca `docs/PRD.md` (apa & mengapa) dan `docs/DESIGN.md` (bagaimana tampil) sebelum merencanakan atau membangun fitur; panduan pengelola & teknis di `docs/manual/`.
+- Cabang: `main` = situs tayang dan satu-satunya cabang jangka panjang (dirapikan 10 Des 2026). Eksperimen lama disimpan sebagai tag `arsip/*` (mis. `arsip/eksperimen-2-peta-2d` = peta 2D). Sebelum rilis jalankan `node tools/periksa.mjs` (dan `tools/cek-tile.mjs` bila tile berubah).
 - Target rilis 6 Desember 2026. Teks antarmuka berbahasa Indonesia (dengan versi Inggris), mobile-first.
 - Pesan commit dan deskripsi PR tanpa baris atribusi Claude.
 
