@@ -19,6 +19,7 @@ assets/tiles/
 verifikasi/
 # folder sementara tools/manual/gambar-manual.mjs
 docs/manual/.tmp-*/
+docs/manual/.pratinjau/
 
 # ---------------------------------------------------------------- berkas sistem, sementara & rahasia
 .DS_Store
