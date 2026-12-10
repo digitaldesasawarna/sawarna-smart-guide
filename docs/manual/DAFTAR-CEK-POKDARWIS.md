@@ -33,8 +33,8 @@
 |---|---|---|---|
 | Lokasi di peta | -6.985272, 106.308475 — cek titiknya di peta (sudah tepat di lokasi?) | ☐ | |
 | Deskripsi | Pantai berpasir putih yang luas dengan ombak favorit peselancar, sekaligus pusat kuliner dan homestay Sawarna. | ☐ | |
-| Tiket | Rp10.000/orang, dibayar di loket Pintu Masuk 1 atau 2. | ☐ | |
-| Parkir | Mobil Rp25.000 (Parkir Mobil 1 & 2; Senin–Kamis juga di depan warung, lapang, atau homestay sesuai arahan). Motor tidak dikenai biaya parkir: biasanya parkir langsung di homestay atau di depan warung kawasan pantai. | ☐ | |
+| Tiket | Rp10.000/orang, dibayar di loket Pintu Masuk 1 atau 2. Sama untuk wisatawan lokal & mancanegara. Camping ground Rp35.000/tenda. | ☐ | |
+| Parkir | Dibayar di pintu masuk, per kendaraan: motor Rp5.000; mobil Rp25.000/malam; roda empat medium Rp50.000/malam; bus Rp100.000/malam. Mobil parkir di Parkir Mobil 1 & 2 (Senin–Kamis juga di depan warung, lapang, atau homestay sesuai arahan); motor biasanya parkir di homestay atau di depan warung kawasan pantai. | ☐ | |
 | ➕ Waktu terbaik / jam buka | **(kosong — mohon diisi bila ada)** | ☐ | |
 | ⚠ Akses / jalan ke lokasi | Mobil hanya lewat Pintu Masuk 2: parkir di Parkir Mobil 1 & 2 sebelum jembatan gantung (±8 menit jalan kaki ke pantai). Jumat, Sabtu, dan Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2. Hari lain mobil boleh masuk dan parkir di depan warung, lapang, atau homestay sesuai arahan pengelola atau warga. Motor bisa lewat Pintu Masuk 1 di samping Indomaret (loket tiket 1, jembatan gantung khusus motor): ±4 menit naik motor atau ±10 menit jalan kaki ke pantai; atau lewat Pintu Masuk 2. | ☐ | |
 | Keamanan | Relatif aman untuk anak dan lansia bila didampingi. | ☐ | |
@@ -47,8 +47,8 @@
 |---|---|---|---|
 | Lokasi di peta | -6.994269, 106.307067 — cek titiknya di peta (sudah tepat di lokasi?) | ☐ | |
 | Deskripsi | Dua batu karang raksasa menjulang seperti layar kapal, ikon Sawarna. Paling indah dan aman didekati saat air laut surut. | ☐ | |
-| Tiket | Rp10.000/orang, sama dengan Pantai Ciantir (satu pintu), dibayar di loket Pintu Masuk 1 atau 2. | ☐ | |
-| Parkir | Mobil Rp25.000 (sama dengan Ciantir). Motor tidak dikenai biaya parkir. | ☐ | |
+| Tiket | Rp10.000/orang, sama dengan Pantai Ciantir (satu pintu), dibayar di loket Pintu Masuk 1 atau 2. Sama untuk wisatawan lokal & mancanegara. Camping ground Rp35.000/tenda. | ☐ | |
+| Parkir | Sama dengan Ciantir, dibayar di pintu masuk, per kendaraan: motor Rp5.000; mobil Rp25.000/malam; roda empat medium Rp50.000/malam; bus Rp100.000/malam. | ☐ | |
 | Waktu terbaik / jam buka | Saat air laut surut (jamnya berubah tiap hari, tanyakan warga atau penjaga pantai): bisa berjalan mendekati batu karang 'layar' dengan aman. Jangan datang saat air pasang karena jalurnya terendam ombak besar. | ☐ | |
 | ⚠ Akses / jalan ke lokasi | Satu pintu dengan Pantai Ciantir: di pertigaan dekat Pantai Ciantir lurus ke Ciantir, belok kiri ke Tanjung Layar (ada papan arah). Dari Parkir Mobil 1 & 2 atau dari Pintu Masuk 1 (Indomaret): ±24 menit jalan kaki, ±7 menit naik motor atau ojek (tarif ojek belum diketahui). Mobil bisa sampai Tempat Parkir Tanjung Layar dan parkir di depan warung saat sepi, kecuali Jumat–Minggu: mobil tidak boleh melewati jembatan gantung dan harus parkir di Parkir Mobil 1 & 2. | ☐ | |
 | ➕ Keamanan | **(kosong — mohon diisi bila ada)** | ☐ | |
@@ -321,7 +321,7 @@ Tarif & waktu tempuh berikut perkiraan. Mohon dicek terutama tarif ojek, elf, da
 ## D. Pertanyaan terbuka untuk Pokdarwis
 
 1. Nomor telepon **Puskesmas terdekat** (bagian A); pastikan juga nomor Pos Balawista Ciantir benar.
-2. Harga tiket untuk **wisatawan asing** — apakah berbeda dari wisatawan lokal?
+2. Tarif **roda empat medium** (Rp50.000/malam): kendaraan apa saja yang termasuk (minibus, elf, …)?
 3. **Tarif ojek** dari parkir/Pintu Masuk ke Tanjung Layar.
 4. Tempat wisata yang **tiket/parkirnya masih kosong** (bagian B, tanda ➕): memang gratis, atau belum diketahui?
 5. Foto wisata: siapa pemilik foto, dan apakah boleh dipakai di peta (izin tertulis/lisan)?

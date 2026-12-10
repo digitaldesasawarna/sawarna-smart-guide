@@ -450,7 +450,7 @@ Jangan memakai `git push --force` di `main`.
 4. **Foto:** hanya foto sendiri, berizin, atau berlisensi CC dari pemiliknya; foto CC wajib diberi `kredit`. Lisensi tidak boleh "ditempel sendiri" pada foto orang lain ([LISENSI.md](../../LISENSI.md)).
 5. **Privasi:** nomor WhatsApp/telepon usaha hanya dengan izin pemiliknya; tidak ada kata sandi, token, atau kunci di repo (`.env` diabaikan Git).
 6. **Tampilan & aksesibilitas:** ikuti [docs/DESIGN.md](../DESIGN.md) (kontras, fokus keyboard, target sentuh, `prefers-reduced-motion`).
-7. **Tidak ada kisaran harga sewa mobil**; harga tiket untuk wisatawan asing belum dipastikan — jangan dikarang.
+7. **Tidak ada kisaran harga sewa mobil**; tiket wisatawan mancanegara **sama** dengan wisatawan lokal (dikonfirmasi 10 Des 2026).
 8. **Commit:** bahasa Indonesia, menjelaskan apa & mengapa. Berkas yang tidak perlu (cache, berkas sistem, hasil render) diatur `.gitignore`.
 
 ---

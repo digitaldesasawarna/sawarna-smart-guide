@@ -67,8 +67,8 @@ batu, pertigaan = GEO["batuLayar"], GEO["pertigaan"]
 # spot foto "Gigi Hiu" (pengguna, 3 Des 2026): 6°59'45.02"S 106°18'31.62"E
 GIGI_HIU = (-6.995839, 106.308783)
 DESKRIPSI = {
-    "tempat-parkir-tanjung-layar": ("Parkir mobil Rp25.000 (Senin–Kamis). Jumat–Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2 lalu jalan kaki ±24 menit atau naik ojek ±7 menit. Saat sepi mobil boleh parkir di depan warung. Motor gratis.",
-                                    "Car parking IDR 25,000 (Monday–Thursday). Friday–Sunday cars may not cross the suspension bridge: park at Car parks 1 & 2, then walk about 24 minutes or take an ojek (about 7 minutes). When it is quiet cars may park in front of the stalls. Motorbikes free."),
+    "tempat-parkir-tanjung-layar": ("Parkir mobil Rp25.000/malam, roda empat medium Rp50.000/malam, bus Rp100.000/malam (Senin–Kamis). Jumat–Minggu mobil tidak boleh melewati jembatan gantung: parkir di Parkir Mobil 1 & 2 lalu jalan kaki ±24 menit atau naik ojek ±7 menit. Saat sepi mobil boleh parkir di depan warung. Motor Rp5.000/kendaraan.",
+                                    "Car parking IDR 25,000/night, medium four-wheeler IDR 50,000/night, bus IDR 100,000/night (Monday–Thursday). Friday–Sunday cars may not cross the suspension bridge: park at Car parks 1 & 2, then walk about 24 minutes or take an ojek (about 7 minutes). When it is quiet cars may park in front of the stalls. Motorbikes IDR 5,000/vehicle."),
     "jalan-turun-ke-batu-layar": ("Jalan turun ke pantai karang menuju batu layar. Aman dilalui saat air surut.", "Path down to the rocky shore and the sail rocks. Safe at low tide."),
     "papan-informasi-tanjung-layar": ("Papan nama & informasi Tanjung Layar.", "Tanjung Layar name & information board."),
 }

@@ -249,9 +249,9 @@ function petaKarangBokor(b) { return petaDetail(b, KARANG_BOKOR); }
 const CIANTIR = { PETA, ISO, svg: "assets/ilustrasi/peta-225.svg", judul: "judulCiantir", pusatKompas: [-6.983, 106.3088], kelompok: (zU, zH) => {
   const ciantir = RUTE.tujuan.find((w) => w.id === "ciantir");
   return [
-    { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk Ciantir 1 & loket (khusus motor) · tiket Rp10.000/orang, parkir motor gratis · ke pantai ±4 mnt motor, ±10 mnt jalan kaki", "Ciantir Entrance 1 & ticket booth (motorbikes only) · ticket IDR 10,000/person, free motorbike parking · beach ±4 min by motorbike, ±10 min on foot"]],
-      ["atm-indomaret", ["ATM di Indomaret (bayar tunai; tarif sama untuk wisatawan lokal & asing)", "ATM at Indomaret (pay in cash; same prices for local & foreign visitors)"]]] },
-    { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk Ciantir 2 (satu-satunya akses mobil)", "Ciantir Entrance 2 (only car entrance)"]], ["loket-tiket-pintu-masuk-2", ["Loket Tiket Pintu Masuk 2 · Rp10.000/orang", "Entrance 2 ticket booth · IDR 10,000/person"]], ["parkir-wisata", ["Parkir Mobil 1 · Rp25.000", "Car park 1 · IDR 25,000"]], ["parkir-mobil-2", ["Parkir Mobil 2 · Rp25.000 (keduanya ±8 mnt jalan ke pantai)", "Car park 2 · IDR 25,000 (both ±8 min walk to beach)"]]] },
+    { nama: ["Pintu Masuk 1", "Entrance 1"], warna: "#2E5E9E", isi: [["pintu-masuk", ["Pintu Masuk 1 & loket (khusus motor) · tiket Rp10.000/orang · parkir motor Rp5.000", "Entrance 1 & tickets (motorbikes only) · IDR 10,000/person · motorbike parking IDR 5,000"]],
+      ["atm-indomaret", ["ATM Indomaret (bayar tunai; tarif lokal = mancanegara)", "ATM at Indomaret (pay in cash; same fees for all visitors)"]]] },
+    { nama: ["Pintu Masuk 2 & Parkir", "Entrance 2 & Parking"], warna: "#6E5AA8", isi: [["pintu-masuk-2", ["Pintu Masuk 2 (akses mobil)", "Entrance 2 (car access)"]], ["loket-tiket-pintu-masuk-2", ["Loket 2 · Rp10.000/orang · camping Rp35.000/tenda", "Booth 2 · IDR 10,000/person · camping IDR 35,000/tent"]], ["parkir-wisata", ["Parkir Mobil 1 · mobil Rp25.000/malam", "Car park 1 · car IDR 25,000/night"]], ["parkir-mobil-2", ["Parkir Mobil 2 · medium Rp50.000, bus Rp100.000/malam", "Car park 2 · medium IDR 50,000, bus IDR 100,000/night"]]] },
     { nama: ["Kawasan UMKM", "Market Area"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Kawasan UMKM Pantai: warung, kuliner laut, oleh-oleh", "Beach market: food stalls, seafood, souvenirs"]]] },
     { nama: ["Kawasan Homestay", "Homestay Area"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Kawasan Homestay: penginapan di rumah warga", "Homestay area: village home stays"]]] },
     { nama: ["Pantai", "Beach"], warna: "#DF9232", isi: [[{ ll: ciantir.lokasi }, ["Tulisan \u201cPantai Ciantir\u201d", "\u201cPantai Ciantir\u201d sign"]], ["spot-sunset"]] },
@@ -262,7 +262,7 @@ const TANJUNG_LAYAR = PETA_TANJUNG_LAYAR && { PETA: PETA_TANJUNG_LAYAR, ISO: ISO
   kelompok: (zU, zH) => [
     { nama: ["Akses & Parkir", "Access & Parking"], warna: "#2E5E9E", isi: [
       ["pertigaan-ciantir-tanjung-layar", ["Pertigaan: Ciantir lurus, Tanjung Layar belok kiri (papan arah)", "Junction: Ciantir straight, Tanjung Layar left (sign)"]],
-      ["tempat-parkir-tanjung-layar", ["Parkir · mobil Rp25.000 (Jumat–Minggu mobil parkir di Parkir Mobil 1 & 2), motor gratis", "Parking · car IDR 25,000 (Fri–Sun cars use Car parks 1 & 2), motorbike free"]],
+      ["tempat-parkir-tanjung-layar", ["Parkir · mobil Rp25.000/malam (Jumat–Minggu di Parkir Mobil 1 & 2), motor Rp5.000", "Parking · car IDR 25,000/night (Fri–Sun at Car parks 1 & 2), motorbike IDR 5,000"]],
       ["jalan-turun-ke-batu-layar", ["Jalan turun ke batu layar", "Path down to the sail rocks"]]] },
     { nama: ["Kawasan UMKM", "Food Stalls"], warna: zU.warna, isi: [[{ ll: zU.label, zona: zU }, ["Warung makan, kopi & jajanan di jalan pantai", "Food, coffee & snack stalls on the beach road"]]] },
     { nama: ["Kawasan Penginapan", "Homestays"], warna: zH.warna, isi: [[{ ll: zH.label, zona: zH }, ["Penginapan & villa warga", "Village guesthouses & villas"]]] },

@@ -62,7 +62,7 @@ ${R.asal.flatMap((a) => [
 ## D. Pertanyaan terbuka untuk Pokdarwis
 
 1. Nomor telepon **Puskesmas terdekat** (bagian A); pastikan juga nomor Pos Balawista Ciantir benar.
-2. Harga tiket untuk **wisatawan asing** — apakah berbeda dari wisatawan lokal?
+2. Tarif **roda empat medium** (Rp50.000/malam): kendaraan apa saja yang termasuk (minibus, elf, …)?
 3. **Tarif ojek** dari parkir/Pintu Masuk ke Tanjung Layar.
 4. Tempat wisata yang **tiket/parkirnya masih kosong** (bagian B, tanda ➕): memang gratis, atau belum diketahui?
 5. Foto wisata: siapa pemilik foto, dan apakah boleh dipakai di peta (izin tertulis/lisan)?
