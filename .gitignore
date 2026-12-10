@@ -17,6 +17,8 @@ assets/ilustrasi/
 assets/tiles/
 # halaman & tangkapan layar pemeriksaan visual sementara
 verifikasi/
+# folder sementara tools/manual/gambar-manual.mjs
+docs/manual/.tmp-*/
 
 # ---------------------------------------------------------------- berkas sistem, sementara & rahasia
 .DS_Store
