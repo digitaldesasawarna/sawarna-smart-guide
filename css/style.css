@@ -858,3 +858,5 @@ dialog.lembar.tentang .lembar-isi { max-height: min(92dvh, 1000px); padding: 16p
 .tt-tim-dpl { margin-top: 12px; grid-template-columns: minmax(0, calc((100% - 12px) / 3)); justify-content: center; }
 @media (min-width: 768px) { .tt-tim-dpl { grid-template-columns: minmax(0, calc((100% - 28px) / 3)); } }
 @media (max-width: 559px) { .tt-tim-dpl { grid-template-columns: 1fr; } }
+/* pengaman foto ringan (js/lindungi-foto.js): tanpa menu tekan-lama iOS, tanpa seret & seleksi pada gambar */
+img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
