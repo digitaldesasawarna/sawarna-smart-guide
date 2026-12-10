@@ -81,15 +81,15 @@
     isi.innerHTML = `
       <figure class="tt-sampul"><img src="assets/foto/tentang/sawarna.webp?v=${VERSI_FOTO}" alt="${esc(T.profilJudul)}" width="1200" height="675" decoding="async">
         <figcaption><b>${esc(T.profilJudul)}</b><span>${esc(T.tempat)}</span></figcaption></figure>
-      <section class="tt-bagian">${T.profil.map((p) => `<p>${esc(p)}</p>`).join("")}
+      <div class="tt-atas"><section class="tt-bagian">${T.profil.map((p) => `<p>${esc(p)}</p>`).join("")}
         <ul class="tt-angka">${T.angka.map(([n, k]) => `<li><b>${n}</b><span>${esc(k)}</span></li>`).join("")}</ul></section>
       <section class="tt-bagian"><h3>${esc(T.petaJudul)}</h3>
         <div class="tt-peta"><iframe src="${esc(sematan)}" title="${esc(T.petaJudul)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-        <a class="tt-tautan" href="${esc(peta)}" target="_blank" rel="noopener">${ikon("luar")}<span>${esc(T.petaBuka)}</span></a></section>
+        <a class="tt-tautan" href="${esc(peta)}" target="_blank" rel="noopener">${ikon("luar")}<span>${esc(T.petaBuka)}</span></a></section></div>
       <section class="tt-bagian"><h3>${esc(T.kontakJudul)}</h3>
-        <div class="tt-kontak">${ikon("info")}<div><b>${esc(T.kantor)}</b><span>${esc(T.alamat)}</span><span class="tt-jam">${esc(T.jam)}</span></div></div>
-        ${kantor ? `<a class="tombol garis" href="https://www.google.com/maps/dir/?api=1&destination=${kantor.lokasi[0]},${kantor.lokasi[1]}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${esc(T.arahKantor)}</span></a>` : ""}
-        <a class="tt-kontak tt-ig" href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener"><span class="tt-ig-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><b>@${INSTAGRAM}</b><span>${esc(T.ig)}</span></div></a></section>
+        <div class="tt-kontak-baris"><div><div class="tt-kontak">${ikon("info")}<div><b>${esc(T.kantor)}</b><span>${esc(T.alamat)}</span><span class="tt-jam">${esc(T.jam)}</span></div></div>
+        ${kantor ? `<a class="tombol garis" href="https://www.google.com/maps/dir/?api=1&destination=${kantor.lokasi[0]},${kantor.lokasi[1]}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${esc(T.arahKantor)}</span></a>` : ""}</div>
+        <a class="tt-kontak tt-ig" href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener"><span class="tt-ig-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><b>@${INSTAGRAM}</b><span>${esc(T.ig)}</span></div></a></div></section>
       <section class="tt-bagian"><h3>${esc(T.webJudul)}</h3>
         <div class="tt-logo"><img src="brand/logo/logo-lebak.png" alt="Kabupaten Lebak" height="56"><img src="brand/logo/logo-ubhara.png" alt="Universitas Bhayangkara Jakarta Raya" height="56"><img src="brand/logo/logo-kkn-42.png" alt="KKN" height="56"><img src="brand/logo/sawarna-mark-web.png" alt="Desa Wisata Sawarna" height="44"></div>
         <p>${esc(ganti(T.web, { k: KELOMPOK[b] }))}</p>
@@ -103,12 +103,14 @@
   function buka(e) { pemicu = e?.currentTarget || null; bangun(); dlg.showModal(); isi.scrollTop = 0; dlg.querySelector(".lembar-isi").scrollTop = 0; }
   $("btn-tentang")?.addEventListener("click", buka);
   $("btn-tentang-logo")?.addEventListener("click", buka);
+  $("btn-tentang-pojok")?.addEventListener("click", buka);
   dlg.addEventListener("close", () => pemicu?.focus());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   function label() {
     const T = TEKS[window.I18N.bahasa === "en" ? "en" : "id"];
     for (const id of ["btn-tentang", "btn-tentang-logo"]) $(id)?.setAttribute("aria-label", T.judul);
     if ($("btn-tentang")) $("btn-tentang").innerHTML = ikon("info");
+    if ($("btn-tentang-pojok")) $("btn-tentang-pojok").innerHTML = `${ikon("info")}<span>${T.judul}</span>`;
     if (dlg.open) bangun();
   }
   window.I18N.onChange(label);

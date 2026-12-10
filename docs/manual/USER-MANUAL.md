@@ -169,7 +169,7 @@ Nomor lokal: **Pos Balawista Ciantir +62 877-7279-4909**. ⚠️ Nomor **Puskesm
 
 ### 1.7 Tentang
 
-Tombol **ⓘ** di samping judul (di laptop juga logo Sawarna) membuka panel **Tentang**:
+Tombol **ⓘ** di ujung kanan header (HP) atau tombol **Tentang** di pojok kanan atas layar (laptop; juga dengan mengetuk logo Sawarna) membuka jendela **Tentang** yang tampil besar di tengah layar:
 
 1. Foto & profil singkat Desa Sawarna, plus ringkasan isi peta.
 2. **Peta wilayah** (Google Maps) dan tautan "Buka di Google Maps".

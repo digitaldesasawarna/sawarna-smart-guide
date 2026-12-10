@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="versi-situs" content="24136377a0">
+  <meta name="versi-situs" content="06f9dff150">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Peta Desa Wisata Sawarna</title>
   <meta name="description" content="Peta interaktif Desa Wisata Sawarna, Lebak, Banten: pantai, goa, bukit, rute, dan info wisata.">
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.min.css?v=0">
   <link rel="stylesheet" href="brand/tokens.css?v=iso50">
   <script src="js/perbarui-versi.js?v=03ecbcfd"></script>
-  <link rel="stylesheet" href="css/style.css?v=0ffb191e">
+  <link rel="stylesheet" href="css/style.css?v=d573367e">
 </head>
 <body>
   <!-- Layar pembuka: logo memudar ±1 detik (DESIGN §4.1) -->
@@ -51,14 +51,16 @@
       <button type="button" class="kembali" id="btn-kembali" hidden></button>
       <button type="button" class="logo-tombol" id="btn-tentang-logo" aria-haspopup="dialog"><img class="header-logo" src="brand/logo/sawarna-mark-web.png" alt="" width="28" height="22"></button>
       <h1 data-t="judul">Pantai Ciantir</h1>
-      <button type="button" class="tombol-tentang" id="btn-tentang" aria-haspopup="dialog"></button>
       <span id="tanda-offline" class="tanda-offline" hidden></span>
       <div class="bahasa" role="group" aria-label="Bahasa">
         <button type="button" data-bahasa="id" aria-pressed="true">ID</button>
         <button type="button" data-bahasa="en" aria-pressed="false">EN</button>
       </div>
       <a class="tombol-unduh" id="btn-unduh" href="assets/unduh/peta-sawarna-id.jpg" download></a>
+      <button type="button" class="tombol-tentang" id="btn-tentang" aria-haspopup="dialog"></button>
     </header>
+    <!-- laptop: tombol Tentang mengambang di pojok kanan atas layar (HP: tombol ⓘ di ujung kanan header) -->
+    <button type="button" class="tentang-pojok" id="btn-tentang-pojok" aria-haspopup="dialog"></button>
     <nav id="filter" class="filter" aria-label="Saring tempat"></nav>
   </div>
 
@@ -191,6 +193,6 @@
   <script src="js/ikon-wisata.js?v=22cbbfa2"></script>
   <script src="js/sawarna.js?v=07640bb7"></script>
   <script src="js/unduh-peta.js?v=2af50042"></script>
-  <script src="js/tentang.js?v=bcc6a1d4"></script>
+  <script src="js/tentang.js?v=7ba8bcaf"></script>
 </body>
 </html>
