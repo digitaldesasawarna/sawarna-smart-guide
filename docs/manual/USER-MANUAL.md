@@ -162,9 +162,9 @@ Panduan perjalanan dari **Jakarta, Bandara Soekarno-Hatta, Rangkasbitung, Bogor,
 
 <img src="gambar/um-07-darurat.jpg" alt="Panel Darurat berisi info keselamatan dan nomor penting" width="300">
 
-Berisi arti bendera pantai, cara selamat dari arus balik, petunjuk evakuasi tsunami, dan **nomor darurat** yang bisa langsung ditelepon (112, 115 Basarnas, 119 ambulans, 110 polisi, 113 pemadam).
+Berisi arti bendera pantai, cara selamat dari arus balik, petunjuk evakuasi tsunami, dan **nomor darurat** yang bisa langsung ditelepon (112, 115 Basarnas, 119 ambulans, 110 polisi, 113 pemadam, Pos Balawista Ciantir).
 
-⚠️ **Nomor Pos Balawista Ciantir dan Puskesmas terdekat masih "Nomor menyusul".** Segera serahkan nomor resminya ke relawan teknis (lihat Lampiran L2).
+Nomor lokal: **Pos Balawista Ciantir +62 877-7279-4909**. ⚠️ Nomor **Puskesmas terdekat** masih "Nomor menyusul" — segera serahkan nomor resminya ke relawan teknis (lihat Lampiran L2).
 
 ### 1.7 Peta offline (JPG)
 
@@ -525,7 +525,7 @@ Isi dan perbarui setiap ada pergantian orang.
 
 ## L2. Yang masih perlu dilengkapi pihak desa
 
-1. Nomor **Pos Balawista Ciantir** dan **Puskesmas terdekat**.
+1. Nomor **Puskesmas terdekat** (nomor Pos Balawista Ciantir sudah terpasang).
 2. Pemeriksaan isi peta bersama Pokdarwis — gunakan [Daftar Cek Isi Peta](DAFTAR-CEK-POKDARWIS.md).
 3. Foto untuk tempat bertanda ➕ di L1.
 4. Sumber & izin foto lama di [LISENSI.md](../../LISENSI.md).

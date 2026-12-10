@@ -497,7 +497,7 @@
         ${k.evakuasi.jalur ? `<button type="button" class="tombol-teks" id="btn-evak">${ikon("lari")}<span>${t("tunjukkan")}</span></button>` : ""}</section>` : ""}
       <section class="aman-bagian"><h3>${t("nomorJudul")}</h3>
         <ul class="nomor-daftar">${k.nomor.map((n) => `<li><p class="nm"><b>${esc(d(n, "nama"))}</b><span>${n.nomor ? esc(n.nomor) : t("nomorMenyusul")}</span></p>${
-          n.nomor ? `<a href="tel:${esc(n.nomor)}" aria-label="${esc(t("telepon", { x: d(n, "nama") }))}">${ikon("telepon")}</a>` : `<span class="kosong" aria-hidden="true">${ikon("telepon")}</span>`}</li>`).join("")}</ul></section>`;
+          n.nomor ? `<a href="tel:${esc(n.nomor.replace(/[^\d+]/g, ""))}" aria-label="${esc(t("telepon", { x: d(n, "nama") }))}">${ikon("telepon")}</a>` : `<span class="kosong" aria-hidden="true">${ikon("telepon")}</span>`}</li>`).join("")}</ul></section>`;
     $("btn-evak")?.addEventListener("click", tunjukkanEvakuasi);
   }
   function gambarEvakuasi() {

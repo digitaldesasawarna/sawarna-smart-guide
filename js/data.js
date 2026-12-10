@@ -146,7 +146,7 @@ window.PETA = {
   // Jembatan biru (rangka busur) menurut OpenStreetMap; dilalui jalur 1
   jembatan: [[-6.980036, 106.310231], [-6.980329, 106.310302]],
 
-  // Info keselamatan statis (PRD F4). Nomor lokal = contoh sampai survei.
+  // Info keselamatan statis (PRD F4). Nomor lokal bertanda contoh: true = belum ada (tampil "Nomor menyusul").
   keselamatan: {
     bendera: [
       { warna: "#2E8B57", nama: "Hijau", nama_en: "Green", arti: "Laut relatif tenang. Tetap berenang di area yang diawasi.", arti_en: "Calm water. Still swim only where lifeguards watch." },
@@ -166,7 +166,7 @@ window.PETA = {
       { nama: "Ambulans", nama_en: "Ambulance", nomor: "119" },
       { nama: "Polisi", nama_en: "Police", nomor: "110" },
       { nama: "Pemadam kebakaran", nama_en: "Fire brigade", nomor: "113" },
-      { nama: "Pos Balawista Ciantir", nama_en: "Ciantir lifeguard post", nomor: "", contoh: true },
+      { nama: "Pos Balawista Ciantir", nama_en: "Ciantir lifeguard post", nomor: "+62 877-7279-4909" }, // dari pengguna, 10 Des 2026
       { nama: "Puskesmas terdekat", nama_en: "Nearest clinic", nomor: "", contoh: true },
     ],
   },

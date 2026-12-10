@@ -61,7 +61,7 @@ ${R.asal.flatMap((a) => [
 
 ## D. Pertanyaan terbuka untuk Pokdarwis
 
-1. Nomor telepon **Pos Balawista Ciantir** dan **Puskesmas terdekat** (bagian A).
+1. Nomor telepon **Puskesmas terdekat** (bagian A); pastikan juga nomor Pos Balawista Ciantir benar.
 2. Harga tiket untuk **wisatawan asing** — apakah berbeda dari wisatawan lokal?
 3. **Tarif ojek** dari parkir/Pintu Masuk ke Tanjung Layar.
 4. Tempat wisata yang **tiket/parkirnya masih kosong** (bagian B, tanda ➕): memang gratis, atau belum diketahui?
