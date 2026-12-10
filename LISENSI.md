@@ -22,6 +22,8 @@ Proyek ini berisi beberapa jenis karya dengan lisensi berbeda. Ringkasnya:
 
 ## Kredit foto
 
+Foto yang dipasang pengelola lewat Google Drive (kolom **Foto (tautan Drive)** di Sheet "Info Wisata Sawarna") memakai kolom **Foto oleh** sebagai kredit yang tampil di peta. Pastikan pemotret mengizinkan fotonya dipakai.
+
 Foto wisata ada di `assets/foto/wisata/` (960×480 px). Lengkapi kolom yang masih kosong sebelum serah terima.
 
 | Foto | Pemotret / sumber | Lisensi | Catatan |

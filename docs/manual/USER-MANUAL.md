@@ -52,7 +52,7 @@ Pekerjaan pengelola dibagi tiga tingkat. Kerjakan hanya yang sesuai tingkat Anda
 | Tingkat | Contoh pekerjaan | Siapa | Bab |
 |---|---|---|---|
 | **A. Rutin** | Membagikan QR, membantu pengunjung, cek mingguan | Semua pengelola | 1–2 |
-| **B. Bulanan / ringan** | Ubah harga tiket, jam buka, akses di Google Sheets; ganti foto | Pengelola yang bisa memakai HP/laptop | 3–6 |
+| **B. Bulanan / ringan** | Ubah harga tiket, jam buka, akses, dan foto lewat Google Sheets & Drive | Pengelola yang bisa memakai HP/laptop | 3–6 |
 | **C. Teknis** | Tambah tempat wisata baru, ubah gambar peta, buat ulang JPG | Relawan teknis | [Technical Manual](TECHNICAL-MANUAL.md) |
 
 > 💡 **Tanda dalam manual:** 💡 = tips · ⚠️ = hati-hati · ✅ = cara memastikan berhasil. Angka bulat berwarna (①②③) di gambar sesuai dengan nomor di penjelasannya.
@@ -65,7 +65,8 @@ Pekerjaan pengelola dibagi tiga tingkat. Kerjakan hanya yang sesuai tingkat Anda
 | **Peta detail** | Peta satu pantai yang lebih rinci (warung, toilet, parkir). |
 | **Kartu** | Kotak info yang muncul saat sebuah ikon/titik diketuk. |
 | **Google Sheets** | Tabel di internet milik Google (seperti Excel). Di sinilah info wisata diubah. |
-| **GitHub** | Tempat penyimpanan semua berkas peta. Dipakai untuk mengganti foto. |
+| **Google Drive** | Penyimpanan berkas milik Google. Folder "Foto Wisata Sawarna" dipakai untuk mengganti foto. |
+| **GitHub** | Tempat penyimpanan semua berkas peta. Dipakai relawan teknis. |
 | **Cloudflare** | Layanan yang menayangkan peta di internet. Tidak perlu dibuka pengelola. |
 | **Tayang / live** | Perubahan sudah bisa dilihat semua pengunjung. |
 | **Cache** | Salinan peta yang tersimpan di HP pengunjung agar cepat dibuka. Kadang membuat perubahan baru terlihat setelah halaman dimuat ulang. |
@@ -288,6 +289,8 @@ Catat setiap masukan pengunjung atau warga (harga berubah, warung tutup, jalan r
 | Keamanan | **Keamanan** | Jangan berenang saat bendera merah. |
 | Sinyal | **Sinyal HP** | Telkomsel kuat, operator lain lemah. |
 | Diperbarui (tgl-bln-thn) | Tanggal "diperbarui" di panel Cara ke Sawarna | 10-12-2026 |
+| Foto (tautan Drive) | Foto di kartu & deretan kartu (Bab 5) | https://drive.google.com/file/d/…/view |
+| Foto oleh | Nama pemotret di pojok foto | Budi, Pokdarwis |
 
 - ③ Kolom **Diperbarui** diisi tanggal perubahan dengan format **tgl-bln-thn**, contoh `10-12-2026`.
 
@@ -360,56 +363,50 @@ Catat dan serahkan ke relawan teknis:
 
 ## 5. Mengganti foto wisata
 
-Penggantian foto dilakukan lewat **GitHub** (perlu akun GitHub yang sudah diundang ke organisasi `digitaldesasawarna`). Bila belum terbiasa, minta bantuan relawan teknis.
+Foto diganti lewat **Google Drive + Sheet yang sama** — tanpa GitHub, tanpa memotong atau mengecilkan foto, tanpa aturan nama berkas. Peta memotong & mengecilkan foto secara otomatis.
 
-### 5.1 Syarat foto
+### 5.1 Persiapan sekali saja (pemegang akun desa)
+
+1. Di Google Drive akun desa, buat folder **"Foto Wisata Sawarna"**.
+2. Klik kanan folder → **Bagikan** → bagian *Akses umum* pilih **Siapa saja yang memiliki link** → peran **Pelihat** → **Selesai**.
+3. Undang pengelola lain sebagai **Editor** folder (agar bisa mengunggah).
+
+Semua foto di folder ini otomatis bisa ditampilkan peta. ⚠️ Foto di luar folder ini (atau folder yang aksesnya *Dibatasi*) tidak akan tampil — peta memakai foto lama.
+
+### 5.2 Syarat foto
 
 | Syarat | Keterangan |
 |---|---|
-| **Hak pakai** | Foto **milik sendiri/tim**, atau ada **izin pemotret**, atau berlisensi terbuka (CC) dari pemiliknya. ⚠️ **Jangan** mengambil foto dari Google/Instagram tanpa izin. |
-| **Bentuk** | Mendatar, rasio **2 : 1** (lebar dua kali tinggi), lebar **960 piksel** |
-| **Format** | **.webp** (disarankan) atau .jpg, ukuran berkas di bawah ±200 KB |
+| **Hak pakai** | Foto **milik sendiri/tim**, atau ada **izin pemotret**. ⚠️ **Jangan** mengambil foto dari Google/Instagram tanpa izin pemiliknya. |
+| **Bentuk** | Sebaiknya **mendatar** (HP dimiringkan). Foto langsung dari kamera HP boleh — tidak perlu dipotong atau dikecilkan. |
 | **Isi** | Terang, tidak buram, menampilkan ciri khas tempat. Hindari wajah orang yang jelas tanpa izin. |
 
-### 5.2 Menyiapkan foto (gratis, di browser)
+### 5.3 Tiga langkah mengganti foto
 
-1. **Potong ke 2 : 1** dengan aplikasi galeri HP: Edit → Potong → atur kotak potong sehingga lebarnya dua kali tinggi. Simpan.
-2. Buka **squoosh.app** di browser, lalu seret/pilih foto hasil potongan.
-3. Di panel kanan: nyalakan **Resize**, isi lebar `960` (tinggi otomatis menjadi `480`); pada **Compress** pilih **WebP**, kualitas ±80.
-4. Klik tombol unduh (panah ke bawah) di pojok kanan bawah, lalu ganti nama berkas sesuai Bab 5.3.
+<img src="gambar/um-18-foto-drive.png" alt="Mengunggah foto ke Google Drive, menyalin link, dan menempelkannya di Sheet" width="720">
 
-### 5.3 Nama berkas = id tempat
+1. ① **Unggah foto** ke folder **"Foto Wisata Sawarna"** (aplikasi Google Drive di HP: tombol **+** → **Upload**).
+2. ② Ketuk titik tiga (⋮) di foto itu → **Bagikan** → **Salin link**.
+3. ③ Buka Sheet "Info Wisata Sawarna", cari baris tempat wisatanya, **tempel link** di kolom **Foto (tautan Drive)**. ④ Isi kolom **Foto oleh** dengan nama pemotret (mis. `Budi, Pokdarwis`) — nama ini tampil di pojok foto.
 
-Nama berkas harus **sama persis** dengan id tempat di Sheet (huruf kecil, tanda hubung), diakhiri `.webp`. Contoh: `goa-lalay.webp`, `pantai-muara.webp`. Daftar lengkap ada di Lampiran L1.
+Tunggu **±5 menit**, lalu periksa di peta (Bab 6). Contoh hasil: foto tampil di kartu dengan keterangan "Foto: Budi, Pokdarwis" di pojok kanan bawah.
 
-### 5.4 Mengunggah lewat GitHub
+### 5.4 Yang perlu diketahui
 
-<img src="gambar/um-15-github-unggah.png" alt="Langkah mengunggah foto di GitHub" width="720">
+| Ingin… | Lakukan |
+|---|---|
+| Kembali ke foto lama | **Kosongkan** sel *Foto (tautan Drive)* |
+| Tidak menampilkan foto sama sekali (hanya ikon) | Tulis **`-`** di sel *Foto (tautan Drive)* |
+| Mengganti dengan foto lain | Ulangi 5.3 dengan foto baru; tempel link baru di sel yang sama |
+| Foto tidak muncul | Pastikan yang disalin **link file foto** (bukan link folder) dan foto ada di folder "Foto Wisata Sawarna" |
 
-1. Masuk ke **github.com** dan buka `github.com/digitaldesasawarna/sawarna-smart-guide`.
-2. ① Buka folder **assets → foto → wisata**.
-3. ② Klik **Add file → Upload files**.
-4. ③ Seret foto yang sudah disiapkan. Bila namanya sama dengan foto lama, foto lama akan **diganti**.
-5. ④ Tulis keterangan singkat, misalnya `Ganti foto Goa Lalay (foto: Budi, Pokdarwis)`, lalu klik **Commit changes**.
-6. Hubungi relawan teknis untuk:
-   - menaikkan **nomor versi foto** agar HP pengunjung tidak memakai foto lama (Technical Manual 4.3), dan
-   - untuk tempat yang sebelumnya **belum punya foto**, mengaktifkan fotonya di data.
-7. Catat pemotret & lisensinya di tabel **Kredit foto** di [LISENSI.md](../../LISENSI.md).
-
-### 5.5 Tanda ✓ atau ✗ setelah mengunggah
-
-Setiap perubahan di GitHub diperiksa otomatis dalam ±1 menit.
-
-<img src="gambar/um-16-github-centang.png" alt="Tanda centang hijau dan silang merah pemeriksa otomatis GitHub" width="720">
-
-- ✅ **Centang hijau** — aman.
-- ❌ **Silang merah** — ada yang salah (misalnya nama berkas keliru). Klik tanda itu → **Details** untuk melihat penjelasannya, lalu hubungi relawan teknis. Peta tetap tayang; pemeriksa hanya memberi peringatan.
-
----
+- Bila foto Drive gagal dimuat, peta otomatis memakai foto lama atau ikon — kartu tidak akan kosong.
+- Foto dari Drive **belum otomatis masuk JPG peta offline**; relawan teknis menyalinnya saat membuat ulang JPG.
+- **Jangan menghapus** foto dari Drive selama link-nya masih dipakai di Sheet.
 
 ## 6. Memastikan perubahan sudah tampil
 
-1. Tunggu **±5 menit** setelah mengubah Sheet (atau ±3 menit setelah mengunggah foto).
+1. Tunggu **±5 menit** setelah mengubah Sheet (termasuk tautan foto).
 2. Buka peta di HP menggunakan **jendela penyamaran/incognito** (Chrome: titik tiga → *Tab Samaran baru*), agar tidak memakai salinan lama.
 3. Buka kartu tempat yang diubah. ✅ Info baru tampil.
 4. Periksa juga versi bahasa Inggris (ketuk **EN**).
@@ -445,7 +442,7 @@ Setiap perubahan di GitHub diperiksa otomatis dalam ±1 menit.
 | Peta putih / kosong | Sinyal lemah; layanan sedang gangguan | Coba lagi dengan sinyal bagus; coba di HP lain | Masih kosong setelah 1 jam di beberapa HP |
 | Hanya langit, gambar pulau tidak muncul | Gambar peta (tile) gagal dimuat | Muat ulang halaman | Terjadi di semua HP |
 | Info dari Sheet tidak muncul | Sheet tidak dipublikasikan / judul kolom berubah | Lihat Bab 6.2 | Sudah diperiksa, tetap tidak muncul |
-| Foto tidak muncul / masih foto lama | Cache HP; versi foto belum dinaikkan | Buka dengan jendela penyamaran | Masih foto lama setelah 1 hari |
+| Foto baru tidak muncul / masih foto lama | Link yang disalin link folder; foto di luar folder bersama; cache HP | Salin ulang link **file**; buka dengan jendela penyamaran | Masih foto lama setelah 1 hari |
 | Info di JPG unduhan berbeda dengan peta | JPG belum dibuat ulang | Catat perubahannya | Selalu — JPG dibuat ulang oleh teknis |
 | Situs tidak bisa dibuka sama sekali | Akun Cloudflare/GitHub bermasalah | — | **Segera** |
 | Ada tanda ❌ merah di GitHub | Berkas yang diunggah salah | Klik ❌ → Details, baca pesannya | Tidak paham pesannya |
@@ -472,8 +469,8 @@ Isi dan perbarui setiap ada pergantian orang.
 
 | Akun | Gunanya | Akibat bila akses hilang |
 |---|---|---|
-| **Google** (pemilik Sheet "Info Wisata Sawarna") | Mengubah info wisata | Info tidak bisa diperbarui (peta tetap jalan dengan data terakhir) |
-| **GitHub** organisasi `digitaldesasawarna` | Menyimpan semua berkas peta, mengganti foto | Peta tidak bisa diubah sama sekali |
+| **Google** (pemilik Sheet "Info Wisata Sawarna" & folder Drive "Foto Wisata Sawarna") | Mengubah info & foto wisata | Info & foto tidak bisa diperbarui (peta tetap jalan dengan data terakhir) |
+| **GitHub** organisasi `digitaldesasawarna` | Menyimpan semua berkas peta | Peta tidak bisa diubah sama sekali |
 | **Cloudflare Pages** (4 proyek: `sawarna-smart-guide`, `sawarna-tiles`, `sawarna-tiles-2`, `sawarna-tiles-3`) | Menayangkan peta & gambar peta | **Peta bisa mati** |
 | **Email pemulihan** akun-akun di atas | Memulihkan akun bila lupa kata sandi | Akun tidak bisa dipulihkan |
 
@@ -499,7 +496,7 @@ Isi dan perbarui setiap ada pergantian orang.
 
 # Lampiran
 
-## L1. Daftar id tempat (untuk Sheet & nama foto)
+## L1. Daftar id tempat (baris di Sheet)
 
 | id | Nama tempat | Punya foto? |
 |---|---|---|
@@ -547,7 +544,7 @@ Isi dan perbarui setiap ada pergantian orang.
 > 1. **Harga/jam berubah?** → Buka Google Sheets "Info Wisata Sawarna" → ubah sel (Indonesia **dan** EN) → isi tanggal → tunggu 5 menit.
 > 2. **Info sudah tidak berlaku?** → tulis `-` di selnya. **Salah ubah?** → File → Histori versi → Pulihkan.
 > 3. **Cek perubahan** → buka peta di jendela penyamaran: sawarna-smart-guide.pages.dev
-> 4. **Ganti foto** → foto 2:1, 960×480, nama = id tempat → GitHub `assets/foto/wisata` → Upload → hubungi relawan teknis.
+> 4. **Ganti foto** → unggah ke Drive "Foto Wisata Sawarna" → Bagikan → Salin link → tempel di kolom *Foto (tautan Drive)* + isi *Foto oleh*.
 > 5. **Peta mati / tanda ❌ merah** → hubungi relawan teknis: ____________________
 
 ## L5. Riwayat perubahan manual

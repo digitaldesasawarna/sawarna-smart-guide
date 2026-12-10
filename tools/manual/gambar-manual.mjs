@@ -224,6 +224,23 @@ adegan["um-16-github-centang"] = () => mock("um-16-github-centang.png", `<div cl
   <div id="detail" class="kotak" style="margin-top:16px;background:#0d1117;color:#e6edf3;font:13px/1.6 Consolas,monospace;padding:14px">3. Data wisata (js/rute.js)<br><span style="color:#ff7b72">  ✗ pantai-muara: foto assets/foto/wisata/pantai-muara.webp tidak ada</span><br><br>TIDAK AMAN: 1 masalah (lihat ✗ di atas).<br><span style="color:#8b949e"># contoh: nama berkas terunggah "Pantai Muara.jpg" — harus "pantai-muara.webp"</span></div></div>`,
   `[[document.getElementById("ok"), "✓", "kanan"], [document.getElementById("gagal"), "✗", "kanan"], [document.getElementById("detail"), "!"]]`, 360);
 
+adegan["um-18-foto-drive"] = () => mock("um-18-foto-drive.png", `<div style="display:flex;gap:24px;padding:20px 24px;font-family:Arial,sans-serif;font-size:14px">
+  <div class="kotak" style="width:560px;padding:0;overflow:visible;position:relative">
+   <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e0e0e0"><span style="width:22px;height:20px;background:linear-gradient(135deg,#1FA463 0 33%,#FFD04B 33% 66%,#4688F4 66%);clip-path:polygon(33% 0,67% 0,100% 60%,83% 100%,17% 100%,0 60%)"></span><b style="font-size:16px">Drive</b><span style="color:#5f6368">› Desa Sawarna ›</span><b id="folder">Foto Wisata Sawarna</b></div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px">
+    ${[["goa-lalay.jpg", "#7a8f6a"], ["pantai-muara.jpg", "#d49a5a"], ["karang-bodas.jpg", "#6a8fb0"]].map(([n, c], i) => `<div ${i === 0 ? 'id="berkas"' : ""} class="kotak" style="padding:8px;${i === 0 ? "background:#e8f0fe" : ""}"><div style="height:86px;border-radius:4px;background:linear-gradient(160deg,${c},#2b3a4a)"></div><div style="margin-top:6px;font-size:13px">🖼 ${n}</div></div>`).join("")}</div>
+   <div class="kotak" style="position:absolute;left:120px;top:110px;width:200px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:6px 0">
+    <div style="padding:8px 14px">Buka dengan</div><div id="bagikan" style="padding:8px 14px;background:#e8f0fe;display:flex;position:relative">Bagikan <span style="margin-left:auto">›</span>
+     <div class="kotak" style="position:absolute;left:202px;top:-6px;width:170px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:6px 0"><div style="padding:8px 14px">Bagikan</div><div id="salin" style="padding:8px 14px;background:#e8f0fe">🔗 Salin link</div></div></div>
+    <div style="padding:8px 14px">Download</div><div style="padding:8px 14px">Ganti nama</div></div>
+   <div id="akses" style="margin:120px 16px 16px;padding:10px 12px;border-radius:8px;background:#e6f4ea;font-size:13px">🌐 Akses folder: <b>Siapa saja yang memiliki link · Pelihat</b> (diatur sekali)</div></div>
+  <div style="flex:1"><table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px">
+   <tr><th style="width:40px"></th><th style="width:110px">A</th><th style="width:150px">B</th><th>R</th><th style="width:150px">S</th></tr>
+   <tr><td class="no">1</td><td><b>id</b></td><td><b>Nama tempat</b></td><td><b>Foto (tautan Drive)</b></td><td><b>Foto oleh</b></td></tr>
+   ${[["pantai-muara", "Pantai Muara", "", ""], ["surfing-spot", "Surfing Spot Sawarna", "", ""], ["karang-bodas", "Karang Bodas", "", ""], ["goa-lalay", "Goa Lalay", "https://drive.google.com/file/d/1aB…/view?usp=sharing", "Budi, Pokdarwis"]].map(([id, n, f, o], i) => `<tr><td class="no">${i + 14}</td><td>${id}</td><td>${n}</td><td ${f ? 'id="tautan" class="aktif"' : ""}>${f}</td><td ${o ? 'id="oleh"' : ""}>${o}</td></tr>`).join("")}
+  </table><p style="font-size:13px;color:#555;padding:10px 4px">Sheet "Info Wisata Sawarna" · kolom paling kanan · baris tempat wisatanya</p></div></div>`,
+  `[[document.getElementById("berkas"), "1"], [[document.getElementById("bagikan"), document.getElementById("salin")], "2", "kanan"], [document.getElementById("tautan"), "3"], [document.getElementById("oleh"), "4", "kanan"], [document.getElementById("akses"), "!"]]`, 450);
+
 // ---------------------------------------------------------------- diagram & gambar Technical Manual
 const CSS_DG = `<style>.dg{position:relative;font-family:'Plus Jakarta Sans',sans-serif;color:#1C2B3A}.dg .b{position:absolute;border-radius:14px;padding:12px 14px;border:2px solid #4677B4;background:#fff;font-size:14px;line-height:1.35;box-shadow:0 2px 6px rgba(20,40,70,.12)}
 .dg .b h4{font-size:15px;margin-bottom:4px}.dg .b small{color:#4A5D72;font-size:12.5px;display:block}.dg .biru{background:#EAF2FB}.dg .hijau{border-color:#2E8B57;background:#EAF6EE}.dg .oranye{border-color:#DF9232;background:#FDF3E4}.dg .abu{border-color:#8A9AAD;background:#F4F6F8}

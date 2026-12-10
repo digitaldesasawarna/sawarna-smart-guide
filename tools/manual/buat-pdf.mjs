@@ -49,7 +49,7 @@ const USER = [
     ${logoBawah}` },
   { bab: "00", kicker: "isi panduan", judul: "Daftar Isi", sub: "Baca bab 01–02 sekali. Bab 04 dipakai setiap ada info yang berubah.", isi: daftarIsi([
     ["01", "Kenalan dulu", "Apa itu peta & tingkat pekerjaan", 3], ["02", "Tur fitur peta", "Yang dilihat pengunjung", 5], ["03", "Pekerjaan rutin", "Bagikan, cetak, cek mingguan", 10],
-    ["04", "Perbarui info", "Google Sheets \"Info Wisata Sawarna\"", 12], ["05", "Ganti foto", "Syarat foto & unggah di GitHub", 16], ["06", "Kalau ada masalah", "Gejala & tindakan", 18],
+    ["04", "Perbarui info", "Google Sheets \"Info Wisata Sawarna\"", 12], ["05", "Ganti foto", "Google Drive + Sheet, 3 langkah", 16], ["06", "Kalau ada masalah", "Gejala & tindakan", 18],
     ["07", "Akun & serah terima", "Supaya peta tidak mati", 19]]) },
   { bab: "01", kicker: "kenalan dulu", judul: "Peta di saku wisatawan", sub: "Dibuka lewat alamat atau QR — tanpa pasang aplikasi.", isi: `
     ${kartu(cek([["**Peta besar Desa Sawarna**", "18 tempat wisata + Kantor Desa"], ["**5 peta detail pantai**", "Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor — warung, penginapan, toilet, parkir"], ["**Info tiket, parkir, jam buka, akses**", "dikelola pengelola lewat Google Sheets"], ["**Cara ke Sawarna**", "dari 6 kota asal, pribadi & angkutan umum"], ["**Darurat**", "info keselamatan & nomor penting"], ["**Peta offline (JPG)**", "disimpan di HP, bisa dicetak A3"]]), "isinya")}
@@ -98,15 +98,15 @@ const USER = [
     ${kartu(langkah(["Buka peta di **jendela penyamaran** HP", "Buka kartu tempat yang diubah → info baru tampil", "Cek juga versi **EN**"]), "cek hasil")}
     ${gambar(G("um-13-sheet-histori.png"))}
     ${kartu(langkah(["**File** → **Histori versi** → **Lihat histori versi**", "Pilih versi **sebelum** perubahan yang salah", "Klik **Pulihkan versi ini**"]), "!pulihkan")}` },
-  { bab: "05", kicker: "ganti foto · 1", judul: "Foto yang boleh dipakai", sub: "Foto bagus = wisatawan makin yakin datang.", isi: `
-    ${kartu(cek([["**Milik sendiri / tim**, atau **izin pemotret**", "atau berlisensi terbuka (CC) dari pemiliknya"], ["Mendatar **2 : 1**, lebar **960 px**", ".webp atau .jpg, di bawah ±200 KB"], ["Terang, tajam, menampilkan ciri tempat", "hindari wajah orang tanpa izin"]]), "syarat")}
-    ${awas("HATI-HATI", "Foto dari Google / Instagram **tanpa izin** tidak boleh dipakai. Lisensi CC hanya bisa diberikan pemilik fotonya.")}
-    ${kartu(langkah([["Potong 2 : 1 di aplikasi galeri HP"], ["Buka **squoosh.app** → Resize lebar `960` → WebP ±80"], ["Unduh & beri nama sesuai **id** tempat", "mis. `goa-lalay.webp`, `pantai-muara.webp`"]]), "siapkan")}` },
-  { bab: "05", kicker: "ganti foto · 2", judul: "Unggah di GitHub", sub: "Perlu akun GitHub yang diundang ke digitaldesasawarna.", isi: `
-    ${gambar(G("um-15-github-unggah.png"))}
-    ${kartu(langkah(["Buka folder **assets › foto › wisata**", "**Add file › Upload files**", "Seret foto — nama sama = foto lama diganti", "Tulis keterangan → **Commit changes**"]))}
-    ${gambar(G("um-16-github-centang.png"), "✓ hijau = aman · ✗ merah = ada yang salah, klik Details")}
-    ${tips("Hubungi relawan teknis untuk menaikkan **nomor versi foto** & mencatat kredit di LISENSI.md.")}` },
+  { bab: "05", kicker: "ganti foto · 1", judul: "Foto lewat Google Drive", sub: "Tanpa GitHub, tanpa potong & kecilkan foto. Cukup salin-tempel link.", isi: `
+    ${gambar(G("um-18-foto-drive.png"), "1 unggah · 2 salin link · 3 tempel di Sheet · 4 nama pemotret · ! akses folder diatur sekali")}
+    ${kartu(langkah([["**Unggah foto** ke folder Drive **Foto Wisata Sawarna**", "foto langsung dari kamera HP boleh"], ["Titik tiga (⋮) di foto → **Bagikan** → **Salin link**", "link **file foto**, bukan link folder"], ["Tempel di kolom **Foto (tautan Drive)** baris tempatnya", "isi juga **Foto oleh**, mis. Budi, Pokdarwis"]]))}
+    ${penting("Tunggu **±5 menit** → foto tampil di kartu dengan nama pemotret di pojoknya.")}` },
+  { bab: "05", kicker: "ganti foto · 2", judul: "Aturan foto", sub: "Peta yang memotong & mengecilkan. Anda cukup memilih foto yang bagus.", isi: `
+    ${kartu(cek([["**Milik sendiri / tim**, atau **izin pemotret**"], ["Sebaiknya **mendatar**", "HP dimiringkan saat memotret"], ["Terang, tajam, menampilkan ciri tempat", "hindari wajah orang tanpa izin"]]), "syarat")}
+    ${awas("HATI-HATI", "Foto dari Google / Instagram **tanpa izin** tidak boleh dipakai.")}
+    ${tabel(["Ingin…", "Isi sel Foto (tautan Drive)"], [["Kembali ke foto lama", "**kosongkan** sel"], ["Hanya ikon, tanpa foto", "tulis **`-`**"], ["Ganti foto lain", "tempel **link baru**"], ["Foto tak muncul", "cek link file (bukan folder) & foto ada di folder bersama"]])}
+    ${kartu(langkah([["Buat folder **Foto Wisata Sawarna** di Drive akun desa"], ["Bagikan → Akses umum: **Siapa saja yang memiliki link · Pelihat**"], ["Undang pengelola sebagai **Editor** folder"]]), "!sekali saja · pemegang akun")}` },
   { bab: "06", kicker: "kalau ada masalah", judul: "Gejala & tindakan", sub: "Kebanyakan masalah selesai dengan memuat ulang.", isi: tabel(["Gejala", "Coba dulu", "Hubungi teknis bila"], [
     ["Peta putih / kosong", "Sinyal bagus, coba HP lain", "Masih kosong 1 jam kemudian"], ["Hanya langit, pulau tak muncul", "Muat ulang halaman", "Terjadi di semua HP"],
     ["Info Sheet tak muncul", "Cek Sheet masih dipublikasikan; judul kolom utuh", "Lebih dari 15 menit"], ["Foto masih yang lama", "Buka di jendela penyamaran", "Masih lama setelah 1 hari"],
@@ -158,14 +158,14 @@ const TEKNIS = [
     ${kode("git clone https://github.com/digitaldesasawarna/sawarna-smart-guide.git smart_guide\ngit clone …/sawarna-tiles.git      # bersebelahan\ngit clone …/sawarna-tiles-2.git\ngit clone …/sawarna-tiles-3.git\ncd smart_guide\npython -m http.server 5173        # buka localhost:5173")}
     ${tabel(["Parameter", "Fungsi"], [["`?peta=<id>`", "langsung ke peta detail"], ["`?bahasa=en`", "bahasa Inggris"], ["`?tilelokal`", "tile dari assets/tiles (lokal)"], ["`?infocsv=…`", "uji CSV Sheet (lokal)"]])}` },
   { bab: "03", kicker: "ubah data", judul: "Resep perubahan data", sub: "Kebanyakan perubahan hanya menyentuh satu berkas.", isi: `
-    ${kartu(langkah([["**Info wisata / angkutan** → `js/rute.js`", "selalu isi pasangan `_en`; sumber internet di `sumber`; perbarui `diperbarui`"], ["**Teks antarmuka** → `js/i18n.js`", "kunci harus ada di id & en"], ["**Foto wisata** → `assets/foto/wisata/<id>.webp`", "hapus `foto: false`, isi `kredit` bila CC, naikkan VERSI_FOTO"], ["**Titik layanan**", "Ciantir: titik-survei.py / js/data.js · lainnya: siapkan-<pantai>.py → render ulang tile"], ["**Nomor darurat** → `keselamatan.nomor` di js/data.js", "hapus `contoh: true` setelah terverifikasi"]]))}
+    ${kartu(langkah([["**Info wisata / angkutan** → `js/rute.js`", "selalu isi pasangan `_en`; sumber internet di `sumber`; perbarui `diperbarui`"], ["**Teks antarmuka** → `js/i18n.js`", "kunci harus ada di id & en"], ["**Foto wisata** → pengelola: Drive + kolom Sheet · teknis: `assets/foto/wisata/<id>.webp`", "repo: hapus `foto: false`, isi `kredit` bila CC, naikkan VERSI_FOTO"], ["**Titik layanan**", "Ciantir: titik-survei.py / js/data.js · lainnya: siapkan-<pantai>.py → render ulang tile"], ["**Nomor darurat** → `keselamatan.nomor` di js/data.js", "hapus `contoh: true` setelah terverifikasi"]]))}
     ${awas("PRIVASI", "Nomor WhatsApp usaha **hanya dengan izin pemiliknya**. Tidak ada sandi atau token di repo.")}` },
   { bab: "03", kicker: "ubah data", judul: "Periksa sebelum commit", sub: "Dua perintah, setiap kali.", isi: `
     ${kode("node tools/versi-aset.mjs\nnode tools/periksa.mjs")}
     ${gambar(G("tm-04-periksa.png"), "keluaran asli · juga dijalankan GitHub Actions di setiap push")}
     ${kartu(cek(["Sintaks semua js/ & tools/", "Versi aset cocok", "Data wisata lengkap & koordinat sah", "Teks ID / EN berpasangan", "Semua aset yang dirujuk ada"]), "yang diperiksa")}` },
   { bab: "04", kicker: "google sheets", judul: "Info dari Sheet", sub: "js/info-sheet.js menimpa teks wisata dengan isi CSV publikasi.", isi: `
-    ${kartu(`<p style="font-size:27px;line-height:1.45">Kolom yang ditimpa: <code>deskripsi</code> <code>tiket</code> <code>parkir</code> <code>waktu</code> <code>akses</code> <code>keamanan</code> <code>sinyal</code> (+ <code>_en</code>). Status di <code>window.INFO_SHEET</code>.</p>`, "cara kerja")}
+    ${kartu(`<p style="font-size:27px;line-height:1.45">Kolom yang ditimpa: <code>deskripsi</code> <code>tiket</code> <code>parkir</code> <code>waktu</code> <code>akses</code> <code>keamanan</code> <code>sinyal</code> (+ <code>_en</code>), plus <b>Foto (tautan Drive)</b> → <code>fotoSheet</code> (thumbnail Drive, cadangan foto repo → ikon) & <b>Foto oleh</b>. Status di <code>window.INFO_SHEET</code>.</p>`, "cara kerja")}
     ${tabel(["Kondisi", "Perilaku"], [["Gagal / >6 detik / bukan CSV", "data bawaan rute.js"], ["Sel kosong", "teks bawaan"], ["Sel `-`", "disembunyikan"], ["id / kolom asing", "diabaikan"], ["Teks panjang", "dipotong 600 huruf"], ["Saat tampil", "di-escape (aman dari HTML)"], ["Tanpa sinyal", "hasil terakhir di localStorage"]])}
     ${penting("Isi Sheet **tidak** otomatis masuk ke rute.js & JPG. Selaraskan berkala (mis. tiap bulan).")}` },
   { bab: "04", kicker: "google sheets", judul: "Membuat Sheet baru", sub: "Bila Sheet hilang atau pindah akun.", isi: `

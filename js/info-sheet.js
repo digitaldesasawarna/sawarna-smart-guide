@@ -28,7 +28,16 @@
     "akses": "akses", "akses (en)": "akses_en",
     "keamanan": "keamanan", "keamanan (en)": "keamanan_en",
     "sinyal": "sinyal", "sinyal (en)": "sinyal_en",
+    // foto lewat Google Drive (pengguna, 10 Des 2026): tautan berbagi file Drive + nama pemotret
+    "foto (tautan drive)": "fotoDrive", "foto oleh": "fotoOleh",
   };
+  // tautan berbagi Google Drive → gambar ukuran kartu dari Drive; tautan selain Drive ditolak (null)
+  function fotoDrive(s) {
+    if (!s) return null;
+    const m = String(s).match(/^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([A-Za-z0-9_-]{20,})/)
+      || String(s).match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([A-Za-z0-9_-]{20,})/);
+    return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : null;
+  }
   const semua = [...RUTE.tujuan, ...(RUTE.penting || [])];
   const perId = new Map(semua.map((w) => [w.id, w]));
   const bawaan = new Map(semua.map((w) => [w.id, Object.fromEntries(Object.values(KOLOM).map((k) => [k, w[k]]))]));
@@ -98,6 +107,9 @@
         else if (isi[k] === "-") delete w[k];
         else w[k] = isi[k];
       }
+      // fotoSheet: alamat gambar dari Drive (dipakai js/sawarna.js); "-" = tanpa foto (ikon); kosong/tidak sah = foto bawaan
+      if (isi.fotoDrive === "-") w.fotoSheet = false;
+      else { const f = fotoDrive(w.fotoDrive); if (f) w.fotoSheet = f; else delete w.fotoSheet; }
     }
     RUTE.diperbarui = data._tgl && data._tgl > tglBawaan ? data._tgl : tglBawaan;
   }
@@ -119,6 +131,7 @@
       terapkan(data);
       try { localStorage.setItem(KUNCI, JSON.stringify({ alamat, waktu: Date.now(), data })); } catch {}
       window.INFO_SHEET = { status: "sheet", jumlah: Object.keys(data).filter((k) => k !== "_tgl").length };
+      dispatchEvent(new Event("info-sheet")); // js/sawarna.js memperbarui deretan kartu (foto baru)
     })
     .catch((e) => { window.INFO_SHEET = { status: "bawaan", alasan: String(e.message || e) }; console.warn("Info wisata dari Sheet tidak dimuat, memakai data bawaan:", e); })
     .finally(() => clearTimeout(jeda));

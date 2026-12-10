@@ -86,12 +86,24 @@
   const opsiPopup = { className: "popup-kartu", maxWidth: 320, minWidth: 260, autoPanPaddingTopLeft: [16, 76], autoPanPaddingBottomRight: [72, 210] };
   const penanda = {}; // id wisata → marker
   const lapisIkon = L.layerGroup().addTo(map);
+  // foto wisata: dari Google Sheets (tautan Drive, js/info-sheet.js → w.fotoSheet) bila ada, cadangan foto repo;
+  // gagal dimuat → foto repo → ikon ilustrasi. w.fotoSheet === false ("-" di Sheet) = tanpa foto.
+  const fotoRepo = (w) => (w.foto === false ? "" : w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`);
+  const fotoDariSheet = (w) => typeof w.fotoSheet === "string";
+  function imgFoto(w, atribut) {
+    if (w.fotoSheet === false) return "";
+    const utama = fotoDariSheet(w) ? w.fotoSheet : fotoRepo(w), cadangan = fotoDariSheet(w) ? fotoRepo(w) : "";
+    if (!utama) return "";
+    return `<img src="${esc(utama)}" ${cadangan ? `data-cadangan="${esc(cadangan)}"` : ""} ${atribut} referrerpolicy="no-referrer"
+      onerror="var c=this.dataset.cadangan,k=this.parentNode.querySelector('.ktw-kredit');if(k)k.remove();if(c){this.removeAttribute('data-cadangan');this.src=c}else this.remove()">`;
+  }
   function kartuWisata(w) {
     const ke = `${w.lokasi[0]},${w.lokasi[1]}`;
     const info = (label, isi) => (isi ? `<p class="kw-info"><b>${label}</b> ${esc(isi)}</p>` : "");
     return `<article class="kartu kt ktw" aria-label="${esc(d(w, "nama"))}">
-      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async" onerror="this.remove()">`}${w.kredit && w.foto !== false
-        ? `<figcaption class="ktw-kredit">${t("fotoOleh")} <a href="${esc(w.kredit.url)}" target="_blank" rel="noopener">${esc(w.kredit.nama)}</a> · ${esc(w.kredit.lisensi)}</figcaption>` : ""}</figure>
+      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${imgFoto(w, `alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async"`)}${fotoDariSheet(w)
+        ? (w.fotoOleh ? `<figcaption class="ktw-kredit">${t("fotoOleh")} ${esc(w.fotoOleh)}</figcaption>` : "")
+        : w.kredit && w.foto !== false ? `<figcaption class="ktw-kredit">${t("fotoOleh")} <a href="${esc(w.kredit.url)}" target="_blank" rel="noopener">${esc(w.kredit.nama)}</a> · ${esc(w.kredit.lisensi)}</figcaption>` : ""}</figure>
       <div class="kt-isi">
         <h2 class="kt-nama">${esc(d(w, "nama"))}</h2>
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
@@ -141,7 +153,7 @@
   const dwIsi = $("dw-isi");
   function buatDaftar() {
     dwIsi.innerHTML = wisata.map((w) => `<li><button type="button" class="dw-kartu" data-wisata="${esc(w.id)}">
-      <span class="dw-foto">${window.ikonWisata(w.id)}${w.foto === false ? "" : `<img src="${esc(w.foto || `assets/foto/wisata/${w.id}.webp?v=${VERSI_FOTO}`)}" alt="" width="240" height="120" loading="lazy" decoding="async" onerror="this.remove()">`}</span>
+      <span class="dw-foto">${window.ikonWisata(w.id)}${imgFoto(w, `alt="" width="240" height="120" loading="lazy" decoding="async"`)}</span>
       <span class="dw-nama">${esc(d(w, "nama"))}</span></button></li>`).join("");
   }
   // tinggi deretan → --tinggi-dw: tombol "Cara ke Sawarna", tombol kanan & atribusi peta naik di atasnya
@@ -216,6 +228,7 @@
     $("btn-kembali").setAttribute("aria-label", t("kembaliSawarna"));
   }
   window.I18N.onChange(terapkanBahasa);
+  addEventListener("info-sheet", buatDaftar); // foto/teks baru dari Google Sheets (js/info-sheet.js)
   terapkanBahasa();
   window.petaBesar = { map, keDetail, keBesar };
 

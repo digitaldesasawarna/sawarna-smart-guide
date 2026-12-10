@@ -209,6 +209,10 @@ Edit `js/i18n.js`. Setiap kunci harus ada di `TEKS.id` **dan** `TEKS.en` (dicek 
 
 ### 4.3 Foto wisata
 
+**Cara utama (pengelola):** foto di folder Google Drive "Foto Wisata Sawarna" (akses: *siapa saja yang memiliki link · Pelihat*), tautan file ditempel di kolom Sheet **Foto (tautan Drive)** + **Foto oleh** (User Manual Bab 5). `js/info-sheet.js` mengubah tautan berbagi Drive menjadi `https://drive.google.com/thumbnail?id=<id>&sz=w1000` (`w.fotoSheet`); `js/sawarna.js` memakainya di kartu & deretan, dengan cadangan foto repo lalu ikon bila gagal dimuat. Hanya tautan `drive.google.com` / `docs.google.com` / `lh3.googleusercontent.com` yang diterima; tautan folder ditolak. Nilai `-` = tanpa foto.
+
+**Cara teknis (foto tetap di repo, juga dipakai JPG unduhan):**
+
 1. Siapkan foto 960×480 (2:1) WebP ±80% → `assets/foto/wisata/<id>.webp`.
 2. Wisata yang sebelumnya bertanda `foto: false` di `js/rute.js`: hapus `foto: false`.
 3. Foto berlisensi CC: isi `kredit: { nama, lisensi, url }` di entri wisata (tampil di pojok foto & baris kredit JPG peta kawasan), dan catat di [LISENSI.md](../../LISENSI.md).
@@ -244,7 +248,7 @@ node tools/periksa.mjs
 
 ### 5.1 Cara kerja
 
-`js/info-sheet.js` (dimuat setelah `js/rute.js`) mengambil CSV dari `ALAMAT_CSV`, lalu **menimpa** kolom teks `RUTE.tujuan` & `RUTE.penting`: `deskripsi`, `tiket`, `parkir`, `waktu`, `akses`, `keamanan`, `sinyal` (+ `_en`). Kolom tanggal "Diperbarui" menaikkan `RUTE.diperbarui` bila lebih baru. Status terakhir ada di `window.INFO_SHEET` (`{status: "sheet" | "bawaan", …}`).
+`js/info-sheet.js` (dimuat setelah `js/rute.js`) mengambil CSV dari `ALAMAT_CSV`, lalu **menimpa** kolom teks `RUTE.tujuan` & `RUTE.penting`: `deskripsi`, `tiket`, `parkir`, `waktu`, `akses`, `keamanan`, `sinyal` (+ `_en`), serta foto: kolom **Foto (tautan Drive)** → `fotoDrive` → `fotoSheet` (alamat gambar Drive) dan **Foto oleh** → `fotoOleh` (keterangan di pojok foto). Setelah Sheet termuat, peristiwa `info-sheet` membuat `js/sawarna.js` menggambar ulang deretan kartu. Kolom tanggal "Diperbarui" menaikkan `RUTE.diperbarui` bila lebih baru. Status terakhir ada di `window.INFO_SHEET` (`{status: "sheet" | "bawaan", …}`).
 
 ### 5.2 Pengaman
 
@@ -252,7 +256,9 @@ node tools/periksa.mjs
 |---|---|
 | Gagal dimuat / >6 detik / bukan CSV / tanpa kolom `id` | Data bawaan `js/rute.js` |
 | Sel kosong | Teks bawaan |
-| Sel berisi `-` | Baris info disembunyikan |
+| Sel berisi `-` | Baris info disembunyikan; di kolom foto: tanpa foto (ikon) |
+| Tautan foto bukan file Google Drive (situs lain, folder, `javascript:`) | Diabaikan → foto bawaan |
+| Foto Drive gagal dimuat (akses dibatasi / terhapus) | Foto repo → ikon; keterangan "Foto oleh" ikut disembunyikan |
 | `id` atau kolom tak dikenal | Diabaikan |
 | Teks panjang | Dipotong 600 huruf; karakter kontrol dibuang |
 | Saat tampil | Semua teks di-escape (aman dari HTML/script di sel) |
@@ -285,7 +291,7 @@ Kolom harus sama di dua tempat: `KOLOM` di `js/info-sheet.js` dan `KOLOM` di `to
 
 ### 5.6 Menyelaraskan data bawaan
 
-Isi Sheet tidak otomatis masuk ke `js/rute.js`, ke JPG unduhan, maupun ke daftar cek. Berkala (mis. tiap bulan): salin isi Sheet yang sudah final ke `js/rute.js`, buat ulang JPG (Bab 8) dan `node tools/daftar-cek.mjs`.
+Isi Sheet tidak otomatis masuk ke `js/rute.js`, ke JPG unduhan, maupun ke daftar cek. Berkala (mis. tiap bulan): salin isi Sheet yang sudah final ke `js/rute.js`; **unduh foto Drive yang dipakai** dan simpan sebagai `assets/foto/wisata/<id>.webp` 960×480 (+ `kredit` atau catatan di LISENSI.md, naikkan `VERSI_FOTO`); buat ulang JPG (Bab 8) dan `node tools/daftar-cek.mjs`.
 
 ---
 
