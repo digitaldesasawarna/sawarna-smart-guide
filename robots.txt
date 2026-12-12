@@ -1,0 +1,5 @@
+# Semua mesin pencari boleh merayapi seluruh situs.
+User-agent: *
+Allow: /
+
+Sitemap: https://sawarna-smart-guide.pages.dev/sitemap.xml

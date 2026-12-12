@@ -86,6 +86,8 @@ HP pengunjung menyimpan berkas lama. Setiap jenis berkas punya penanda versi yan
 |---|---|
 | `manifest.webmanifest` | Peta bisa "dipasang" di layar utama HP |
 | meta `og:*` + `assets/og-sawarna.jpg` | Pratinjau saat tautan dibagikan. **Alamat gambar ditulis lengkap — ganti bila domain berubah.** |
+| `robots.txt`, `sitemap.xml`, `<link rel="canonical">` | Mesin pencari: izin perayapan, daftar halaman (dikirim lewat Google Search Console), dan alamat resmi. **Alamat ditulis lengkap — ganti bila domain berubah.** |
+| `google83a4aae9918702c7.html` | Bukti kepemilikan situs di Google Search Console. **Jangan dihapus** — Google memeriksanya ulang. |
 | `_headers` | Header keamanan Cloudflare Pages (nosniff, referrer-policy). Framing tidak diblokir karena peta boleh di-embed. |
 | `.github/workflows/periksa.yml` | Pemeriksa otomatis GitHub Actions |
 | `LICENSE`, `LISENSI.md` | Lisensi kode (MIT) & rincian lisensi aset |
