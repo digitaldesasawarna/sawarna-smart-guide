@@ -38,7 +38,7 @@
 
 Peta interaktif di internet yang membantu wisatawan menjelajahi Desa Sawarna. Pengunjung cukup membuka alamat peta atau memindai QR — **tanpa memasang aplikasi**. Isinya:
 
-- **Peta besar Desa Sawarna** berisi 18 tempat wisata dan Kantor Desa.
+- **Peta besar Desa Sawarna** berisi 16 tempat wisata dan Kantor Desa.
 - **Peta detail 5 pantai** (Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor) berisi warung, penginapan, toilet, parkir, dan fasilitas lain.
 - Info **tiket, parkir, jam buka, akses, dan cara ke Sawarna** dari berbagai kota.
 - Tombol **Darurat**: info keselamatan pantai dan nomor penting.
@@ -88,7 +88,7 @@ Setelah logo pembuka memudar (±1 detik), pengunjung baru melihat **ajakan menyi
 
 | No. | Bagian | Fungsinya |
 |---|---|---|
-| ① | **Peta ilustrasi 3D (18 wisata)** | Menyimpan gambar peta bergambar seluruh desa ke HP. |
+| ① | **Peta ilustrasi 3D (16 wisata)** | Menyimpan gambar peta bergambar seluruh desa ke HP. |
 | ② | **Peta kawasan 2D + rute** | Menyimpan peta datar berisi jalan dan rute ke tiap wisata. |
 | ③ | **Nanti** | Menutup ajakan. Peta tetap bisa diunduh kapan saja lewat tombol unduh di kanan atas. |
 
@@ -188,7 +188,7 @@ Tombol unduh (②, Bagian 1.2) menyimpan gambar peta resolusi tinggi (±3–5 MB
 
 | Peta | Isi |
 |---|---|
-| Peta ilustrasi 3D Desa Sawarna | Gambar seluruh desa, 18 wisata bernomor, nomor darurat, QR |
+| Peta ilustrasi 3D Desa Sawarna | Gambar seluruh desa, 16 wisata bernomor, nomor darurat, QR |
 | Peta kawasan 2D + rute | Peta datar, jalan, rute ke tiap wisata, info singkat tiap wisata |
 | Peta tiap pantai (5) | Warung, penginapan, toilet, parkir di pantai itu |
 
@@ -286,7 +286,7 @@ Catat setiap masukan pengunjung atau warga (harga berubah, warung tutup, jalan r
 
 <img src="gambar/um-10-sheet-kolom.png" alt="Isi Google Sheets Info Wisata Sawarna dan arti kolomnya" width="720">
 
-- **Satu baris = satu tempat** (18 wisata + Kantor Desa).
+- **Satu baris = satu tempat** (16 wisata + Kantor Desa).
 - ① Kolom **id** dan **Nama tempat** adalah penanda — **jangan diubah**. Peta mencocokkan baris dengan id ini.
 - ② Kolom yang **boleh diubah** (masing-masing ada versi Indonesia dan **(EN)** bahasa Inggris):
 
@@ -533,15 +533,13 @@ Isi dan perbarui setiap ada pergantian orang.
 | `karang-bokor` | Pantai Karang Bokor | ✅ |
 | `pulo-manuk` | Pantai Pulo Manuk | ➕ belum |
 | `tanjung-beruk` | Jembatan Tanjung Beruk | ✅ |
-| `goa-sarah` | Goa Sarah | ➕ belum |
-| `goa-seribu-candi` | Goa Seribu Candi | ➕ belum |
-| `bukit-cariang` | Puncak Bukit Cariang | ➕ belum |
-| `pantai-muara` | Pantai Muara | ➕ belum |
+| `goa-sarah` | Goa Sarah | ✅ (© Indonesia Kaya) |
+| `goa-seribu-candi` | Goa Seribu Candi | ✅ (© Indonesia Kaya) |
+| `bukit-cariang` | Puncak Bukit Cariang | ✅ (© detikcom) |
+| `pantai-muara` | Pantai Muara | ✅ (sama dengan Ciantir) |
 | `surfing-spot` | Surfing Spot Sawarna | ✅ (CC BY-SA 2.0) |
-| `karang-bodas` | Karang Bodas | ➕ belum |
-| `bukit-senyum` | Bukit Senyum | ➕ belum |
-| `pasir-tangkil` | Bukit Pasir Tangkil | ➕ belum |
-| `goa-lalay` | Goa Lalay | ➕ belum |
+| `karang-bodas` | Karang Bodas | ✅ (© Tripadvisor) |
+| `goa-lalay` | Goa Lalay | ✅ |
 | `kantor-desa` | Kantor Desa Sawarna | ✅ |
 
 ## L2. Yang masih perlu dilengkapi pihak desa

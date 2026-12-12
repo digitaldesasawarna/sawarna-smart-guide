@@ -392,7 +392,7 @@ function petaDetail(b, K) {
 // ================================================================ Peta besar Desa Sawarna
 function petaSawarna(b) {
   const IS = ISO_SAWARNA, P = proyektor(IS, IS.m);
-  const wisata = RUTE.tujuan.filter((w) => w.lokasi); // 18 wisata (pengguna, 8 Des 2026)
+  const wisata = RUTE.tujuan.filter((w) => w.lokasi); // 16 wisata (pengguna, 12 Des 2026: Bukit Senyum & Pasir Tangkil dihapus)
   const pp = wisata.map((w) => P(w.lokasi));
   const box = [Math.min(...pp.map((q) => q[0])) - 650, Math.min(...pp.map((q) => q[1])) - 900, Math.max(...pp.map((q) => q[0])) + 650, Math.max(...pp.map((q) => q[1])) + 650];
   const bk = bingkai(box, { x: 0, y: 0, w: W, h: PETA_T });
@@ -472,8 +472,6 @@ const POIN_KW = {
   "pantai-muara": [["Retribusi ±Rp5.000–10.000", "±3 menit jalan kaki"], ["Fee ~IDR 5,000–10,000", "~3 min walk"]],
   "surfing-spot": [["Termasuk tiket Ciantir", "Musim Mei–Oktober"], ["Included in Ciantir ticket", "Season May–October"]],
   "karang-bodas": [["±27 menit jalan kaki", "Matahari terbit, saat surut"], ["~27 min walk", "Sunrise, at low tide"]],
-  "bukit-senyum": [["±17 menit jalan kaki, menanjak", "Sebaiknya dengan pemandu"], ["~17 min uphill walk", "Best with a local guide"]],
-  "pasir-tangkil": [["Gua ±Rp5.000 · senter ±Rp5.000", "±30 menit jalan kaki"], ["Cave ~IDR 5,000 · torch ~5,000", "~30 min walk"]],
   "goa-lalay": [["Tiket ±Rp5.000 · buka 07.00–17.30", "Helm & senter ±Rp10.000"], ["Ticket ~IDR 5,000 · 07:00–17:30", "Helmet & torch ~IDR 10,000"]],
 };
 const WARNA_PENTING = "#244A7A";

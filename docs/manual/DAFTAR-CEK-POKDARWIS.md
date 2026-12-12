@@ -25,7 +25,7 @@
 
 ---
 
-## B. Tempat wisata (18) & titik penting
+## B. Tempat wisata (16) & titik penting
 
 ### Pantai Ciantir
 
@@ -234,34 +234,6 @@
 | Waktu terbaik / jam buka | Matahari terbit; saat air surut. | ☐ | |
 | ⚠ Akses / jalan ke lokasi | Dari Jl. Raya Sawarna–Bayah (dekat Warung Makan Khas Sunda Ibu Reja) lewat Cisuji 2 lalu Cileles ±2,0 km (±27 menit jalan kaki) sampai ujung selatan; atau menyusuri pantai ke timur dari Tanjung Layar. | ☐ | |
 | Keamanan | Karang licin dan ombak kuat; jangan berdiri di tepi karang saat ombak besar. | ☐ | |
-| ➕ Sinyal HP | **(kosong — mohon diisi bila ada)** | ☐ | |
-| Foto di kartu | sudah ada — boleh dipakai? siapa pemilik/pemotretnya? | ☐ | |
-
-### Bukit Senyum
-
-| Bagian | Isi di peta | ☐ Benar | Koreksi |
-|---|---|---|---|
-| Lokasi di peta | -6.98807, 106.31167 — cek titiknya di peta (sudah tepat di lokasi?) | ☐ | |
-| Deskripsi | Bukit panorama untuk melihat keindahan Pantai Tanjung Layar dan pesisir Sawarna dari ketinggian, bersama Puncak Cariang dan Muara Tiga. | ☐ | |
-| ➕ Tiket | **(kosong — mohon diisi bila ada)** | ☐ | |
-| ➕ Parkir | **(kosong — mohon diisi bila ada)** | ☐ | |
-| Waktu terbaik / jam buka | Pagi atau sore saat cerah. | ☐ | |
-| ⚠ Akses / jalan ke lokasi | Dari Jl. Raya Sawarna–Bayah (dekat Warung Makan Khas Sunda Ibu Reja) lewat jalan Cisuji 2 lalu Cileles ke Kp. Cikaung, ±1,2 km (±17 menit jalan kaki), lalu naik ke bukit. Medan menanjak; biasanya bersama pemandu lokal, sehari dengan Karang Taraje. | ☐ | |
-| Keamanan | Pakai alas kaki yang nyaman untuk menanjak. | ☐ | |
-| ➕ Sinyal HP | **(kosong — mohon diisi bila ada)** | ☐ | |
-| Foto di kartu | sudah ada — boleh dipakai? siapa pemilik/pemotretnya? | ☐ | |
-
-### Bukit Pasir Tangkil
-
-| Bagian | Isi di peta | ☐ Benar | Koreksi |
-|---|---|---|---|
-| Lokasi di peta | -6.98407, 106.327 — cek titiknya di peta (sudah tepat di lokasi?) | ☐ | |
-| Deskripsi | Perbukitan kars (batu gamping, Miosen awal) di pedalaman Sawarna dengan gugusan gua: Gua Lalay di kakinya, Gua Pasir Tangkil, Sikadir, Cimaul, dan Singalong. Perjalanannya melewati sawah, sungai, dan tebing kapur. | ☐ | |
-| ⚠ Tiket | Gua ±Rp5.000/orang; sewa senter & helm ±Rp5.000. | ☐ | |
-| ➕ Parkir | **(kosong — mohon diisi bila ada)** | ☐ | |
-| ➕ Waktu terbaik / jam buka | **(kosong — mohon diisi bila ada)** | ☐ | |
-| ⚠ Akses / jalan ke lokasi | Patokan Goa Lalay di kaki bukit (lewat Jl. Goa Lalay dari Jl. Raya Sawarna–Bayah). Dari pusat desa: Gg. Jalur Leles & Jembatan Gantung Leles, lalu belok kiri ±1 km dan kiri lagi ±550 m — ±2,2 km, ±30 menit jalan kaki; atau naik ojek. | ☐ | |
-| Keamanan | Pakai sandal gunung/sepatu anti-selip (lantai gua basah); masuk lebih dalam dengan pemandu. | ☐ | |
 | ➕ Sinyal HP | **(kosong — mohon diisi bila ada)** | ☐ | |
 | Foto di kartu | sudah ada — boleh dipakai? siapa pemilik/pemotretnya? | ☐ | |
 

@@ -11,7 +11,7 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const kurangiGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const VERSI_FOTO = "5"; // naikkan setiap foto wisata (assets/foto/wisata) diganti
+  const VERSI_FOTO = "6"; // naikkan setiap foto wisata (assets/foto/wisata) diganti
   const VERSI = "sw10"; // naikkan setiap tile peta besar dirender ulang
 
   // ---------------------------------------------------------------- CRS isometrik peta besar (satu tampilan)

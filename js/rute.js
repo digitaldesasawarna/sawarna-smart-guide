@@ -324,7 +324,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "goa-sarah", foto: false, geserGambar: [-230, -389], geserIkon: [-5, -100], jenis: "goa", nama: "Goa Sarah", nama_en: "Sarah Cave", lokasi: [-6.9752733, 106.2887855],
+      id: "goa-sarah", kredit: { nama: "Indonesia Kaya", lisensi: "©", url: "https://indonesiakaya.com/wp-content/uploads/2020/10/8__IMG_0084_2_Konon_nama_Sarah_merupakan_sosok_gadis_yang_dahulu_menjadi_rebutan_para_Jawara_Banten-1.jpg" }, geserGambar: [-230, -389], geserIkon: [-5, -100], jenis: "goa", nama: "Goa Sarah", nama_en: "Sarah Cave", lokasi: [-6.9752733, 106.2887855],
       deskripsi: "Gua dan pantai tersembunyi satu kawasan dengan Pantai Goa Langir, di balik hutan dan tebing kars yang lebih sepi dari pantai utama. Mulut gua menghadap pantai berombak yang dibatasi dinding tebing tinggi; bagian dari terumbu karang purba yang terangkat (Geopark Bayah Dome).",
       deskripsi_en: "A hidden cave and beach in the Goa Langir area, behind forest and karst cliffs and quieter than the main beaches. The cave mouth faces a surf beach walled by tall cliffs; part of an uplifted ancient reef (Bayah Dome Geopark).",
       akses: "Masuk lewat gerbang Pantai Goa Langir; dari parkir jalan kaki menyusuri bibir pantai atau jalan setapak di balik tebing.",
@@ -336,7 +336,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "goa-seribu-candi", foto: false, geserIkon: [-75, -75], jenis: "goa", nama: "Goa Seribu Candi", nama_en: "Seribu Candi Cave", lokasi: [-6.9749685, 106.2916671],
+      id: "goa-seribu-candi", kredit: { nama: "Indonesia Kaya", lisensi: "©", url: "https://indonesiakaya.com/wp-content/uploads/2020/10/4__IMG_9952_Jangan_lupa_membawa_perlengkapan_seperti_senter_dan_alat_penerang_lainnya_saat_berada_di_gua_ini-1.jpg" }, geserIkon: [-75, -75], jenis: "goa", nama: "Goa Seribu Candi", nama_en: "Seribu Candi Cave", lokasi: [-6.9749685, 106.2916671],
       deskripsi: "Gua kars dengan banyak bentukan menyerupai candi yang terbentuk alami oleh pelapukan air. Pintu masuknya di bukit ±10 m di atas permukaan laut, disambut tebing hijau yang sejuk; dicapai setelah menyusuri pantai pasir putih yang panjang.",
       deskripsi_en: "A karst cave full of temple-like formations carved naturally by water. Its entrance sits on a hill about 10 m above sea level beside a cool green cliff, reached after a long walk along a white-sand beach.",
       akses: "Dekat Tepi Pantai Goa Langir (Google Maps: \"Goa Seribu Candi Sawarna\", 27GR+2M7). Dari Jl. Raya Sawarna–Bayah lewat jalan tanah di sisi Bukit Cariang atau lewat kawasan Pantai Goa Langir, menyusuri pantai lalu naik ke mulut gua; jalur masuk sulit.",
@@ -347,7 +347,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "bukit-cariang", foto: false, geserIkon: [-10, 75], jenis: "bukit", nama: "Puncak Bukit Cariang", nama_en: "Bukit Cariang Peak", lokasi: [-6.9750099, 106.2954665],
+      id: "bukit-cariang", kredit: { nama: "detikcom", lisensi: "©", url: "https://akcdn.detik.net.id/community/media/visual/2021/02/03/dev-sawarna-desa-sejuta-pesona-untuk-liburan-akhir-tahun-anda.jpeg" }, geserIkon: [-10, 75], jenis: "bukit", nama: "Puncak Bukit Cariang", nama_en: "Bukit Cariang Peak", lokasi: [-6.9750099, 106.2954665],
       deskripsi: "Bukit dengan pemandangan garis pantai dan hamparan pasir putih Sawarna dari ketinggian. Suasana santai dengan jajanan lokal dan kelapa segar; tersedia toilet dan ramah anak.",
       deskripsi_en: "A hill overlooking Sawarna's coastline and white sand from above. Relaxed, with local snacks and fresh coconuts; toilets available and child-friendly.",
       akses: "Di sisi jalan raya Sawarna–Bayah antara Goa Langir dan Pantai Muara (27FW+X5W). Belum ada akses & parkir khusus kursi roda.",
@@ -356,7 +356,7 @@ window.RUTE = {
       keamanan: "", sinyal: "",
     },
     {
-      id: "pantai-muara", foto: false, jenis: "pantai", nama: "Pantai Muara", nama_en: "Muara Beach", lokasi: [-6.98021, 106.3019826],
+      id: "pantai-muara", jenis: "pantai", nama: "Pantai Muara", nama_en: "Muara Beach", lokasi: [-6.98021, 106.3019826],
       deskripsi: "Pertemuan sungai dan laut dengan hamparan pasir dan suasana pedesaan pesisir yang asri, salah satu spot terbaik menikmati matahari terbenam. Di sekitarnya ada Muara Sinta (Kampung Gempol II Barat) dengan gazebo, pendopo, penginapan, dan parkir yang bisa dimasuki mobil.",
       deskripsi_en: "Where the river meets the sea, with open sand and a peaceful coastal-village feel; one of the best sunset spots. Nearby Muara Sinta (Kampung Gempol II Barat) has gazebos, a pavilion, lodging and car-accessible parking.",
       akses: "±250 m dari Jl. Raya Sawarna–Bayah, ±3 menit jalan kaki: ke barat daya ±180 m lalu belok kiri ±75 m. Sebagian akses pantai Sawarna lewat jembatan gantung atau jalan desa sempit; area Muara Sinta bisa dimasuki mobil.",
@@ -378,7 +378,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "karang-bodas", foto: false, geserIkon: [-30, -100], jenis: "pantai", nama: "Karang Bodas", nama_en: "Karang Bodas", lokasi: [-6.99568, 106.31005], // perkiraan: ujung paling selatan, timur Tanjung Layar
+      id: "karang-bodas", kredit: { nama: "Tripadvisor", lisensi: "©", url: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/f8/a8/3f/pantai-sawarna.jpg" }, geserIkon: [-30, -100], jenis: "pantai", nama: "Karang Bodas", nama_en: "Karang Bodas", lokasi: [-6.99568, 106.31005], // perkiraan: ujung paling selatan, timur Tanjung Layar
       deskripsi: "Hamparan karang putih (bodas = putih) di ujung paling selatan Desa Sawarna, sebelah timur Tanjung Layar. Tempat terbaik menikmati matahari terbit karena tidak terhalang bukit; populer untuk fotografi.",
       deskripsi_en: "A stretch of white rock (bodas = white) at the southernmost tip of Sawarna, east of Tanjung Layar. The best sunrise spot as no hills block the view; popular with photographers.",
       akses: "Dari Jl. Raya Sawarna–Bayah (dekat Warung Makan Khas Sunda Ibu Reja) lewat Cisuji 2 lalu Cileles ±2,0 km (±27 menit jalan kaki) sampai ujung selatan; atau menyusuri pantai ke timur dari Tanjung Layar.",
@@ -388,27 +388,7 @@ window.RUTE = {
       sinyal: "",
     },
     {
-      id: "bukit-senyum", foto: false, geserIkon: [30, 70], jenis: "bukit", nama: "Bukit Senyum", nama_en: "Bukit Senyum", lokasi: [-6.98807, 106.31167], // perkiraan
-      deskripsi: "Bukit panorama untuk melihat keindahan Pantai Tanjung Layar dan pesisir Sawarna dari ketinggian, bersama Puncak Cariang dan Muara Tiga.",
-      deskripsi_en: "A viewpoint hill to see Tanjung Layar Beach and the Sawarna coast from above, alongside Cariang Peak and Muara Tiga.",
-      akses: "Dari Jl. Raya Sawarna–Bayah (dekat Warung Makan Khas Sunda Ibu Reja) lewat jalan Cisuji 2 lalu Cileles ke Kp. Cikaung, ±1,2 km (±17 menit jalan kaki), lalu naik ke bukit. Medan menanjak; biasanya bersama pemandu lokal, sehari dengan Karang Taraje.",
-      akses_en: "From Jl. Raya Sawarna–Bayah (near Ibu Reja's Sundanese eatery) take Cisuji 2 then Cileles to Kp. Cikaung, about 1.2 km (17 minutes on foot), then climb the hill. Steep; usually with a local guide, on the same day as Karang Taraje.",
-      tiket: "", parkir: "", waktu: "Pagi atau sore saat cerah.", waktu_en: "Morning or late afternoon on clear days.",
-      keamanan: "Pakai alas kaki yang nyaman untuk menanjak.", keamanan_en: "Wear comfortable shoes for the climb.",
-      sinyal: "",
-    },
-    {
-      id: "pasir-tangkil", foto: false, geserGambar: [230, 20], geserIkon: [75, 30], jenis: "bukit", nama: "Bukit Pasir Tangkil", nama_en: "Pasir Tangkil Hill", lokasi: [-6.98407, 106.32700], // perkiraan
-      deskripsi: "Perbukitan kars (batu gamping, Miosen awal) di pedalaman Sawarna dengan gugusan gua: Gua Lalay di kakinya, Gua Pasir Tangkil, Sikadir, Cimaul, dan Singalong. Perjalanannya melewati sawah, sungai, dan tebing kapur.",
-      deskripsi_en: "Inland karst hills (early-Miocene limestone) with a cluster of caves: Lalay Cave at its foot, plus Pasir Tangkil, Sikadir, Cimaul and Singalong caves. The way there crosses rice fields, rivers and limestone cliffs.",
-      akses: "Patokan Goa Lalay di kaki bukit (lewat Jl. Goa Lalay dari Jl. Raya Sawarna–Bayah). Dari pusat desa: Gg. Jalur Leles & Jembatan Gantung Leles, lalu belok kiri ±1 km dan kiri lagi ±550 m — ±2,2 km, ±30 menit jalan kaki; atau naik ojek.",
-      akses_en: "Landmark: Lalay Cave at the foot of the hill (via Jl. Goa Lalay from Jl. Raya Sawarna–Bayah). From the village centre: Gg. Jalur Leles & the Leles suspension bridge, then left about 1 km and left again about 550 m — about 2.2 km, 30 minutes on foot; or by ojek.",
-      tiket: "Gua ±Rp5.000/orang; sewa senter & helm ±Rp5.000.", tiket_en: "Caves about IDR 5,000/person; torch & helmet rental about IDR 5,000.",
-      parkir: "", waktu: "", keamanan: "Pakai sandal gunung/sepatu anti-selip (lantai gua basah); masuk lebih dalam dengan pemandu.", keamanan_en: "Wear grippy sandals or shoes (wet cave floors); go deeper only with a guide.",
-      sinyal: "",
-    },
-    {
-      id: "goa-lalay", foto: false, geserGambar: [-170, 110], geserIkon: [35, 95], jenis: "goa", nama: "Goa Lalay", nama_en: "Lalay Cave", lokasi: [-6.98027, 106.32866], // perkiraan: kaki Bukit Pasir Tangkil
+      id: "goa-lalay", geserGambar: [-170, 110], geserIkon: [35, 95], jenis: "goa", nama: "Goa Lalay", nama_en: "Lalay Cave", lokasi: [-6.98027, 106.32866], // perkiraan: kaki Bukit Pasir Tangkil
       deskripsi: "Gua kars di kaki Bukit Pasir Tangkil, Kampung Cipanas; lalay (Sunda) = kelelawar. Stalaktit, stalagmit, dan sungai bawah tanah setinggi mata kaki–betis; panjang lebih dari 1 km, pengunjung umum disarankan sampai 200–400 m.",
       deskripsi_en: "A karst cave at the foot of Pasir Tangkil Hill, Kampung Cipanas; lalay is Sundanese for bat. Stalactites, stalagmites and an ankle-to-calf-deep underground stream; over 1 km long, visitors usually go 200–400 m in.",
       akses: "Dari Jl. Raya Sawarna–Bayah (dekat Sawarna Loka Karya Wisata) masuk Jl. Goa Lalay ±850 m, ±12 menit jalan kaki: ±140 m ke Jl. Goa Lalay, belok kiri ±400 m, tetap kiri ±90 m, lalu belok kiri ±240 m. Terakhir lewat pematang sawah & tepi sungai, turun tangga batu (±45°) ke mulut gua. Ada parkir sederhana, pusat informasi, musholla & warung.",

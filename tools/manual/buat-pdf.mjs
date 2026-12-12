@@ -52,7 +52,7 @@ const USER = [
     ["04", "Perbarui info", "Google Sheets \"Info Wisata Sawarna\"", 12], ["05", "Ganti foto", "Google Drive + Sheet, 3 langkah", 16], ["06", "Kalau ada masalah", "Gejala & tindakan", 18],
     ["07", "Akun & serah terima", "Supaya peta tidak mati", 19]]) },
   { bab: "01", kicker: "kenalan dulu", judul: "Peta di saku wisatawan", sub: "Dibuka lewat alamat atau QR — tanpa pasang aplikasi.", isi: `
-    ${kartu(cek([["**Peta besar Desa Sawarna**", "18 tempat wisata + Kantor Desa"], ["**5 peta detail pantai**", "Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor — warung, penginapan, toilet, parkir"], ["**Info tiket, parkir, jam buka, akses**", "dikelola pengelola lewat Google Sheets"], ["**Cara ke Sawarna**", "dari 6 kota asal, pribadi & angkutan umum"], ["**Darurat**", "info keselamatan & nomor penting"], ["**Peta offline (JPG)**", "disimpan di HP, bisa dicetak A3"]]), "isinya")}
+    ${kartu(cek([["**Peta besar Desa Sawarna**", "16 tempat wisata + Kantor Desa"], ["**5 peta detail pantai**", "Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor — warung, penginapan, toilet, parkir"], ["**Info tiket, parkir, jam buka, akses**", "dikelola pengelola lewat Google Sheets"], ["**Cara ke Sawarna**", "dari 6 kota asal, pribadi & angkutan umum"], ["**Darurat**", "info keselamatan & nomor penting"], ["**Peta offline (JPG)**", "disimpan di HP, bisa dicetak A3"]]), "isinya")}
     ${tags(["Bahasa Indonesia", "English"])}
     ${penting("Alamat peta: **sawarna-smart-guide.pages.dev**")}` },
   { bab: "01", kicker: "kenalan dulu", judul: "Siapa kerjakan apa", sub: "Kerjakan sesuai tingkat Anda. Yang teknis ada di Technical Manual.", isi: `
@@ -62,7 +62,7 @@ const USER = [
     ["Bahasa ID / EN", "pilihan diingat di HP"], ["Unduh peta", "simpan peta offline (JPG)"], ["Ikon wisata", "ketuk untuk membuka kartu"], ["Darurat", "keselamatan & nomor penting"],
     ["Perbesar / perkecil", "atau cubit layar"], ["Cara ke Sawarna", "panduan perjalanan"], ["Pilih tempat wisata", "geser kartu; Sembunyikan agar lega"]]) },
   { bab: "02", kicker: "tur fitur · 2", judul: "Simpan sebelum ke pantai", sub: "Pengunjung baru langsung diajak menyimpan peta offline — sekali per HP.", isi: hpLegenda(G("um-02-ajakan-unduh.jpg"), [
-    ["Peta ilustrasi 3D", "18 wisata bernomor, nomor darurat, QR"], ["Peta kawasan 2D + rute", "jalan & rute ke tiap wisata"], ["Nanti", "tetap bisa unduh lewat tombol unduh"]],
+    ["Peta ilustrasi 3D", "16 wisata bernomor, nomor darurat, QR"], ["Peta kawasan 2D + rute", "jalan & rute ke tiap wisata"], ["Nanti", "tetap bisa unduh lewat tombol unduh"]],
     `${tips("Sarankan pengunjung menyimpan peta **saat masih di penginapan** — sinyal di pantai sering hilang.")}${kartu(cek(["Bisa dibuka di galeri tanpa sinyal", "Tajam untuk dicetak A3", "Tersedia ID & EN"]), "peta offline")}`) },
   { bab: "02", kicker: "tur fitur · 3", judul: "Kartu wisata", sub: "Muncul saat ikon atau kartu di bawah diketuk.", isi: hpLegenda(G("um-03-kartu-wisata.jpg"), [
     ["Foto", "nama pemotret tampil bila foto berlisensi CC"], ["Nama & deskripsi", "penjelasan singkat"], ["Info", "tiket, parkir, waktu terbaik — ==diubah lewat Sheet=="], ["Lihat warung, toilet & parkir", "membuka peta detail pantai"], ["Petunjuk arah", "membuka Google Maps"]],
@@ -151,7 +151,7 @@ const TEKNIS = [
     ${penting("js/perbarui-versi.js memuat ulang halaman bila versi.json di server berubah — jadi **versi-aset.mjs wajib sebelum setiap rilis**.")}
     ${kartu(cek([["`main` = satu-satunya cabang jangka panjang, langsung tayang"], ["Eksperimen lama di tag `arsip/*`", "mis. arsip/eksperimen-2-peta-2d"]]), "cabang")}` },
   { bab: "02", kicker: "repo", judul: "Peta folder", sub: "Tahu letak berkas = setengah pekerjaan selesai.", isi: `
-    ${tabel(["Folder / berkas", "Isi"], [["`js/rute.js`", "18 wisata, Kantor Desa, rute kota asal"], ["`js/data.js`", "Peta Ciantir, kategori, nomor darurat"], ["`js/data-<pantai>.js`", "**Generator** — jangan diedit tangan"], ["`js/i18n.js`", "Semua teks ID & EN"],
+    ${tabel(["Folder / berkas", "Isi"], [["`js/rute.js`", "16 wisata, Kantor Desa, rute kota asal"], ["`js/data.js`", "Peta Ciantir, kategori, nomor darurat"], ["`js/data-<pantai>.js`", "**Generator** — jangan diedit tangan"], ["`js/i18n.js`", "Semua teks ID & EN"],
       ["`js/info-sheet.js`", "Pembaca Google Sheets"], ["`assets/foto`, `assets/unduh`", "Foto & JPG unduhan"], ["`assets/ilustrasi`, `assets/tiles`", "Hasil generator, tidak di-commit"], ["`tools/`", "Generator & pemeriksa"], ["`vendor/`", "Leaflet & fon"], ["`docs/`", "PRD, DESIGN, EMBED, manual"]])}
     ${tips("Berkas bertuliskan \"Dibuat oleh … Jangan disunting\" selalu tertimpa generator. Ubah skripnya.")}` },
   { bab: "02", kicker: "persiapan", judul: "Siapkan laptop", sub: "Sekali saja, lalu tinggal jalan.", isi: `
@@ -196,7 +196,7 @@ const TEKNIS = [
     ${tabel(["Gejala", "Perbaikan"], [["Peta kosong", "cek-tile · push repo tile"], ["HP versi lama", "versi-aset · naikkan versi"], ["Galat setelah edit", "periksa.mjs / node --check"], ["Push workflow ditolak", "token butuh izin workflow"], ["WebSocket is not defined", "Node 22+"], ["Chrome tak ditemukan", "set variabel CHROME"]])}` },
   { bab: "08", kicker: "akun & lanjutan", judul: "Akun & rencana", sub: "Supaya penerus berikutnya tidak mulai dari nol.", isi: `
     ${tabel(["Layanan", "Nama"], [["GitHub", "digitaldesasawarna (≥2 Owner desa)"], ["Cloudflare Pages", "sawarna-smart-guide · sawarna-tiles(-2, -3)"], ["Google", "Sheet \"Info Wisata Sawarna\""], ["Domain desa", "Custom domain di Pages (bila ada)"]])}
-    ${kartu(langkah(["Angkutan umum & nomor darurat ikut dikelola di Sheet", "GitHub Actions menyalin Sheet → rute.js & membuat ulang JPG", "periksa.mjs wajib lolos sebelum main", "Foto 9 tempat yang belum ada", "Halaman 404 khusus"]), "!rencana lanjutan")}` },
+    ${kartu(langkah(["Angkutan umum & nomor darurat ikut dikelola di Sheet", "GitHub Actions menyalin Sheet → rute.js & membuat ulang JPG", "periksa.mjs wajib lolos sebelum main", "Foto Pulo Manuk & ganti foto © media dengan foto berizin", "Halaman 404 khusus"]), "!rencana lanjutan")}` },
   { sampul: true, isi: `
     <div class="tangan-besar" style="margin-top:120px">terima kasih sudah merawat</div>
     <div class="kata-besar sedang">AYO<br>RAWAT</div>

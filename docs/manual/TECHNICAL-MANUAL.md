@@ -37,7 +37,7 @@
 
 ### 1.1 Tujuan & lingkup
 
-Peta wisata interaktif berbahasa Indonesia & Inggris, *mobile-first*, untuk Desa Wisata Sawarna (Lebak, Banten): peta besar 18 wisata + 5 peta detail pantai (warung, penginapan, toilet, parkir), info rute "Cara ke Sawarna", panel Darurat, dan peta offline (JPG). Latar belakang, sasaran, dan batasan produk: [docs/PRD.md](../PRD.md). Aturan tampilan: [docs/DESIGN.md](../DESIGN.md).
+Peta wisata interaktif berbahasa Indonesia & Inggris, *mobile-first*, untuk Desa Wisata Sawarna (Lebak, Banten): peta besar 16 wisata + 5 peta detail pantai (warung, penginapan, toilet, parkir), info rute "Cara ke Sawarna", panel Darurat, dan peta offline (JPG). Latar belakang, sasaran, dan batasan produk: [docs/PRD.md](../PRD.md). Aturan tampilan: [docs/DESIGN.md](../DESIGN.md).
 
 ### 1.2 Arsitektur
 
@@ -117,7 +117,7 @@ HP pengunjung menyimpan berkas lama. Setiap jenis berkas punya penanda versi yan
 
 | Berkas | Isi | Diedit |
 |---|---|---|
-| `js/rute.js` | `RUTE.tujuan` (18 wisata: nama, lokasi, deskripsi, tiket, parkir, waktu, akses, keamanan, sinyal, foto, kredit), `RUTE.penting` (Kantor Desa), `RUTE.asal` (rute dari kota asal + sumber), `diperbarui` | **Tangan** (teks juga bisa ditimpa Sheet) |
+| `js/rute.js` | `RUTE.tujuan` (16 wisata: nama, lokasi, deskripsi, tiket, parkir, waktu, akses, keamanan, sinyal, foto, kredit), `RUTE.penting` (Kantor Desa), `RUTE.asal` (rute dari kota asal + sumber), `diperbarui` | **Tangan** (teks juga bisa ditimpa Sheet) |
 | `js/data.js` | Peta Ciantir: kategori, zona, label, info keselamatan & nomor darurat, titik (bagian `// <survei>` ditulis `titik-survei.py`) | Tangan + generator |
 | `js/data-<pantai>.js` | Data peta pantai lain | **Generator** `siapkan-<pantai>.py` |
 | `js/i18n.js` | Semua teks antarmuka ID/EN (`TEKS.id`, `TEKS.en`) | Tangan |
@@ -507,7 +507,7 @@ Gunakan lembar di [User Manual Bab 9.3](USER-MANUAL.md#93-lembar-serah-terima) d
 1. **Perluasan Sheet:** info angkutan umum (Cara ke Sawarna) dan nomor darurat lokal ikut dikelola di Sheet.
 2. **Sinkronisasi otomatis:** GitHub Actions menyalin isi Sheet ke `js/rute.js` setiap hari dan membuat ulang JPG unduhan.
 3. **Pemeriksa wajib:** jadikan `periksa.mjs` syarat sebelum `main` (*branch protection*); tambahkan pemeriksaan tile jarak jauh.
-4. **Foto:** lengkapi foto 9 tempat yang belum punya (User Manual Lampiran L1).
+4. **Foto:** lengkapi foto Pantai Pulo Manuk, dan ganti foto © media (Indonesia Kaya, detikcom, Tripadvisor) dengan foto sendiri/berizin (LISENSI.md).
 5. **Peta pantai berikutnya:** ikuti pola `siapkan-<pantai>.py` + `gen-ilustrasi.mjs --peta` + entri `peta` di `js/rute.js` + repo tile.
 6. **Halaman 404** khusus (`404.html`) agar alamat salah tidak menampilkan peta.
 

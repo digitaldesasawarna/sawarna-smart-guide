@@ -38,6 +38,12 @@ Foto wisata ada di `assets/foto/wisata/` (960×480 px). Lengkapi kolom yang masi
 | `karang-beureum.webp` | _(sumber belum tercatat)_ | _(isi)_ | Ditambahkan 4 Des 2026 |
 | `goa-langir.webp` | _(sumber belum tercatat)_ | _(isi)_ | Ditambahkan 4 Des 2026 |
 | `legon-pari.webp` | _(sumber belum tercatat)_ | _(isi)_ | Ditambahkan 4 Des 2026 |
+| `goa-sarah.webp` | © Indonesia Kaya — [sumber](https://indonesiakaya.com/wp-content/uploads/2020/10/8__IMG_0084_2_Konon_nama_Sarah_merupakan_sosok_gadis_yang_dahulu_menjadi_rebutan_para_Jawara_Banten-1.jpg) | ⚠️ hak cipta pemilik — **perlu izin** | Dipasang 12 Des 2026 atas permintaan tim; kredit tampil di kartu |
+| `goa-seribu-candi.webp` | © Indonesia Kaya — [sumber](https://indonesiakaya.com/wp-content/uploads/2020/10/4__IMG_9952_Jangan_lupa_membawa_perlengkapan_seperti_senter_dan_alat_penerang_lainnya_saat_berada_di_gua_ini-1.jpg) | ⚠️ hak cipta pemilik — **perlu izin** | idem |
+| `bukit-cariang.webp` | © detikcom — [sumber](https://akcdn.detik.net.id/community/media/visual/2021/02/03/dev-sawarna-desa-sejuta-pesona-untuk-liburan-akhir-tahun-anda.jpeg) | ⚠️ hak cipta pemilik — **perlu izin** | idem |
+| `karang-bodas.webp` | © Tripadvisor (foto pengguna Tripadvisor) — [sumber](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/f8/a8/3f/pantai-sawarna.jpg) | ⚠️ hak cipta pemotret — **perlu izin** | idem |
+| `goa-lalay.webp` | _(dikirim tim KKN, 12 Des 2026 — isi nama pemotret)_ | _(isi)_ | |
+| `pantai-muara.webp` | Salinan `ciantir.webp` | sama dengan Ciantir | Sementara, sampai ada foto Pantai Muara |
 | Foto titik `assets/foto/titik/` | Survei lapangan tim KKN 2026 | _(isi, mis. CC BY 4.0)_ | Warung, homestay, fasilitas |
 
-**Belum ada foto** (kartu memakai ikon ilustrasi; tidak ditemukan foto berlisensi terbuka di Wikimedia Commons/Openverse per 10 Des 2026): Pantai Pulo Manuk, Goa Sarah, Goa Seribu Candi, Puncak Bukit Cariang, Pantai Muara, Karang Bodas, Bukit Senyum, Bukit Pasir Tangkil, Goa Lalay. Cara menambah: potret sendiri → `assets/foto/wisata/<id>.webp` → hapus `foto: false` di `js/rute.js` → isi tabel ini (Technical Manual 4.3).
+**Belum ada foto** (kartu memakai ikon ilustrasi): Pantai Pulo Manuk. Cara menambah: potret sendiri → `assets/foto/wisata/<id>.webp` → hapus `foto: false` di `js/rute.js` → isi tabel ini (Technical Manual 4.3).

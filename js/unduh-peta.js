@@ -11,7 +11,7 @@
   const btn = $("btn-unduh"), dlg = $("dialog-unduh"), unduhDlg = $("unduh-jpg"), unduhKw = $("unduh-kawasan");
   if (!btn || !dlg) return;
   const KUNCI = "sw-unduh-ditawarkan";
-  const VERSI = "30"; // naikkan setiap gambar peta dibuat ulang
+  const VERSI = "31"; // naikkan setiap gambar peta dibuat ulang
 
   function berkas() {
     const detail = document.body.dataset.mode === "detail", b = window.I18N.bahasa === "en" ? "en" : "id";
@@ -24,7 +24,7 @@
       label: t(detail ? ({ "tanjung-layar": "unduhTanjungLayar", "legon-pari": "unduhLegonPari", "goa-langir": "unduhGoaLangir", "karang-bokor": "unduhKarangBokor" }[nama] || "unduhCiantir") : "unduhSawarna"),
     };
   }
-  // peta besar: dua pilihan unduhan — peta ilustrasi (7 pantai berpeta detail) & peta kawasan 2D (18 wisata, gaya peta
+  // peta besar: dua pilihan unduhan — peta ilustrasi (7 pantai berpeta detail) & peta kawasan 2D (16 wisata, gaya peta
   // kawasan Desa Sawarna; pengguna 8 Des 2026). Tombol unduh di header membuka kartu pilihan, bukan langsung mengunduh.
   const besar = () => document.body.dataset.mode !== "detail";
   function perbarui() {

@@ -1,6 +1,6 @@
 # sawarna-smart-guide
 
-Peta interaktif wisata **Desa Sawarna** (Lebak, Banten): peta besar Sawarna (18 tempat wisata + Kantor Desa) + peta detail **Pantai Ciantir, Tanjung Layar, Legon Pari, Goa Langir, dan Karang Bokor**, info rute "Cara ke Sawarna", panel Darurat, dan peta offline (JPG).
+Peta interaktif wisata **Desa Sawarna** (Lebak, Banten): peta besar Sawarna (16 tempat wisata + Kantor Desa) + peta detail **Pantai Ciantir, Tanjung Layar, Legon Pari, Goa Langir, dan Karang Bokor**, info rute "Cara ke Sawarna", panel Darurat, dan peta offline (JPG).
 
 **Lisensi:** kode MIT ([LICENSE](LICENSE)); ilustrasi, peta & teks CC BY 4.0; foto per pemotret — rincian di [LISENSI.md](LISENSI.md).
 
