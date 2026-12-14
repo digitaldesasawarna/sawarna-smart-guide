@@ -310,7 +310,7 @@ window.PETA = {
     { id: "warung-dan-penginapan-asoy-geboy", kategori: "penginapan", nama: "Warung dan Penginapan Asoy Geboy", nama_en: "Warung dan Penginapan Asoy Geboy", lat: -6.9825528, lng: 106.3059362, survei: true, kecil: true, aktif: true },
     { id: "pantai-sawarna-penginapan-asoy-geboy", kategori: "penginapan", nama: "Pantai Sawarna Penginapan Asoy Geboy", nama_en: "Pantai Sawarna Penginapan Asoy Geboy", lat: -6.9809273, lng: 106.3067286, survei: true, kecil: true, aktif: true },
     { id: "andrew-batara", kategori: "penginapan", nama: "Andrew Batara", nama_en: "Andrew Batara", lat: -6.9824636, lng: 106.3095707, survei: true, kecil: true, aktif: true },
-    { id: "batara-2-sawarna", kategori: "penginapan", nama: "Batara 2 Sawarna", nama_en: "Batara 2 Sawarna", lat: -6.9834364, lng: 106.3093895, survei: true, kecil: true, aktif: true },
+    { id: "batara-2-sawarna", kategori: "penginapan", nama: "Batara 2 Sawarna", nama_en: "Batara 2 Sawarna", lat: -6.983522, lng: 106.309615, survei: true, kecil: true, aktif: true },
     { id: "pondok-bella", kategori: "penginapan", nama: "Pondok Bella", nama_en: "Pondok Bella", lat: -6.9826772, lng: 106.3095348, survei: true, kecil: true, aktif: true },
     // </survei>
     // Koordinat pintu masuk dari Google Maps (dikirim pengguna, 27 Nov 2026). Loket tiket berada di titik Pintu 1.
