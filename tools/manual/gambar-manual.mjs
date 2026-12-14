@@ -75,9 +75,9 @@ adegan["um-02-ajakan-unduh"] = async () => {
 adegan["um-01-peta-besar"] = async () => {
   await buka("/?bahasa=id", HP);
   await tunggu(`!document.getElementById("pembuka")`, 8000); await tutupUnduh(); await tidur(1500); await tutupUnduh();
-  await jalankan(`__tandai([[document.querySelector(".bahasa"), "1"], [document.getElementById("btn-unduh"), "2", "kanan"], [${ELWISATA("Pantai Ciantir")}, "3"],
+  await jalankan(`__tandai([[document.querySelector(".bahasa"), "1"], [document.getElementById("btn-unduh"), "2"], [${ELWISATA("Pantai Ciantir")}, "3"],
     [document.getElementById("btn-aman"), "4"], [[document.getElementById("btn-plus"), document.getElementById("btn-minus")], "5", "kanan"],
-    [document.getElementById("btn-rute"), "6"], [document.getElementById("daftar-wisata"), "7"]])`);
+    [document.getElementById("btn-rute"), "6"], [document.getElementById("daftar-wisata"), "7"], [document.getElementById("btn-tentang"), "8", "kanan"]])`);
   await potret("um-01-peta-besar.jpg");
 };
 adegan["um-09-laptop"] = async () => {
@@ -138,6 +138,25 @@ adegan["um-07-darurat"] = async () => {
   await jalankan(`document.getElementById("btn-aman").click(), 1`);
   await tunggu(`document.getElementById("panel-aman").open`, 5000); await tidur(900);
   await potret("um-07-darurat.jpg");
+};
+
+adegan["um-08-tentang"] = async () => {
+  await buka("/?bahasa=id", HP);
+  await tunggu(`!document.getElementById("pembuka")`, 8000); await tutupUnduh(); await tidur(1200); await tutupUnduh();
+  await jalankan(`document.getElementById("btn-tentang").click(), 1`);
+  await tunggu(`document.getElementById("panel-tentang").open`, 5000);
+  await tunggu(`[...document.querySelectorAll("#panel-tentang img")].every((i) => i.complete)`, 8000);
+  // sematan Google Maps tidak tergambar di Chrome headless: potret bagian Kontak & tim (isi yang khas panel ini)
+  await jalankan(`(() => { const h = [...document.querySelectorAll("#panel-tentang h3")].find((e) => /Kontak/.test(e.textContent)); h?.scrollIntoView({ block: "start" }); return 1; })()`);
+  await tidur(1200);
+  await potret("um-08-tentang.jpg");
+};
+// JPG peta kawasan (contoh) diperkecil untuk manual
+adegan["um-17-jpg-kawasan"] = async () => {
+  await buka("/assets/unduh/peta-kawasan-sawarna-id.jpg", { width: 1600, height: 1067, deviceScaleFactor: 1, mobile: false });
+  await jalankan(`(() => { const i = document.querySelector("img"); document.body.style.margin = 0; i.style.cssText = "width:1600px;height:1067px;display:block"; return 1; })()`);
+  await tidur(800);
+  await potret("um-17-jpg-kawasan.jpg");
 };
 
 // ---------------------------------------------------------------- ilustrasi Google Sheets & GitHub

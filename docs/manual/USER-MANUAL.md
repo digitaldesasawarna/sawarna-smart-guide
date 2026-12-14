@@ -107,6 +107,9 @@ Setelah logo pembuka memudar (±1 detik), pengunjung baru melihat **ajakan menyi
 | ⑤ | **Perbesar / perkecil (+ / −)** | Mendekatkan atau menjauhkan peta. Bisa juga dengan mencubit layar. |
 | ⑥ | **Cara ke Sawarna** | Panduan perjalanan dari kota asal. |
 | ⑦ | **Deretan kartu "Pilih tempat wisata"** | Geser ke samping untuk melihat semua tempat; ketuk salah satu untuk membukanya. **Sembunyikan** membuat peta lebih lega. |
+| ⑧ | **Tentang (ⓘ)** | Profil Desa Sawarna, kontak, dan tim pembuat peta (Bagian 1.7). |
+
+Selain 16 tempat wisata, peta besar juga menampilkan **tempat penting** dengan label biru tua: **Kantor Desa Sawarna** dan **Galeri Pisang Sale Salequ** (oleh-oleh pisang sale di Bangsal Pascapanen Kelompok Tani Sawarna Tani).
 
 Di laptop, tampilannya sama tetapi lebih lebar:
 
@@ -120,7 +123,7 @@ Muncul saat ikon atau kartu di deretan bawah diketuk.
 
 | No. | Bagian | Fungsinya |
 |---|---|---|
-| ① | **Foto** | Foto tempat wisata. Bila foto dari sumber terbuka, nama pemotret & lisensinya tampil di pojok kanan bawah. |
+| ① | **Foto** | Foto tempat wisata. Nama pemotret atau sumber foto tampil di pojok kanan bawah (dari kolom **Foto oleh** di Sheet, atau sumber internet beserta lisensinya). |
 | ② | **Nama & deskripsi** | Penjelasan singkat tempat. |
 | ③ | **Info** | Tiket masuk, parkir, waktu terbaik, dan catatan pembayaran. *Bagian ini yang bisa Anda ubah lewat Google Sheets (Bab 4).* |
 | ④ | **Lihat warung, toilet & parkir** | (Hanya pantai yang punya peta detail) membuka peta detail pantai itu. |
@@ -176,6 +179,8 @@ Tombol **ⓘ** di ujung kanan header (HP) atau tombol **Tentang** di pojok kanan
 3. **Kontak**: Kantor Desa Sawarna (alamat, buka Senin–Jumat, petunjuk arah) dan Instagram KKN.
 4. **Tentang website ini**: tim KKN pembuat peta beserta foto dan perannya.
 
+<img src="gambar/um-08-tentang.jpg" alt="Jendela Tentang berisi profil Desa Sawarna" width="300">
+
 Isi panel ini diubah oleh relawan teknis (Technical Manual 4.7).
 
 ### 1.8 Peta offline (JPG)
@@ -191,6 +196,8 @@ Tombol unduh (②, Bagian 1.2) menyimpan gambar peta resolusi tinggi (±3–5 MB
 | Peta ilustrasi 3D Desa Sawarna | Gambar seluruh desa, 16 wisata bernomor, nomor darurat, QR |
 | Peta kawasan 2D + rute | Peta datar, jalan, rute ke tiap wisata, info singkat tiap wisata |
 | Peta tiap pantai (5) | Warung, penginapan, toilet, parkir di pantai itu |
+
+Di pita judul setiap JPG tercantum logo **Pokdarwis Desa Sawarna, BUMDes Warna Jaya, Kabupaten Lebak, Universitas Bhayangkara Jakarta Raya, dan KKN Kelompok 42**.
 
 <img src="gambar/um-17-jpg-kawasan.jpg" alt="Contoh JPG peta kawasan Desa Wisata Sawarna" width="640">
 
@@ -423,10 +430,12 @@ Tunggu **±5 menit**, lalu periksa di peta (Bab 6). Contoh hasil: foto tampil di
 | Tidak menampilkan foto sama sekali (hanya ikon) | Tulis **`-`** di sel *Foto (tautan Drive)* |
 | Mengganti dengan foto lain | Ulangi 5.3 dengan foto baru; tempel link baru di sel yang sama |
 | Foto tidak muncul | Pastikan yang disalin **link file foto** (bukan link folder) dan foto ada di folder "Foto Wisata Sawarna" |
+| Memberi nama pemotret untuk **foto bawaan** | Isi **Foto oleh** saja, biarkan *Foto (tautan Drive)* kosong |
 
 - Bila foto Drive gagal dimuat, peta otomatis memakai foto lama atau ikon — kartu tidak akan kosong.
 - Foto dari Drive **belum otomatis masuk JPG peta offline**; relawan teknis menyalinnya saat membuat ulang JPG.
 - **Jangan menghapus** foto dari Drive selama link-nya masih dipakai di Sheet.
+- Foto di peta diberi **pengaman ringan**: tidak bisa disimpan lewat klik kanan, tekan lama, atau diseret. Tangkapan layar tetap bisa, jadi tetap pakai hanya foto yang berizin.
 
 ## 6. Memastikan perubahan sudah tampil
 
@@ -451,6 +460,7 @@ Tunggu **±5 menit**, lalu periksa di peta (Bab 6). Contoh hasil: foto tampil di
 | Periksa | Perbaikan |
 |---|---|
 | Kolom **id** atau judul kolom ikut berubah | Kembalikan seperti semula (pakai Histori versi). |
+| Baru diubah kurang dari 5 menit | Google menunda pembaruan Sheet yang dipublikasikan ±5 menit. Tunggu, lalu buka ulang peta di jendela penyamaran. |
 | Sudah lebih dari 15 menit | Pastikan Sheet masih **dipublikasikan**: File → Bagikan → Publikasikan ke web → harus tertulis "Dipublikasikan". |
 | Hanya versi EN yang belum berubah | Kolom (EN) belum diisi. |
 | Masih tidak muncul | Hubungi relawan teknis (Bab 8). |
@@ -541,13 +551,14 @@ Isi dan perbarui setiap ada pergantian orang.
 | `karang-bodas` | Karang Bodas | ✅ (© Tripadvisor) |
 | `goa-lalay` | Goa Lalay | ✅ |
 | `kantor-desa` | Kantor Desa Sawarna | ✅ |
+| `galeri-pisang-sale` | Galeri Pisang Sale Salequ | ✅ |
 
 ## L2. Yang masih perlu dilengkapi pihak desa
 
 1. Nomor **Puskesmas terdekat** (nomor Pos Balawista Ciantir sudah terpasang).
 2. Pemeriksaan isi peta bersama Pokdarwis — gunakan [Daftar Cek Isi Peta](DAFTAR-CEK-POKDARWIS.md).
 3. Foto untuk tempat bertanda ➕ di L1.
-4. Sumber & izin foto lama di [LISENSI.md](../../LISENSI.md).
+4. Sumber & izin foto lama di [LISENSI.md](../../LISENSI.md), termasuk **izin pemilik** foto Goa Sarah & Goa Seribu Candi (Indonesia Kaya), Puncak Bukit Cariang (detikcom), dan Karang Bodas (Tripadvisor) — atau ganti dengan foto sendiri lewat Drive (Bab 5).
 5. Serah terima akun (Bab 9).
 
 ## L3. Daftar centang cek mingguan (cetak)
@@ -574,3 +585,4 @@ Isi dan perbarui setiap ada pergantian orang.
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 1.0 | 10 Desember 2026 | Versi pertama (Tim KKN UBHARA 2026) |
+| 1.1 | 14 Desember 2026 | 16 wisata (Bukit Senyum & Bukit Pasir Tangkil dihapus); tempat penting Galeri Pisang Sale Salequ; rute dari Depok, Serang, Sukabumi & Cianjur; panel Tentang (1.7); logo Pokdarwis & BUMDes di JPG; *Foto oleh* untuk foto bawaan; pengaman foto; jeda ±5 menit Sheet |

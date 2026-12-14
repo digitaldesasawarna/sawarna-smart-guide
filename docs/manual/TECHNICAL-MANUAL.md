@@ -65,8 +65,8 @@ HP pengunjung menyimpan berkas lama. Setiap jenis berkas punya penanda versi yan
 | Tile peta besar | `VERSI` di `js/sawarna.js` (mis. `"sw10"`) | Ubah manual, mis. `sw10` → `sw11` |
 | Tile peta Ciantir | `?v=` di `js/data.js` (mis. `iso30`) | Ubah manual |
 | Tile Tanjung Layar / Legon Pari / Goa Langir / Karang Bokor | `?v=` di `tools/siapkan-<pantai>.py` (mis. `tl6`, `lp5`, `gl7`, `kb10`), ditulis ke `js/data-<pantai>.js` | Ubah di skrip `.py`, lalu jalankan skripnya |
-| Foto wisata `assets/foto/wisata/` | `VERSI_FOTO` di `js/sawarna.js` | Ubah manual, mis. `"5"` → `"6"` |
-| JPG unduhan `assets/unduh/` | `VERSI` di `js/unduh-peta.js` | Ubah manual, mis. `"28"` → `"29"` |
+| Foto wisata `assets/foto/wisata/` | `VERSI_FOTO` di `js/sawarna.js` (kini `"6"`) | Ubah manual, mis. `"6"` → `"7"` |
+| JPG unduhan `assets/unduh/` | `VERSI` di `js/unduh-peta.js` (kini `"32"`) | Ubah manual, mis. `"32"` → `"33"` |
 
 `js/perbarui-versi.js` membandingkan `versi.json` di server dengan versi halaman; bila berbeda, halaman dimuat ulang sekali. Karena itu **`versi-aset.mjs` harus dijalankan sebelum setiap rilis.**
 
@@ -143,6 +143,9 @@ Berkas berikut berisi komentar *"Dibuat oleh … Jangan disunting"* dan akan ter
 | `js/pilih-peta.js` | Memilih peta detail dari `?peta=` |
 | `js/perbarui-versi.js` | Muat ulang otomatis bila versi baru tayang |
 | `js/tentang.js` | Panel Tentang: profil desa, peta wilayah, kontak, tim KKN |
+| `js/info-sheet.js` | Info & foto wisata dari Google Sheets (Bab 5) |
+| `js/ikon-wisata.js` | Ikon ilustrasi tiap wisata & tempat penting |
+| `js/lindungi-foto.js` | Pengaman foto ringan: menahan klik kanan & seret pada `<img>` (bersama CSS `-webkit-touch-callout:none` untuk tekan lama di HP). Tangkapan layar tetap bisa — bukan DRM |
 
 ---
 
@@ -218,7 +221,7 @@ Edit `js/i18n.js`. Setiap kunci harus ada di `TEKS.id` **dan** `TEKS.en` (dicek 
 
 1. Siapkan foto 960×480 (2:1) WebP ±80% → `assets/foto/wisata/<id>.webp`.
 2. Wisata yang sebelumnya bertanda `foto: false` di `js/rute.js`: hapus `foto: false`.
-3. Foto berlisensi CC: isi `kredit: { nama, lisensi, url }` di entri wisata (tampil di pojok foto & baris kredit JPG peta kawasan), dan catat di [LISENSI.md](../../LISENSI.md).
+3. Foto dari sumber luar: isi `kredit: { nama, lisensi, url }` di entri wisata (tampil di pojok foto & baris kredit JPG peta kawasan; `lisensi: "©"` untuk foto berhak cipta yang dipakai dengan izin), dan catat di [LISENSI.md](../../LISENSI.md). Kolom Sheet **Foto oleh** tanpa tautan Drive menimpa kredit ini untuk foto bawaan.
 4. Naikkan `VERSI_FOTO` di `js/sawarna.js`.
 5. Bila foto dipakai di JPG peta kawasan: buat ulang JPG (Bab 8).
 
@@ -229,10 +232,6 @@ Edit `js/i18n.js`. Setiap kunci harus ada di `TEKS.id` **dan** `TEKS.en` (dicek 
 - **Foto titik:** simpan di `assets/foto/titik/<peta>/<id-titik>.webp`, lalu `python tools/foto-titik.py`.
 - Bangunan titik ikut tergambar di ilustrasi → **render ulang tile peta itu** (Bab 7).
 - Nomor WhatsApp usaha **hanya dengan izin pemiliknya**.
-
-### 4.7 Panel Tentang
-
-`js/tentang.js`: teks profil desa, kontak, dan tim (`TEKS`, `TIM`, `KELOMPOK`, `INSTAGRAM`) dalam ID & EN. Foto sampul `assets/foto/tentang/sawarna.webp` (1200×675), foto tim `assets/foto/tim/NN-nama.webp` (400×500, latar putih); naikkan `VERSI_FOTO` di berkas itu bila foto diganti. Peta wilayah memakai sematan Google Maps (`/maps/embed?pb=…`, pusat & cakupan di variabel `sematan`) yang baru dimuat saat panel dibuka.
 
 ### 4.5 Nomor darurat
 
@@ -249,13 +248,18 @@ node tools/periksa.mjs
 
 ✅ Kelima bagian bertanda ✓ dan baris terakhir **AMAN**.
 
+### 4.7 Panel Tentang
+
+`js/tentang.js`: teks profil desa, kontak, dan tim (`TEKS`, `TIM`, `KELOMPOK`, `INSTAGRAM`) dalam ID & EN. Foto sampul `assets/foto/tentang/sawarna.webp` (1200×675), foto tim `assets/foto/tim/NN-nama.webp` (400×500, latar putih); naikkan `VERSI_FOTO` di berkas itu bila foto diganti. Peta wilayah memakai sematan Google Maps (`/maps/embed?pb=…`, pusat & cakupan di variabel `sematan`) yang baru dimuat saat panel dibuka.
+
+
 ---
 
 ## 5. Info wisata dari Google Sheets
 
 ### 5.1 Cara kerja
 
-`js/info-sheet.js` (dimuat setelah `js/rute.js`) mengambil CSV dari `ALAMAT_CSV`, lalu **menimpa** kolom teks `RUTE.tujuan` & `RUTE.penting`: `deskripsi`, `tiket`, `parkir`, `waktu`, `akses`, `keamanan`, `sinyal` (+ `_en`), serta foto: kolom **Foto (tautan Drive)** → `fotoDrive` → `fotoSheet` (alamat gambar Drive) dan **Foto oleh** → `fotoOleh` (keterangan di pojok foto). Setelah Sheet termuat, peristiwa `info-sheet` membuat `js/sawarna.js` menggambar ulang deretan kartu. Kolom tanggal "Diperbarui" menaikkan `RUTE.diperbarui` bila lebih baru. Status terakhir ada di `window.INFO_SHEET` (`{status: "sheet" | "bawaan", …}`).
+`js/info-sheet.js` (dimuat setelah `js/rute.js`) mengambil CSV dari `ALAMAT_CSV`, lalu **menimpa** kolom teks `RUTE.tujuan` & `RUTE.penting`: `deskripsi`, `tiket`, `parkir`, `waktu`, `akses`, `keamanan`, `sinyal` (+ `_en`), serta foto: kolom **Foto (tautan Drive)** → `fotoDrive` → `fotoSheet` (alamat gambar Drive) dan **Foto oleh** → `fotoOleh` (keterangan di pojok foto). Setelah Sheet termuat, peristiwa `info-sheet` membuat `js/sawarna.js` menggambar ulang deretan kartu dan memperbarui kartu yang sedang terbuka. Keterangan foto: `fotoOleh` dipakai untuk foto Drive, dan juga untuk foto bawaan bila sel tautan Drive kosong; tanpa `fotoOleh`, foto bawaan memakai `kredit` dari `js/rute.js`. Google menyimpan CSV publikasi ±5 menit, jadi perubahan Sheet tidak langsung tampil. Kolom tanggal "Diperbarui" menaikkan `RUTE.diperbarui` bila lebih baru. Status terakhir ada di `window.INFO_SHEET` (`{status: "sheet" | "bawaan", …}`).
 
 ### 5.2 Pengaman
 
@@ -322,7 +326,7 @@ Isi Sheet tidak otomatis masuk ke `js/rute.js`, ke JPG unduhan, maupun ke daftar
 7. **Sheet** — tambahkan baris baru di Google Sheets dengan `id` yang sama.
 8. **JPG** — `node tools/gen-peta-gambar.mjs sawarna kawasan-sawarna`, naikkan `VERSI` di `js/unduh-peta.js`.
 
-**Titik penting non-wisata** (pola Kantor Desa): tambahkan di `RUTE.penting` (`jenis`, `namaPendek`, tanpa tiket); tampil dengan ikon sendiri tetapi tidak masuk deretan kartu & daftar rute.
+**Titik penting non-wisata** (pola Kantor Desa & Galeri Pisang Sale Salequ): tambahkan di `RUTE.penting` (`jenis`, `namaPendek`, tanpa tiket), ikon di `js/ikon-wisata.js` dengan `id` yang sama, foto `assets/foto/wisata/<id>.webp`. Tampil dengan ikon sendiri dan label biru tua di kedua JPG peta desa (legenda "Kantor desa & tempat penting"), tetapi tidak masuk deretan kartu, daftar rute, maupun `POIN_KW`. Buat ulang templat Sheet (`node tools/templat-sheet.mjs`) dan tambahkan barisnya di Sheet.
 
 ✅ `periksa.mjs` AMAN; ikon muncul di peta besar; kartu terbuka; JPG memuat tempat baru.
 
@@ -391,7 +395,8 @@ node tools/gen-peta-gambar.mjs sawarna kawasan-sawarna  # hanya peta tertentu
 Nama yang dikenali: `ciantir`, `sawarna`, `kawasan-sawarna`, `tanjung-layar`, `legon-pari`, `goa-langir`, `karang-bokor`. Hasil: `assets/unduh/peta-<nama>-{id,en}.jpg` (6000 px, ±3–5 MB). Tanggal "Diperbarui" di JPG diisi otomatis dengan tanggal pembuatan.
 
 - **Label peta kawasan** ditata otomatis (kandidat posisi + *simulated annealing*) agar tidak menutupi rute, jalan, atau label lain. Bila label tampak bertumpuk setelah menambah tempat, pastikan `POIN_KW` dan `namaPendek` singkat, lalu buat ulang.
-- **Kredit foto CC** dari `kredit` di `js/rute.js` otomatis masuk baris kredit JPG peta kawasan.
+- **Kredit foto** dari `kredit` di `js/rute.js` otomatis masuk baris kredit JPG peta kawasan.
+- **Logo pita judul**: daftar `LOGO_KKN` di `tools/gen-peta-gambar.mjs` (urutan kiri → kanan: Pokdarwis, BUMDes Warna Jaya, Kab. Lebak, UBHARA, KKN 42; berkas di `brand/logo/`, PNG berlatar transparan). Logo yang berkasnya tidak ada dilewati.
 - Setelah membuat ulang: naikkan `VERSI` di `js/unduh-peta.js`, lalu periksa **ID & EN** secara visual (perbesar sudut-sudut gambar).
 
 ✅ JPG terbuka, teks terbaca, tidak ada label terpotong; tombol unduh di situs mengunduh versi baru.
@@ -571,3 +576,4 @@ Untuk `tm-04-periksa`, simpan dulu keluaran pemeriksa: `node tools/periksa.mjs >
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 1.0 | 10 Desember 2026 | Versi pertama (Tim KKN UBHARA 2026) |
+| 1.1 | 14 Desember 2026 | 16 wisata; `RUTE.penting` Galeri Pisang Sale Salequ; asal Depok, Serang, Sukabumi, Cianjur; `js/lindungi-foto.js`; `fotoOleh` untuk foto bawaan & pembaruan kartu terbuka; logo Pokdarwis & BUMDes (`LOGO_KKN`); urutan Bab 4 dirapikan; kunci versi terbaru |
