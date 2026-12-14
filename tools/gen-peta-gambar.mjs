@@ -166,10 +166,10 @@ function kompas(sudut, b, bawah = false) {
     s += `<text x="${x.toFixed(1)}" y="${(y + (i % 2 ? 3 : 5)).toFixed(1)}" text-anchor="middle" font-size="${i % 2 ? 8.5 : 14}" font-weight="800" fill="${i === 0 ? "#C94545" : "#1C2B3A"}">${h}</text>`; });
   return `<div class="kompas"${bawah ? ` style="top:auto;bottom:46px"` : ""}><svg viewBox="0 0 200 200" width="330" height="330">${s}</svg></div>`;
 }
-// logo Universitas Bhayangkara & KKN Kelompok 42 + "KKN UBHARA 2026 / DESA SAWARNA" di pita judul (pengguna, 8 Des 2026)
+// logo Pokdarwis, BUMDes Warna Jaya, Kab. Lebak, Universitas Bhayangkara & KKN Kelompok 42 di pita judul (pengguna, 8 & 14 Des 2026: teks "KKN UBHARA 2026" dihapus)
 // lambang Kabupaten Lebak di kiri logo Universitas Bhayangkara (pengguna, 10 Des 2026)
-const LOGO_KKN = ["brand/logo/logo-lebak.png", "brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
-const logoKkn = () => `<div class="logo-kkn">${LOGO_KKN.map((f) => `<img src="${url(f)}" alt="">`).join("")}<div><b>KKN UBHARA 2026</b><span>DESA SAWARNA</span></div></div>`;
+const LOGO_KKN = ["brand/logo/logo-pokdarwis-sawarna.png", "brand/logo/logo-bumdes-warna-jaya.png", "brand/logo/logo-lebak.png", "brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+const logoKkn = () => `<div class="logo-kkn">${LOGO_KKN.map((f) => `<img src="${url(f)}" alt="">`).join("")}</div>`;
 function skala(pxPerM, meter, b) {
   const w = meter * pxPerM;
   return `<div class="skala">${KATA[b].kSkala}<div class="bar" style="width:${w.toFixed(0)}px"></div><div class="ang" style="width:${w.toFixed(0)}px"><span>0</span><span>${meter >= 1000 ? meter / 1000 + " km" : meter + " m"}</span></div></div>`;
@@ -430,7 +430,7 @@ function petaSawarna(b) {
   const meter = pxPerM * 1000 > 500 ? 500 : 1000;
   const ket = `<div class="kotak ket"><h2>${KATA[b].keterangan}</h2><ul>
     <li><i><span class="pin" style="position:static;margin:0;width:50px;height:50px;font-size:24px;border-width:4px;background:#2E5E9E">1</span></i>${KATA[b].kWisata}</li>
-    <li><i><svg width="44" height="44"><rect x="8" y="8" width="28" height="28" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="4"/></svg></i>${b === "en" ? "Village office" : "Kantor desa"}</li>
+    <li><i><svg width="44" height="44"><rect x="8" y="8" width="28" height="28" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="4"/></svg></i>${b === "en" ? "Village office & key places" : "Kantor desa & tempat penting"}</li>
     <li><i><svg width="54" height="40"><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M2 28C18 28 30 12 52 12" fill="none" stroke="#C3C8CE" stroke-width="9" stroke-linecap="round"/></svg></i>${KATA[b].kJalan}</li>
   </ul></div>`;
   return { html: `
@@ -629,7 +629,7 @@ function petaKawasan(b) {
   // panel: keterangan + daftar bernomor (nama, kategori, info singkat)
   const ket = `<div class="kotak ket ket-rapat"><h2>${KATA[b].keterangan}</h2><ul>
     ${Object.values(JENIS_KW).map((j) => `<li><i><svg width="44" height="44"><circle cx="22" cy="22" r="14" fill="${j.warna}" stroke="#fff" stroke-width="5"/></svg></i>${j[b]}</li>`).join("")}
-    <li><i><svg width="44" height="44"><rect x="7" y="7" width="30" height="30" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="5"/></svg></i>${b === "en" ? "Village office" : "Kantor desa"}</li>
+    <li><i><svg width="44" height="44"><rect x="7" y="7" width="30" height="30" rx="5" fill="${WARNA_PENTING}" stroke="#fff" stroke-width="5"/></svg></i>${b === "en" ? "Village office & key places" : "Kantor desa & tempat penting"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#5B4A36" stroke-width="14"/><path d="M2 15H52" stroke="#fff" stroke-width="9"/><path d="M4 15H50" stroke="#F2C14E" stroke-width="2" stroke-dasharray="7 6"/></svg></i>${b === "en" ? "Sawarna–Bayah main road" : "Jalan Raya Sawarna–Bayah"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#fff" stroke-width="15"/><path d="M2 15H52" stroke="#E2573A" stroke-width="9"/></svg></i>${b === "en" ? "Route to the attraction" : "Rute ke objek wisata"}</li>
     <li><i><svg width="54" height="30"><path d="M2 15H52" stroke="#E2573A" stroke-width="7" stroke-dasharray="12 9"/></svg></i>${b === "en" ? "Approximate route (not yet on OSM)" : "Rute perkiraan (belum ada di OSM)"}</li>

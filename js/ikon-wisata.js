@@ -115,6 +115,19 @@
       <path d="M40 78q4-6 10-6q6 0 10 6" fill="#5FA8D8" opacity=".8"/>
       <path d="M12 46q18-22 38-20q20 0 38 20" stroke="#4E8A3A" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path d="M40 40l4-3 2 2 2-2 4 3-4-1-2 2-2-2zM58 32l3-2 1.5 1.5L64 30l3 2-3-.6-1.5 1.5-1.5-1.5z" fill="#2B2825"/>`,
+    // Galeri Pisang Sale Salequ (foto pengguna, 14 Des 2026): bangunan dinding seng perak beratap seng cokelat karat,
+    // atap pelana menghadap depan, pintu kaca putih, papan nama, pagar bambu, pohon pisang & kelapa
+    "galeri-pisang-sale": `<ellipse cx="50" cy="88" rx="44" ry="8" fill="#152638" opacity=".16"/><path d="M4 86q46 8 92 0v-8H4z" fill="#9CC26A" ${G}/>
+      <path d="M78 60V16" stroke="#8A6B4A" stroke-width="2.6"/><path d="M78 16q-12-2-20 8M78 16q10-4 18 4M78 16q-4-10-14-12M78 16q6-10 16-8" stroke="#4E8A3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M12 58q-8-16 2-30q4 12 4 30zM16 58q4-18 16-24q-4 14-10 24z" fill="#6FAE4F" ${G}/>
+      <path d="M44 48h46v30H44z" fill="#BFC6CB" ${G}/><path d="M50 50v28M56 50v28M62 50v28M84 50v28" stroke="#9AA4AB" stroke-width="1"/>
+      <path d="M30 28h54l8 20H44z" fill="#A0614A" ${G}/><path d="M40 33h47M43 39h46M46 44h44" stroke="#7E4636" stroke-width="1" opacity=".7"/>
+      <path d="M14 50h30v28H14z" fill="#D3D8DB" ${G}/><path d="M20 52v26M26 52v26M32 52v26M38 52v26" stroke="#AEB7BD" stroke-width="1"/>
+      <path d="M10 51l19-23 19 23z" fill="#DADFE2" ${G}/><path d="M8 52l21-25 21 25" stroke="#5B6670" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+      <rect x="22" y="38" width="14" height="8" rx="1" fill="#F4F6F7" ${G}/><path d="M24.5 41h9M24.5 43.5h7" stroke="#5B6670" stroke-width="1"/>
+      <path d="M66 56h14v22H66z" fill="#F4F7F9" ${G}/><path d="M68.5 58.5h4v17h-4zM73.5 58.5h4v17h-4z" fill="#8FB2C6"/>
+      <path d="M4 72h64M4 78h64" stroke="#A67C45" stroke-width="2"/>
+      <path d="M6 68v16M11 68v16M16 68v16M21 68v16M26 68v16M31 68v16M36 68v16M41 68v16M46 68v16M51 68v16M56 68v16M61 68v16M66 68v16" stroke="#D2B27A" stroke-width="3.2"/>`,
   };
   window.ikonWisata = (id) => `<svg class="iw-svg" viewBox="0 0 100 100" aria-hidden="true">${IKON[id] || IKON.ciantir}</svg>`;
 })();

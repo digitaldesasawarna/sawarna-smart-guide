@@ -101,7 +101,7 @@
     const ke = `${w.lokasi[0]},${w.lokasi[1]}`;
     const info = (label, isi) => (isi ? `<p class="kw-info"><b>${label}</b> ${esc(isi)}</p>` : "");
     return `<article class="kartu kt ktw" aria-label="${esc(d(w, "nama"))}">
-      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${imgFoto(w, `alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async"`)}${fotoDariSheet(w)
+      <figure class="ktw-gambar">${window.ikonWisata(w.id)}${imgFoto(w, `alt="${esc(d(w, "nama"))}" width="640" height="400" decoding="async"`)}${fotoDariSheet(w) || (w.fotoOleh && fotoRepo(w) && w.fotoSheet !== false)
         ? (w.fotoOleh ? `<figcaption class="ktw-kredit">${t("fotoOleh")} ${esc(w.fotoOleh)}</figcaption>` : "")
         : w.kredit && w.foto !== false ? `<figcaption class="ktw-kredit">${t("fotoOleh")} <a href="${esc(w.kredit.url)}" target="_blank" rel="noopener">${esc(w.kredit.nama)}</a> · ${esc(w.kredit.lisensi)}</figcaption>` : ""}</figure>
       <div class="kt-isi">
@@ -228,7 +228,9 @@
     $("btn-kembali").setAttribute("aria-label", t("kembaliSawarna"));
   }
   window.I18N.onChange(terapkanBahasa);
-  addEventListener("info-sheet", buatDaftar); // foto/teks baru dari Google Sheets (js/info-sheet.js)
+  // foto/teks baru dari Google Sheets (js/info-sheet.js): deretan kartu & kartu yang sedang terbuka ikut diperbarui
+  // ("Foto oleh" tanpa tautan Drive = kredit untuk foto bawaan)
+  addEventListener("info-sheet", () => { buatDaftar(); lapisIkon.eachLayer((mk) => { if (mk.isPopupOpen()) mk.getPopup().update(); }); });
   terapkanBahasa();
   window.petaBesar = { map, keDetail, keBesar };
 

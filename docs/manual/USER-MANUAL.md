@@ -38,7 +38,7 @@
 
 Peta interaktif di internet yang membantu wisatawan menjelajahi Desa Sawarna. Pengunjung cukup membuka alamat peta atau memindai QR — **tanpa memasang aplikasi**. Isinya:
 
-- **Peta besar Desa Sawarna** berisi 16 tempat wisata dan Kantor Desa.
+- **Peta besar Desa Sawarna** berisi 16 tempat wisata, Kantor Desa, dan Galeri Pisang Sale Salequ.
 - **Peta detail 5 pantai** (Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor) berisi warung, penginapan, toilet, parkir, dan fasilitas lain.
 - Info **tiket, parkir, jam buka, akses, dan cara ke Sawarna** dari berbagai kota.
 - Tombol **Darurat**: info keselamatan pantai dan nomor penting.
@@ -147,7 +147,7 @@ Kartu titik layanan:
 
 ### 1.5 Cara ke Sawarna
 
-Panduan perjalanan dari **Jakarta, Bandara Soekarno-Hatta, Rangkasbitung, Bogor, Bandung, dan Pelabuhan Ratu**, untuk kendaraan pribadi dan angkutan umum, lengkap dengan tautan **Sumber** untuk info dari internet.
+Panduan perjalanan dari **Jakarta, Bandara Soekarno-Hatta, Depok, Rangkasbitung, Serang, Bogor, Sukabumi, Cianjur, Bandung, dan Pelabuhan Ratu**, untuk kendaraan pribadi dan angkutan umum, lengkap dengan tautan **Sumber** untuk info dari internet.
 
 <img src="gambar/um-06-cara-ke-sawarna.jpg" alt="Panel Cara ke Sawarna" width="300">
 
@@ -301,7 +301,7 @@ Catat setiap masukan pengunjung atau warga (harga berubah, warung tutup, jalan r
 | Sinyal | **Sinyal HP** | Telkomsel kuat, operator lain lemah. |
 | Diperbarui (tgl-bln-thn) | Tanggal "diperbarui" di panel Cara ke Sawarna | 10-12-2026 |
 | Foto (tautan Drive) | Foto di kartu & deretan kartu (Bab 5) | https://drive.google.com/file/d/…/view |
-| Foto oleh | Nama pemotret di pojok foto | Budi, Pokdarwis |
+| Foto oleh | Nama pemotret di pojok foto (foto Drive maupun foto bawaan). Perubahan Sheet tampil di peta ±5 menit kemudian — Google menunda CSV yang dipublikasikan | Budi, Pokdarwis |
 
 - ③ Kolom **Diperbarui** diisi tanggal perubahan dengan format **tgl-bln-thn**, contoh `10-12-2026`.
 

@@ -265,6 +265,20 @@
 | ➕ Sinyal HP | **(kosong — mohon diisi bila ada)** | ☐ | |
 | Foto di kartu | sudah ada — boleh dipakai? siapa pemilik/pemotretnya? | ☐ | |
 
+### Galeri Pisang Sale Salequ
+
+| Bagian | Isi di peta | ☐ Benar | Koreksi |
+|---|---|---|---|
+| Lokasi di peta | -6.976547, 106.3027037 — cek titiknya di peta (sudah tepat di lokasi?) | ☐ | |
+| Deskripsi | Galeri oleh-oleh pisang sale (pisang kering khas) merek Salequ, produk olahan petani Desa Sawarna, di Bangsal Pascapanen Kelompok Tani Sawarna Tani. | ☐ | |
+| ➕ Tiket | **(kosong — mohon diisi bila ada)** | ☐ | |
+| ➕ Parkir | **(kosong — mohon diisi bila ada)** | ☐ | |
+| ➕ Waktu terbaik / jam buka | **(kosong — mohon diisi bila ada)** | ☐ | |
+| Akses / jalan ke lokasi | Bangunan berdinding seng perak beratap seng cokelat, berpagar bambu, dengan papan nama "Bangsal Pascapanen Kelompok Tani Sawarna Tani". | ☐ | |
+| ➕ Keamanan | **(kosong — mohon diisi bila ada)** | ☐ | |
+| ➕ Sinyal HP | **(kosong — mohon diisi bila ada)** | ☐ | |
+| Foto di kartu | sudah ada — boleh dipakai? siapa pemilik/pemotretnya? | ☐ | |
+
 ---
 
 ## C. Cara ke Sawarna (angkutan dari kota asal)
@@ -279,10 +293,18 @@ Tarif & waktu tempuh berikut perkiraan. Mohon dicek terutama tarif ojek, elf, da
 | Bandara Soekarno–Hatta | Kendaraan pribadi | Paling mudah: sewa mobil beserta sopir dari bandara (pesan lewat agen perjalanan atau penginapan). Rute: Tol Jakarta–Merak arah Serang → Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. (±5–6 jam · akhir pekan/libur panjang bisa 7 jam) | ☐ | |
 | Bandara Soekarno–Hatta | Kereta bandara + KRL + DAMRI | Berangkat pagi. Kereta Bandara dari Bandara Soekarno–Hatta ke Stasiun Duri. → KRL dari Duri ke Tanah Abang, lalu ganti KRL tujuan Rangkasbitung. → Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna. → Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok. | ☐ | |
 | Bandara Soekarno–Hatta | Taksi ke Terminal Kalideres + bus ke Bayah | Taksi dari bandara ke Terminal Kalideres (Jakarta Barat). → Bus PO Rudi (Rudi Jaya Kusumah) dari Terminal Kalideres ke Bayah · berangkat pagi–sore · 5–6 jam · Rp100.000–120.000. → Dari Bayah ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok. | ☐ | |
+| Depok | Kendaraan pribadi | Lewat tol: Tol Depok–Antasari/JORR → Tol Jakarta–Merak arah Serang → Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Alternatif lewat Bogor: Ciawi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. (±5–6 jam · akhir pekan/libur panjang 6–7 jam) | ☐ | |
+| Depok | KRL + DAMRI | KRL dari Stasiun Depok/Depok Baru ke Manggarai, ganti KRL ke Tanah Abang, lalu ganti lagi KRL tujuan Rangkasbitung. → Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna. → Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok. | ☐ | |
 | Rangkasbitung | Kendaraan pribadi | Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. (±3–4 jam) | ☐ | |
 | Rangkasbitung | DAMRI atau shuttle | Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna. Alternatif: shuttle BTM (Banten Tour Mandiri) yang singgah di Rangkasbitung, Malingping, dan Bayah (pesan lewat situs/aplikasi resmi BTM). → Dari Bayah ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok. | ☐ | |
+| Serang | Kendaraan pribadi | Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Alternatif tanpa tol: Pandeglang → Saketi → Malingping → Bayah → Sawarna. (±4–5 jam) | ☐ | |
+| Serang | KA Lokal Merak + DAMRI | KA Lokal Merak dari Stasiun Serang ke Stasiun Rangkasbitung · ±1 jam. Alternatif: bus/Elf dari Terminal Pakupatan ke Terminal Mandala Rangkasbitung. → Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna. → Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok. | ☐ | |
 | Bogor | Kendaraan pribadi | Ciawi → Cikidang/Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. Rawan macet di Cibadak; jalur berkelok tajam. (±4 jam · akhir pekan 5–6 jam) | ☐ | |
 | Bogor | Lewat Pelabuhan Ratu | Elf/L300 atau bus jurusan Bogor–Pelabuhan Ratu dari Terminal Baranangsiang. → Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000. → Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00. | ☐ | |
+| Sukabumi | Kendaraan pribadi | Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. Rawan macet di Cibadak; jalur Cisolok–Sawarna berkelok dan menanjak. (±4 jam · akhir pekan 5 jam) | ☐ | |
+| Sukabumi | Bus + Elf lewat Pelabuhan Ratu | Bus/Elf dari Terminal Sukabumi ke Pelabuhan Ratu · ±2–3 jam. → Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000. → Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00. | ☐ | |
+| Cianjur | Kendaraan pribadi | Cianjur → Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. (±5–6 jam · libur panjang bisa 7–8 jam (macet di Sukabumi)) | ☐ | |
+| Cianjur | Bus + Elf lewat Sukabumi | Bus/Elf dari Cianjur ke Sukabumi · ±1,5–2 jam. → Bus/Elf dari Terminal Sukabumi ke Pelabuhan Ratu · ±2–3 jam. → Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000. → Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00. | ☐ | |
 | Bandung | Kendaraan pribadi | Cianjur → Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. (±6–7 jam · libur panjang bisa 8–9 jam (macet di Sukabumi)) | ☐ | |
 | Bandung | Bus + Elf lewat Sukabumi | Bus Bandung–Sukabumi (mis. MGI). → Bus Sukabumi–Pelabuhan Ratu. → Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000 (bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek). | ☐ | |
 | Pelabuhan Ratu | Kendaraan pribadi | Pelabuhan Ratu → Cisolok → Sawarna. Isi bensin penuh di SPBU COCO Cisolok. (±1,5–2 jam) | ☐ | |

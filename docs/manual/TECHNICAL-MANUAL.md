@@ -119,7 +119,7 @@ HP pengunjung menyimpan berkas lama. Setiap jenis berkas punya penanda versi yan
 
 | Berkas | Isi | Diedit |
 |---|---|---|
-| `js/rute.js` | `RUTE.tujuan` (16 wisata: nama, lokasi, deskripsi, tiket, parkir, waktu, akses, keamanan, sinyal, foto, kredit), `RUTE.penting` (Kantor Desa), `RUTE.asal` (rute dari kota asal + sumber), `diperbarui` | **Tangan** (teks juga bisa ditimpa Sheet) |
+| `js/rute.js` | `RUTE.tujuan` (16 wisata: nama, lokasi, deskripsi, tiket, parkir, waktu, akses, keamanan, sinyal, foto, kredit), `RUTE.penting` (Kantor Desa, Galeri Pisang Sale Salequ), `RUTE.asal` (rute dari kota asal + sumber), `diperbarui` | **Tangan** (teks juga bisa ditimpa Sheet) |
 | `js/data.js` | Peta Ciantir: kategori, zona, label, info keselamatan & nomor darurat, titik (bagian `// <survei>` ditulis `titik-survei.py`) | Tangan + generator |
 | `js/data-<pantai>.js` | Data peta pantai lain | **Generator** `siapkan-<pantai>.py` |
 | `js/i18n.js` | Semua teks antarmuka ID/EN (`TEKS.id`, `TEKS.en`) | Tangan |

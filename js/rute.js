@@ -13,8 +13,8 @@ window.RUTE = {
   asal: [
     {
       id: "jakarta", nama: "Jakarta", nama_en: "Jakarta",
-      catatan: "Dari Bekasi, Tangerang, atau Serang, ikuti rute tol yang sama menuju Tol Serang–Rangkasbitung.",
-      catatan_en: "From Bekasi, Tangerang or Serang, take the same toll route towards the Serang–Rangkasbitung toll road.",
+      catatan: "Dari Bekasi atau Tangerang, ikuti rute tol yang sama menuju Tol Serang–Rangkasbitung.",
+      catatan_en: "From Bekasi or Tangerang, take the same toll route towards the Serang–Rangkasbitung toll road.",
       pribadi: {
         rute: "Tol Serang–Rangkasbitung, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Jalan aspal mulus dan relatif stabil.",
         rute_en: "Serang–Rangkasbitung toll road, exit at Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Smooth, fairly stable asphalt.",
@@ -72,6 +72,26 @@ window.RUTE = {
       ],
     },
     {
+      // ditambahkan 14 Des 2026 (pengguna); waktu & ongkos perkiraan, periksa ulang
+      id: "depok", nama: "Depok", nama_en: "Depok",
+      pribadi: {
+        rute: "Lewat tol: Tol Depok–Antasari/JORR → Tol Jakarta–Merak arah Serang → Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Alternatif lewat Bogor: Ciawi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna.",
+        rute_en: "Via toll roads: Depok–Antasari toll/JORR → Jakarta–Merak toll road towards Serang → Serang–Panimbang toll road, exit at Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Alternative via Bogor: Ciawi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna.",
+        waktu: "±5–6 jam · akhir pekan/libur panjang 6–7 jam", waktu_en: "About 5–6 hours · 6–7 hours on weekends/long holidays",
+      },
+      umum: [
+        {
+          judul: "KRL + DAMRI", judul_en: "Commuter train + DAMRI",
+          sumber: [{ label: "detik — jadwal KRL lintas Rangkasbitung", url: "https://news.detik.com/berita/d-8256988/ada-tambahan-jadwal-krl-lintas-rangkasbitung-mulai-besok-cek-infonya" }, { label: "Kontan — DAMRI Rangkasbitung–Sawarna (2024)", url: "https://industri.kontan.co.id/news/damri-layani-rute-ujung-kulon-pantai-sawarna-dari-rangkasbitung-cek-tarifnya" }],
+          langkah: [
+            ["KRL dari Stasiun Depok/Depok Baru ke Manggarai, ganti KRL ke Tanah Abang, lalu ganti lagi KRL tujuan Rangkasbitung.", "Commuter train (KRL) from Depok/Depok Baru Station to Manggarai, change to Tanah Abang, then change again to the KRL bound for Rangkasbitung."],
+            ["Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna.", "DAMRI bus/minibus on the Rangkasbitung–Malingping–Bayah–Sawarna route, boarded right outside Rangkasbitung Station (the bus passes by) · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000–70,000. If you miss it: go to Mandala Terminal in Rangkasbitung and look for a DAMRI bus towards Sawarna."],
+            ["Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "If you get off in Bayah, continue to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
+          ],
+        },
+      ],
+    },
+    {
       id: "rangkasbitung", nama: "Rangkasbitung", nama_en: "Rangkasbitung",
       pribadi: {
         rute: "Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna.",
@@ -90,6 +110,26 @@ window.RUTE = {
       ],
     },
     {
+      // ditambahkan 14 Des 2026 (pengguna); waktu & ongkos perkiraan, periksa ulang
+      id: "serang", nama: "Serang", nama_en: "Serang",
+      pribadi: {
+        rute: "Tol Serang–Panimbang, keluar di Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Alternatif tanpa tol: Pandeglang → Saketi → Malingping → Bayah → Sawarna.",
+        rute_en: "Serang–Panimbang toll road, exit at Rangkasbitung → Gunung Kencana → Malingping → Bayah → Sawarna. Toll-free alternative: Pandeglang → Saketi → Malingping → Bayah → Sawarna.",
+        waktu: "±4–5 jam", waktu_en: "About 4–5 hours",
+      },
+      umum: [
+        {
+          judul: "KA Lokal Merak + DAMRI", judul_en: "Merak local train + DAMRI",
+          sumber: [{ label: "Kontan — DAMRI Rangkasbitung–Sawarna (2024)", url: "https://industri.kontan.co.id/news/damri-layani-rute-ujung-kulon-pantai-sawarna-dari-rangkasbitung-cek-tarifnya" }],
+          langkah: [
+            ["KA Lokal Merak dari Stasiun Serang ke Stasiun Rangkasbitung · ±1 jam. Alternatif: bus/Elf dari Terminal Pakupatan ke Terminal Mandala Rangkasbitung.", "Merak local train (KA Lokal Merak) from Serang Station to Rangkasbitung Station · about 1 hour. Alternative: bus/minibus from Pakupatan Terminal to Mandala Terminal in Rangkasbitung."],
+            ["Bus/Elf DAMRI rute Rangkasbitung–Malingping–Bayah–Sawarna, naik langsung di luar Stasiun Rangkasbitung (bus melintas) · berangkat 07.30 & 11.30 · ±3–4 jam · Rp60.000–70.000. Bila tertinggal: ke Terminal Mandala Rangkasbitung, lalu cari bus DAMRI arah Sawarna.", "DAMRI bus/minibus on the Rangkasbitung–Malingping–Bayah–Sawarna route, boarded right outside Rangkasbitung Station (the bus passes by) · departs 07:30 & 11:30 · about 3–4 hours · IDR 60,000–70,000. If you miss it: go to Mandala Terminal in Rangkasbitung and look for a DAMRI bus towards Sawarna."],
+            ["Bila turun di Bayah, lanjut ke Sawarna: pesan ojek online lewat aplikasi · 20–30 menit · ±Rp15.000–25.000. Ojek pangkalan bisa mematok hingga Rp100.000, jadi sepakati harga sebelum naik. Alternatif: angkot/Elf arah Cisolok.", "If you get off in Bayah, continue to Sawarna: book a ride-hailing motorbike (ojek online) in an app · 20–30 min · about IDR 15,000–25,000. Street ojeks may charge up to IDR 100,000, so agree on the price before you ride. Alternative: minibus towards Cisolok."],
+          ],
+        },
+      ],
+    },
+    {
       id: "bogor", nama: "Bogor", nama_en: "Bogor",
       pribadi: {
         rute: "Ciawi → Cikidang/Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. Rawan macet di Cibadak; jalur berkelok tajam.",
@@ -102,6 +142,47 @@ window.RUTE = {
           sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
           langkah: [
             ["Elf/L300 atau bus jurusan Bogor–Pelabuhan Ratu dari Terminal Baranangsiang.", "Minibus (Elf/L300) or bus to Pelabuhan Ratu from Baranangsiang Terminal."],
+            ["Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000.", "Pelabuhan Ratu–Sawarna minibus · 1–2 trips a day around 10:00–12:00 · about 1.5–2 hours · IDR 25,000–35,000."],
+            ["Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00.", "If you miss it: minibus towards Bayah, get off at Simpang Ciawi/Cisolok, then ojek to Sawarna. Minibuses usually stop after 15:00–16:00."],
+          ],
+        },
+      ],
+    },
+    {
+      // ditambahkan 14 Des 2026 (pengguna); waktu & ongkos perkiraan, periksa ulang
+      id: "sukabumi", nama: "Sukabumi", nama_en: "Sukabumi",
+      pribadi: {
+        rute: "Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. Rawan macet di Cibadak; jalur Cisolok–Sawarna berkelok dan menanjak.",
+        rute_en: "Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna. Often congested around Cibadak; the Cisolok–Sawarna road is winding and steep.",
+        waktu: "±4 jam · akhir pekan 5 jam", waktu_en: "About 4 hours · 5 hours on weekends",
+      },
+      umum: [
+        {
+          judul: "Bus + Elf lewat Pelabuhan Ratu", judul_en: "Bus + minibus via Pelabuhan Ratu",
+          sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
+          langkah: [
+            ["Bus/Elf dari Terminal Sukabumi ke Pelabuhan Ratu · ±2–3 jam.", "Bus/minibus from Sukabumi Terminal to Pelabuhan Ratu · about 2–3 hours."],
+            ["Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000.", "Pelabuhan Ratu–Sawarna minibus · 1–2 trips a day around 10:00–12:00 · about 1.5–2 hours · IDR 25,000–35,000."],
+            ["Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00.", "If you miss it: minibus towards Bayah, get off at Simpang Ciawi/Cisolok, then ojek to Sawarna. Minibuses usually stop after 15:00–16:00."],
+          ],
+        },
+      ],
+    },
+    {
+      // ditambahkan 14 Des 2026 (pengguna); waktu & ongkos perkiraan, periksa ulang
+      id: "cianjur", nama: "Cianjur", nama_en: "Cianjur",
+      pribadi: {
+        rute: "Cianjur → Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna.",
+        rute_en: "Cianjur → Sukabumi → Cibadak → Pelabuhan Ratu → Cisolok → Sawarna.",
+        waktu: "±5–6 jam · libur panjang bisa 7–8 jam (macet di Sukabumi)", waktu_en: "About 5–6 hours · up to 7–8 hours on long holidays (Sukabumi traffic)",
+      },
+      umum: [
+        {
+          judul: "Bus + Elf lewat Sukabumi", judul_en: "Bus + minibus via Sukabumi",
+          sumber: [{ label: "Hipwee — panduan ke Sawarna (Elf Pelabuhan Ratu)", url: "https://www.hipwee.com/travel/panduan-liburan-murah-ke-sawarna-kepingan-nirwana-di-selatan-banten-cukup-300-ribuan-aja/" }, { label: "Wikivoyage — Sawarna", url: "https://en.wikivoyage.org/wiki/Sawarna" }],
+          langkah: [
+            ["Bus/Elf dari Cianjur ke Sukabumi · ±1,5–2 jam.", "Bus/minibus from Cianjur to Sukabumi · about 1.5–2 hours."],
+            ["Bus/Elf dari Terminal Sukabumi ke Pelabuhan Ratu · ±2–3 jam.", "Bus/minibus from Sukabumi Terminal to Pelabuhan Ratu · about 2–3 hours."],
             ["Elf Pelabuhan Ratu–Sawarna · 1–2 rit sehari sekitar 10.00–12.00 · ±1,5–2 jam · Rp25.000–35.000.", "Pelabuhan Ratu–Sawarna minibus · 1–2 trips a day around 10:00–12:00 · about 1.5–2 hours · IDR 25,000–35,000."],
             ["Bila tertinggal: Elf arah Bayah, turun di Simpang Ciawi/Cisolok, lanjut ojek ke Sawarna. Elf umumnya berhenti beroperasi setelah pukul 15.00–16.00.", "If you miss it: minibus towards Bayah, get off at Simpang Ciawi/Cisolok, then ojek to Sawarna. Minibuses usually stop after 15:00–16:00."],
           ],
@@ -193,6 +274,15 @@ window.RUTE = {
       deskripsi_en: "The Sawarna village government office (Bayah District, Lebak Regency): residents' administrative services and village information.",
       akses: "Di tepi Jalan Raya Sawarna–Bayah: bangunan biru berpagar biru dengan papan nama merah \"Kantor Desa Sawarna\".",
       akses_en: "On the Sawarna–Bayah main road: a blue building with a blue fence and a red \"Kantor Desa Sawarna\" sign.",
+    },
+    {
+      // pengguna, 14 Des 2026: titik & foto dari tim KKN; bangunan = Bangsal Pascapanen Kelompok Tani Sawarna Tani
+      id: "galeri-pisang-sale", jenis: "umkm", nama: "Galeri Pisang Sale Salequ", nama_en: "Salequ Banana Sale Gallery", lokasi: [-6.976547, 106.3027037],
+      namaPendek: "Galeri Pisang Sale", namaPendek_en: "Banana Sale Gallery",
+      deskripsi: "Galeri oleh-oleh pisang sale (pisang kering khas) merek Salequ, produk olahan petani Desa Sawarna, di Bangsal Pascapanen Kelompok Tani Sawarna Tani.",
+      deskripsi_en: "A gallery selling Salequ-brand pisang sale (traditional dried banana), made by Sawarna village farmers, at the Sawarna Tani farmers' group post-harvest hall.",
+      akses: "Bangunan berdinding seng perak beratap seng cokelat, berpagar bambu, dengan papan nama \"Bangsal Pascapanen Kelompok Tani Sawarna Tani\".",
+      akses_en: "A silver metal-sheet building with a brown metal roof and a bamboo fence, signed \"Bangsal Pascapanen Kelompok Tani Sawarna Tani\".",
     },
   ],
 
