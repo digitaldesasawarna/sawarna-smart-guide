@@ -588,7 +588,7 @@
         <ul>${RUTE.mancanegara.tips.map((p) => `<li>${esc(duaBahasa(p))}</li>`).join("")}</ul>
         <div class="rt-tautan">${RUTE.mancanegara.tautan.map((l) => `<a class="tombol garis" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(d(l, "label"))}${ikon("luar")}</a>`).join("")}</div></section>` : ""}
       <section class="aman-bagian"><h3>${t("ruteLokal", { x: d(tj, "nama") })}</h3>
-        <dl class="rt-dl">${baris(t("rtAkses"), d(tj, "akses"))}${baris(t("rtParkir"), d(tj, "parkir"))}${baris(t("rtTiket"), d(tj, "tiket"))}${baris(t("rtWaktu"), d(tj, "waktu"))}${baris(t("rtKeamanan"), d(tj, "keamanan"))}${baris(t("rtSinyal"), d(tj, "sinyal"))}</dl>
+        <dl class="rt-dl">${baris(t("rtAkses"), d(tj, "akses"))}${baris(t("rtParkir"), d(tj, "parkir"))}${baris(t("rtTiket"), d(tj, "tiket"))}${baris(t("rtWaktu"), d(tj, "waktu"))}${baris(t("rtKeamanan"), d(tj, "keamanan"))}${baris(t("rtSinyal"), [d(tj, "sinyal"), t("infoWifiSingkat")].filter(Boolean).join(" "))}</dl>
         <a class="tombol utama rt-gmaps" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener" aria-describedby="rt-gmaps-ket">${ikon("lokasi")}<span>${t("ruteGmaps")}</span>${ikon("luar")}</a>
         <p class="rt-ket" id="rt-gmaps-ket">${t("ruteGmapsKet")}</p></section>
       <section class="aman-bagian"><details class="rt-peringatan"><summary>${t("rutePeringatan")}</summary>

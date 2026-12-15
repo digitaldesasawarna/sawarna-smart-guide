@@ -125,7 +125,7 @@ Muncul saat ikon atau kartu di deretan bawah diketuk.
 |---|---|---|
 | ① | **Foto** | Foto tempat wisata. Nama pemotret atau sumber foto tampil di pojok kanan bawah (dari kolom **Foto oleh** di Sheet, atau sumber internet beserta lisensinya). |
 | ② | **Nama & deskripsi** | Penjelasan singkat tempat. |
-| ③ | **Info** | Tiket masuk, parkir, waktu terbaik, dan catatan pembayaran. *Bagian ini yang bisa Anda ubah lewat Google Sheets (Bab 4).* |
+| ③ | **Info** | Tiket masuk, parkir, waktu terbaik, dan catatan pembayaran. *Bagian ini yang bisa Anda ubah lewat Google Sheets (Bab 4).* Di bawahnya ada catatan tetap di setiap wisata: sinyal sering lemah dan beberapa warung menyediakan **voucher WiFi**. |
 | ④ | **Lihat warung, toilet & parkir** | (Hanya pantai yang punya peta detail) membuka peta detail pantai itu. |
 | ⑤ | **Petunjuk arah dari lokasi Anda** | Membuka Google Maps menuju tempat itu. |
 

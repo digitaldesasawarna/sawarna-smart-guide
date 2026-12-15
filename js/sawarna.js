@@ -109,6 +109,7 @@
         ${d(w, "deskripsi") ? `<p class="kt-desk">${esc(d(w, "deskripsi"))}</p>` : ""}
         ${w.peta ? "" : info(t("rtAkses"), d(w, "akses"))}${info(t("rtTiket"), d(w, "tiket"))}${info(t("rtParkir"), d(w, "parkir"))}${info(t("rtWaktu"), d(w, "waktu"))}
         ${d(w, "tiket") ? `<p class="kw-catatan">${ikon("info")}<span>${esc(t("infoBayar"))}</span></p>` : ""}
+        ${w.penting ? "" : `<p class="kw-catatan">${ikon("wifi")}<span>${esc(t("infoWifi"))}</span></p>`}
         ${w.peta ? `<button type="button" class="kw-tautan" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSini")}</span></button>` : ""}
       </div>
       <div class="kt-aksi ktw-aksi">
