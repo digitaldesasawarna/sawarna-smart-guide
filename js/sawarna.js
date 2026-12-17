@@ -116,6 +116,7 @@
         ${!w.penting && w.peta ? `<button type="button" class="tombol utama" data-peta-detail="${esc(w.peta)}">${ikon("kompas")}<span>${t("lihatPetaDetail")}</span></button>` : ""}
         <a class="tombol ${!w.penting && w.peta ? "garis" : "utama"}" href="https://www.google.com/maps/dir/?api=1&destination=${ke}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${t("ruteGmaps")}</span></a>
         ${w.penting || w.peta ? "" : `<button type="button" class="tombol garis" data-rute-wisata="${esc(w.id)}">${ikon("bus")}<span>${t("caraKeSawarna")}</span></button>`}
+        ${w.whatsapp ? `<a class="tombol garis wa" href="https://wa.me/${encodeURIComponent(w.whatsapp)}?text=${encodeURIComponent((window.PETA_CIANTIR || window.PETA).config.pesanWhatsApp[window.I18N.bahasa].replace("{nama}", d(w, "nama")))}" target="_blank" rel="noopener">${ikon("whatsapp")}<span>${t("whatsapp")}</span></a>` : ""}
       </div>
     </article>`;
   }
@@ -151,12 +152,41 @@
   // Pengunjung tidak perlu mencari ikon di peta: semua wisata ada di deretan ini (urutan js/rute.js, yang paling
   // ramai dulu); ketuk kartu = buka info wisata yang sama dengan ketuk ikon. Kartu berikutnya mengintip di tepi kanan
   // sebagai tanda deretan bisa digeser.
-  const dwIsi = $("dw-isi");
-  function buatDaftar() {
-    dwIsi.innerHTML = wisata.map((w) => `<li><button type="button" class="dw-kartu" data-wisata="${esc(w.id)}">
-      <span class="dw-foto">${window.ikonWisata(w.id)}${imgFoto(w, `alt="" width="240" height="120" loading="lazy" decoding="async"`)}</span>
-      <span class="dw-nama">${esc(d(w, "nama"))}</span></button></li>`).join("");
+  // "Terdekat" (pengguna, 17 Des 2026): urutan diganti peringkat jarak garis lurus dari lokasi pengunjung, nomor
+  // peringkat & jarak tampil di tiap kartu; ketuk lagi = kembali ke urutan bawaan.
+  const dwIsi = $("dw-isi"), dwJudul = $("dw-judul"), btnDekat = $("dw-terdekat");
+  let posSaya = null, mkSaya = null, mencari = false;
+  function jarakM([la1, lo1], [la2, lo2]) {
+    const r = Math.PI / 180, a = Math.sin(((la2 - la1) * r) / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(((lo2 - lo1) * r) / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(a));
   }
+  function teksJarak(m) {
+    if (m < 1000) return `${Math.max(10, Math.round(m / 10) * 10)} m`;
+    const km = m / 1000;
+    return `${new Intl.NumberFormat(window.I18N.bahasa === "en" ? "en" : "id", { maximumFractionDigits: km < 10 ? 1 : 0 }).format(km)} km`;
+  }
+  function buatDaftar() {
+    const daftar = posSaya ? wisata.map((w) => ({ w, m: jarakM(posSaya, w.lokasi) })).sort((a, b) => a.m - b.m) : wisata.map((w) => ({ w }));
+    dwIsi.innerHTML = daftar.map(({ w, m }, i) => `<li><button type="button" class="dw-kartu" data-wisata="${esc(w.id)}"${m === undefined ? "" : ` aria-label="${esc(`${i + 1}. ${d(w, "nama")}, ${teksJarak(m)}`)}"`}>
+      <span class="dw-foto">${window.ikonWisata(w.id)}${imgFoto(w, `alt="" width="240" height="120" loading="lazy" decoding="async"`)}${m === undefined ? "" : `<span class="dw-jarak" aria-hidden="true"><b>${i + 1}</b>${teksJarak(m)}</span>`}</span>
+      <span class="dw-nama">${esc(d(w, "nama"))}</span></button></li>`).join("");
+    dwJudul.dataset.t = posSaya ? "dwJudulDekat" : "dwJudul"; dwJudul.textContent = t(dwJudul.dataset.t);
+    btnDekat.setAttribute("aria-pressed", String(!!posSaya));
+    btnDekat.innerHTML = `${ikon("lokasi")}<span>${t(mencari ? "lokasiCari" : posSaya ? "dwUrutBawaan" : "dwTerdekat")}</span>`;
+  }
+  btnDekat.addEventListener("click", () => {
+    if (mencari) return;
+    if (posSaya) { posSaya = null; mkSaya && map.removeLayer(mkSaya); mkSaya = null; buatDaftar(); return; }
+    if (!navigator.geolocation) { window.toast?.(t("lokasiGagal"), 4000); return; }
+    mencari = true; btnDekat.setAttribute("aria-busy", "true"); buatDaftar();
+    const selesai = () => { mencari = false; btnDekat.removeAttribute("aria-busy"); };
+    navigator.geolocation.getCurrentPosition((p) => {
+      selesai(); posSaya = [p.coords.latitude, p.coords.longitude];
+      const ikonSaya = L.divIcon({ className: "saya", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="saya-titik"></div>' });
+      mkSaya = L.marker(posSaya, { icon: ikonSaya, zIndexOffset: 1000, keyboard: false, interactive: false }).addTo(map);
+      buatDaftar(); dwIsi.scrollTo({ left: 0, behavior: kurangiGerak ? "auto" : "smooth" }); window.toast?.(t("dwGarisLurus"), 4000);
+    }, () => { selesai(); buatDaftar(); window.toast?.(t("lokasiGagal"), 4000); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
   // tinggi deretan → --tinggi-dw: tombol "Cara ke Sawarna", tombol kanan & atribusi peta naik di atasnya
   const elDw = $("daftar-wisata");
   // ukuran layar (getBoundingClientRect/innerHeight) dibagi skala zoom halaman (CSS zoom 80% di laptop) agar jadi px CSS

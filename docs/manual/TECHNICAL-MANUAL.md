@@ -7,7 +7,7 @@
 | Situs | https://sawarna-smart-guide.pages.dev |
 | Repo utama | `github.com/digitaldesasawarna/sawarna-smart-guide` (cabang `main` = tayang) |
 | Repo tile | `sawarna-tiles`, `sawarna-tiles-2`, `sawarna-tiles-3` (organisasi yang sama) |
-| Versi manual | 1.0 — 10 Desember 2026 |
+| Versi manual | 1.2 — 17 Desember 2026 |
 | Pembaca | Paham dasar Git, terminal, JavaScript/Python. Pekerjaan non-teknis ada di [User Manual](USER-MANUAL.md). |
 
 > Setiap resep di manual ini diakhiri **✅ Cara memastikan berhasil**. Perintah ditulis untuk Git Bash/terminal, dijalankan dari folder repo utama kecuali disebut lain.
@@ -66,7 +66,7 @@ HP pengunjung menyimpan berkas lama. Setiap jenis berkas punya penanda versi yan
 | Tile peta Ciantir | `?v=` di `js/data.js` (mis. `iso30`) | Ubah manual |
 | Tile Tanjung Layar / Legon Pari / Goa Langir / Karang Bokor | `?v=` di `tools/siapkan-<pantai>.py` (mis. `tl6`, `lp5`, `gl7`, `kb10`), ditulis ke `js/data-<pantai>.js` | Ubah di skrip `.py`, lalu jalankan skripnya |
 | Foto wisata `assets/foto/wisata/` | `VERSI_FOTO` di `js/sawarna.js` (kini `"6"`) | Ubah manual, mis. `"6"` → `"7"` |
-| JPG unduhan `assets/unduh/` | `VERSI` di `js/unduh-peta.js` (kini `"32"`) | Ubah manual, mis. `"32"` → `"33"` |
+| JPG unduhan `assets/unduh/` | `VERSI` di `js/unduh-peta.js` (kini `"33"`) | Ubah manual, mis. `"33"` → `"34"` |
 
 `js/perbarui-versi.js` membandingkan `versi.json` di server dengan versi halaman; bila berbeda, halaman dimuat ulang sekali. Karena itu **`versi-aset.mjs` harus dijalankan sebelum setiap rilis.**
 
@@ -261,6 +261,10 @@ node tools/periksa.mjs
 
 `js/info-sheet.js` (dimuat setelah `js/rute.js`) mengambil CSV dari `ALAMAT_CSV`, lalu **menimpa** kolom teks `RUTE.tujuan` & `RUTE.penting`: `deskripsi`, `tiket`, `parkir`, `waktu`, `akses`, `keamanan`, `sinyal` (+ `_en`), serta foto: kolom **Foto (tautan Drive)** → `fotoDrive` → `fotoSheet` (alamat gambar Drive) dan **Foto oleh** → `fotoOleh` (keterangan di pojok foto). Setelah Sheet termuat, peristiwa `info-sheet` membuat `js/sawarna.js` menggambar ulang deretan kartu dan memperbarui kartu yang sedang terbuka. Keterangan foto: `fotoOleh` dipakai untuk foto Drive, dan juga untuk foto bawaan bila sel tautan Drive kosong; tanpa `fotoOleh`, foto bawaan memakai `kredit` dari `js/rute.js`. Google menyimpan CSV publikasi ±5 menit, jadi perubahan Sheet tidak langsung tampil. Kolom tanggal "Diperbarui" menaikkan `RUTE.diperbarui` bila lebih baru. Status terakhir ada di `window.INFO_SHEET` (`{status: "sheet" | "bawaan", …}`).
 
+**WhatsApp UMKM:** kolom **WhatsApp** → `whatsapp`. Baris dengan id titik UMKM Ciantir (`kuliner`, `sewa`, `penginapan` di `PETA_CIANTIR.titik`) hanya membaca kolom ini; nomor dinormalkan `nomorWa()` (08…/+62… → `628…`, selain itu diabaikan), `-` = hapus. `js/popup.js` (`tombolWa`) dan kartu `RUTE` di `js/sawarna.js` menampilkan tombol `wa.me`. `tools/templat-sheet.mjs` menambahkan baris UMKM beserta kolom bantu **Lokasi (Google Maps)** (diabaikan peta).
+
+**Urutan terdekat (deretan kartu):** tombol `#dw-terdekat` di `js/sawarna.js` memakai `navigator.geolocation.getCurrentPosition`, mengurutkan `wisata` dengan jarak haversine (garis lurus), menampilkan peringkat & jarak (`.dw-jarak`) dan titik pengunjung di peta besar.
+
 ### 5.2 Pengaman
 
 | Kondisi | Perilaku |
@@ -396,7 +400,7 @@ Nama yang dikenali: `ciantir`, `sawarna`, `kawasan-sawarna`, `tanjung-layar`, `l
 
 - **Label peta kawasan** ditata otomatis (kandidat posisi + *simulated annealing*) agar tidak menutupi rute, jalan, atau label lain. Bila label tampak bertumpuk setelah menambah tempat, pastikan `POIN_KW` dan `namaPendek` singkat, lalu buat ulang.
 - **Kredit foto** dari `kredit` di `js/rute.js` otomatis masuk baris kredit JPG peta kawasan.
-- **Logo pita judul**: daftar `LOGO_KKN` di `tools/gen-peta-gambar.mjs` (urutan kiri → kanan: Pokdarwis, BUMDes Warna Jaya, Kab. Lebak, UBHARA, KKN 42; berkas di `brand/logo/`, PNG berlatar transparan). Logo yang berkasnya tidak ada dilewati.
+- **Logo pita judul**: daftar `LOGO_KKN` di `tools/gen-peta-gambar.mjs` (urutan kiri → kanan: Pokdarwis, BUMDes Warna Jaya, UBHARA, KKN 42; logo Kab. Lebak dihapus 17 Des 2026; berkas di `brand/logo/`, PNG berlatar transparan). Logo yang berkasnya tidak ada dilewati.
 - Setelah membuat ulang: naikkan `VERSI` di `js/unduh-peta.js`, lalu periksa **ID & EN** secara visual (perbesar sudut-sudut gambar).
 
 ✅ JPG terbuka, teks terbaca, tidak ada label terpotong; tombol unduh di situs mengunduh versi baru.
@@ -576,4 +580,5 @@ Untuk `tm-04-periksa`, simpan dulu keluaran pemeriksa: `node tools/periksa.mjs >
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 1.0 | 10 Desember 2026 | Versi pertama (Tim KKN UBHARA 2026) |
+| 1.2 | 17 Desember 2026 | Urutan terdekat (`#dw-terdekat`); kolom Sheet WhatsApp UMKM (`nomorWa`, baris UMKM di templat); logo Kab. Lebak dihapus dari `LOGO_KKN`, Tentang & PDF; unduh `VERSI` 33 |
 | 1.1 | 14 Desember 2026 | 16 wisata; `RUTE.penting` Galeri Pisang Sale Salequ; asal Depok, Serang, Sukabumi, Cianjur; `js/lindungi-foto.js`; `fotoOleh` untuk foto bawaan & pembaruan kartu terbuka; logo Pokdarwis & BUMDes (`LOGO_KKN`); urutan Bab 4 dirapikan; kunci versi terbaru |

@@ -33,7 +33,7 @@ function buku(judulKaki, halaman) {
   }).join("");
 }
 const daftarIsi = (baris) => kartu(`<div class="daftar-isi">${baris.map(([no, j, k, hl]) => `<div class="baris"><span class="bab-kecil">${no}</span><div><b>${esc(j)}</b><small>${esc(k)}</small></div><span class="hl">hal ${hl}</span></div>`).join("")}</div>`);
-const logoBawah = `<div class="logo-bawah"><img src="${A("brand/logo/logo-pokdarwis-sawarna.png")}"><img src="${A("brand/logo/logo-bumdes-warna-jaya.png")}"><img src="${A("brand/logo/logo-lebak.png")}"><img src="${A("brand/logo/logo-ubhara.png")}"><img src="${A("brand/logo/logo-kkn-42.png")}"><div>KKN UBHARA 2026<br>Desa Sawarna · Kec. Bayah<br>Kab. Lebak, Banten</div></div>`;
+const logoBawah = `<div class="logo-bawah"><img src="${A("brand/logo/logo-pokdarwis-sawarna.png")}"><img src="${A("brand/logo/logo-bumdes-warna-jaya.png")}"><img src="${A("brand/logo/logo-ubhara.png")}"><img src="${A("brand/logo/logo-kkn-42.png")}"><div>KKN UBHARA 2026<br>Desa Sawarna · Kec. Bayah<br>Kab. Lebak, Banten</div></div>`;
 
 // ================================================================ USER MANUAL
 const USER = [
@@ -151,7 +151,7 @@ const TEKNIS = [
     ${kartu(cek([["**Tanpa npm / bundler**", "index.html memuat js/*.js berurutan; data = objek JavaScript"], ["**Leaflet 1.9.4** + ilustrasi isometrik sebagai tile WebP", "disimpan di vendor/, tidak bergantung CDN"], ["**Tile di 3 proyek Pages**", "batas 20.000 file per proyek · js/tile-dasar.js"], ["**Push = tayang**", "Cloudflare memasang ±1–3 menit; GitHub Actions memeriksa"]]))}` },
   { bab: "01", kicker: "sistem", judul: "Cache & tanda versi", sub: "HP menyimpan berkas lama. Naikkan versinya setiap berkas berubah.", isi: `
     ${tabel(["Berubah", "Penanda", "Cara"], [["js/, css/", "`?v=` + versi.json", "`node tools/versi-aset.mjs`"], ["Tile peta besar", "`VERSI` js/sawarna.js", "sw10 → sw11"], ["Tile Ciantir", "`?v=` js/data.js", "iso30 → iso31"],
-      ["Tile pantai lain", "`?v=` tools/siapkan-<pantai>.py", "lalu jalankan skripnya"], ["Foto wisata", "`VERSI_FOTO` js/sawarna.js", "6 → 7"], ["JPG unduhan", "`VERSI` js/unduh-peta.js", "32 → 33"]])}
+      ["Tile pantai lain", "`?v=` tools/siapkan-<pantai>.py", "lalu jalankan skripnya"], ["Foto wisata", "`VERSI_FOTO` js/sawarna.js", "6 → 7"], ["JPG unduhan", "`VERSI` js/unduh-peta.js", "33 → 34"]])}
     ${penting("js/perbarui-versi.js memuat ulang halaman bila versi.json di server berubah — jadi **versi-aset.mjs wajib sebelum setiap rilis**.")}
     ${kartu(cek([["`main` = satu-satunya cabang jangka panjang, langsung tayang"], ["Eksperimen lama di tag `arsip/*`", "mis. arsip/eksperimen-2-peta-2d"]]), "cabang")}` },
   { bab: "02", kicker: "repo", judul: "Peta folder", sub: "Tahu letak berkas = setengah pekerjaan selesai.", isi: `

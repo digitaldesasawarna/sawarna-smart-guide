@@ -9,6 +9,9 @@
  * - Baris dengan id tak dikenal & kolom tak dikenal diabaikan; teks dipotong 600 huruf; semua teks di-escape saat tampil.
  * - Hasil terakhir yang berhasil disimpan di perangkat (localStorage), dipakai langsung saat kunjungan berikutnya
  *   dan saat sinyal hilang.
+ * - Nomor WhatsApp UMKM (pengguna, 17 Des 2026): baris UMKM (warung, toko, sewa, penginapan di peta detail Ciantir)
+ *   memakai kolom "WhatsApp" saja. Nomor 08…/+62…/62… dijadikan 62…; nomor tak sah diabaikan; "-" = tanpa WhatsApp.
+ *   Isi HANYA dengan izin pemilik usaha.
  * Templat Sheet: docs/manual/templat-info-wisata.csv (dibuat `node tools/templat-sheet.mjs`).
  */
 (function () {
@@ -30,7 +33,14 @@
     "sinyal": "sinyal", "sinyal (en)": "sinyal_en",
     // foto lewat Google Drive (pengguna, 10 Des 2026): tautan berbagi file Drive + nama pemotret
     "foto (tautan drive)": "fotoDrive", "foto oleh": "fotoOleh",
+    "whatsapp": "whatsapp",
   };
+  // 08xx / +62 8xx / 62 8xx (spasi, titik, strip boleh) → "628xx"; selain nomor HP Indonesia → null
+  function nomorWa(s) {
+    let n = String(s || "").replace(/[\s.()-]/g, "").replace(/^\+/, "");
+    if (n.startsWith("0")) n = "62" + n.slice(1);
+    return /^628\d{7,12}$/.test(n) ? n : null;
+  }
   // tautan berbagi Google Drive → gambar ukuran kartu dari Drive; tautan selain Drive ditolak (null)
   function fotoDrive(s) {
     if (!s) return null;
@@ -41,6 +51,11 @@
   const semua = [...RUTE.tujuan, ...(RUTE.penting || [])];
   const perId = new Map(semua.map((w) => [w.id, w]));
   const bawaan = new Map(semua.map((w) => [w.id, Object.fromEntries(Object.values(KOLOM).map((k) => [k, w[k]]))]));
+  // UMKM di peta detail Ciantir (js/data.js; js/pilih-peta.js menyimpannya di PETA_CIANTIR): hanya kolom WhatsApp
+  const KATEGORI_UMKM = ["kuliner", "sewa", "penginapan"];
+  const umkm = new Map(((window.PETA_CIANTIR || window.PETA)?.titik || [])
+    .filter((tt) => KATEGORI_UMKM.includes(tt.kategori) && !perId.has(tt.id)).map((tt) => [tt.id, tt]));
+  const waBawaan = new Map([...umkm].map(([id, tt]) => [id, tt.whatsapp]));
   const tglBawaan = RUTE.diperbarui;
 
   // CSV (RFC 4180): tanda kutip, "" di dalam kutip, baris baru di dalam sel
@@ -86,9 +101,13 @@
     let tgl = null;
     for (const r of baris.slice(1)) {
       const id = bersih(r[iId]);
-      if (!perId.has(id)) continue;
+      if (!perId.has(id) && !umkm.has(id)) continue;
       const isi = {};
-      judul.forEach((j, i) => { const k = KOLOM[j], v = bersih(r[i]); if (k && v) isi[k] = v; });
+      judul.forEach((j, i) => {
+        const k = KOLOM[j]; let v = bersih(r[i]);
+        if (k === "whatsapp" && v && v !== "-") v = nomorWa(v) || ""; // nomor tak sah: diabaikan (bawaan tetap)
+        if (k && v && (perId.has(id) || k === "whatsapp")) isi[k] = v;
+      });
       hasil[id] = isi;
       const t = iTgl >= 0 ? tanggal(bersih(r[iTgl])) : null;
       if (t && (!tgl || t > tgl)) tgl = t;
@@ -110,6 +129,12 @@
       // fotoSheet: alamat gambar dari Drive (dipakai js/sawarna.js); "-" = tanpa foto (ikon); kosong/tidak sah = foto bawaan
       if (isi.fotoDrive === "-") w.fotoSheet = false;
       else { const f = fotoDrive(w.fotoDrive); if (f) w.fotoSheet = f; else delete w.fotoSheet; }
+    }
+    for (const [id, tt] of umkm) {
+      const v = data[id]?.whatsapp, asli = waBawaan.get(id);
+      if (v && v !== "-") tt.whatsapp = v;
+      else if (v === "-" || !asli) delete tt.whatsapp;
+      else tt.whatsapp = asli;
     }
     RUTE.diperbarui = data._tgl && data._tgl > tglBawaan ? data._tgl : tglBawaan;
   }

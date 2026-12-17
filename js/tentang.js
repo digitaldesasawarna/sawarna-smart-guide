@@ -88,7 +88,7 @@
         ${kantor ? `<a class="tombol garis" href="https://www.google.com/maps/dir/?api=1&destination=${kantor.lokasi[0]},${kantor.lokasi[1]}" target="_blank" rel="noopener">${ikon("lokasi")}<span>${esc(T.arahKantor)}</span></a>` : ""}</div>
         <a class="tt-kontak tt-ig" href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener"><span class="tt-ig-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><b>@${INSTAGRAM}</b><span>${esc(T.ig)}</span></div></a></div></section>
       <section class="tt-bagian"><h3>${esc(T.webJudul)}</h3>
-        <div class="tt-logo"><img src="brand/logo/logo-lebak.png" alt="Kabupaten Lebak" height="56"><img src="brand/logo/logo-ubhara.png" alt="Universitas Bhayangkara Jakarta Raya" height="56"><img src="brand/logo/logo-kkn-42.png" alt="KKN" height="56"><img src="brand/logo/sawarna-mark-web.png" alt="Desa Wisata Sawarna" height="44"></div>
+        <div class="tt-logo"><img src="brand/logo/logo-ubhara.png" alt="Universitas Bhayangkara Jakarta Raya" height="56"><img src="brand/logo/logo-kkn-42.png" alt="KKN" height="56"><img src="brand/logo/sawarna-mark-web.png" alt="Desa Wisata Sawarna" height="44"></div>
         <p>${esc(ganti(T.web, { k: KELOMPOK[b] }))}</p>
         <ul class="tt-tim tt-tim-dpl"><li><img src="${dpl[0]}?v=${VERSI_FOTO}" alt="" width="400" height="500" loading="lazy" decoding="async"><b>${esc(dpl[1])}</b><span>${esc(T.dpl)}</span></li></ul>
         <h4 class="tt-subjudul">${esc(T.tim)}</h4>

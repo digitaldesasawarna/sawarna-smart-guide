@@ -168,7 +168,7 @@ function kompas(sudut, b, bawah = false) {
 }
 // logo Pokdarwis, BUMDes Warna Jaya, Kab. Lebak, Universitas Bhayangkara & KKN Kelompok 42 di pita judul (pengguna, 8 & 14 Des 2026: teks "KKN UBHARA 2026" dihapus)
 // lambang Kabupaten Lebak di kiri logo Universitas Bhayangkara (pengguna, 10 Des 2026)
-const LOGO_KKN = ["brand/logo/logo-pokdarwis-sawarna.png", "brand/logo/logo-bumdes-warna-jaya.png", "brand/logo/logo-lebak.png", "brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+const LOGO_KKN = ["brand/logo/logo-pokdarwis-sawarna.png", "brand/logo/logo-bumdes-warna-jaya.png", "brand/logo/logo-ubhara.png", "brand/logo/logo-kkn-42.png"].filter((f) => fs.existsSync(path.join(ROOT, f)));
 const logoKkn = () => `<div class="logo-kkn">${LOGO_KKN.map((f) => `<img src="${url(f)}" alt="">`).join("")}</div>`;
 function skala(pxPerM, meter, b) {
   const w = meter * pxPerM;

@@ -348,6 +348,7 @@
     clearTimeout(tToast);
     tToast = setTimeout(() => elToast.classList.remove("tampil"), lama);
   }
+  window.toast = toast; // dipakai juga js/sawarna.js
 
   // ================================================================ panel kecil (satu terbuka sekaligus)
   const PANEL = { "panel-arah": [$("btn-kompas"), $("btn-menu")] };

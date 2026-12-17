@@ -6,7 +6,7 @@
 |---|---|
 | Alamat peta | **https://sawarna-smart-guide.pages.dev** |
 | Dibuat oleh | Tim KKN UBHARA 2026 Desa Sawarna |
-| Versi manual | 1.0 — 10 Desember 2026 |
+| Versi manual | 1.2 — 17 Desember 2026 |
 | Untuk siapa | Pengelola yang akan menjaga isi peta setelah KKN selesai. **Tidak perlu bisa pemrograman.** |
 | Panduan lain | Pekerjaan teknis (menambah tempat wisata, mengubah gambar peta) ada di [Technical Manual](TECHNICAL-MANUAL.md) |
 
@@ -106,7 +106,7 @@ Setelah logo pembuka memudar (±1 detik), pengunjung baru melihat **ajakan menyi
 | ④ | **Darurat** | Info keselamatan pantai & nomor darurat. |
 | ⑤ | **Perbesar / perkecil (+ / −)** | Mendekatkan atau menjauhkan peta. Bisa juga dengan mencubit layar. |
 | ⑥ | **Cara ke Sawarna** | Panduan perjalanan dari kota asal. |
-| ⑦ | **Deretan kartu "Pilih tempat wisata"** | Geser ke samping untuk melihat semua tempat; ketuk salah satu untuk membukanya. **Sembunyikan** membuat peta lebih lega. |
+| ⑦ | **Deretan kartu "Pilih tempat wisata"** | Geser ke samping untuk melihat semua tempat; ketuk salah satu untuk membukanya. **Terdekat** mengurutkan wisata dari yang paling dekat dengan lokasi pengunjung (izinkan akses lokasi); tiap kartu diberi nomor peringkat & jarak garis lurus. **Urutan awal** mengembalikan urutan semula. **Sembunyikan** membuat peta lebih lega. |
 | ⑧ | **Tentang (ⓘ)** | Profil Desa Sawarna, kontak, dan tim pembuat peta (Bagian 1.7). |
 
 Selain 16 tempat wisata, peta besar juga menampilkan **tempat penting** dengan label biru tua: **Kantor Desa Sawarna** dan **Galeri Pisang Sale Salequ** (oleh-oleh pisang sale di Bangsal Pascapanen Kelompok Tani Sawarna Tani).
@@ -197,7 +197,7 @@ Tombol unduh (②, Bagian 1.2) menyimpan gambar peta resolusi tinggi (±3–5 MB
 | Peta kawasan 2D + rute | Peta datar, jalan, rute ke tiap wisata, info singkat tiap wisata |
 | Peta tiap pantai (5) | Warung, penginapan, toilet, parkir di pantai itu |
 
-Di pita judul setiap JPG tercantum logo **Pokdarwis Desa Sawarna, BUMDes Warna Jaya, Kabupaten Lebak, Universitas Bhayangkara Jakarta Raya, dan KKN Kelompok 42**.
+Di pita judul setiap JPG tercantum logo **Pokdarwis Desa Sawarna, BUMDes Warna Jaya, Universitas Bhayangkara Jakarta Raya, dan KKN Kelompok 42**.
 
 <img src="gambar/um-17-jpg-kawasan.jpg" alt="Contoh JPG peta kawasan Desa Wisata Sawarna" width="640">
 
@@ -293,7 +293,7 @@ Catat setiap masukan pengunjung atau warga (harga berubah, warung tutup, jalan r
 
 <img src="gambar/um-10-sheet-kolom.png" alt="Isi Google Sheets Info Wisata Sawarna dan arti kolomnya" width="720">
 
-- **Satu baris = satu tempat** (16 wisata + Kantor Desa).
+- **Satu baris = satu tempat** (16 wisata + Kantor Desa + Galeri Pisang Sale), disusul **baris UMKM** (warung, toko, sewa, penginapan di Pantai Ciantir) yang hanya memakai kolom **WhatsApp** (4.3).
 - ① Kolom **id** dan **Nama tempat** adalah penanda — **jangan diubah**. Peta mencocokkan baris dengan id ini.
 - ② Kolom yang **boleh diubah** (masing-masing ada versi Indonesia dan **(EN)** bahasa Inggris):
 
@@ -308,6 +308,7 @@ Catat setiap masukan pengunjung atau warga (harga berubah, warung tutup, jalan r
 | Sinyal | **Sinyal HP** | Telkomsel kuat, operator lain lemah. |
 | Diperbarui (tgl-bln-thn) | Tanggal "diperbarui" di panel Cara ke Sawarna | 10-12-2026 |
 | Foto (tautan Drive) | Foto di kartu & deretan kartu (Bab 5) | https://drive.google.com/file/d/…/view |
+| WhatsApp | Tombol **WhatsApp** di kartu UMKM (4.3) — **hanya dengan izin pemilik** | 0812 3456 7890 |
 | Foto oleh | Nama pemotret di pojok foto (foto Drive maupun foto bawaan). Perubahan Sheet tampil di peta ±5 menit kemudian — Google menunda CSV yang dipublikasikan | Budi, Pokdarwis |
 
 - ③ Kolom **Diperbarui** diisi tanggal perubahan dengan format **tgl-bln-thn**, contoh `10-12-2026`.
@@ -367,7 +368,16 @@ Tunggu **±5 menit** (Google memperbarui tautan publikasi secara berkala), lalu 
 - ① Tulis **`-`** di sel → baris info itu **hilang** dari kartu wisata. Contoh di gambar: tiket Pantai Legon Pari disembunyikan (misalnya karena sudah digratiskan).
 - ② **Kosongkan sel** (hapus isinya) → peta kembali memakai **teks bawaan** tim KKN. Contoh di gambar: tiket Pantai Goa Langir kembali ke teks bawaan.
 
-### 4.3 Yang belum bisa diubah lewat Sheet
+### 4.3 Menambah atau mengubah nomor WhatsApp UMKM
+
+1. Minta **izin pemilik usaha** dulu: nomornya akan tampil untuk umum.
+2. Cari baris UMKM-nya (ketik nama warung di pencarian Sheet). Nama yang sama (mis. "Warung") dibedakan lewat kolom **Lokasi (Google Maps)** — buka tautannya untuk melihat titiknya.
+3. Isi kolom **WhatsApp**, misalnya `0812 3456 7890` atau `+62 812-3456-7890` (peta mengubahnya sendiri menjadi 62…). Untuk **mengubah**, timpa isinya; untuk **menghapus**, tulis `-` atau kosongkan.
+4. Tunggu ±5 menit, lalu buka kartu warung itu di peta detail: tombol **WhatsApp** muncul dan membuka obrolan dengan pesan pembuka.
+
+💡 Nomor yang tidak sah (bukan nomor HP Indonesia) diabaikan, jadi tombol tidak muncul. Periksa lagi angkanya.
+
+### 4.4 Yang belum bisa diubah lewat Sheet
 
 Catat dan serahkan ke relawan teknis:
 
@@ -585,4 +595,5 @@ Isi dan perbarui setiap ada pergantian orang.
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 1.0 | 10 Desember 2026 | Versi pertama (Tim KKN UBHARA 2026) |
+| 1.2 | 17 Desember 2026 | Tombol **Terdekat** di deretan kartu; nomor WhatsApp UMKM lewat Sheet (4.3); logo Kabupaten Lebak dihapus |
 | 1.1 | 14 Desember 2026 | 16 wisata (Bukit Senyum & Bukit Pasir Tangkil dihapus); tempat penting Galeri Pisang Sale Salequ; rute dari Depok, Serang, Sukabumi & Cianjur; panel Tentang (1.7); logo Pokdarwis & BUMDes di JPG; *Foto oleh* untuk foto bawaan; pengaman foto; jeda ±5 menit Sheet |
