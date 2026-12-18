@@ -31,3 +31,6 @@ desktop.ini
 ~$*
 .env
 .env.*
+
+# berkas serah terima (diunggah ke Google Drive, tidak disimpan di repo)
+serah-terima/

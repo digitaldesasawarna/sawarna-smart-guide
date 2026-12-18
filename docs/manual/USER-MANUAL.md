@@ -237,6 +237,8 @@ Untuk QR di lokasi tertentu (misalnya di pintu masuk), tambahkan `&dari=<id titi
 2. Berkas JPG tersimpan di folder **Unduhan**.
 3. Bawa ke percetakan. Ukuran yang disarankan: **A3 atau lebih besar**, kertas/vinyl tahan air untuk di luar ruangan.
 
+💡 Untuk **banner / baliho besar** (lebih dari A2), berikan ke percetakan berkas **PDF cetak** di folder serah terima Google Drive (`peta-…-cetak.pdf`, 10.000 px, ±169 × 113 cm pada 150 dpi). Percetakan bisa menyesuaikan ukurannya; perbandingan sisi 3 : 2.
+
 💡 Tanggal "Diperbarui …" di JPG menunjukkan kapan peta itu dibuat. Cetak ulang bila info penting (tiket, nomor darurat) berubah.
 
 ### 2.4 Memasang peta di website desa

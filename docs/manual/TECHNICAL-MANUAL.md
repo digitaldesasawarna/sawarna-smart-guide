@@ -400,6 +400,7 @@ Nama yang dikenali: `ciantir`, `sawarna`, `kawasan-sawarna`, `tanjung-layar`, `l
 
 - **Label peta kawasan** ditata otomatis (kandidat posisi + *simulated annealing*) agar tidak menutupi rute, jalan, atau label lain. Bila label tampak bertumpuk setelah menambah tempat, pastikan `POIN_KW` dan `namaPendek` singkat, lalu buat ulang.
 - **Kredit foto** dari `kredit` di `js/rute.js` otomatis masuk baris kredit JPG peta kawasan.
+- **PDF untuk percetakan** (banner, baliho): `SKALA=2.5 OUT_DIR=serah-terima/.jpg-cetak node tools/gen-peta-gambar.mjs` (JPG 10000 px, tidak di-commit), lalu `python tools/jpg-ke-pdf.py serah-terima/.jpg-cetak serah-terima/peta-cetak` (JPG dibungkus PDF tanpa kompresi ulang, 150 dpi ≈ 169 × 113 cm; percetakan bisa menskalakan ke ukuran lain).
 - **Logo pita judul**: daftar `LOGO_KKN` di `tools/gen-peta-gambar.mjs` (urutan kiri → kanan: Pokdarwis, BUMDes Warna Jaya, UBHARA, KKN 42; logo Kab. Lebak dihapus 17 Des 2026; berkas di `brand/logo/`, PNG berlatar transparan). Logo yang berkasnya tidak ada dilewati.
 - Setelah membuat ulang: naikkan `VERSI` di `js/unduh-peta.js`, lalu periksa **ID & EN** secara visual (perbesar sudut-sudut gambar).
 

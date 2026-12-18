@@ -49,8 +49,8 @@ const USER = [
     ${logoBawah}` },
   { bab: "00", kicker: "isi panduan", judul: "Daftar Isi", sub: "Baca bab 01–02 sekali. Bab 04 dipakai setiap ada info yang berubah.", isi: daftarIsi([
     ["01", "Kenalan dulu", "Apa itu peta & tingkat pekerjaan", 3], ["02", "Tur fitur peta", "Yang dilihat pengunjung", 5], ["03", "Pekerjaan rutin", "Bagikan, cetak, cek mingguan", 11],
-    ["04", "Perbarui info", "Google Sheets \"Info Wisata Sawarna\"", 13], ["05", "Ganti foto", "Google Drive + Sheet, 3 langkah", 17], ["06", "Kalau ada masalah", "Gejala & tindakan", 19],
-    ["07", "Akun & serah terima", "Supaya peta tidak mati", 20]]) },
+    ["04", "Perbarui info", "Google Sheets \"Info Wisata Sawarna\" & WhatsApp UMKM", 13], ["05", "Ganti foto", "Google Drive + Sheet, 3 langkah", 18], ["06", "Kalau ada masalah", "Gejala & tindakan", 20],
+    ["07", "Akun & serah terima", "Supaya peta tidak mati", 21]]) },
   { bab: "01", kicker: "kenalan dulu", judul: "Peta di saku wisatawan", sub: "Dibuka lewat alamat atau QR — tanpa pasang aplikasi.", isi: `
     ${kartu(cek([["**Peta besar Desa Sawarna**", "16 tempat wisata + Kantor Desa & Galeri Pisang Sale Salequ"], ["**5 peta detail pantai**", "Ciantir, Tanjung Layar, Legon Pari, Goa Langir, Karang Bokor — warung, penginapan, toilet, parkir"], ["**Info tiket, parkir, jam buka, akses**", "dikelola pengelola lewat Google Sheets"], ["**Cara ke Sawarna**", "dari 10 kota asal, pribadi & angkutan umum"], ["**Darurat**", "info keselamatan & nomor penting"], ["**Peta offline (JPG)**", "disimpan di HP, bisa dicetak A3"]]), "isinya")}
     ${tags(["Bahasa Indonesia", "English"])}
@@ -60,7 +60,7 @@ const USER = [
     ${kartu(`<table><tbody>${[["Peta besar", "Halaman awal seluruh desa"], ["Peta detail", "Peta satu pantai yang lebih rinci"], ["Kartu", "Kotak info saat ikon diketuk"], ["Google Sheets", "Tabel online tempat info wisata diubah"], ["GitHub", "Tempat penyimpanan berkas peta & foto"], ["Tayang / live", "Perubahan sudah terlihat pengunjung"], ["Cache", "Salinan lama di HP; muat ulang untuk melihat yang baru"]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table>`, "!istilah")}` },
   { bab: "02", kicker: "tur fitur · 1", judul: "Peta besar", sub: "Halaman pertama yang dilihat pengunjung.", isi: hpLegenda(G("um-01-peta-besar.jpg"), [
     ["Bahasa ID / EN", "pilihan diingat di HP"], ["Unduh peta", "simpan peta offline (JPG)"], ["Ikon wisata", "ketuk untuk membuka kartu"], ["Darurat", "keselamatan & nomor penting"],
-    ["Perbesar / perkecil", "atau cubit layar"], ["Cara ke Sawarna", "panduan perjalanan"], ["Pilih tempat wisata", "geser kartu; Sembunyikan agar lega"], ["Tentang (ⓘ)", "profil desa, kontak & tim"]]) },
+    ["Perbesar / perkecil", "atau cubit layar"], ["Cara ke Sawarna", "panduan perjalanan"], ["Pilih tempat wisata", "geser kartu; Terdekat = urut dari lokasi pengunjung; Sembunyikan agar lega"], ["Tentang (ⓘ)", "profil desa, kontak & tim"]]) },
   { bab: "02", kicker: "tur fitur · 2", judul: "Simpan sebelum ke pantai", sub: "Pengunjung baru langsung diajak menyimpan peta offline — sekali per HP.", isi: hpLegenda(G("um-02-ajakan-unduh.jpg"), [
     ["Peta ilustrasi 3D", "16 wisata bernomor, nomor darurat, QR"], ["Peta kawasan 2D + rute", "jalan & rute ke tiap wisata"], ["Nanti", "tetap bisa unduh lewat tombol unduh"]],
     `${tips("Sarankan pengunjung menyimpan peta **saat masih di penginapan** — sinyal di pantai sering hilang.")}${kartu(cek(["Bisa dibuka di galeri tanpa sinyal", "Tajam untuk dicetak A3", "Tersedia ID & EN"]), "peta offline")}`) },
@@ -82,7 +82,7 @@ const USER = [
     ${kartu(langkah([["Ambil QR di pojok kanan bawah JPG peta", "atau buat QR dari alamat peta"], ["Cetak minimal **5 × 5 cm**", "tahan air bila di luar ruangan"], ["Tempel di loket, pintu masuk, homestay, warung", "tambahkan ajakan: \"Pindai & simpan peta offline\""], ["Coba pindai sendiri sebelum ditinggal"]]), "pasang QR")}
     ${tips("Tautan yang dibagikan di WhatsApp otomatis tampil dengan gambar peta & judul.")}` },
   { bab: "03", kicker: "pekerjaan rutin", judul: "Cetak & cek mingguan", sub: "Lima menit tiap Senin pagi sudah cukup.", isi: `
-    ${kartu(langkah(["Buka peta di laptop → tombol unduh → pilih peta", "JPG tersimpan di folder **Unduhan**", "Cetak **A3 atau lebih besar** untuk baliho / papan info"]), "cetak peta")}
+    ${kartu(langkah(["Buka peta di laptop → tombol unduh → pilih peta", "JPG tersimpan di folder **Unduhan**", "Cetak **A3 atau lebih besar** untuk baliho / papan info", "Untuk **banner / baliho besar**, berikan ke percetakan berkas **PDF cetak** dari folder serah terima di Google Drive (10.000 px, cukup tajam untuk banner ±1,7 m)"]), "cetak peta")}
     ${kartu(cek(["Peta & ikon wisata muncul", "Kartu wisata terbuka, foto & tiket tampil", "Peta detail Ciantir menampilkan titik layanan", "Unduh JPG berhasil dibuka di galeri", "Harga tiket di peta sama dengan kenyataan"], "kosong"), "cek mingguan")}
     ${penting("Ada yang berbeda? Ubah lewat **Google Sheets** (bab 04). Selebihnya catat untuk relawan teknis.")}` },
   { bab: "04", kicker: "perbarui info · 1", judul: "Kenalan dengan Sheet", sub: "Satu baris = satu tempat. Peta membaca Sheet ini setiap dibuka.", isi: `
@@ -95,12 +95,17 @@ const USER = [
     ${penting("Tunggu **±5 menit**, lalu cek di peta (hal 16).")}` },
   { bab: "04", kicker: "perbarui info · 3", judul: "Sembunyikan & kembalikan", sub: "Info sudah tidak berlaku? Tidak perlu dihapus permanen.", isi: `
     ${gambar(G("um-12-sheet-sembunyikan.png"), "1 tanda - menyembunyikan · 2 sel kosong kembali ke teks bawaan")}
-    ${kartu(cek(["Info **angkutan umum** (ojek, DAMRI, bus)", "Tempat wisata **baru**, nama, atau letak titik", "Warung / penginapan di **peta detail**", "**Nomor darurat**", "**JPG** peta unduhan — dibuat ulang oleh teknis"], "awas"), "!belum bisa lewat sheet")}
+    ${kartu(cek(["Info **angkutan umum** (ojek, DAMRI, bus)", "Tempat wisata **baru**, nama, atau letak titik", "Titik warung / penginapan **baru** di peta detail", "**Nomor darurat**", "**JPG** peta unduhan — dibuat ulang oleh teknis"], "awas"), "!belum bisa lewat sheet")}
     ${tips("Kumpulkan perubahan di atas dalam satu catatan, serahkan ke relawan teknis sebulan sekali.")}` },
   { bab: "04", kicker: "perbarui info · 4", judul: "Cek, lalu pulihkan bila salah", sub: "Semua perubahan Sheet tercatat — tidak ada yang hilang.", isi: `
     ${kartu(langkah(["Buka peta di **jendela penyamaran** HP", "Buka kartu tempat yang diubah → info baru tampil", "Cek juga versi **EN**"]), "cek hasil")}
     ${gambar(G("um-13-sheet-histori.png"))}
     ${kartu(langkah(["**File** → **Histori versi** → **Lihat histori versi**", "Pilih versi **sebelum** perubahan yang salah", "Klik **Pulihkan versi ini**"]), "!pulihkan")}` },
+  { bab: "04", kicker: "perbarui info · 5", judul: "Nomor WhatsApp UMKM", sub: "Warung, toko, sewa & penginapan di Pantai Ciantir — tombol WhatsApp di kartunya.", isi: `
+    ${awas("WAJIB IZIN", "Nomor tampil untuk umum. Isi **hanya dengan izin pemilik usaha**.")}
+    ${kartu(langkah([["Cari baris UMKM-nya di Sheet", "ketik nama warung di pencarian; baris UMKM ada di bawah baris wisata"], ["Nama sama (mis. \"Warung\")?", "buka tautan kolom **Lokasi (Google Maps)** untuk melihat titiknya"], ["Isi kolom **WhatsApp**", "`0812 3456 7890` atau `+62 812-3456-7890` — peta mengubahnya sendiri"], ["Tunggu **±5 menit**", "buka kartu warung itu di peta detail → tombol **WhatsApp** muncul"]]), "tambah nomor")}
+    ${tabel(["Ingin…", "Isi sel WhatsApp"], [["Menambah nomor", "ketik nomornya"], ["Mengganti nomor", "timpa dengan nomor baru"], ["Menghapus nomor", "tulis **`-`** atau kosongkan"], ["Tombol tidak muncul", "cek angkanya — nomor bukan HP Indonesia diabaikan"]])}
+    ${tips("Tombol WhatsApp membuka obrolan dengan pesan pembuka \"Halo, saya lihat … dari Peta Desa Wisata Sawarna\".")}` },
   { bab: "05", kicker: "ganti foto · 1", judul: "Foto lewat Google Drive", sub: "Tanpa GitHub, tanpa potong & kecilkan foto. Cukup salin-tempel link.", isi: `
     ${gambar(G("um-18-foto-drive.png"), "1 unggah · 2 salin link · 3 tempel di Sheet · 4 nama pemotret · ! akses folder diatur sekali")}
     ${kartu(langkah([["**Unggah foto** ke folder Drive **Foto Wisata Sawarna**", "foto langsung dari kamera HP boleh"], ["Titik tiga (⋮) di foto → **Bagikan** → **Salin link**", "link **file foto**, bukan link folder"], ["Tempel di kolom **Foto (tautan Drive)** baris tempatnya", "isi juga **Foto oleh**, mis. Budi, Pokdarwis"]]))}
@@ -170,7 +175,7 @@ const TEKNIS = [
     ${gambar(G("tm-04-periksa.png"), "keluaran asli · juga dijalankan GitHub Actions di setiap push")}
     ${kartu(cek(["Sintaks semua js/ & tools/", "Versi aset cocok", "Data wisata lengkap & koordinat sah", "Teks ID / EN berpasangan", "Semua aset yang dirujuk ada"]), "yang diperiksa")}` },
   { bab: "04", kicker: "google sheets", judul: "Info dari Sheet", sub: "js/info-sheet.js menimpa teks wisata dengan isi CSV publikasi.", isi: `
-    ${kartu(`<p style="font-size:27px;line-height:1.45">Kolom yang ditimpa: <code>deskripsi</code> <code>tiket</code> <code>parkir</code> <code>waktu</code> <code>akses</code> <code>keamanan</code> <code>sinyal</code> (+ <code>_en</code>), plus <b>Foto (tautan Drive)</b> → <code>fotoSheet</code> (thumbnail Drive, cadangan foto repo → ikon) & <b>Foto oleh</b> (juga kredit foto bawaan bila tautan kosong; kartu terbuka ikut diperbarui). CSV publikasi tertunda ±5 menit. Status di <code>window.INFO_SHEET</code>.</p>`, "cara kerja")}
+    ${kartu(`<p style="font-size:27px;line-height:1.45">Kolom yang ditimpa: <code>deskripsi</code> <code>tiket</code> <code>parkir</code> <code>waktu</code> <code>akses</code> <code>keamanan</code> <code>sinyal</code> (+ <code>_en</code>), plus <b>Foto (tautan Drive)</b> → <code>fotoSheet</code> (thumbnail Drive, cadangan foto repo → ikon) & <b>Foto oleh</b> (juga kredit foto bawaan bila tautan kosong; kartu terbuka ikut diperbarui), dan <b>WhatsApp</b> → <code>whatsapp</code> (juga untuk baris UMKM Ciantir; dinormalkan <code>nomorWa()</code> ke 628…, nomor tak sah diabaikan). CSV publikasi tertunda ±5 menit. Status di <code>window.INFO_SHEET</code>.</p>`, "cara kerja")}
     ${tabel(["Kondisi", "Perilaku"], [["Gagal / >6 detik / bukan CSV", "data bawaan rute.js"], ["Sel kosong", "teks bawaan"], ["Sel `-`", "disembunyikan"], ["id / kolom asing", "diabaikan"], ["Teks panjang", "dipotong 600 huruf"], ["Saat tampil", "di-escape (aman dari HTML)"], ["Tanpa sinyal", "hasil terakhir di localStorage"]])}
     ${penting("Isi Sheet **tidak** otomatis masuk ke rute.js & JPG. Selaraskan berkala (mis. tiap bulan).")}` },
   { bab: "04", kicker: "google sheets", judul: "Membuat Sheet baru", sub: "Bila Sheet hilang atau pindah akun.", isi: `
@@ -190,7 +195,8 @@ const TEKNIS = [
   { bab: "06", kicker: "jpg unduhan", judul: "Peta offline", sub: "14 JPG (ID & EN) 6000 px, siap cetak A3.", isi: `
     ${gambar(G("um-17-jpg-kawasan.jpg"), "peta kawasan 2D + rute · label ditata otomatis agar tidak menutupi rute")}
     ${kode("# semua peta (14 JPG)\nnode tools/gen-peta-gambar.mjs\n# hanya peta tertentu\nnode tools/gen-peta-gambar.mjs sawarna kawasan-sawarna")}
-    ${kartu(cek(["Naikkan `VERSI` di js/unduh-peta.js", "Periksa ID & EN — perbesar sudut gambar", "Tanggal \"Diperbarui\" terisi otomatis", "Kredit foto otomatis masuk baris kredit", "Logo pita judul: `LOGO_KKN` (Pokdarwis, BUMDes, Lebak, UBHARA, KKN 42)"]))}` },
+    ${kartu(cek(["Naikkan `VERSI` di js/unduh-peta.js", "Periksa ID & EN — perbesar sudut gambar", "Tanggal \"Diperbarui\" terisi otomatis", "Kredit foto otomatis masuk baris kredit", "Logo pita judul: `LOGO_KKN` (Pokdarwis, BUMDes, UBHARA, KKN 42)"]))}
+    ${kartu(kode("# PDF cetak (banner/baliho): JPG 10000 px → PDF\nSKALA=2.5 OUT_DIR=serah-terima/.jpg-cetak node tools/gen-peta-gambar.mjs\npython tools/jpg-ke-pdf.py serah-terima/.jpg-cetak serah-terima/peta-cetak"), "pdf percetakan")}` },
   { bab: "07", kicker: "rilis", judul: "Rilis ke situs", sub: "Push ke main = langsung tayang. Periksa dulu.", isi: `
     ${gambar(G("tm-02-alur-rilis.png"))}
     ${kartu(cek(["versi-aset.mjs sudah dijalankan", "periksa.mjs → AMAN", "Tile berubah? cek-tile.mjs → AMAN", "Uji 375 px · mendatar · 800 · 1280 · ID & EN", "Pesan commit: apa & mengapa"], "kosong"), "daftar periksa")}
