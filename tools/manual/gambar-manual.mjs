@@ -319,6 +319,65 @@ adegan["tm-05-sheet-publikasi"] = () => mock("tm-05-sheet-publikasi.png", `<div 
    <div id="kode" style="background:#0d1117;color:#e6edf3;font:13px/1.5 Consolas,monospace;padding:12px;border-radius:8px">const ALAMAT_CSV = "https://docs.google.com/…/pub?output=csv";</div></div></div>`,
   `[[document.getElementById("menu-bagi"), "1"], [document.getElementById("pilih-format"), "2"], [document.getElementById("tombol-pub"), "3"], [document.getElementById("tautan"), "4"], [document.getElementById("kode"), "5"]]`, 330);
 
+// ---------------------------------------------------------------- diagram & gambar Panduan Pengembang
+adegan["pg-01-mulai"] = () => mock("pg-01-mulai.png", `${CSS_DG}<div class="dg" style="height:330px">
+  <div class="judul">Dari nol sampai siap mengembangkan</div>
+  ${[["1. Akun", "akun GitHub + 2FA<br>undangan organisasi digitaldesasawarna", "abu"], ["2. Pasang", "Git · Node.js 22+<br>Python 3 + Pillow · Chrome/Edge", "biru"], ["3. Atur Git", "user.name · user.email<br>login GitHub (sekali)", "biru"], ["4. Clone", "smart_guide + repo tile<br>bersebelahan", "biru"], ["5. Jalankan", "python -m http.server 5173<br>periksa.mjs → AMAN", "hijau"], ["6. Kembangkan", "cabang → commit → PR<br>→ main = tayang", "oranye"]]
+    .map(([j, isi, c], i) => kotak(24 + i * 228, 80, 200, 130, c, j, isi)).join("")}
+  ${kotak(24, 240, 1340, 60, "abu", "Waktu yang dibutuhkan", "±1 jam untuk langkah 1–5 (tanpa repo tile) · repo tile (±19.000 file) hanya perlu bila mengubah gambar peta")}
+  <svg>${SVGDEF}${[0, 1, 2, 3, 4].map((i) => panah(`M${224 + i * 228} 145 L${248 + i * 228} 145`)).join("")}</svg>
+</div>`, null, 370, "Diagram");
+adegan["pg-02-folder"] = () => mock("pg-02-folder.png", `${CSS_DG}<div class="dg" style="height:400px">
+  <div class="judul">Susunan folder di laptop = susunan repo di GitHub</div>
+  ${kotak(24, 70, 300, 300, "abu", "📁 sawarna/", "folder induk bebas namanya<br><br>Repo tile <b>harus</b> bersebelahan dengan smart_guide: dipakai tools/salin-tile.sh &amp; tools/cek-tile.mjs")}
+  ${kotak(400, 60, 440, 110, "oranye", "📁 smart_guide/ → sawarna-smart-guide", "kode, data, teks, foto, JPG unduhan · <b>kerja sehari-hari di sini</b><br>push main → sawarna-smart-guide.pages.dev")}
+  ${kotak(400, 184, 440, 62, "biru", "📁 sawarna-tiles/", "tile peta besar, Ciantir, Tanjung Layar")}
+  ${kotak(400, 254, 440, 62, "biru", "📁 sawarna-tiles-2/", "tile Legon Pari, Goa Langir")}
+  ${kotak(400, 324, 440, 62, "biru", "📁 sawarna-tiles-3/", "tile Karang Bokor")}
+  ${kotak(920, 60, 440, 314, "hijau", "Yang diubah → repo yang dipakai", "Teks antarmuka (js/i18n.js) → smart_guide<br>Info wisata (js/rute.js) → smart_guide<br>Titik layanan (js/data*.js) → smart_guide<br>Tampilan (css/) → smart_guide<br>Fitur (js/app.js, js/sawarna.js) → smart_guide<br><br>Gambar peta / ilustrasi → smart_guide (generator) <b>+</b> repo tile yang sesuai tools/repo-tile.json")}
+  <svg>${SVGDEF}${panah("M324 115 L392 115")}${panah("M324 214 L392 214")}${panah("M324 280 L392 280")}${panah("M324 346 L392 346")}</svg>
+</div>`, null, 440, "Diagram");
+adegan["pg-03-alur-git"] = () => mock("pg-03-alur-git.png", `${CSS_DG}<div class="dg" style="height:400px">
+  <div class="judul">Alur kerja Git: cabang sementara → main (= tayang)</div>
+  <svg>${SVGDEF}<line x1="40" y1="110" x2="1340" y2="110" stroke="#2E8B57" stroke-width="6" stroke-linecap="round"/>
+   <path d="M200 110 C 260 110, 260 220, 320 220 L 900 220 C 960 220, 960 110, 1020 110" stroke="#DF9232" stroke-width="6" fill="none"/>
+   ${[[200, 110, "#2E8B57"], [1020, 110, "#2E8B57"], [420, 220, "#DF9232"], [580, 220, "#DF9232"], [740, 220, "#DF9232"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${c}" stroke-width="5"/>`).join("")}
+   ${panah("M1200 118 L1200 272", "#2E8B57")}</svg>
+  <span class="lbl-panah" style="left:40px;top:70px;font-weight:800;color:#2E8B57;font-size:15px">main</span>
+  <span class="lbl-panah" style="left:330px;top:240px;font-weight:800;color:#C8771F;font-size:15px">perbaiki-teks-darurat</span>
+  <span class="lbl-panah" style="left:130px;top:132px">git pull · git switch -c</span>
+  <span class="lbl-panah" style="left:390px;top:180px">commit 1</span><span class="lbl-panah" style="left:550px;top:180px">commit 2</span><span class="lbl-panah" style="left:690px;top:180px">git push -u origin</span>
+  <span class="lbl-panah" style="left:980px;top:70px">merge (Pull Request)</span>
+  ${kotak(40, 290, 520, 90, "biru", "Sebelum setiap commit", "node tools/versi-aset.mjs → node tools/periksa.mjs → AMAN · uji 375 px, 800 px, 1280 px, ID &amp; EN")}
+  ${kotak(1050, 280, 310, 100, "hijau", "Tayang otomatis", "Cloudflare Pages ±1–3 menit · GitHub Actions ✓")}
+  ${kotak(600, 290, 410, 90, "oranye", "Jangan", "git push --force ke main · bekerja di atas tag arsip/* · commit rahasia / token")}
+</div>`, null, 440, "Diagram");
+adegan["pg-04-terminal"] = () => mock("pg-04-terminal.png", `<div style="padding:20px 24px"><div style="background:#0d1117;color:#e6edf3;font:16px/2.1 Consolas,'Courier New',monospace;padding:18px 22px;border-radius:10px;white-space:pre"><span style="color:#8b949e">PS C:\\sawarna&gt; git --version; node --version; python --version</span>
+<span id="t-git">git version 2.53.0.windows.2</span>
+<span id="t-node" style="display:inline-block;padding-right:64px;">v24.18.0</span>
+<span id="t-py">Python 3.12.8</span>
+<span style="color:#8b949e">PS C:\\sawarna&gt; git clone https://github.com/digitaldesasawarna/sawarna-smart-guide.git smart_guide</span>
+<span id="t-clone" style="display:inline-block;padding-right:64px;">Cloning into 'smart_guide'... done.</span>
+<span style="color:#8b949e">PS C:\\sawarna&gt; cd smart_guide; node tools/periksa.mjs</span>
+1. Sintaks JavaScript
+  <span style="color:#3fb950">✓</span> 44 berkas bebas galat sintaks
+  …
+<b id="t-aman" style="display:inline-block;padding-right:64px;color:#3fb950"">AMAN: siap dirilis (jalankan juga tools/cek-tile.mjs bila tile berubah).</b>
+<span style="color:#8b949e">PS C:\\sawarna\\smart_guide&gt; python -m http.server 5173</span>
+<span id="t-server" style="display:inline-block;padding-right:64px;">Serving HTTP on :: port 5173 (http://[::]:5173/) ...</span></div></div>`,
+  `[[document.getElementById("t-node"), "1", "kanan"], [document.getElementById("t-clone"), "2", "kanan"], [document.getElementById("t-aman"), "3", "kanan"], [document.getElementById("t-server"), "4", "kanan"]]`, 560);
+adegan["pg-05-pull-request"] = () => mock("pg-05-pull-request.png", `<div class="gh">
+  <div class="gh-atas"><span class="gh-crumb"><b>digitaldesasawarna</b> / <b>sawarna-smart-guide</b></span></div>
+  <div id="pr-banner" class="kotak" style="margin:18px 24px 0;padding:12px 16px;background:#fff8c5;border-color:#d4a72c;display:flex;align-items:center"><span><b>perbaiki-teks-darurat</b> had recent pushes 1 minute ago</span><span id="pr-tombol" class="btn btn-hijau" style="margin-left:auto">Compare &amp; pull request</span></div>
+  <div style="padding:18px 24px 0;font-size:22px">fix: nomor Balawista di panel Darurat sesuai konfirmasi pengelola <span style="color:#59636e">#42</span></div>
+  <div style="padding:6px 24px"><span style="background:#1f883d;color:#fff;border-radius:2em;padding:4px 12px;font-weight:600">⇅ Open</span> <span style="color:#59636e">ingin menggabungkan 1 commit ke <code>main</code> dari <code>perbaiki-teks-darurat</code></span></div>
+  <div style="display:flex;gap:20px;padding:14px 24px 20px">
+   <div style="flex:1"><div id="pr-files" class="kotak" style="padding:12px 16px">Files changed <b>2</b> · <span style="color:#1a7f37">+3</span> <span style="color:#d1242f">−2</span> · js/data.js, index.html</div>
+    <div id="pr-cek" class="kotak" style="margin-top:12px;padding:12px 16px;display:flex;gap:10px"><span style="color:#1a7f37;font-weight:700">✓</span><span>All checks have passed · <b>Periksa peta / periksa</b> — berhasil</span></div>
+    <div class="kotak" style="margin-top:12px;padding:14px 16px"><div style="margin-bottom:10px"><b>Review</b>: 1 approval dari rekan tim</div><span id="pr-merge" class="btn btn-hijau">Merge pull request ▾</span><span style="color:#59636e;margin-left:10px">→ main → tayang ±1–3 menit</span></div></div>
+   <div style="width:280px"><div id="pr-review" class="kotak" style="padding:12px 16px"><b>Reviewers</b><div style="margin-top:6px;color:#59636e">rekan-tim ✓</div></div></div></div></div>`,
+  `[[document.getElementById("pr-tombol"), "1", "kanan"], [document.getElementById("pr-files"), "2"], [document.getElementById("pr-cek"), "3"], [document.getElementById("pr-review"), "4", "kanan"], [document.getElementById("pr-merge"), "5"]]`, 440);
+
 // ---------------------------------------------------------------- jalankan
 try {
   for (const [nama, fn] of Object.entries(adegan)) {

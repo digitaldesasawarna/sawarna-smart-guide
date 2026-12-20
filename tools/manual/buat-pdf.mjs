@@ -2,9 +2,10 @@
 /*
  * PDF manual bergaya "carousel" tegak (1080×1920 px per halaman, satu topik per halaman) bertema Sawarna:
  *   docs/manual/User-Manual-Peta-Sawarna.pdf · docs/manual/Technical-Manual-Peta-Sawarna.pdf
+ *   docs/manual/Panduan-Pengembang-Peta-Sawarna.pdf
  * Isi ringkas dari docs/manual/USER-MANUAL.md & TECHNICAL-MANUAL.md (versi lengkap tetap di Markdown).
  * Gambar dari docs/manual/gambar/ (buat ulang dengan tools/manual/gambar-manual.mjs).
- * Pakai: node tools/manual/buat-pdf.mjs [user|teknis] [--pratinjau]   (--pratinjau: juga PNG tiap halaman di docs/manual/.pratinjau/)
+ * Pakai: node tools/manual/buat-pdf.mjs [user|teknis|pengembang] [--pratinjau]   (--pratinjau: juga PNG tiap halaman di docs/manual/.pratinjau/)
  * Huruf tangan: "Ink Free" (bawaan Windows); di sistem lain diganti huruf tulisan tangan yang tersedia.
  */
 import fs from "node:fs";
@@ -216,8 +217,86 @@ const TEKNIS = [
     ${logoBawah}` },
 ];
 
+// ================================================================ PANDUAN PENGEMBANG
+const legendaNo = (butir) => kartu(`<ul class="legenda">${butir.map(([j, k], i) => `<li><span class="no">${i + 1}</span><div><b>${tx(j)}</b><span>${tx(k)}</span></div></li>`).join("")}</ul>`);
+const PENGEMBANG = [
+  { sampul: true, isi: `
+    <img class="logo-atas" src="${A("brand/logo/sawarna-logo-web.png")}">
+    <span class="pita-atas">Panduan <span class="tangan">pengembang baru</span></span>
+    <div class="tangan-besar">mulai dari nol</div>
+    <div class="kata-besar sedang">KODE</div>
+    <div class="baris-judul"><span class="blok-judul">Peta Desa Wisata Sawarna</span><span class="blok-tangan">developer guide</span></div>
+    <p class="sub">Dari akun GitHub, memasang perangkat, clone repo, sampai perubahan pertama tayang di situs.</p>
+    <div class="pil-baris"><span class="pil"><span class="no">1</span>Siapkan</span><span class="pil"><span class="no">2</span>Jalankan</span><span class="pil"><span class="no">3</span>Kembangkan</span></div>
+    ${tags(["Situs statis", "Git langkah demi langkah", "±1 jam siap kerja"])}
+    ${logoBawah}` },
+  { bab: "00", kicker: "isi panduan", judul: "Daftar Isi", sub: "Ikuti berurutan sekali. Bab 04 dipakai setiap hari.", isi: daftarIsi([
+    ["01", "Kenalan dulu", "Proyek dalam 2 menit, peta jalan, istilah", 3], ["02", "Siapkan diri", "Akun, perangkat, pengaturan Git", 6], ["03", "Ambil & jalankan", "Clone, server lokal, isi proyek", 9],
+    ["04", "Kembangkan", "Cabang, periksa, commit, Pull Request, latihan", 12], ["05", "Kalau ada masalah", "Gejala & tindakan, aturan wajib", 16]]) },
+  { bab: "01", kicker: "kenalan dulu", judul: "Proyek dalam 2 menit", sub: "Peta wisata dua bahasa, mobile-first, tanpa aplikasi.", isi: `
+    ${kartu(cek([["**Situs statis tanpa build**", "HTML + CSS + JavaScript biasa · tanpa npm, bundler, atau server aplikasi"], ["**Leaflet 1.9.4** di `vendor/`", "ilustrasi isometrik 2.5D sebagai tile WebP"], ["**Alat bantu di `tools/`**", "Node.js untuk pemeriksa & generator · Python untuk data peta"], ["**4 repo GitHub**", "1 repo situs + 3 repo tile · organisasi digitaldesasawarna"], ["**Push ke `main` = tayang**", "Cloudflare Pages ±1–3 menit · GitHub Actions memeriksa"]]), "intinya")}
+    ${penting("Situs: **sawarna-smart-guide.pages.dev** · Repo: **github.com/digitaldesasawarna/sawarna-smart-guide**")}` },
+  { bab: "01", kicker: "kenalan dulu", judul: "Peta jalan", sub: "Enam langkah dari nol sampai siap mengembangkan.", isi: `
+    ${gambar(G("pg-01-mulai.png"))}
+    ${tabel(["Langkah", "Bab", "Waktu"], [["Akun & undangan", "02", "10 menit"], ["Pasang perangkat", "02", "15–20 menit"], ["Atur Git", "02", "5 menit"], ["Clone & jalankan", "03", "10 menit"], ["Baca PRD & DESIGN", "03", "±1 jam"], ["Perubahan pertama", "04", "15 menit"]])}
+    ${tips("💡 = tips · ⚠️ = hati-hati · ✅ = cara memastikan berhasil. Perintah ditulis untuk PowerShell.")}` },
+  { bab: "01", kicker: "kenalan dulu", judul: "Istilah Git", sub: "Sepuluh kata yang akan sering Anda temui.", isi: `
+    ${tabel(["Istilah", "Artinya"], [["Repo", "Folder proyek + seluruh riwayatnya, di GitHub"], ["Clone", "Menyalin repo ke laptop"], ["Commit", "Satu \"simpan\" perubahan + pesan"], ["Cabang", "Jalur kerja terpisah; `main` = tayang"], ["Push / pull", "Kirim ke / ambil dari GitHub"], ["Pull Request", "Permintaan gabung ke main, ditinjau dulu"], ["Merge", "Menggabungkan cabang"], ["Tile", "Potongan gambar peta (WebP)"], ["Cache", "Salinan lama di HP pengunjung"], ["Terminal", "PowerShell / Git Bash / Terminal"]])}` },
+  { bab: "02", kicker: "siapkan diri", judul: "Akun & akses", sub: "Undangan diperlukan untuk push; clone bisa tanpa undangan.", isi: `
+    ${kartu(langkah([["Buat akun di **github.com/signup**", "aktifkan verifikasi dua langkah"], ["Kirim nama pengguna ke **Owner** organisasi", "digitaldesasawarna · tabel pemegang akun di README"], ["Owner mengundang", "Organization → People → Invite member"], ["Terima undangan", "email atau github.com/orgs/digitaldesasawarna"]]), "langkah")}
+    ${tips("Sambil menunggu undangan, lanjut saja memasang perangkat dan clone repo — repo-nya publik.")}
+    ${penting("**Akses Cloudflare tidak diperlukan** untuk mengembangkan. Situs dipasang otomatis dari GitHub.")}` },
+  { bab: "02", kicker: "siapkan diri", judul: "Pasang perangkat", sub: "Sekali saja. Tutup & buka lagi terminal setelahnya.", isi: `
+    ${kartu(cek([["**Git**", "Windows: sekaligus Git Bash"], ["**Node.js 22+**", "butuh WebSocket bawaan"], ["**Python 3** + Pillow", "server lokal & skrip data"], ["**Chrome / Edge**", "uji peta, render tile/JPG"], ["**VS Code**", "atau editor lain"]]), "perangkat")}
+    ${kode("winget install --id Git.Git -e\nwinget install --id OpenJS.NodeJS.LTS -e\nwinget install --id Python.Python.3.12 -e\nwinget install --id Microsoft.VisualStudioCode -e\n# tutup & buka lagi PowerShell, lalu:\npython -m pip install pillow\ngit --version; node --version; python --version")}
+    ${tips("macOS: `brew install git node python` · Linux: Node 22+ lewat nvm.")}` },
+  { bab: "02", kicker: "siapkan diri", judul: "Atur Git", sub: "Nama & email muncul di setiap commit Anda.", isi: `
+    ${kode("git config --global user.name \"Nama Anda\"\ngit config --global user.email \"email-anda@contoh.com\"\ngit config --global init.defaultBranch main")}
+    ${kartu(langkah([["**Windows:** Git Credential Manager", "jendela login GitHub muncul saat push pertama — masuk sekali"], ["**Semua OS:** GitHub CLI", "`gh auth login` → GitHub.com → HTTPS → browser"]]), "masuk ke github")}
+    ${awas("WORKFLOW", "Mengubah `.github/workflows/` butuh izin **workflow**: `gh auth refresh -s workflow`.")}` },
+  { bab: "03", kicker: "ambil & jalankan", judul: "Clone repo", sub: "Repo tile harus bersebelahan dengan smart_guide.", isi: `
+    ${gambar(G("pg-02-folder.png"))}
+    ${kode("mkdir sawarna; cd sawarna\ngit clone https://github.com/digitaldesasawarna/sawarna-smart-guide.git smart_guide\n# hanya bila mengubah gambar peta (±19.000 file):\ngit clone https://github.com/digitaldesasawarna/sawarna-tiles.git\ngit clone …/sawarna-tiles-2.git\ngit clone …/sawarna-tiles-3.git")}
+    ${kartu(cek([["`main` = satu-satunya cabang, sama dengan situs tayang"], ["Tag `arsip/*` = eksperimen lama", "jangan bekerja di atasnya"]]), "cabang & tag")}` },
+  { bab: "03", kicker: "ambil & jalankan", judul: "Jalankan di laptop", sub: "Pemeriksa AMAN + peta terbuka = lingkungan siap.", isi: `
+    ${gambar(G("pg-04-terminal.png"))}
+    ${legendaNo([["Versi Node", "harus v22 atau lebih"], ["Clone selesai", "folder smart_guide terisi"], ["AMAN", "pemeriksa tidak menemukan masalah"], ["Server berjalan", "buka localhost:5173, biarkan terbuka"]])}
+    ${tabel(["Alamat", "Fungsi"], [["`?peta=ciantir`", "langsung ke peta detail"], ["`?bahasa=en`", "bahasa Inggris"], ["`?tilelokal`", "tile hasil render lokal"]])}` },
+  { bab: "03", kicker: "ambil & jalankan", judul: "Kenali isi proyek", sub: "Baca PRD & DESIGN dulu, lalu tahu letak berkas.", isi: `
+    ${tabel(["Mau mengubah", "Buka"], [["Teks antarmuka ID & EN", "`js/i18n.js`"], ["Info 16 wisata & rute", "`js/rute.js` (+ Google Sheets)"], ["Titik & nomor darurat Ciantir", "`js/data.js`"], ["Tampilan", "`css/style.css`, `brand/tokens.css`"], ["Peta besar / detail", "`js/sawarna.js` / `js/app.js`"], ["Gambar peta", "skrip `tools/` → Technical Manual 7"]])}
+    ${kartu(langkah(["README.md", "docs/PRD.md — apa & mengapa", "docs/DESIGN.md — bagaimana tampil", "Technical Manual Bab 1–2 & 10"]), "urutan membaca")}
+    ${awas("JANGAN", "Menyunting tangan berkas *\"Dibuat oleh … Jangan disunting\"* — ubah skrip generatornya.")}` },
+  { bab: "04", kicker: "kembangkan", judul: "Alur kerja harian", sub: "Kerjakan di cabang, uji, baru gabung ke main.", isi: `
+    ${gambar(G("pg-03-alur-git.png"))}
+    ${kode("git switch main; git pull\ngit switch -c perbaiki-teks-darurat\n# … ubah & uji di localhost:5173 (Ctrl+Shift+R) …\nnode tools/versi-aset.mjs\nnode tools/periksa.mjs          # harus AMAN\ngit add -A\ngit commit -m \"fix: nomor Balawista di panel Darurat\"\ngit push -u origin perbaiki-teks-darurat")}` },
+  { bab: "04", kicker: "kembangkan", judul: "Periksa & commit", sub: "Dua perintah wajib, pesan commit yang jelas.", isi: `
+    ${gambar(G("tm-04-periksa.png"), "keluaran asli · juga dijalankan GitHub Actions di setiap push")}
+    ${tabel(["Awalan", "Untuk"], [["`feat:`", "fitur baru"], ["`fix:`", "perbaikan bug / data keliru"], ["`docs:`", "dokumen & manual"], ["`chore:`", "perawatan, versi aset"], ["`tools:`", "skrip di tools/"]])}
+    ${awas("CEK", "Baca `git status` sebelum `git add -A` — tanpa berkas pribadi, data mentah, atau token.")}` },
+  { bab: "04", kicker: "kembangkan", judul: "Pull Request", sub: "Ditinjau & diperiksa dulu, baru tayang.", isi: `
+    ${gambar(G("pg-05-pull-request.png"))}
+    ${legendaNo([["Compare & pull request", "muncul setelah push cabang"], ["Files changed", "pastikan tidak ada berkas nyasar"], ["Checks ✓", "✗? Details → perbaiki → push lagi"], ["Reviewers", "minta satu rekan meninjau"], ["Merge", "masuk main = tayang ±1–3 menit"]])}
+    ${tips("Setelah merge: `git switch main` → `git pull`.")}` },
+  { bab: "04", kicker: "kembangkan", judul: "Latihan pertama", sub: "Satu siklus penuh, aman, tanpa push.", isi: `
+    ${kartu(langkah([["`git switch main` → `git pull`"], ["`git switch -c latihan-pertama`"], ["Ubah satu teks di bagian `id` di `js/i18n.js`"], ["Lihat di localhost:5173", "lalu `?bahasa=en` — teks Inggris tidak ikut berubah"], ["`versi-aset.mjs` → `periksa.mjs` → AMAN"], ["`git add -A` → `git commit -m \"chore: latihan\"`"], ["`git log --oneline -3`", "commit Anda paling atas"], ["`git switch main` → `git branch -D latihan-pertama`"]]))}
+    ${penting("Lancar semua? **Anda siap mengerjakan tugas sungguhan.**")}` },
+  { bab: "05", kicker: "kalau ada masalah", judul: "Gejala & tindakan", sub: "Masalah yang paling sering muncul di minggu pertama.", isi: `
+    ${tabel(["Gejala", "Tindakan"], [["Push `rejected` / non-fast-forward", "`git pull --rebase` → push lagi"], ["`CONFLICT` saat merge/rebase", "pilih isi benar, hapus tanda `<<<`/`>>>`, `git add`, lanjutkan"], ["`403` / Permission denied", "undangan belum diterima / akun lain"], ["`detached HEAD`", "`git switch main`"], ["Perintah tidak dikenali", "tutup & buka lagi terminal"], ["WebSocket is not defined", "Node 22+"], ["No module named PIL", "`python -m pip install pillow`"], ["Perubahan tak terlihat", "Ctrl+Shift+R"], ["Actions ✗ merah", "Details → perbaiki baris ✗"]])}` },
+  { bab: "05", kicker: "aturan", judul: "Wajib dijaga", sub: "Supaya peta tetap bisa dipercaya pengunjung.", isi: `
+    ${kartu(cek(["Setiap teks **dua bahasa**, mobile-first", "Cek lingkup **PRD** sebelum menambah fitur", "Nomor usaha hanya **dengan izin pemilik**", "**Tanpa** sandi, token, kunci di repo", "Foto sendiri / berizin / CC + **kredit**; atribusi OpenStreetMap", "Sebelum main: versi-aset · periksa AMAN · cek-tile bila tile berubah"]), "aturan")}
+    ${awas("JANGAN", "`git push --force` ke main. Batalkan rilis dengan `git revert <hash>`.")}` },
+  { sampul: true, isi: `
+    <div class="tangan-besar" style="margin-top:120px">selamat mengembangkan</div>
+    <div class="kata-besar sedang">AYO<br>MULAI</div>
+    <div class="baris-judul"><span class="blok-judul">Peta Sawarna</span></div>
+    ${kartu(cek(["Undangan organisasi diterima, perangkat terpasang", "periksa.mjs → AMAN di laptop sendiri", "Peta terbuka di localhost:5173", "Latihan pertama selesai"]), "cek terakhir")}
+    ${kartu(`<p style="font-size:27px;line-height:1.5">Versi lengkap & selalu terbaru:<br><code>docs/manual/PANDUAN-PENGEMBANG.md</code><br><code>docs/manual/TECHNICAL-MANUAL.md</code></p>`, "!rujukan")}
+    ${logoBawah}` },
+];
+
 // ---------------------------------------------------------------- cetak
-const BUKU = { user: ["User-Manual-Peta-Sawarna", "Peta Desa Wisata Sawarna · User Manual", USER], teknis: ["Technical-Manual-Peta-Sawarna", "Peta Desa Wisata Sawarna · Technical Manual", TEKNIS] };
+const BUKU = { user: ["User-Manual-Peta-Sawarna", "Peta Desa Wisata Sawarna · User Manual", USER], teknis: ["Technical-Manual-Peta-Sawarna", "Peta Desa Wisata Sawarna · Technical Manual", TEKNIS],
+  pengembang: ["Panduan-Pengembang-Peta-Sawarna", "Peta Desa Wisata Sawarna · Panduan Pengembang", PENGEMBANG] };
 const chrome = await bukaChrome();
 const { page, jalankan, tutup } = await chrome.halaman();
 const sementara = fs.mkdtempSync(path.join(AKAR, "docs/manual/.tmp-pdf-"));

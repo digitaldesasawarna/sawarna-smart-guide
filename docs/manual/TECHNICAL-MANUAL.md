@@ -8,7 +8,7 @@
 | Repo utama | `github.com/digitaldesasawarna/sawarna-smart-guide` (cabang `main` = tayang) |
 | Repo tile | `sawarna-tiles`, `sawarna-tiles-2`, `sawarna-tiles-3` (organisasi yang sama) |
 | Versi manual | 1.2 — 17 Desember 2026 |
-| Pembaca | Paham dasar Git, terminal, JavaScript/Python. Pekerjaan non-teknis ada di [User Manual](USER-MANUAL.md). |
+| Pembaca | Paham dasar Git, terminal, JavaScript/Python. Baru pertama kali? Mulai dari [Panduan Pengembang](PANDUAN-PENGEMBANG.md). Pekerjaan non-teknis ada di [User Manual](USER-MANUAL.md). |
 
 > Setiap resep di manual ini diakhiri **✅ Cara memastikan berhasil**. Perintah ditulis untuk Git Bash/terminal, dijalankan dari folder repo utama kecuali disebut lain.
 
